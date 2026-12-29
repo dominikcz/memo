@@ -1,0 +1,40 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+.cloudflare
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+# Playwright
+test-results
+.github/agents/svelte-file-editor.agent.md
+.github/skills/svelte-code-writer/SKILL.md
+.github/skills/svelte-core-bestpractices/SKILL.md
+.github/skills/svelte-core-bestpractices/references/attach.md
+.github/skills/svelte-core-bestpractices/references/await-expressions.md
+.github/skills/svelte-core-bestpractices/references/bind.md
+.github/skills/svelte-core-bestpractices/references/each.md
+.github/skills/svelte-core-bestpractices/references/hydratable.md
+.github/skills/svelte-core-bestpractices/references/inspect.md
+.github/skills/svelte-core-bestpractices/references/render.md
+.github/skills/svelte-core-bestpractices/references/snippet.md
+.github/skills/svelte-core-bestpractices/references/svelte-reactivity.md
+.vscode/extensions.json
+.vscode/settings.json

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="text-scale" content="scale" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f2" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131316" />
+		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/icon-192.png" />
+		<script>
+			// Appearance settings before the first render (same key as in settings.svelte.ts).
+			try {
+				const s = JSON.parse(localStorage.getItem('memo:settings') || '{}');
+				const root = document.documentElement;
+				if (s.theme) root.dataset.theme = s.theme;
+				if (s.font) root.dataset.font = s.font;
+				if (s.size) root.style.fontSize = Number(s.size) + 'px';
+			} catch (error) {
+				console.error('Failed to read the appearance settings', error);
+			}
+		</script>
+		%sveltekit.head%
+	</head>
+
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

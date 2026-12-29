@@ -1,0 +1,110 @@
+import { expect, type Locator, type Page } from '@playwright/test';
+import { DB_NAME } from '../src/lib/storage/db.ts';
+
+export interface SeedNote {
+	title: string;
+	body?: string;
+	type?: string;
+	labels?: string[];
+	important?: boolean;
+	remindAt?: string | null;
+}
+
+export interface StoredNote extends Required<SeedNote> {
+	id: string;
+}
+
+function run<T>(
+	page: Page,
+	store: 'notes' | 'attachments',
+	records: object[] | null
+): Promise<T[]> {
+	return page.evaluate(
+		({ database, store, records }) =>
+			new Promise<T[]>((resolve, reject) => {
+				const request = indexedDB.open(database);
+				request.onerror = () => reject(new Error('Cannot open the database'));
+				request.onsuccess = () => {
+					const db = request.result;
+					const transaction = db.transaction(store, records ? 'readwrite' : 'readonly');
+					const objects = transaction.objectStore(store);
+					records?.forEach((record) => objects.put(record));
+					const all = objects.getAll();
+					transaction.oncomplete = () => {
+						db.close();
+						resolve(all.result as T[]);
+					};
+					transaction.onerror = () => reject(new Error('Transaction failed'));
+				};
+			}),
+		{ database: DB_NAME, store, records }
+	);
+}
+
+export const storedNotes = (page: Page) => run<StoredNote>(page, 'notes', null);
+
+export const storedAttachments = (page: Page) => run<{ source: string }>(page, 'attachments', null);
+
+/** Writes notes straight into IndexedDB; the first one in the list is the newest. */
+export async function seed(page: Page, notes: SeedNote[]) {
+	await page.goto('./');
+	await page.getByText("You don't have any notes yet.").waitFor();
+	const now = Date.now();
+	await run(
+		page,
+		'notes',
+		notes.map((note, index) => ({
+			id: `seed-${index}`,
+			type: 'note',
+			body: '',
+			labels: [],
+			color: null,
+			important: false,
+			remindAt: null,
+			createdAt: now - index * 1000,
+			updatedAt: now - index * 1000,
+			...note
+		}))
+	);
+	await page.reload();
+}
+
+export const editor = (page: Page) => page.getByRole('textbox', { name: 'Content' });
+
+/**
+ * Clicks into the content and waits until the cursor is inside the editor. ProseMirror sets it
+ * with a delay of about 20 ms - a human does not notice, but a test can type faster than that.
+ */
+export async function clickIn(target: Locator) {
+	await target.click();
+	await expect
+		.poll(() =>
+			target.page().evaluate(() => {
+				const anchor = getSelection()?.anchorNode;
+				return !!anchor && !!document.querySelector('.ProseMirror')?.contains(anchor);
+			})
+		)
+		.toBe(true);
+}
+export const title = (page: Page) => page.getByRole('textbox', { name: 'Title' });
+export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+export const card = (page: Page, name: string) =>
+	page.getByRole('link').filter({ has: page.getByRole('heading', { name, exact: true }) });
+export const fab = (page: Page) => page.getByRole('link', { name: 'New note' });
+
+export async function startNote(page: Page, type = 'Note') {
+	await page.goto('./');
+	await fab(page).click();
+	await editor(page).waitFor();
+	if (type !== 'Note') await page.getByText(type, { exact: true }).click();
+}
+
+export async function save(page: Page) {
+	await button(page, 'Save').click();
+	await page.waitForURL('./');
+}
+
+export async function open(page: Page, name: string) {
+	await card(page, name).click();
+	await editor(page).waitFor();
+}
