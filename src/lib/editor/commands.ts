@@ -1,13 +1,13 @@
-/** List item operations: indentation, order, deletion and task attributes. */
+/** List item operations: indentation and task attributes. */
 import type { Editor } from '@tiptap/core';
-import type { Node as ProseMirrorNode, ResolvedPos } from '@tiptap/pm/model';
-import { TextSelection, type EditorState } from '@tiptap/pm/state';
+import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
+import type { EditorState } from '@tiptap/pm/state';
 
 interface Item {
 	node: ProseMirrorNode;
 	depth: number;
 	start: number;
-	$from: ResolvedPos;
+	$from: EditorState['selection']['$from'];
 }
 
 /** The closest list item around the cursor. */
@@ -29,53 +29,6 @@ export const outdent = (editor: Editor) => {
 	const item = currentItem(editor.state);
 	return !!item && editor.chain().focus().liftListItem(item.node.type.name).run();
 };
-
-/**
- * Moves an item together with its subtasks. When done items are shown separately,
- * the neighbour is the closest item with the same state.
- */
-export function moveItem(editor: Editor, direction: -1 | 1, separateDone: boolean): boolean {
-	const item = currentItem(editor.state);
-	if (!item) return false;
-	const { node, depth, start, $from } = item;
-	const parent = $from.node(depth - 1);
-	let target = $from.index(depth - 1) + direction;
-	while (
-		separateDone &&
-		target >= 0 &&
-		target < parent.childCount &&
-		!!parent.child(target).attrs.checked !== !!node.attrs.checked
-	) {
-		target += direction;
-	}
-	if (target < 0 || target >= parent.childCount) return false;
-
-	let targetStart = $from.start(depth - 1);
-	for (let i = 0; i < target; i++) targetStart += parent.child(i).nodeSize;
-
-	const insertAt = direction < 0 ? targetStart : targetStart + parent.child(target).nodeSize;
-	const tr = editor.state.tr.delete(start, start + node.nodeSize);
-	const position = tr.mapping.map(insertAt);
-	tr.insert(position, node);
-	tr.setSelection(TextSelection.near(tr.doc.resolve(position + ($from.pos - start))));
-	editor.view.dispatch(tr.scrollIntoView());
-	editor.view.focus();
-	return true;
-}
-
-export function deleteItem(editor: Editor): boolean {
-	const item = currentItem(editor.state);
-	if (!item) return false;
-	const { node, depth, start, $from } = item;
-	const onlyChild = $from.node(depth - 1).childCount === 1;
-	const from = onlyChild ? $from.before(depth - 1) : start;
-	const to = onlyChild ? $from.after(depth - 1) : start + node.nodeSize;
-	const tr = editor.state.tr.delete(from, to);
-	tr.setSelection(TextSelection.near(tr.doc.resolve(Math.min(from, tr.doc.content.size)), -1));
-	editor.view.dispatch(tr.scrollIntoView());
-	editor.view.focus();
-	return true;
-}
 
 /** Changes only the task under the cursor - not its parents or the whole note. */
 export function setTaskAttribute(
@@ -118,7 +71,6 @@ export function readToolbarState(editor: Editor) {
 		orderedList: item?.$from.node(item.depth - 1).type.name === 'orderedList',
 		taskList: item?.node.type.name === 'taskItem',
 		inTable: editor.isActive('table'),
-		inItem: !!item,
 		taskPosition: task?.start ?? null,
 		important: !!task?.node.attrs.important,
 		remindAt: (task?.node.attrs.remindAt as string | null | undefined) ?? null,

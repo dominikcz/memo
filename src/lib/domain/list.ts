@@ -1,13 +1,54 @@
-import { cardDeadline } from '../markdown/card-cache.ts';
+import { cardDeadline, contentText, hasImportantTask } from '../markdown/card-cache.ts';
 import type { Note } from './note.ts';
 
 /** Value of the “No label” filter; the control character rules out a clash with a label name. */
 export const NO_LABEL = '\u0000none';
 
-export const SORT_MODES = ['updated', 'important', 'deadline'] as const;
+export const NOTE_VIEWS = {
+	notes: 'Notes',
+	important: 'Important',
+	reminders: 'Reminders',
+	archived: 'Archived',
+	deleted: 'Deleted'
+} as const;
+
+export type NoteView = keyof typeof NOTE_VIEWS;
+
+/** Archived and deleted notes show up in their own views only. */
+export function notesInView(notes: readonly Note[], view: NoteView): Note[] {
+	if (view === 'deleted') return notes.filter((note) => note.deletedAt !== null);
+	const kept = notes.filter((note) => note.deletedAt === null);
+	if (view === 'archived') return kept.filter((note) => note.archived);
+	const active = kept.filter((note) => !note.archived);
+	if (view === 'important') {
+		return active.filter((note) => note.important || hasImportantTask(note));
+	}
+	if (view === 'reminders') return active.filter((note) => cardDeadline(note) !== null);
+	return active;
+}
+
+/** Ignores case and accents, so that “zolw” finds “Żółw”. */
+export const fold = (text: string) =>
+	text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('en').replaceAll('ł', 'l');
+
+/** The words to look for, folded. */
+export const searchWords = (query: string) => fold(query).split(/\s+/).filter(Boolean);
+
+/** Notes containing every word of the query in the title, the content or a label. */
+export function searchNotes(notes: readonly Note[], query: string): Note[] {
+	const words = searchWords(query);
+	if (!words.length) return [...notes];
+	return notes.filter((note) => {
+		const text = fold([note.title, contentText(note), ...note.labels].join('\n'));
+		return words.every((word) => text.includes(word));
+	});
+}
+
+export const SORT_MODES = ['created', 'updated', 'important', 'deadline'] as const;
 export type SortMode = (typeof SORT_MODES)[number];
 
 export const SORT_LABELS: Record<SortMode, string> = {
+	created: 'Recently created',
 	updated: 'Recently updated',
 	important: 'Important first',
 	deadline: 'Nearest due date'
@@ -31,6 +72,7 @@ export function filterNotes(notes: readonly Note[], selected: ReadonlySet<string
 
 export function sortNotes(notes: readonly Note[], mode: SortMode): Note[] {
 	const byUpdated = (a: Note, b: Note) => b.updatedAt - a.updatedAt;
+	if (mode === 'created') return [...notes].sort((a, b) => b.createdAt - a.createdAt);
 	if (mode === 'updated') return [...notes].sort(byUpdated);
 	if (mode === 'important') {
 		return [...notes].sort((a, b) => Number(b.important) - Number(a.important) || byUpdated(a, b));
@@ -46,9 +88,11 @@ export function sortNotes(notes: readonly Note[], mode: SortMode): Note[] {
 	});
 }
 
-/** At most three labels; with more, two plus `+X`. */
-export function cardLabels(labels: readonly string[]): { shown: string[]; more: number } {
-	return labels.length > 3
-		? { shown: labels.slice(0, 2), more: labels.length - 2 }
-		: { shown: [...labels], more: 0 };
+/** At most `max` labels on a card, followed by `+X` for the rest; 0 hides them. */
+export function cardLabels(
+	labels: readonly string[],
+	max: number
+): { shown: string[]; more: number } {
+	if (max === 0) return { shown: [], more: 0 };
+	return { shown: labels.slice(0, max), more: Math.max(0, labels.length - max) };
 }

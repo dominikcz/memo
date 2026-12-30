@@ -1,13 +1,11 @@
 <script lang="ts">
 	import { Editor } from '@tiptap/core';
 	import type { EditorView } from '@tiptap/pm/view';
-	import { untrack } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
-	import { fromInputValue, toInputValue } from '../domain/reminder.ts';
-	import { attachmentUrl } from '../markdown/attachments.ts';
 	import { docToMarkdown, markdownToDoc } from '../markdown/convert.ts';
-	import type { PickedFile } from '../platform/types.ts';
-	import { filePicker, saveAttachment } from '../platform/web.ts';
+	import type { TodoMedia } from '../markdown/todo.ts';
+	import type { MediaKind } from '../platform/types.ts';
 	import { notices } from '../state/notices.svelte.ts';
 	import {
 		indent,
@@ -16,57 +14,33 @@
 		setTaskAttribute,
 		type ToolbarState
 	} from './commands.ts';
+	import { deferred } from './deferred.ts';
 	import EditorToolbar from './EditorToolbar.svelte';
+	import { attach, imageFiles, pickAttachment } from './media.ts';
 	import { createTaskItem, MemoImage } from './node-views.ts';
+	import ReminderPanel from './ReminderPanel.svelte';
 	import { memoExtensions } from './schema.ts';
 
 	interface Props {
 		/** Initial content; later changes are reported by `onchange`. */
 		value: string;
-		todo: boolean;
 		onchange: (markdown: string) => void;
 		onattach: (id: string) => void;
 	}
 
-	let { value, todo, onchange, onattach }: Props = $props();
+	let { value, onchange, onattach }: Props = $props();
 
 	let editor = $state.raw<Editor | null>(null);
 	let toolbar = $state.raw<ToolbarState | null>(null);
-	let reminder = $state.raw<{ position: number; value: string } | null>(null);
+	let reminder = $state.raw<{ position: number; value: string | null } | null>(null);
 
-	const emptyTaskList = () => ({
-		type: 'doc',
-		content: [
-			{ type: 'taskList', content: [{ type: 'taskItem', content: [{ type: 'paragraph' }] }] }
-		]
-	});
-
-	/** Serializing a long document on every keystroke makes typing lag. */
-	const SERIALIZE_DELAY = 300;
-	let pending: ReturnType<typeof setTimeout> | undefined;
-
-	/** Reports not yet serialized changes now; call before reading the Markdown. */
-	export function flush() {
-		if (pending === undefined) return;
-		clearTimeout(pending);
-		pending = undefined;
-		if (editor) onchange(docToMarkdown(editor.getJSON()));
-	}
-
-	function scheduleChange() {
-		clearTimeout(pending);
-		pending = setTimeout(flush, SERIALIZE_DELAY);
-	}
-
-	export function setMarkdown(markdown: string, asTodo: boolean) {
-		const content = asTodo && !markdown ? emptyTaskList() : markdownToDoc(markdown);
-		editor?.commands.setContent(content, { emitUpdate: true });
-		flush();
-	}
+	const changes = deferred(() => editor && onchange(docToMarkdown(editor.getJSON())));
+	export const flush = changes.flush;
+	onDestroy(changes.cancel);
 
 	function openReminder(position: number) {
 		const node = editor?.state.doc.nodeAt(position);
-		if (node) reminder = { position, value: toInputValue(node.attrs.remindAt as string | null) };
+		if (node) reminder = { position, value: node.attrs.remindAt as string | null };
 	}
 
 	function saveReminder(remindAt: string | null) {
@@ -74,35 +48,52 @@
 		reminder = null;
 	}
 
-	async function insertImage(picked: PickedFile) {
-		const record = await saveAttachment(picked);
-		onattach(record.id);
-		editor
-			?.chain()
-			.focus()
-			.insertContent({
-				type: 'image',
-				attrs: { src: attachmentUrl(record.id), alt: record.name.replace(/\.[^.]+$/, '') }
-			})
-			.run();
+	/** Images go where the cursor is; recordings are linked at the end and get a player below. */
+	function insert({ url, name, image }: TodoMedia) {
+		if (!editor) return;
+		if (image) {
+			editor
+				.chain()
+				.focus()
+				.insertContent({ type: 'image', attrs: { src: url, alt: name } })
+				.run();
+		} else {
+			editor
+				.chain()
+				.insertContentAt(editor.state.doc.content.size, {
+					type: 'paragraph',
+					content: [{ type: 'text', text: name, marks: [{ type: 'link', attrs: { href: url } }] }]
+				})
+				.run();
+			changes.flush();
+		}
 	}
 
-	async function pickImage() {
-		try {
-			const picked = await filePicker.pick('image');
-			if (picked) await insertImage(picked);
-		} catch (error) {
-			notices.error('Failed to attach the image', error);
-		}
+	async function addMedia(kind: MediaKind) {
+		const added = await pickAttachment(kind, onattach);
+		if (added) insert(added);
+	}
+
+	function dictate(text: string) {
+		if (!editor) return;
+		const { from } = editor.state.selection;
+		const before = editor.state.doc.textBetween(Math.max(0, from - 1), from);
+		editor
+			.chain()
+			.focus()
+			.insertContent({ type: 'text', text: /\S/.test(before) ? ` ${text}` : text })
+			.run();
 	}
 
 	/** Pasted and dropped images become attachments, not base64. */
 	function takeImages(files: FileList | undefined): boolean {
-		const images = [...(files ?? [])].filter((file) => file.type.startsWith('image/'));
+		const images = imageFiles(files);
 		if (!images.length) return false;
 		void (async () => {
 			try {
-				for (const file of images) await insertImage({ file, handle: null });
+				for (const file of images) {
+					insert(await attach('image', { file, handle: null }, onattach));
+				}
 			} catch (error) {
 				notices.error('Failed to attach the image', error);
 			}
@@ -145,7 +136,7 @@
 					taskItem: createTaskItem(openReminder),
 					image: MemoImage
 				}),
-				content: todo && !value ? emptyTaskList() : markdownToDoc(value),
+				content: markdownToDoc(value),
 				editorProps: {
 					attributes: { 'aria-label': 'Content', role: 'textbox', 'aria-multiline': 'true' },
 					handlePaste: (_view: EditorView, event: ClipboardEvent) =>
@@ -155,13 +146,13 @@
 				onTransaction: ({ editor: current }) => {
 					toolbar = readToolbarState(current);
 				},
-				onUpdate: scheduleChange
+				onUpdate: changes.schedule
 			});
 			editor = instance;
 			toolbar = readToolbarState(instance);
 
 			return () => {
-				clearTimeout(pending);
+				changes.cancel();
 				instance.destroy();
 				editor = null;
 			};
@@ -170,29 +161,22 @@
 
 <div class="editor">
 	{#if editor && toolbar}
-		<EditorToolbar {editor} state={toolbar} {todo} onimage={pickImage} onreminder={openReminder} />
+		<EditorToolbar
+			{editor}
+			state={toolbar}
+			onmedia={addMedia}
+			ondictate={dictate}
+			onreminder={openReminder}
+		/>
 	{/if}
 
 	{#if reminder}
-		<div class="reminder-panel" role="group" aria-label="Task due date">
-			<label>
-				Task due date
-				<input type="datetime-local" bind:value={reminder.value} />
-			</label>
-			<button
-				type="button"
-				class="button primary"
-				onclick={() => saveReminder(fromInputValue(reminder?.value ?? ''))}
-			>
-				Set
-			</button>
-			<button type="button" class="button" onclick={() => saveReminder(null)}>
-				Remove due date
-			</button>
-		</div>
+		{#key reminder}
+			<ReminderPanel value={reminder.value} onsave={saveReminder} />
+		{/key}
 	{/if}
 
-	<div class={['content', { todo }]} {@attach mountEditor} {@attach swipe}></div>
+	<div class="content" {@attach mountEditor} {@attach swipe}></div>
 </div>
 
 <style>
@@ -202,25 +186,12 @@
 		background: var(--surface);
 	}
 
-	.reminder-panel {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: end;
-		gap: 8px;
-		padding: 8px 12px;
-		border-bottom: 1px solid var(--border);
-	}
-
-	.reminder-panel label {
-		display: grid;
-		gap: 4px;
-	}
-
 	.content :global {
 		.ProseMirror {
 			min-height: 12rem;
 			padding: 14px 16px;
 			outline: none;
+			font-size: var(--note-font-size);
 			overflow-wrap: anywhere;
 
 			> * + * {
@@ -381,42 +352,17 @@
 			background: var(--subtle);
 			color: var(--muted);
 			font: inherit;
-			font-size: 0.75rem;
+			font-size: 0.75em;
 			cursor: pointer;
 		}
 
 		li[data-remind-at] > .task-content > p:first-child {
-			padding-right: 9.5rem;
+			padding-right: 9.5em;
 		}
 
 		li[data-checked='true'] > .task-content > p {
 			text-decoration: line-through;
 			color: var(--muted);
-		}
-	}
-
-	/* Done items at the bottom - visual only, the Markdown structure stays the same. */
-	.content.todo :global {
-		li[data-type='taskItem'][data-checked='true'] {
-			order: 1;
-		}
-
-		/* Section header only at the top level, before the first done item. */
-		.ProseMirror > [data-type='taskList'] {
-			> li[data-checked='true']:not(li[data-checked='true'] ~ li) {
-				flex-wrap: wrap;
-			}
-
-			> li[data-checked='true']:not(li[data-checked='true'] ~ li)::before {
-				content: 'Done';
-				flex-basis: 100%;
-				margin-top: 8px;
-				padding-top: 6px;
-				border-top: 1px solid var(--border);
-				color: var(--muted);
-				font-size: 0.8rem;
-				font-weight: 600;
-			}
 		}
 	}
 </style>

@@ -6,7 +6,7 @@
 {#if notices.items.length}
 	<div class="notices">
 		{#each notices.items as notice (notice.id)}
-			<div class="notice" role="alert">
+			<div class={['notice', { info: notice.info }]} role={notice.info ? 'log' : 'alert'}>
 				<span>{notice.message}</span>
 				<button
 					type="button"
@@ -25,7 +25,7 @@
 	.notices {
 		position: fixed;
 		bottom: 16px;
-		left: 16px;
+		left: max(var(--page-gutter), (100% - var(--page-width)) / 2 + var(--page-gutter));
 		z-index: 10;
 		display: grid;
 		gap: 8px;
@@ -41,5 +41,9 @@
 		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+	}
+
+	.info {
+		border-color: var(--accent);
 	}
 </style>

@@ -1,36 +1,82 @@
 <script lang="ts">
 	import Bell from '@lucide/svelte/icons/bell';
+	import Check from '@lucide/svelte/icons/check';
 	import Square from '@lucide/svelte/icons/square';
 	import SquareCheck from '@lucide/svelte/icons/square-check';
 	import Star from '@lucide/svelte/icons/star';
+	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { formatDate } from '../domain/date-format.ts';
 	import { cardLabels } from '../domain/list.ts';
 	import { NOTE_COLOR_LABELS, stripLeadingStars, type Note } from '../domain/note.ts';
-	import { formatDateTime } from '../domain/reminder.ts';
-	import { cardDeadline, cardPreview } from '../markdown/card-cache.ts';
+	import { parseDateTime } from '../domain/reminder.ts';
+	import { cardDeadline, cardMedia, cardPreview } from '../markdown/card-cache.ts';
 	import type { PreviewLine } from '../markdown/outline.ts';
-	import CardImage from './CardImage.svelte';
+	import { dateStyle, settings } from '../state/settings.svelte.ts';
+	import { longPress } from './long-press.ts';
+	import MediaCarousel from './MediaCarousel.svelte';
 
-	let { note }: { note: Note } = $props();
+	interface Props {
+		note: Note;
+		/** Unfinished tasks only, the important ones first. */
+		focusImportant?: boolean;
+		/** A card that only shows what a setting does: it cannot be opened. */
+		sample?: boolean;
+		/** Overrides the setting, to show the choices side by side. */
+		colorStyle?: typeof settings.colorStyle;
+		/** Set where notes can be selected; `selecting` turns the card into a checkbox. */
+		onselect?: () => void;
+		selecting?: boolean;
+		selected?: boolean;
+	}
 
-	const preview = $derived(cardPreview(note));
-	const deadline = $derived(cardDeadline(note));
-	const labels = $derived(cardLabels(note.labels));
-	const title = $derived(stripLeadingStars(note.title));
-	const updated = $derived(
-		new Date(note.updatedAt).toLocaleDateString('en-GB', {
-			day: 'numeric',
-			month: 'short',
-			year: 'numeric'
+	let {
+		note,
+		focusImportant = false,
+		sample = false,
+		colorStyle = settings.colorStyle,
+		onselect,
+		selecting = false,
+		selected = false
+	}: Props = $props();
+
+	const href = $derived(resolve('/note/[[id]]', { id: note.id }));
+	const preview = $derived(
+		cardPreview(note, {
+			doneOrder: settings.doneOrder,
+			groupDone: settings.groupDone,
+			focusImportant
 		})
 	);
+	const showImages = $derived(note.type === 'todo' ? settings.todoImages : settings.noteImages);
+	const media = $derived(cardMedia(note).filter((item) => showImages || !item.image));
+	const deadline = $derived(cardDeadline(note));
+	const labels = $derived(cardLabels(note.labels, settings.maxLabels));
+	const title = $derived(stripLeadingStars(note.title));
+	const date = $derived(formatDate(new Date(note.deletedAt ?? note.updatedAt), dateStyle()));
+	const due = $derived(
+		deadline && formatDate(parseDateTime(deadline), dateStyle(), { withTime: true })
+	);
+
+	let card: HTMLDivElement;
+	// The same function for the life of the card, so that a hold in progress is not forgotten.
+	const press = longPress(() => onselect?.());
+
+	/** The keyboard way into selecting; the focus moves to the checkbox that replaces the link. */
+	async function onkeydown(event: KeyboardEvent) {
+		if (event.key !== ' ' || !onselect) return;
+		event.preventDefault();
+		onselect();
+		await tick();
+		card.querySelector<HTMLElement>('.select')?.focus();
+	}
 </script>
 
 {#snippet line(item: PreviewLine)}
 	<li class={[item.kind, { checked: item.checked }]}>
 		{#if item.kind === 'task'}
 			<span class="marker" role="img" aria-label={item.checked ? 'done' : 'to do'}>
-				{#if item.checked}<SquareCheck size={15} />{:else}<Square size={15} />{/if}
+				{#if item.checked}<SquareCheck size="1em" />{:else}<Square size="1em" />{/if}
 			</span>
 		{:else if item.kind === 'bullet'}
 			<span class="marker" aria-hidden="true">•</span>
@@ -39,99 +85,184 @@
 		{/if}
 		{#if item.important}
 			<span class="star" role="img" aria-label="important">
-				<Star size={13} fill="currentColor" />
+				<Star size="0.9em" fill="currentColor" />
 			</span>
 		{/if}
 		<span class="text">{item.text}</span>
 	</li>
 {/snippet}
 
-<a class="card" href={resolve('/note/[id]', { id: note.id })}>
-	<!-- Color and star stay visible for a note without a title too. -->
-	{#if title || note.color || note.important}
-		<div class="heading">
-			{#if note.color}
-				<span
-					class="color"
-					role="img"
-					aria-label="color {NOTE_COLOR_LABELS[note.color]}"
-					style:background="var(--note-{note.color})"
+<div
+	bind:this={card}
+	class={['card', note.color && `color-${colorStyle}`, { selectable: onselect, selected }]}
+	style:--note-color={note.color && `var(--note-${note.color})`}
+	style:--note-ink={note.color && `var(--note-${note.color}-ink)`}
+	{@attach onselect && press}
+>
+	<div class="content" inert={selecting || sample}>
+		{#if media.length}
+			<!-- Above the link, because its buttons and players cannot be nested in one. -->
+			<MediaCarousel {media} {href} />
+		{/if}
+
+		<svelte:element
+			this={sample ? 'div' : 'a'}
+			role={sample ? undefined : 'link'}
+			class="body"
+			href={sample ? undefined : href}
+			draggable="false"
+			{onkeydown}
+		>
+			<!-- Color and star stay visible for a note without a title too. -->
+			{#if title || note.important || (note.color && colorStyle === 'marker')}
+				<div class="heading">
+					{#if note.color}
+						<span
+							class={colorStyle === 'marker' ? 'color' : 'visually-hidden'}
+							role="img"
+							aria-label="color {NOTE_COLOR_LABELS[note.color]}"
+						></span>
+					{/if}
+					{#if title}
+						<h2>{title}</h2>
+					{/if}
+					{#if note.important}
+						<span class="star" role="img" aria-label="important note">
+							<Star size="1em" fill="currentColor" />
+						</span>
+					{/if}
+				</div>
+			{:else if note.color}
+				<span class="visually-hidden" role="img" aria-label="color {NOTE_COLOR_LABELS[note.color]}"
 				></span>
 			{/if}
-			{#if title}
-				<h2>{title}</h2>
-			{/if}
-			{#if note.important}
-				<span class="star" role="img" aria-label="important note">
-					<Star size={16} fill="currentColor" />
-				</span>
-			{/if}
-		</div>
-	{/if}
 
-	{#if preview.image}
-		<CardImage src={preview.image.src} alt={preview.image.alt} />
-	{/if}
-
-	{#if preview.kind === 'lines'}
-		<ul class="preview">
-			{#each preview.lines as item, index (index)}
-				{@render line(item)}
-			{/each}
-		</ul>
-	{:else}
-		<ul class="preview">
-			{#each preview.open as item, index (index)}
-				{@render line(item)}
-			{/each}
-		</ul>
-		{#if preview.done.length}
-			<p class="done-header">Done</p>
-			<ul class="preview">
-				{#each preview.done as item, index (index)}
-					{@render line(item)}
-				{/each}
-			</ul>
-		{/if}
-	{/if}
-
-	<footer>
-		<span>{updated}</span>
-		{#if deadline}
-			<span class="deadline" aria-label="due {formatDateTime(deadline)}">
-				<Bell size={12} />
-				{formatDateTime(deadline)}
-			</span>
-		{/if}
-		{#if labels.shown.length}
-			<ul class="tags" aria-label="Labels">
-				{#each labels.shown as label (label)}
-					<li>{label}</li>
-				{/each}
-				{#if labels.more}
-					<li>+{labels.more}</li>
+			{#if preview.kind === 'lines'}
+				<ul class="preview">
+					{#each preview.lines as item, index (index)}
+						{@render line(item)}
+					{/each}
+				</ul>
+			{:else}
+				<ul class="preview">
+					{#each preview.open as item, index (index)}
+						{@render line(item)}
+					{/each}
+				</ul>
+				{#if preview.done.length}
+					<p class="done-header">Done</p>
+					<ul class="preview">
+						{#each preview.done as item, index (index)}
+							{@render line(item)}
+						{/each}
+					</ul>
 				{/if}
-			</ul>
-		{/if}
-	</footer>
-</a>
+				{#if preview.hiddenDone}
+					<p class="done-header">{preview.hiddenDone} done</p>
+				{/if}
+			{/if}
+
+			<footer>
+				<span>{note.deletedAt === null ? '' : 'Deleted '}{date}</span>
+				{#if due}
+					<span class="deadline" aria-label="due {due}">
+						<Bell size="1em" />
+						{due}
+					</span>
+				{/if}
+				{#if labels.shown.length}
+					<ul class="tags" aria-label="Labels">
+						{#each labels.shown as label (label)}
+							<li>{label}</li>
+						{/each}
+						{#if labels.more}
+							<li>+{labels.more}</li>
+						{/if}
+					</ul>
+				{/if}
+			</footer>
+		</svelte:element>
+	</div>
+
+	{#if selecting}
+		<button
+			type="button"
+			class="select"
+			role="checkbox"
+			aria-checked={selected}
+			aria-label="Select {title ? `“${title}”` : 'note'}"
+			onclick={onselect}
+		>
+			<span class="mark">
+				{#if selected}<Check size={16} />{/if}
+			</span>
+		</button>
+	{/if}
+</div>
 
 <style>
 	.card {
+		position: relative;
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
 		min-width: 0;
-		padding: 14px;
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
 		background: var(--surface);
-		color: inherit;
-		text-decoration: none;
+		font-size: var(--note-font-size);
 	}
 
 	.card:hover {
 		border-color: var(--accent);
+	}
+
+	.selectable {
+		-webkit-touch-callout: none;
+		user-select: none;
+	}
+
+	.selected {
+		border-color: var(--accent);
+		box-shadow: 0 0 0 2px var(--accent);
+	}
+
+	.color-tint {
+		background: color-mix(in srgb, var(--note-color) 18%, var(--surface));
+	}
+
+	.color-fill {
+		border-color: var(--note-color);
+		background: var(--note-color);
+	}
+
+	/* The carousel keeps its own colors; only the text takes the ink that suits the note color. */
+	.color-fill .body {
+		--muted: var(--note-ink);
+		--star: var(--note-ink);
+		color: var(--note-ink);
+	}
+
+	/* A shaded label would cost contrast on some of the colors, so it gets an outline. */
+	.color-fill .tags li {
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--note-ink);
+	}
+
+	.content {
+		display: contents;
+	}
+
+	.body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 8px;
+		min-width: 0;
+		/* The carousel above spans the whole card, so only the text is padded. */
+		padding: 14px;
+		border-radius: var(--radius);
+		color: inherit;
+		text-decoration: none;
 	}
 
 	.heading {
@@ -143,16 +274,17 @@
 	h2 {
 		margin: 0;
 		overflow: hidden;
-		font-size: 1rem;
+		font-size: 1em;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 
 	.color {
 		flex: none;
-		width: 12px;
-		height: 12px;
+		width: 0.75em;
+		height: 0.75em;
 		border-radius: 3px;
+		background: var(--note-color);
 	}
 
 	.star {
@@ -203,7 +335,7 @@
 	.done-header {
 		margin: 0;
 		color: var(--muted);
-		font-size: 0.75rem;
+		font-size: 0.75em;
 		font-weight: 600;
 	}
 
@@ -215,7 +347,7 @@
 		margin-top: auto;
 		padding-top: 4px;
 		color: var(--muted);
-		font-size: 0.75rem;
+		font-size: 0.75em;
 	}
 
 	.deadline {
@@ -236,5 +368,33 @@
 		border-radius: 999px;
 		background: var(--subtle);
 		overflow-wrap: anywhere;
+	}
+
+	.select {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		justify-content: flex-end;
+		align-items: flex-start;
+		padding: 6px;
+		border: 0;
+		border-radius: var(--radius);
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.mark {
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		border: 2px solid var(--accent);
+		border-radius: 50%;
+		background: var(--surface);
+	}
+
+	.selected .mark {
+		background: var(--accent);
+		color: var(--accent-text);
 	}
 </style>

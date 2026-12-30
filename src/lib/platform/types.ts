@@ -7,6 +7,13 @@ export interface NoteStore {
 	get(id: string): Promise<Note | null>;
 	save(note: Note): Promise<void>;
 	delete(id: string): Promise<void>;
+	/** Saves all of the notes, or none of them. */
+	saveAll(notes: readonly Note[]): Promise<void>;
+	/**
+	 * Replaces each of the stored notes with what `change` returns, `null` deleting it; all of
+	 * them or none. Returns the notes as they were.
+	 */
+	update(ids: readonly string[], change: (note: Note) => Note | null): Promise<Note[]>;
 }
 
 interface AttachmentMeta {
@@ -47,6 +54,21 @@ export type MediaState =
 export interface MediaResolver {
 	resolve(id: string): Promise<MediaState>;
 	release(id: string): void;
+}
+
+export interface ShareOutcome {
+	result: 'shared' | 'copied' | 'cancelled';
+	/** Attachments that could not be read. */
+	missing: string[];
+	/** Number of attachments that had to stay behind, because only text could be passed on. */
+	unsent: number;
+}
+
+/** Sending notes out of the app as Markdown. */
+export interface NoteTransfer {
+	share(notes: readonly Note[]): Promise<ShareOutcome>;
+	/** Saves the notes as files; reports the attachments that could not be read. */
+	export(notes: readonly Note[]): Promise<{ missing: string[] }>;
 }
 
 /** Local notifications - next stage, only the contract for now. */

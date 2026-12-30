@@ -1,51 +1,146 @@
 <script lang="ts">
+	import X from '@lucide/svelte/icons/x';
+	import { attachmentId } from '../markdown/attachments.ts';
 	import { mediaResolver } from '../platform/web.ts';
 	import type { MediaState } from '../platform/types.ts';
 
-	let { id, name }: { id: string; name: string } = $props();
+	interface Props {
+		url: string;
+		name: string;
+		/** On a card: pictures are cropped to fill the slide and open the note. */
+		href?: string;
+		onremove?: () => void;
+	}
 
-	const loaded = $derived(mediaResolver.resolve(id));
+	let { url, name, href, onremove }: Props = $props();
+
+	const id = $derived(attachmentId(url));
+	const loaded = $derived(id === null ? null : mediaResolver.resolve(id));
 	let granted = $state.raw<MediaState | null>(null);
 </script>
 
-<li>
-	{#await loaded}
-		<span>Loading…</span>
-	{:then initial}
-		{const media = $derived(granted ?? initial)}
-		<span class="name">{name || (media.status !== 'error' ? media.name : '')}</span>
-		{#if media.status === 'error'}
-			<span role="alert" class="error">{media.message}</span>
-		{:else if media.status === 'permission'}
-			<button type="button" class="button" onclick={async () => (granted = await media.request())}>
-				Restore file access
+{#snippet picture(src: string)}
+	<img {src} alt={name} loading={href ? 'lazy' : undefined} />
+	{#if href}
+		<!-- A layer of its own, so that the carousel can keep it clear of its navigation. -->
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+		<a class="open" {href} tabindex="-1" aria-label="Open note"></a>
+	{/if}
+{/snippet}
+
+<li class={{ slide: !!href }}>
+	{#if loaded === null}
+		{@render picture(url)}
+	{:else}
+		{#await loaded}
+			<span>Loading…</span>
+		{:then initial}
+			{const media = $derived(granted ?? initial)}
+			{#if media.status === 'error'}
+				<span role="alert" class="error">{media.message}</span>
+			{:else if media.status === 'permission'}
+				<button
+					type="button"
+					class="button"
+					onclick={async () => (granted = await media.request())}
+				>
+					Restore file access
+				</button>
+			{:else if media.mimeType.startsWith('image/')}
+				{@render picture(media.url)}
+			{:else if media.mimeType.startsWith('audio/')}
+				<audio controls src={media.url} aria-label={name}></audio>
+			{:else if media.mimeType.startsWith('video/')}
+				<!-- svelte-ignore a11y_media_has_caption -->
+				<video controls src={media.url} aria-label={name}></video>
+			{:else}
+				<!-- A `blob:` address is a file to download, not an app route. -->
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+				<a href={media.url} download={media.name}>Download file</a>
+			{/if}
+		{:catch error}
+			<span role="alert" class="error">Failed to load the attachment: {String(error)}</span>
+		{/await}
+	{/if}
+	<div class="caption">
+		<span class="name">{name}</span>
+		{#if onremove}
+			<button type="button" class="icon-button" aria-label="Remove {name}" onclick={onremove}>
+				<X size={16} />
 			</button>
-		{:else if media.mimeType.startsWith('audio/')}
-			<audio controls src={media.url} aria-label={name}></audio>
-		{:else if media.mimeType.startsWith('video/')}
-			<!-- svelte-ignore a11y_media_has_caption -->
-			<video controls src={media.url} aria-label={name}></video>
-		{:else}
-			<!-- A `blob:` address is a file to download, not an app route. -->
-			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-			<a href={media.url} download={media.name}>Download file</a>
 		{/if}
-	{:catch error}
-		<span role="alert" class="error">Failed to load the attachment: {String(error)}</span>
-	{/await}
+	</div>
 </li>
 
 <style>
 	li {
 		display: grid;
 		gap: 6px;
+		align-content: start;
 		justify-items: start;
+		min-width: 0;
+	}
+
+	.caption {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		width: 100%;
 	}
 
 	.name {
 		color: var(--muted);
-		font-size: 0.85rem;
+		font-size: 0.85em;
 		overflow-wrap: anywhere;
+	}
+
+	img {
+		width: 100%;
+		height: 9rem;
+		border-radius: 6px;
+		background: var(--subtle);
+		object-fit: contain;
+	}
+
+	.open {
+		position: absolute;
+		inset: 0;
+	}
+
+	/* A slide of a card: media fill it, the rest keeps clear of the arrows. */
+	.slide {
+		position: relative;
+		height: var(--media-height);
+		align-content: center;
+		justify-items: stretch;
+		gap: 4px;
+		overflow: hidden;
+	}
+
+	.slide img {
+		height: 100%;
+		border-radius: 0;
+		object-fit: cover;
+	}
+
+	.slide video {
+		height: var(--media-height);
+		object-fit: contain;
+	}
+
+	/* On a card a picture or a video speaks for itself; only the rest is named. */
+	.slide img ~ .caption,
+	.slide video ~ .caption {
+		display: none;
+	}
+
+	.slide audio,
+	.slide .caption,
+	.slide .error,
+	.slide > .button {
+		justify-self: center;
+		width: calc(100% - 5rem);
 	}
 
 	audio,

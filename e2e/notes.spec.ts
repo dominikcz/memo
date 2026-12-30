@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { BASE_PATH } from '../base-path.js';
 import {
+	advanced,
 	button,
 	card,
 	clickIn,
@@ -8,10 +9,14 @@ import {
 	fab,
 	open,
 	save,
+	saveStatus,
 	seed,
+	showView,
 	startNote,
 	storedNotes,
-	title
+	taskFields,
+	title,
+	useSettings
 } from './helpers.ts';
 
 test.describe('Saving and navigation', () => {
@@ -122,15 +127,78 @@ test.describe('Saving and navigation', () => {
 		await expect(card(page, 'Direct')).toBeVisible();
 	});
 
-	test('Ctrl+S saves the text typed just before it', async ({ page }) => {
+	test('Ctrl+S stores the text typed just before it and stays in the editor', async ({ page }) => {
 		await startNote(page);
-		await title(page).fill('Shortcut');
 		await clickIn(editor(page));
 		await page.keyboard.type('just typed');
 		await page.keyboard.press('Control+s');
 
+		await expect(saveStatus(page)).toHaveText('Saved');
+		expect(await storedNotes(page)).toMatchObject([{ body: 'just typed' }]);
+		await expect(editor(page)).toBeVisible();
+	});
+
+	test('a note is saved while it is written, without moving the cursor', async ({ page }) => {
+		await startNote(page);
+		await advanced(page);
+		await expect(button(page, 'Delete')).toBeDisabled();
+		await clickIn(editor(page));
+		await page.keyboard.type('first part');
+
+		// The new note receives its own address as soon as it is stored.
+		await expect(page).toHaveURL(/\/note\/.+/);
+		await expect(saveStatus(page)).toHaveText('Saved');
+		await expect(button(page, 'Delete')).toBeEnabled();
+		await page.keyboard.type(' and second');
+		await expect.poll(async () => (await storedNotes(page))[0].body).toBe('first part and second');
+		expect(await storedNotes(page)).toHaveLength(1);
+
+		await page.reload();
+		await expect(editor(page)).toHaveText('first part and second');
+		await button(page, 'Back').click();
 		await expect(page).toHaveURL('./');
-		await expect(card(page, 'Shortcut')).toContainText('just typed');
+	});
+
+	test('a TODO list is saved while it is written, without moving the cursor', async ({ page }) => {
+		await startNote(page, 'TODO list');
+		await taskFields(page).click();
+		await page.keyboard.type('milk');
+		await expect(page).toHaveURL(/\/note\/.+/);
+		await expect(taskFields(page)).toBeFocused();
+		await page.keyboard.press('Enter');
+		await page.keyboard.type('bread');
+
+		await expect
+			.poll(async () => (await storedNotes(page))[0].body)
+			.toBe('- [ ] milk\n- [ ] bread');
+	});
+
+	test('opening a note without changing it leaves it as it was', async ({ page }) => {
+		await seed(page, [
+			{ title: 'Kept', body: 'Some __text__' },
+			{ title: 'List', type: 'todo', body: '* [ ] item' }
+		]);
+		const before = await storedNotes(page);
+		for (const name of ['Kept', 'List']) {
+			await open(page, name);
+			// Longer than both delays of the automatic saving.
+			await page.waitForTimeout(1200);
+			await save(page);
+		}
+
+		expect(await storedNotes(page)).toEqual(before);
+	});
+
+	test('a new note that is emptied again is not kept', async ({ page }) => {
+		await startNote(page);
+		await title(page).fill('Never mind');
+		await expect(saveStatus(page)).toHaveText('Saved');
+		await title(page).fill('');
+		await button(page, 'Back').click();
+
+		await expect(page).toHaveURL('./');
+		await expect(page.getByText('Start with one thought')).toBeVisible();
+		expect(await storedNotes(page)).toEqual([]);
 	});
 
 	test('leaving an untouched new TODO list saves nothing', async ({ page }) => {
@@ -138,56 +206,89 @@ test.describe('Saving and navigation', () => {
 		await button(page, 'Back').click();
 
 		await expect(page).toHaveURL('./');
-		await expect(page.getByText("You don't have any notes yet.")).toBeVisible();
+		await expect(page.getByText('Start with one thought')).toBeVisible();
 		expect(await storedNotes(page)).toEqual([]);
 	});
 
-	test('emptying an existing note asks before discarding the changes', async ({ page }) => {
-		await seed(page, [{ title: 'Keep me' }]);
-		await open(page, 'Keep me');
+	test('emptying an existing note is stored like any other change', async ({ page }) => {
+		await seed(page, [{ title: 'Old title' }]);
+		await open(page, 'Old title');
 		await title(page).fill('');
-
-		page.once('dialog', (dialog) => void dialog.dismiss());
 		await button(page, 'Back').click();
-		await expect(title(page)).toHaveValue('');
-		await expect(page).toHaveURL('note/seed-0');
 
-		page.once('dialog', (dialog) => void dialog.accept());
-		await button(page, 'Back').click();
 		await expect(page).toHaveURL('./');
-		await expect(card(page, 'Keep me')).toBeVisible();
+		expect(await storedNotes(page)).toMatchObject([{ title: '', body: '' }]);
 	});
 
 	test('a failed save on Back keeps the draft unless the user discards it', async ({ page }) => {
 		await startNote(page);
-		await title(page).fill('Unlucky');
 		await page.evaluate(() => {
 			IDBObjectStore.prototype.put = () => {
 				throw new DOMException('quota', 'QuotaExceededError');
 			};
 		});
+		await title(page).fill('Unlucky');
 
 		page.once('dialog', (dialog) => void dialog.dismiss());
 		await button(page, 'Back').click();
 		await expect(page.getByRole('alert')).toContainText('Failed to save the note');
+		await expect(saveStatus(page)).toHaveText('Not saved');
 		await expect(title(page)).toHaveValue('Unlucky');
 		await expect(page).toHaveURL('note');
 
 		page.once('dialog', (dialog) => void dialog.accept());
 		await button(page, 'Back').click();
 		await expect(page).toHaveURL('./');
-		await expect(page.getByText("You don't have any notes yet.")).toBeVisible();
+		await expect(page.getByText('Start with one thought')).toBeVisible();
 	});
 
-	test('user deletes a note after confirming', async ({ page }) => {
+	test('user deletes a note after confirming and finds it in the trash', async ({ page }) => {
 		await seed(page, [{ title: 'Trash me' }]);
 		await open(page, 'Trash me');
 		page.once('dialog', (dialog) => void dialog.accept());
-		await button(page, 'Delete note').click();
+		await advanced(page);
+		await button(page, 'Delete').click();
 
 		await expect(page).toHaveURL('./');
-		await expect(page.getByText("You don't have any notes yet.")).toBeVisible();
+		await expect(page.getByText('Start with one thought')).toBeVisible();
+		expect((await storedNotes(page))[0].deletedAt).toEqual(expect.any(Number));
+		await showView(page, 'Deleted');
+		await expect(card(page, 'Trash me')).toContainText('Deleted');
+
+		await open(page, 'Trash me');
+		await expect(page.getByText('This note is in the trash.')).toBeVisible();
+		await button(page, 'Restore').click();
+		await button(page, 'Back').click();
+		await showView(page, 'Notes');
+		await expect(card(page, 'Trash me')).toBeVisible();
+		expect((await storedNotes(page))[0].deletedAt).toBeNull();
+	});
+
+	test('without the trash a deleted note is gone for good', async ({ page }) => {
+		await useSettings(page, { useTrash: false });
+		await seed(page, [{ title: 'Trash me' }]);
+		await open(page, 'Trash me');
+		page.once('dialog', (dialog) => void dialog.accept());
+		await advanced(page);
+		await button(page, 'Delete permanently').or(button(page, 'Delete')).click();
+
+		await expect(page).toHaveURL('./');
+		await expect(page.getByText('Start with one thought')).toBeVisible();
 		expect(await storedNotes(page)).toEqual([]);
+	});
+
+	test('old trash is emptied in the background', async ({ page }) => {
+		const day = 24 * 60 * 60 * 1000;
+		await seed(page, [
+			{ title: 'Old', deletedAt: Date.now() - 8 * day },
+			{ title: 'Recent', deletedAt: Date.now() - day }
+		]);
+		await useSettings(page, { trashDays: 7 });
+		await page.reload();
+
+		await expect
+			.poll(async () => (await storedNotes(page)).map((n) => n.title))
+			.toEqual(['Recent']);
 	});
 
 	test('a damaged record is reported instead of being shown as a note', async ({ page }) => {
@@ -215,8 +316,25 @@ test.describe('Saving and navigation', () => {
 		);
 		await page.goto('./');
 
-		await expect(page.getByText("You don't have any notes yet.")).toBeVisible();
+		await expect(page.getByText('Start with one thought')).toBeVisible();
 		await expect(page.getByRole('alert')).toHaveCount(0);
+	});
+
+	test('updating the offline files leaves caches of other apps alone', async ({ page }) => {
+		// Any static file: same origin, but the service worker is not registered yet.
+		await page.goto('robots.txt');
+		await page.evaluate(async () => {
+			for (const name of ['memo-1', 'dominikcz/memo-other:1', 'dominikcz/memo:outdated']) {
+				await caches.open(name);
+			}
+		});
+		await page.goto('./');
+
+		const cacheNames = () => page.evaluate(() => caches.keys());
+		await expect.poll(cacheNames).not.toContain('dominikcz/memo:outdated');
+		expect(await cacheNames()).toEqual(
+			expect.arrayContaining(['memo-1', 'dominikcz/memo-other:1'])
+		);
 	});
 
 	test('after the first visit the app opens a note without network', async ({ page, context }) => {
@@ -239,7 +357,7 @@ test.describe('Saving and navigation', () => {
 		await seed(page, [{ title: 'Alfa', type: 'todo', body: '- [ ] ★ a', important: true }]);
 		const inside = new RegExp(`^${BASE_PATH}/`);
 
-		for (const view of ['./', 'important', 'settings', 'note', 'note/seed-0']) {
+		for (const view of ['./', 'settings', 'note', 'note/seed-0']) {
 			await page.goto(view);
 			await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 			await page.waitForLoadState('networkidle');
@@ -304,11 +422,15 @@ test.describe('Filters, sorting and cards', () => {
 			{ title: 'Urgent', body: '- [ ] x [remind:2027-01-02 10:00]' }
 		]);
 		const cards = page.getByRole('list', { name: 'Notes' }).getByRole('heading');
-		const sort = page.getByRole('combobox', { name: 'Sort order' });
+		const sortBy = async (name: string) => {
+			await page.getByRole('link', { name: 'Settings' }).click();
+			await page.getByRole('radio', { name }).check();
+			await button(page, 'Back').click();
+		};
 
-		await sort.selectOption('important');
+		await sortBy('Important first');
 		await expect(cards).toHaveText(['Important', 'New', 'Urgent']);
-		await sort.selectOption('deadline');
+		await sortBy('Nearest due date');
 		await expect(cards).toHaveText(['Urgent', 'New', 'Important']);
 	});
 
@@ -334,24 +456,28 @@ test.describe('Filters, sorting and cards', () => {
 		await expect(card(page, 'Plenty').locator('.preview li')).toHaveCount(5);
 	});
 
-	test('the sort select and its options are dark in dark mode', async ({ page }) => {
+	test('the search field and the view menu are dark in dark mode', async ({ page }) => {
 		await page.emulateMedia({ colorScheme: 'dark' });
-		await page.goto('./');
+		await seed(page, [{ title: 'Any' }]);
+		await page.getByRole('button', { name: /^View: / }).click();
 		const background = (selector: string) =>
 			page
 				.locator(selector)
 				.first()
 				.evaluate((element) => getComputedStyle(element).backgroundColor);
 
-		expect(await background('select')).toBe('rgb(29, 29, 33)');
-		expect(await background('select option')).toBe('rgb(29, 29, 33)');
+		expect(await background('.search')).toBe('rgb(29, 29, 33)');
+		expect(await background('[role="menu"]')).toBe('rgb(29, 29, 33)');
 	});
 
 	test('user can force a theme regardless of the system', async ({ page }) => {
 		await page.emulateMedia({ colorScheme: 'light' });
 		await page.goto('./');
 		await page.getByRole('link', { name: 'Settings' }).click();
-		await page.getByRole('combobox', { name: 'Theme' }).selectOption('dark');
+		await page
+			.getByRole('radiogroup', { name: 'Color scheme' })
+			.getByText('Dark', { exact: true })
+			.click();
 		await page.reload();
 
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

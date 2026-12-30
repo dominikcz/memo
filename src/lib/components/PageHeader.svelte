@@ -6,17 +6,22 @@
 		title: string;
 		onback: () => void;
 		actions?: Snippet;
+		/** A second row that stays on screen with the title. */
+		below?: Snippet;
 	}
 
-	let { title, onback, actions }: Props = $props();
+	let { title, onback, actions, below }: Props = $props();
 </script>
 
 <header>
-	<button type="button" class="icon-button" aria-label="Back" title="Back" onclick={onback}>
-		<ArrowLeft size={22} />
-	</button>
-	<h1>{title}</h1>
-	{@render actions?.()}
+	<div class="bar">
+		<button type="button" class="icon-button" aria-label="Back" title="Back" onclick={onback}>
+			<ArrowLeft size={22} />
+		</button>
+		<h1>{title}</h1>
+		{@render actions?.()}
+	</div>
+	{@render below?.()}
 </header>
 
 <style>
@@ -24,12 +29,18 @@
 		position: sticky;
 		top: 0;
 		z-index: 2;
-		display: flex;
-		align-items: center;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 8px;
 		margin-bottom: 20px;
 		padding-block: 10px;
 		background: var(--bg);
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 8px;
 	}
 
 	h1 {

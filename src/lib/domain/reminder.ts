@@ -25,13 +25,35 @@ export function fromInputValue(value: string): string | null {
 	return isValidDateTime(normalized) ? normalized : null;
 }
 
-export function formatDateTime(value: string): string {
-	const [date, time] = value.split(' ');
-	const [y, m, d] = date.split('-').map(Number);
-	const day = new Date(y, m - 1, d).toLocaleDateString('en-GB', {
-		day: 'numeric',
-		month: 'short',
-		year: y === new Date().getFullYear() ? undefined : 'numeric'
-	});
-	return `${day}, ${time}`;
+/** The local time written as `YYYY-MM-DD HH:mm` of a reminder. */
+export function parseDateTime(value: string): Date {
+	const [y, m, d, h, min] = value.split(/[- :]/).map(Number);
+	return new Date(y, m - 1, d, h, min);
 }
+
+/**
+ * When a task was done, kept in Markdown so that done tasks can be listed in that order.
+ * The format sorts as text.
+ */
+export const DONE_MARKER = /\[done:(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})\]/g;
+
+export const formatDoneMarker = (value: string) => `[done:${value}]`;
+
+export function formatDoneAt(date: Date): string {
+	const pad = (n: number, width = 2) => String(n).padStart(width, '0');
+	const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+	const time = `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+	return `${day} ${time}.${pad(date.getMilliseconds(), 3)}`;
+}
+
+export function extractDoneAt(text: string): { text: string; doneAt: string | null } {
+	let doneAt: string | null = null;
+	const rest = text.replace(DONE_MARKER, (_marker, value: string) => {
+		doneAt ??= value;
+		return '';
+	});
+	return { text: rest, doneAt };
+}
+
+/** The text without any technical marker. */
+export const stripMarkers = (text: string) => extractDoneAt(extractReminder(text).text).text;

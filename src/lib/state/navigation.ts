@@ -18,3 +18,13 @@ export async function closeView() {
 	if (canGoBack()) history.back();
 	else await goto(resolve('/'), { replace: true });
 }
+
+/** Gives the open view its own address without reloading it or moving the cursor. */
+export async function replaceAddress(url: string) {
+	const returnable = canGoBack();
+	// The caller resolves the route.
+	// eslint-disable-next-line svelte/no-navigation-without-resolve
+	await goto(url, { replace: true, reset: false });
+	// The layout has just marked the new address; keep what was true for the old one.
+	if (!returnable) sessionStorage.removeItem(key(location.pathname));
+}

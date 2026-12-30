@@ -9,5 +9,5 @@ bun.lockb
 /static/
 # Specification documents - not formatted automatically.
 /memo.md
-/prompt.md
+/prompt*.md
 /.github/

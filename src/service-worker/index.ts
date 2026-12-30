@@ -3,7 +3,9 @@ import { assets, immutable, prerendered } from '$app/manifest';
 import { resolve } from '$app/paths';
 import { self } from '$app/service-worker';
 
-const CACHE = `memo-${version}`;
+// Other apps may share the origin. The colon keeps names like `dominikcz/memo-other` out.
+const CACHE_PREFIX = 'dominikcz/memo:';
+const CACHE = `${CACHE_PREFIX}${version}`;
 /** The fallback page serves addresses created in the browser, e.g. `/note/[id]`. */
 const FALLBACK = new URL('200.html', self.location.href).pathname;
 
@@ -25,7 +27,7 @@ self.addEventListener('activate', (event) => {
 	event.waitUntil(
 		(async () => {
 			for (const key of await caches.keys()) {
-				if (key.startsWith('memo-') && key !== CACHE) await caches.delete(key);
+				if (key.startsWith(CACHE_PREFIX) && key !== CACHE) await caches.delete(key);
 			}
 			await self.clients.claim();
 		})()

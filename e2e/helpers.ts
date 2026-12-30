@@ -6,8 +6,11 @@ export interface SeedNote {
 	body?: string;
 	type?: string;
 	labels?: string[];
+	color?: string | null;
 	important?: boolean;
 	remindAt?: string | null;
+	archived?: boolean;
+	deletedAt?: number | null;
 }
 
 export interface StoredNote extends Required<SeedNote> {
@@ -48,7 +51,7 @@ export const storedAttachments = (page: Page) => run<{ source: string }>(page, '
 /** Writes notes straight into IndexedDB; the first one in the list is the newest. */
 export async function seed(page: Page, notes: SeedNote[]) {
 	await page.goto('./');
-	await page.getByText("You don't have any notes yet.").waitFor();
+	await page.getByText('Start with one thought').waitFor();
 	const now = Date.now();
 	await run(
 		page,
@@ -92,19 +95,57 @@ export const card = (page: Page, name: string) =>
 	page.getByRole('link').filter({ has: page.getByRole('heading', { name, exact: true }) });
 export const fab = (page: Page) => page.getByRole('link', { name: 'New note' });
 
+/** Picks a view in the menu of the main screen. */
+export async function showView(page: Page, name: string) {
+	await page.getByRole('button', { name: /^View: / }).click();
+	await page.getByRole('menuitemradio', { name }).click();
+}
+
+/** Opens the “Advanced” section of the editor, unless it is open already. */
+export async function advanced(page: Page) {
+	const toggle = button(page, 'Advanced');
+	if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+}
+
+/** Writes settings before the app starts; applies to every later load. */
+export const useSettings = (page: Page, settings: Record<string, unknown>) =>
+	page.addInitScript(
+		(value) => {
+			localStorage.setItem('dominikcz/memo:settings', value);
+		},
+		JSON.stringify({ onboarded: true, ...settings })
+	);
+
+export const taskList = (page: Page) => page.getByRole('list', { name: 'Tasks' });
+export const taskRows = (page: Page) => taskList(page).locator('li.item');
+export const taskFields = (page: Page) => page.getByRole('textbox', { name: 'Task', exact: true });
+/** The text of every TODO item, in the order shown on screen. */
+export const taskTexts = (page: Page) =>
+	taskFields(page).evaluateAll((fields) => fields.map((f) => (f as HTMLTextAreaElement).value));
+
+/** Whichever editor the note type uses. */
+const anyEditor = (page: Page) => editor(page).or(taskList(page));
+
 export async function startNote(page: Page, type = 'Note') {
 	await page.goto('./');
 	await fab(page).click();
 	await editor(page).waitFor();
-	if (type !== 'Note') await page.getByText(type, { exact: true }).click();
+	if (type !== 'Note') {
+		await page.getByText(type, { exact: true }).click();
+		await taskList(page).waitFor();
+	}
 }
 
+/** Leaves the editor with the Back button; the note is stored on the way. */
 export async function save(page: Page) {
-	await button(page, 'Save').click();
+	await button(page, 'Back').click();
 	await page.waitForURL('./');
 }
 
+/** The editor's note about the state of the automatic saving. */
+export const saveStatus = (page: Page) => page.getByRole('status');
+
 export async function open(page: Page, name: string) {
 	await card(page, name).click();
-	await editor(page).waitFor();
+	await anyEditor(page).waitFor();
 }

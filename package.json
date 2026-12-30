@@ -1,6 +1,6 @@
 {
 	"name": "memo",
-	"version": "0.0.1",
+	"version": "0.8.3",
 	"private": true,
 	"type": "module",
 	"imports": {
@@ -51,6 +51,7 @@
 		"@tiptap/extension-table": "^3.35.3",
 		"@tiptap/pm": "^3.35.3",
 		"@tiptap/starter-kit": "^3.35.3",
+		"fflate": "^0.8.4",
 		"idb": "^8.0.4",
 		"mdast-util-from-markdown": "^2.1.0",
 		"mdast-util-gfm-autolink-literal": "^2.1.2",

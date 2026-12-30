@@ -1,56 +1,99 @@
 <script lang="ts">
+	import ArrowUp from '@lucide/svelte/icons/arrow-up';
 	import ShieldCheck from '@lucide/svelte/icons/shield-check';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { setFilter } from '#lib/components/settings/filter.ts';
+	import HomeSettings from '#lib/components/settings/HomeSettings.svelte';
+	import NoteSettings from '#lib/components/settings/NoteSettings.svelte';
+	import { scrollBehavior } from '#lib/components/settings/scroll.ts';
+	import SectionTabs from '#lib/components/settings/SectionTabs.svelte';
+	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
+	import TodoSettings from '#lib/components/settings/TodoSettings.svelte';
+	import TrashSettings from '#lib/components/settings/TrashSettings.svelte';
+	import { searchWords } from '#lib/domain/list.ts';
 	import { closeView } from '#lib/state/navigation.ts';
-	import { FONTS, settings, SIZES, THEMES, updateSettings } from '#lib/state/settings.svelte.ts';
+
+	const sections = [
+		{ id: 'main-screen', title: 'Main screen', component: HomeSettings },
+		{ id: 'note-appearance', title: 'Note appearance', component: NoteSettings },
+		{ id: 'done-tasks', title: 'Done tasks in TODO lists', component: TodoSettings },
+		{ id: 'deleting', title: 'Deleting', component: TrashSettings }
+	];
+
+	let query = $state('');
+	setFilter({
+		get words() {
+			return searchWords(query);
+		}
+	});
+
+	let scrolled = $state(0);
 </script>
 
 <svelte:head>
 	<title>Settings - Memo</title>
 </svelte:head>
 
-<main class="page">
-	<PageHeader title="Settings" onback={closeView} />
+<svelte:window bind:scrollY={scrolled} />
 
-	<p class="privacy">
-		<ShieldCheck size={24} />
-		<span>
-			Memo works locally and privately. Notes stay on this device - no account, no cloud and no
-			tracking.
-		</span>
-	</p>
+{#snippet tabs()}
+	<SectionTabs {sections} />
+{/snippet}
 
-	<div class="fields">
-		<label>
-			Theme
-			<select bind:value={() => settings.theme, (theme) => updateSettings({ theme })}>
-				{#each Object.entries(THEMES) as [value, label] (value)}
-					<option {value}>{label}</option>
-				{/each}
-			</select>
-		</label>
+<main class="page settings">
+	<PageHeader title="Settings" onback={closeView} below={query.trim() ? undefined : tabs}>
+		{#snippet actions()}
+			<input type="search" aria-label="Filter settings" placeholder="Filter" bind:value={query} />
+		{/snippet}
+	</PageHeader>
 
-		<label>
-			Font
-			<select bind:value={() => settings.font, (font) => updateSettings({ font })}>
-				{#each Object.entries(FONTS) as [value, label] (value)}
-					<option {value}>{label}</option>
-				{/each}
-			</select>
-		</label>
+	{#if !query.trim()}
+		<p class="privacy">
+			<ShieldCheck size={24} />
+			<span>
+				Memo works locally and privately. Notes stay on this device - no account, no cloud and no
+				tracking. Dictation is the exception: your browser may send the recording to its speech
+				service.
+			</span>
+		</p>
+	{/if}
 
-		<label>
-			Font size
-			<select bind:value={() => settings.size, (size) => updateSettings({ size })}>
-				{#each Object.entries(SIZES) as [value, label] (value)}
-					<option value={Number(value)}>{label}</option>
-				{/each}
-			</select>
-		</label>
-	</div>
+	{#each sections as { id, title, component: Section } (id)}
+		<SettingsSection {id} {title}>
+			<Section />
+		</SettingsSection>
+	{/each}
+
+	<p class="none muted">No settings match the filter.</p>
 </main>
 
+{#if scrolled > 400}
+	<button
+		type="button"
+		class="to-top"
+		aria-label="Back to top"
+		title="Back to top"
+		onclick={() => scrollTo({ top: 0, behavior: scrollBehavior() })}
+	>
+		<ArrowUp size={22} />
+	</button>
+{/if}
+
 <style>
+	.settings {
+		max-width: 48rem;
+		/* The last setting can be scrolled clear of the button in the corner. */
+		padding-bottom: 80px;
+	}
+
+	input[type='search'] {
+		width: min(14rem, 50%);
+		padding: 7px 10px;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		background: var(--surface);
+	}
+
 	.privacy {
 		display: flex;
 		gap: 12px;
@@ -66,14 +109,34 @@
 		color: var(--accent);
 	}
 
-	.fields {
-		display: grid;
-		gap: 14px;
-		max-width: 20rem;
+	.none {
+		display: none;
 	}
 
-	label {
+	.settings:not(:has(:global(.setting:not([hidden])))) .none {
+		display: block;
+	}
+
+	.to-top {
+		position: fixed;
+		z-index: 3;
+		/* The right edge of the settings, or of the screen when they fill it. */
+		right: max(
+			var(--page-gutter),
+			env(safe-area-inset-right),
+			(100% - 48rem) / 2 + var(--page-gutter)
+		);
+		bottom: max(20px, env(safe-area-inset-bottom));
 		display: grid;
-		gap: 4px;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		padding: 0;
+		border: 0;
+		border-radius: 14px;
+		background: var(--accent);
+		color: var(--accent-text);
+		box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
+		cursor: pointer;
 	}
 </style>

@@ -1,7 +1,9 @@
-/** Reads note content for cards, the important view and due dates. */
+/** Reads note content for cards, the views of the list and due dates. */
 import type { JSONContent } from '@tiptap/core';
 import { hasLeadingStar, stripLeadingStars, type Note } from '../domain/note.ts';
-import { extractReminder, REMINDER_PREFIX } from '../domain/reminder.ts';
+import { extractDoneAt, REMINDER_PREFIX, stripMarkers } from '../domain/reminder.ts';
+import type { DoneOrder } from '../domain/todo.ts';
+import { attachmentId } from './attachments.ts';
 import { markdownToDoc } from './convert.ts';
 
 export interface Task {
@@ -9,6 +11,7 @@ export interface Task {
 	checked: boolean;
 	important: boolean;
 	remindAt: string | null;
+	doneAt: string | null;
 	children: Task[];
 }
 
@@ -20,15 +23,18 @@ export interface PreviewLine {
 	number?: number;
 }
 
-export interface PreviewImage {
-	src: string;
-	alt: string;
-}
-
-export type Preview = { image: PreviewImage | null } & (
+export type Preview =
 	| { kind: 'lines'; lines: PreviewLine[] }
-	| { kind: 'todo'; open: PreviewLine[]; done: PreviewLine[] }
-);
+	| { kind: 'todo'; open: PreviewLine[]; done: PreviewLine[]; hiddenDone: number };
+
+export interface PreviewOptions {
+	limit?: number;
+	doneOrder?: DoneOrder;
+	/** Done tasks are only counted. */
+	groupDone?: boolean;
+	/** For the important view: nothing done, important tasks first. */
+	focusImportant?: boolean;
+}
 
 export const PREVIEW_LIMIT = 5;
 
@@ -46,19 +52,21 @@ function plainText(nodes: JSONContent[] = []): string {
 		.join('');
 }
 
-const clean = (text: string) => extractReminder(text).text.replace(/\s+/g, ' ').trim();
+const clean = (text: string) => stripMarkers(text).replace(/\s+/g, ' ').trim();
 
 /** Tasks from the lists closest to `nodes`; subtasks go to `children`. */
 function tasksIn(nodes: JSONContent[] = []): Task[] {
 	return nodes.flatMap((node): Task[] => {
 		if (node.type !== 'taskItem') return tasksIn(node.content);
 		const [paragraph, ...rest] = node.content ?? [];
+		const text = plainText(paragraph?.content);
 		return [
 			{
-				text: clean(plainText(paragraph?.content)),
+				text: clean(text),
 				checked: !!node.attrs?.checked,
 				important: !!node.attrs?.important,
 				remindAt: (node.attrs?.remindAt as string | null) ?? null,
+				doneAt: extractDoneAt(text).doneAt,
 				children: tasksIn(rest)
 			}
 		];
@@ -126,35 +134,79 @@ function linesFrom(nodes: JSONContent[] = []): PreviewLine[] {
 	});
 }
 
-/** Removes the first image from the document so its description is not repeated in preview lines. */
-function takeFirstImage(node: JSONContent): PreviewImage | null {
-	const children = node.content ?? [];
-	for (const [index, child] of children.entries()) {
-		if (child.type === 'image') {
-			children.splice(index, 1);
-			return {
-				src: String(child.attrs?.src ?? ''),
-				alt: (child.attrs?.alt as string | null) || 'Image'
-			};
-		}
-		const image = takeFirstImage(child);
-		if (image) return image;
-	}
-	return null;
+/** A link to an attached file other than a picture. */
+const isRecording = (node: JSONContent) =>
+	!!node.marks?.some((mark) => mark.type === 'link' && attachmentId(String(mark.attrs?.href)));
+
+/** What a card shows in its carousel is not repeated as text. */
+function dropMedia(node: JSONContent) {
+	if (!node.content) return;
+	node.content = node.content.filter((child) => child.type !== 'image' && !isRecording(child));
+	node.content.forEach(dropMedia);
 }
 
-export function buildPreview(note: Pick<Note, 'type' | 'body'>, limit = PREVIEW_LIMIT): Preview {
+/** Done tasks of a card, listed the way the TODO settings ask for. */
+function todoPreview(
+	tasks: Task[],
+	{ limit = PREVIEW_LIMIT, doneOrder = 'original', groupDone = false }: PreviewOptions
+): Preview {
+	const open = tasks.filter((task) => !task.checked);
+	const preview = (first: Task[], done: Task[] = [], hiddenDone = 0): Preview => {
+		const shown = first.slice(0, limit);
+		return {
+			kind: 'todo',
+			open: shown.map(taskLine),
+			done: done.slice(0, limit - shown.length).map(taskLine),
+			hiddenDone
+		};
+	};
+	if (groupDone) {
+		return preview(open, [], flattenTasks(tasks).filter((task) => task.checked).length);
+	}
+	if (doneOrder === 'inline') return preview(tasks);
+	const done = tasks.filter((task) => task.checked);
+	if (doneOrder === 'completion') {
+		done.sort((a, b) => (a.doneAt ?? '').localeCompare(b.doneAt ?? ''));
+	}
+	return preview(open, done);
+}
+
+/** The important view: unfinished tasks only, and the starred ones at any depth. */
+function focusPreview(
+	note: Pick<Note, 'type'> & { important?: boolean },
+	doc: JSONContent,
+	limit: number
+): Preview {
+	const tasks = tasksIn(doc.content);
+	const starred = flattenTasks(tasks).filter((task) => task.important && !task.checked);
+	const todo = (lines: Task[]): Preview => ({
+		kind: 'todo',
+		open: lines.slice(0, limit).map(taskLine),
+		done: [],
+		hiddenDone: 0
+	});
+	// A note starred as a whole also keeps the rest of its content.
+	if (!note.important) return todo(starred);
+	if (note.type === 'todo' && tasks.length) {
+		return todo([...starred, ...tasks.filter((task) => !task.checked && !task.important)]);
+	}
+	const lines = linesFrom(doc.content).filter((line) => !line.checked);
+	return { kind: 'lines', lines: lines.slice(0, limit) };
+}
+
+export function buildPreview(
+	note: Pick<Note, 'type' | 'body'> & { important?: boolean },
+	options: PreviewOptions = {}
+): Preview {
+	const { limit = PREVIEW_LIMIT } = options;
 	const doc = markdownToDoc(note.body);
-	const image = takeFirstImage(doc);
+	dropMedia(doc);
+	if (options.focusImportant) return focusPreview(note, doc, limit);
 	if (note.type === 'todo') {
 		const tasks = tasksIn(doc.content);
-		if (tasks.length) {
-			const open = tasks.filter((t) => !t.checked).slice(0, limit);
-			const done = tasks.filter((t) => t.checked).slice(0, limit - open.length);
-			return { kind: 'todo', image, open: open.map(taskLine), done: done.map(taskLine) };
-		}
+		if (tasks.length) return todoPreview(tasks, options);
 	}
-	return { kind: 'lines', image, lines: linesFrom(doc.content).slice(0, limit) };
+	return { kind: 'lines', lines: linesFrom(doc.content).slice(0, limit) };
 }
 
 /** The nearest due date of the note or of an unfinished task. */

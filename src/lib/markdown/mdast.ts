@@ -18,7 +18,7 @@ import { gfmAutolinkLiteral } from 'micromark-extension-gfm-autolink-literal';
 import { gfmStrikethrough } from 'micromark-extension-gfm-strikethrough';
 import { gfmTable } from 'micromark-extension-gfm-table';
 import { gfmTaskListItem } from 'micromark-extension-gfm-task-list-item';
-import { REMINDER_MARKER } from '../domain/reminder.ts';
+import { DONE_MARKER, REMINDER_MARKER } from '../domain/reminder.ts';
 
 /** Stands in for the content of an empty task so the serializer does not drop the checkbox. */
 const EMPTY_TASK = '\uE000';
@@ -58,13 +58,15 @@ function recognizeEmptyTask(item: ListItem, source: string) {
 	first.children = [];
 }
 
-/** Due date markers must be written verbatim, without `\[` escapes. */
-function keepRemindersVerbatim(children: PhrasingContent[]): PhrasingContent[] {
+/** Due date and completion markers must be written verbatim, without `\[` escapes. */
+const MARKERS = new RegExp(`${REMINDER_MARKER.source}|${DONE_MARKER.source}`, 'g');
+
+function keepMarkersVerbatim(children: PhrasingContent[]): PhrasingContent[] {
 	return children.flatMap((child): PhrasingContent[] => {
 		if (child.type !== 'text') return [child];
 		const parts: PhrasingContent[] = [];
 		let last = 0;
-		for (const match of child.value.matchAll(REMINDER_MARKER)) {
+		for (const match of child.value.matchAll(MARKERS)) {
 			if (match.index > last)
 				parts.push({ type: 'text', value: child.value.slice(last, match.index) });
 			parts.push({ type: 'html', value: match[0] });
@@ -80,7 +82,7 @@ export function stringifyMarkdown(tree: Root): string {
 	const copy = structuredClone(tree);
 	walk(copy, (node) => {
 		if (node.type === 'paragraph' || node.type === 'heading') {
-			node.children = keepRemindersVerbatim(node.children);
+			node.children = keepMarkersVerbatim(node.children);
 		}
 		if (node.type === 'listItem' && typeof node.checked === 'boolean') {
 			if (node.children[0]?.type !== 'paragraph') {

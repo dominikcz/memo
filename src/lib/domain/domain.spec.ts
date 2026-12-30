@@ -1,12 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { allLabels, cardLabels, filterNotes, NO_LABEL, sortNotes } from './list.ts';
-import { emptyDraft, InvalidNoteError, isBlankDraft, parseNote, type Note } from './note.ts';
+import { ACCENTS, accentTones, contrast } from './color.ts';
+import { formatDate, type DateFormat } from './date-format.ts';
+import {
+	allLabels,
+	cardLabels,
+	filterNotes,
+	NO_LABEL,
+	notesInView,
+	searchNotes,
+	sortNotes
+} from './list.ts';
+import {
+	copyTitle,
+	emptyDraft,
+	InvalidNoteError,
+	isBlankDraft,
+	parseNote,
+	type Note
+} from './note.ts';
 
 const note = (id: string, fields: Partial<Note> = {}): Note => ({
 	...emptyDraft(),
 	id,
 	createdAt: 0,
 	updatedAt: 0,
+	archived: false,
+	deletedAt: null,
 	...fields
 });
 
@@ -39,15 +58,41 @@ describe('Stored record validation', () => {
 	it('rejects a value that is not an object', () => {
 		expect(() => parseNote([])).toThrow(InvalidNoteError);
 	});
+
+	it.each(['mixed', 'photo', 'audio', 'video'])('reads a retired %s note as a note', (type) => {
+		expect(parseNote({ ...valid, type }).type).toBe('note');
+	});
+
+	it('reads a record from before archiving and the trash as an active note', () => {
+		const old: Partial<Note> = { ...valid };
+		delete old.archived;
+		delete old.deletedAt;
+		expect(parseNote(old)).toMatchObject({ archived: false, deletedAt: null });
+	});
+});
+
+describe('Accent color', () => {
+	it.each([...Object.keys(ACCENTS), '#ffff00', '#000000', '#ffffff', '#1d1d21'])(
+		'stays readable on both themes: %s',
+		(color) => {
+			const tones = accentTones(color);
+			expect(contrast(tones.light, '#f5f5f2')).toBeGreaterThanOrEqual(4.5);
+			expect(contrast(tones.dark, '#1d1d21')).toBeGreaterThanOrEqual(4.5);
+		}
+	);
 });
 
 describe('Blank draft', () => {
-	it.each(['', '- [ ]', '- [ ]\n- [x]\n  - [ ]', '1. [ ]', '-'])(
-		'has nothing worth saving: %j',
-		(body) => {
-			expect(isBlankDraft({ title: ' ', body })).toBe(true);
-		}
-	);
+	it.each([
+		'',
+		'- [ ]',
+		'- [ ]\n- [x]\n  - [ ]',
+		'1. [ ]',
+		'-',
+		'- [x] [done:2027-01-10 18:05:12.000]'
+	])('has nothing worth saving: %j', (body) => {
+		expect(isBlankDraft({ title: ' ', body })).toBe(true);
+	});
 
 	it.each([
 		['Title', ''],
@@ -80,12 +125,13 @@ describe('Label filter', () => {
 
 describe('Sorting', () => {
 	const notes = [
-		note('old-important', { important: true, updatedAt: 1 }),
-		note('later', { remindAt: '2027-03-01 10:00', updatedAt: 2 }),
-		note('sooner', { body: '- [ ] a [remind:2027-02-01 10:00]', updatedAt: 3 })
+		note('old-important', { important: true, createdAt: 3, updatedAt: 1 }),
+		note('later', { remindAt: '2027-03-01 10:00', createdAt: 1, updatedAt: 2 }),
+		note('sooner', { body: '- [ ] a [remind:2027-02-01 10:00]', createdAt: 2, updatedAt: 3 })
 	];
 
 	it.each([
+		['created', ['old-important', 'sooner', 'later']],
 		['updated', ['sooner', 'later', 'old-important']],
 		['important', ['old-important', 'sooner', 'later']],
 		['deadline', ['sooner', 'later', 'old-important']]
@@ -95,11 +141,83 @@ describe('Sorting', () => {
 });
 
 describe('Card labels', () => {
-	it('shows up to three labels', () => {
-		expect(cardLabels(['a', 'b', 'c'])).toEqual({ shown: ['a', 'b', 'c'], more: 0 });
+	it('shows as many labels as allowed and counts the rest', () => {
+		expect(cardLabels(['a', 'b'], 2)).toEqual({ shown: ['a', 'b'], more: 0 });
+		expect(cardLabels(['a', 'b', 'c', 'd'], 2)).toEqual({ shown: ['a', 'b'], more: 2 });
+		expect(cardLabels(['a', 'b'], 0)).toEqual({ shown: [], more: 0 });
+	});
+});
+
+describe('Views', () => {
+	const notes = [
+		note('plain'),
+		note('starred', { important: true }),
+		note('task', { type: 'todo', body: '- [ ] a\n  - [ ] ★ b' }),
+		note('done-task', { type: 'todo', body: '- [x] ★ a [remind:2027-01-01 10:00]' }),
+		note('due', { remindAt: '2027-01-01 10:00' }),
+		note('archived', { archived: true, important: true }),
+		note('deleted', { deletedAt: 1, archived: true, important: true })
+	];
+
+	it.each([
+		['notes', ['plain', 'starred', 'task', 'done-task', 'due']],
+		['important', ['starred', 'task']],
+		['reminders', ['due']],
+		['archived', ['archived']],
+		['deleted', ['deleted']]
+	] as const)('shows the right notes in “%s”', (view, expected) => {
+		expect(ids(notesInView(notes, view))).toEqual(expected);
+	});
+});
+
+describe('Search', () => {
+	const notes = [
+		note('turtle', { title: 'Żółw', labels: ['Pets'] }),
+		note('list', { type: 'todo', body: '- [ ] Buy **lettuce** [remind:2027-01-15 09:30]' })
+	];
+
+	it.each([
+		['zolw', ['turtle']],
+		['pets', ['turtle']],
+		['lettuce buy', ['list']],
+		['remind', []],
+		['  ', ['turtle', 'list']]
+	])('finds %j', (query, expected) => {
+		expect(ids(searchNotes(notes, query))).toEqual(expected);
+	});
+});
+
+describe('Copy title', () => {
+	it('numbers further copies and reuses the base of a copy', () => {
+		expect(copyTitle('Trip', new Set(['Trip']))).toBe('Trip (copy)');
+		expect(copyTitle('Trip (copy)', new Set(['Trip (copy)']))).toBe('Trip (copy 2)');
+		expect(copyTitle('', new Set(['(copy)']))).toBe('(copy 2)');
+	});
+});
+
+describe('Date format', () => {
+	const now = new Date(2026, 11, 29, 12, 0);
+	const date = (days: number) => new Date(2026, 11, 29 + days, 9, 5);
+	const format = (days: number, style: DateFormat, pattern = '') =>
+		formatDate(date(days), { format: style, pattern }, { now });
+
+	it.each([
+		[0, 'today'],
+		[-3, '3 days ago'],
+		[1, 'tomorrow'],
+		[-8, 'last week'],
+		[-40, 'last month'],
+		[-400, 'last year']
+	])('writes %d days from now as “%s”', (days, expected) => {
+		expect(format(days, 'relative')).toBe(expected);
 	});
 
-	it('shows two and a counter when there are more', () => {
-		expect(cardLabels(['a', 'b', 'c', 'd'])).toEqual({ shown: ['a', 'b'], more: 2 });
+	it('writes ISO, long and custom dates', () => {
+		expect(format(0, 'iso')).toBe('2026-12-29');
+		expect(format(0, 'long')).toContain('Tuesday');
+		expect(format(0, 'custom', "d/M/yy 'at' H:mm")).toBe('29/12/26 at 9:05');
+		expect(
+			formatDate(date(0), { format: 'custom', pattern: 'dd MMM' }, { now, withTime: true })
+		).toBe('29 Dec 09:05');
 	});
 });

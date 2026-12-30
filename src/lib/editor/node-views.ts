@@ -3,11 +3,13 @@ import Bell from '@lucide/svelte/icons/bell';
 import Star from '@lucide/svelte/icons/star';
 import { Image } from '@tiptap/extension-image';
 import { mount, unmount } from 'svelte';
-import { formatDateTime } from '../domain/reminder.ts';
+import { formatDate } from '../domain/date-format.ts';
+import { parseDateTime } from '../domain/reminder.ts';
 import { attachmentId } from '../markdown/attachments.ts';
 import { mediaResolver } from '../platform/web.ts';
 import type { MediaState } from '../platform/types.ts';
 import { notices } from '../state/notices.svelte.ts';
+import { dateStyle } from '../state/settings.svelte.ts';
 import { MemoTaskItem } from './schema.ts';
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className = '') {
@@ -34,14 +36,14 @@ export function createTaskItem(onReminder: (position: number) => void) {
 				star.contentEditable = 'false';
 				star.setAttribute('role', 'img');
 				star.setAttribute('aria-label', 'Important task');
-				const starIcon = mount(Star, { target: star, props: { size: 16 } });
+				const starIcon = mount(Star, { target: star, props: { size: '1em' } });
 
 				const content = element('div', 'task-content');
 
 				const reminder = element('button', 'task-reminder');
 				reminder.type = 'button';
 				reminder.contentEditable = 'false';
-				const bellIcon = mount(Bell, { target: reminder, props: { size: 13 } });
+				const bellIcon = mount(Bell, { target: reminder, props: { size: '1em' } });
 				const reminderText = element('span');
 				reminder.append(reminderText);
 
@@ -53,7 +55,9 @@ export function createTaskItem(onReminder: (position: number) => void) {
 					checkbox.checked = !!attrs.checked;
 					star.hidden = !attrs.important;
 					reminder.hidden = !remindAt;
-					reminderText.textContent = remindAt ? formatDateTime(remindAt) : '';
+					reminderText.textContent = remindAt
+						? formatDate(parseDateTime(remindAt), dateStyle(), { withTime: true })
+						: '';
 				};
 				render(node.attrs);
 

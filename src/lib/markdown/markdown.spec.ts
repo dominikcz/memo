@@ -160,7 +160,9 @@ describe('Card cache', () => {
 		id: 'cached',
 		body: '- [ ] a [remind:2027-01-15 09:30]',
 		createdAt: 1,
-		updatedAt: 1
+		updatedAt: 1,
+		archived: false,
+		deletedAt: null
 	};
 
 	it('reuses the result for a reloaded note and recomputes after an edit', () => {
@@ -178,10 +180,54 @@ describe('Card preview', () => {
 	it('for a TODO shows only first-level tasks and the done section', () => {
 		const preview = buildPreview({
 			type: 'todo',
-			body: '- [ ] A\n  - [ ] hidden\n- [x] B'
+			body: '- [ ] A\n  - [ ] nested\n- [x] B'
 		});
 		expect(preview).toMatchObject({ kind: 'todo', open: [{ text: 'A' }], done: [{ text: 'B' }] });
-		expect(JSON.stringify(preview)).not.toContain('hidden');
+		expect(JSON.stringify(preview)).not.toContain('nested');
+	});
+
+	it('leaves every picture and recording to the carousel', () => {
+		const media =
+			'![a](memo://attachments/1)\n\n![b](memo://attachments/2)\n\n[clip.webm](memo://attachments/3)';
+		expect(buildPreview({ type: 'todo', body: media })).toEqual({ kind: 'lines', lines: [] });
+		expect(buildPreview({ type: 'note', body: `${media}\n\nsdsdd` })).toEqual({
+			kind: 'lines',
+			lines: [{ kind: 'text', text: 'sdsdd', important: false }]
+		});
+	});
+
+	it.each([
+		['original', ['b'], ['a', 'c']],
+		['completion', ['b'], ['c', 'a']],
+		['inline', ['a', 'b', 'c'], []]
+	] as const)('lists done tasks in the “%s” order', (doneOrder, open, done) => {
+		const body =
+			'- [x] a [done:2027-01-02 10:00:00.000]\n- [ ] b\n- [x] c [done:2027-01-01 10:00:00.000]';
+		const preview = buildPreview({ type: 'todo', body }, { doneOrder });
+		expect(preview).toMatchObject({
+			open: open.map((text) => ({ text })),
+			done: done.map((text) => ({ text }))
+		});
+	});
+
+	it('only counts done tasks when they are grouped', () => {
+		const body = '- [ ] a\n  - [x] a1\n- [x] b';
+		expect(buildPreview({ type: 'todo', body }, { groupDone: true })).toEqual({
+			kind: 'todo',
+			open: [{ kind: 'task', text: 'a', checked: false, important: false }],
+			done: [],
+			hiddenDone: 2
+		});
+	});
+
+	it('shows only unfinished tasks in the important view, the starred ones first', () => {
+		const body = '- [x] ★ old\n- [ ] a\n  - [ ] ★ deep';
+		const texts = (important: boolean) => {
+			const preview = buildPreview({ type: 'todo', body, important }, { focusImportant: true });
+			return preview.kind === 'todo' && preview.open.map((line) => line.text);
+		};
+		expect(texts(false)).toEqual(['deep']);
+		expect(texts(true)).toEqual(['deep', 'a']);
 	});
 
 	it('limits the number of items to five', () => {
@@ -200,23 +246,13 @@ describe('Card preview', () => {
 			lines: [{ text: 'Plan' }, { text: 'a · b' }, { text: '1 · 2' }]
 		});
 	});
-
-	it('highlights the first image and describes the next ones with alt text', () => {
-		const preview = buildPreview({
-			type: 'note',
-			body: '![cat](memo://attachments/1)\n\ndescription\n\n![dog](memo://attachments/2)'
-		});
-		expect(preview).toMatchObject({
-			image: { src: 'memo://attachments/1', alt: 'cat' },
-			lines: [{ text: 'description' }, { text: 'dog' }]
-		});
-		expect(JSON.stringify(preview)).not.toContain('"text":"cat"');
-	});
 });
 
 describe('Note ↔ TODO list conversion', () => {
-	it('turns all lists into checkboxes and keeps the content', () => {
-		expect(toTaskLists('Intro\n\n1. a\n2. b\n   - c')).toBe('Intro\n\n- [ ] a\n- [ ] b\n  - [ ] c');
+	it('turns every paragraph and list item into a checkbox', () => {
+		expect(toTaskLists('Intro\n\n1. a\n2. b\n   - c')).toBe(
+			'- [ ] Intro\n- [ ] a\n- [ ] b\n  - [ ] c'
+		);
 	});
 
 	it('turns checkboxes back into bullets, keeping the star and due date', () => {

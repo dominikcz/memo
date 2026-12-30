@@ -1,7 +1,11 @@
 <script lang="ts">
-	import Check from '@lucide/svelte/icons/check';
+	import Archive from '@lucide/svelte/icons/archive';
+	import ArchiveRestore from '@lucide/svelte/icons/archive-restore';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
-	import Paperclip from '@lucide/svelte/icons/paperclip';
+	import Copy from '@lucide/svelte/icons/copy';
+	import Download from '@lucide/svelte/icons/download';
+	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
+	import Share2 from '@lucide/svelte/icons/share-2';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import { beforeNavigate, goto } from '$app/navigation';
 	import type { BeforeNavigate } from '$app/navigation';
@@ -18,34 +22,41 @@
 		NOTE_TYPES,
 		type Note,
 		type NoteDraft,
+		type NoteStatus,
 		type NoteType
 	} from '../domain/note.ts';
 	import { fromInputValue, toInputValue } from '../domain/reminder.ts';
+	import TodoEditor from '../editor/TodoEditor.svelte';
+	import { deferred } from '../editor/deferred.ts';
 	import { attachmentRefs, attachmentUrl } from '../markdown/attachments.ts';
 	import { docToMarkdown, markdownToDoc } from '../markdown/convert.ts';
 	import { toPlainLists, toTaskLists } from '../markdown/lists.ts';
-	import {
-		attachmentStore,
-		filePicker,
-		mediaResolver,
-		noteStore,
-		saveAttachment
-	} from '../platform/web.ts';
-	import { canGoBack, closeView } from '../state/navigation.ts';
+	import { parseTodo, serializeTodo } from '../markdown/todo.ts';
+	import { attachmentStore, mediaResolver, noteStore } from '../platform/web.ts';
+	import { closeView, replaceAddress } from '../state/navigation.ts';
 	import { noteList } from '../state/note-list.svelte.ts';
 	import { notices } from '../state/notices.svelte.ts';
+	import { settings } from '../state/settings.svelte.ts';
+	import { exportToFiles, share } from '../state/transfer.ts';
 	import { deleteUnreferenced } from '../storage/cleanup.ts';
+	import { duplicate } from '../storage/note-actions.ts';
+	import { noteWriter } from '../storage/note-writer.ts';
 	import { allLabels } from '../domain/list.ts';
 	import MediaItem from './MediaItem.svelte';
 	import PageHeader from './PageHeader.svelte';
 
-	/** The parent recreates the component for every note, so `note` never changes. */
-	let { note }: { note: Note | null } = $props();
+	/**
+	 * The parent recreates the component for every note, so `note` never changes. A new note
+	 * calls `onstored` once it gets an id, to let the parent keep this instance.
+	 */
+	let { note, onstored }: { note: Note | null; onstored: (id: string) => void } = $props();
 
 	const original = untrack(() => note);
 	const initial: NoteDraft = original ? { ...original } : emptyDraft();
 	/** Content after editor normalization - the reference point for “unsaved changes”. */
-	const baseBody = docToMarkdown(markdownToDoc(initial.body));
+	const normalizeBody = ({ type, body }: NoteDraft) =>
+		type === 'todo' ? serializeTodo(parseTodo(body)) : docToMarkdown(markdownToDoc(body));
+	const baseBody = normalizeBody(initial);
 	const baseDraft: NoteDraft = { ...emptyDraft(), ...pickDraft(initial), body: baseBody };
 
 	function pickDraft(source: NoteDraft): NoteDraft {
@@ -58,40 +69,44 @@
 		!!(initial.labels.length || initial.color || initial.important || initial.remindAt)
 	);
 	let newLabel = $state('');
-	let saving = $state(false);
-	let editorRef = $state.raw<{
-		setMarkdown: (markdown: string, todo: boolean) => void;
-		flush: () => void;
-	}>();
-	/** After saving or deleting there is nothing left to autosave. */
-	let finished = false;
+	let status = $state<'saving' | 'saved' | 'failed' | null>(null);
+	let stored = $state(!!original);
+	/** Archive and trash state of the stored note. */
+	let kept = $state.raw<NoteStatus>({
+		archived: original?.archived ?? false,
+		deletedAt: original?.deletedAt ?? null
+	});
+	let editorRef = $state.raw<{ flush: () => void }>();
 	let conversion: { before: string; after: string } | null = null;
 	const addedAttachments: string[] = [];
 
-	function dirty() {
-		editorRef?.flush();
-		return newLabel.trim() !== '' || JSON.stringify(draft) !== JSON.stringify(baseDraft);
-	}
+	const writer = noteWriter(noteStore, original);
+	/** The draft as last written; anything else still has to be saved. */
+	let savedSnapshot = JSON.stringify(baseDraft);
+	const autosave = deferred(() => void store(), 500);
+	/** Set once nothing may be written anymore: the note is deleted or the changes dropped. */
+	let done = false;
+	let leaving = false;
+	let readdressing = false;
 
 	const labelOptions = $derived(
 		[...new Set([...allLabels(noteList.items ?? []), ...draft.labels])].sort((a, b) =>
 			a.localeCompare(b, 'en')
 		)
 	);
-	const media = $derived(attachmentRefs(draft.body).filter((ref) => !ref.image));
+	const media = $derived(
+		draft.type === 'note' ? attachmentRefs(draft.body).filter((ref) => !ref.image) : []
+	);
 
 	if (browser) void noteList.refresh();
 
 	const loadEditor = () => import('../editor/MarkdownEditor.svelte');
 
 	function changeType(type: NoteType) {
-		const wasTodo = draft.type === 'todo';
-		draft.type = type;
-		if (wasTodo === (type === 'todo')) return;
-
+		if (type === draft.type) return;
 		editorRef?.flush();
 		const before = draft.body;
-		// Switching back without content changes restores the original, including “done” states.
+		// Switching back without content changes restores the original, formatting included.
 		const after =
 			conversion?.after === before
 				? conversion.before
@@ -100,7 +115,7 @@
 					: toPlainLists(before);
 		conversion = { before, after };
 		draft.body = after;
-		editorRef?.setMarkdown(after, type === 'todo');
+		draft.type = type;
 	}
 
 	function addLabel() {
@@ -115,95 +130,82 @@
 			: [...draft.labels, label];
 	}
 
-	async function attachMedia(kind: 'audio' | 'video') {
-		try {
-			const picked = await filePicker.pick(kind);
-			if (!picked) return;
-			const record = await saveAttachment(picked);
-			addedAttachments.push(record.id);
-			const link = `[${record.name.replace(/[[\]\\]/g, '\\$&')}](${attachmentUrl(record.id)})`;
-			editorRef?.flush();
-			draft.body = draft.body ? `${draft.body}\n\n${link}` : link;
-			editorRef?.setMarkdown(draft.body, draft.type === 'todo');
-		} catch (error) {
-			notices.error('Failed to attach the file', error);
-		}
-	}
-
-	const cleanUp = (ids: string[]) =>
-		deleteUnreferenced(ids, noteStore, attachmentStore, mediaResolver).catch((error: unknown) =>
-			notices.error('Failed to delete unused attachments', error)
-		);
-
-	/** The draft in the form in which it gets stored. */
-	function readDraft(): NoteDraft {
+	const changed = () => {
 		editorRef?.flush();
-		addLabel();
+		return JSON.stringify(draft) !== savedSnapshot;
+	};
+
+	/** A new note that was emptied again should not stay behind. */
+	const abandoned = () => !original && isBlankDraft(draft);
+
+	/** Writes the current draft; `false` when storing failed, which has been reported. */
+	async function store(): Promise<boolean> {
+		editorRef?.flush();
+		autosave.cancel();
+		const snapshot = JSON.stringify(draft);
+		if (done || snapshot === savedSnapshot) return true;
 		const data = normalizeDraft(pickDraft(draft));
 		if (data.body === baseBody) data.body = initial.body;
-		return data;
-	}
+		// A new note is not worth keeping until something is written in it.
+		if (!writer.note && isBlankDraft(data)) return true;
 
-	/** Returns `null` when storing failed; the failure has already been reported. */
-	async function persist(data: NoteDraft): Promise<Note | null> {
-		saving = true;
-		const now = Date.now();
-		const record: Note = {
-			...data,
-			id: original?.id ?? crypto.randomUUID(),
-			createdAt: original?.createdAt ?? now,
-			updatedAt: now
-		};
+		status = 'saving';
+		let record: Note;
 		try {
-			await noteStore.save(record);
+			record = await writer.save(data);
 		} catch (error) {
+			status = 'failed';
 			notices.error('Failed to save the note', error);
-			saving = false;
-			return null;
+			return false;
 		}
-		finished = true;
-		await cleanUp([...addedAttachments, ...attachmentRefs(initial.body).map((r) => r.id)]);
-		return record;
+		savedSnapshot = snapshot;
+		status = 'saved';
+		if (!original && !stored && !leaving && !done) await showAddress(record.id);
+		return true;
 	}
 
-	/** A new note gets its own address so that “forward” does not open an empty form. */
-	const showSavedAddress = (id: string) => goto(resolve('/note/[id]', { id }), { replace: true });
-
-	async function save() {
-		if (saving) return;
-		const data = readDraft();
-		if (!data.title && !data.body) {
-			notices.error('Add a title or content before saving');
-			return;
-		}
-		const record = await persist(data);
-		if (!record) return;
-
-		if (!original && canGoBack()) {
-			await showSavedAddress(record.id);
-			history.back();
-		} else {
-			await closeView();
-		}
+	/** A new note gets its own address, so that reloading keeps editing it. */
+	async function showAddress(id: string) {
+		stored = true;
+		onstored(id);
+		readdressing = true;
+		await replaceAddress(resolve('/note/[[id]]', { id }));
+		readdressing = false;
 	}
 
 	/** Saves and then repeats the navigation that was cancelled to make time for it. */
-	async function saveAndLeave(data: NoteDraft, navigation: BeforeNavigate) {
+	async function saveAndLeave(navigation: BeforeNavigate) {
 		const delta = navigation.type === 'popstate' ? navigation.delta : undefined;
 		const to = navigation.to?.url;
 		// Cancelling Back makes the router step forward again; replay only after that finished.
 		const restored = delta
-			? new Promise((done) => addEventListener('popstate', done, { once: true }))
+			? new Promise((resolved) => addEventListener('popstate', resolved, { once: true }))
 			: null;
-		const record = await persist(data);
-		if (!record) {
-			if (!confirm('Saving failed. Leave and discard your changes?')) return;
-			finished = true;
+
+		addLabel();
+		let saved: boolean;
+		if (abandoned()) {
+			autosave.cancel();
+			saved = await writer.delete().then(
+				() => true,
+				(error: unknown) => {
+					notices.error('Failed to delete the empty note', error);
+					return false;
+				}
+			);
+		} else {
+			saved = await store();
+		}
+		if (!saved && !confirm('Saving failed. Leave and discard your changes?')) {
+			leaving = false;
+			return;
 		}
 		await restored;
 
+		// “Forward” should lead to the saved note, not to an empty form.
+		if (delta && writer.note && !stored) await showAddress(writer.note.id);
+		done = true;
 		if (delta) {
-			if (record && !original) await showSavedAddress(record.id);
 			history.go(delta);
 		} else if (to) {
 			// The target comes from the cancelled navigation, so it is already resolved.
@@ -212,71 +214,145 @@
 		}
 	}
 
-	async function remove() {
-		if (!original || !confirm('Delete this note?')) return;
+	/** Writes the open draft, for an action on the whole note; `null` when there is nothing. */
+	async function written(): Promise<Note | null> {
+		addLabel();
+		return (await store()) ? writer.note : null;
+	}
+
+	async function shareNote() {
+		const current = await written();
+		if (current) await share([current]);
+	}
+
+	async function exportNote() {
+		const current = await written();
+		if (current) await exportToFiles([current]);
+	}
+
+	/** Opens the copy in place of the original. */
+	async function duplicateNote() {
+		const current = await written();
+		if (!current) return;
 		try {
-			await noteStore.delete(original.id);
+			const [copy] = await duplicate(noteStore, [current.id]);
+			await replaceAddress(resolve('/note/[[id]]', { id: copy.id }));
+			notices.info('Duplicated - you are now editing the copy');
 		} catch (error) {
+			notices.error('Failed to duplicate the note', error);
+		}
+	}
+
+	async function setStatus(change: Partial<NoteStatus>, failure: string): Promise<boolean> {
+		if (!(await written())) return false;
+		try {
+			await writer.setStatus(change);
+		} catch (error) {
+			notices.error(failure, error);
+			return false;
+		}
+		kept = { ...kept, ...change };
+		return true;
+	}
+
+	/** An archived note leaves the list it was opened from. */
+	async function toggleArchived() {
+		const archived = !kept.archived;
+		const done = await setStatus({ archived }, 'Failed to archive the note');
+		if (done && archived) await closeView();
+	}
+
+	const restore = () => setStatus({ deletedAt: null }, 'Failed to restore the note');
+
+	async function remove() {
+		if (settings.useTrash && kept.deletedAt === null) {
+			if (!confirm('Move this note to the trash?')) return;
+			if (await setStatus({ deletedAt: Date.now() }, 'Failed to delete the note')) {
+				await closeView();
+			}
+			return;
+		}
+		if (!confirm('Delete this note permanently? This cannot be undone.')) return;
+		autosave.cancel();
+		done = true;
+		try {
+			await writer.delete();
+		} catch (error) {
+			done = false;
 			notices.error('Failed to delete the note', error);
 			return;
 		}
-		finished = true;
-		await cleanUp([...addedAttachments, ...attachmentRefs(initial.body).map((r) => r.id)]);
 		await closeView();
 	}
 
 	beforeNavigate((navigation) => {
-		if (finished) return;
-		if (saving) return navigation.cancel();
-		if (!dirty()) return;
-		// Closing the tab cannot wait for a save; the browser shows its own confirmation dialog.
-		if (navigation.type === 'leave') return navigation.cancel();
-
-		const data = readDraft();
-		if (!original && isBlankDraft(data)) return;
-		if (!data.title && !data.body) {
-			if (!confirm('The note is empty and cannot be saved. Discard changes?')) navigation.cancel();
-			return;
+		// Receiving an address is not leaving; a “Back” pressed meanwhile still is.
+		if (done || (readdressing && navigation.type === 'goto')) return;
+		if (leaving) return navigation.cancel();
+		const unsaved =
+			changed() || !!newLabel.trim() || writer.busy || (abandoned() && writer.note !== null);
+		if (!unsaved) return;
+		if (navigation.type === 'leave') {
+			// Closing the tab cannot wait; the browser asks, which gives the write time to finish.
+			addLabel();
+			void store();
+			return navigation.cancel();
 		}
 		navigation.cancel();
-		void saveAndLeave(data, navigation);
+		leaving = true;
+		void saveAndLeave(navigation);
+	});
+
+	// Every change to the draft is saved after a short pause.
+	$effect(() => {
+		const snapshot = JSON.stringify(draft);
+		untrack(() => {
+			if (snapshot !== savedSnapshot) autosave.schedule();
+		});
 	});
 
 	onDestroy(() => {
-		if (!finished && addedAttachments.length) void cleanUp(addedAttachments);
+		autosave.cancel();
+		// Attachments are kept while editing, because undo may bring them back.
+		const candidates = [...addedAttachments, ...attachmentRefs(initial.body).map((r) => r.id)];
+		void deleteUnreferenced(candidates, noteStore, attachmentStore, mediaResolver).catch(
+			(error: unknown) => notices.error('Failed to delete unused attachments', error)
+		);
 	});
 
 	function onkeydown(event: KeyboardEvent) {
 		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
 			event.preventDefault();
-			void save();
+			void store();
 		}
 	}
 </script>
 
 <svelte:window {onkeydown} />
+<svelte:document onvisibilitychange={() => document.visibilityState === 'hidden' && void store()} />
 
 <main class="page">
-	<PageHeader title={original ? 'Edit note' : 'New note'} onback={closeView}>
+	<PageHeader title={stored ? 'Edit note' : 'New note'} onback={closeView}>
 		{#snippet actions()}
-			{#if original}
-				<button
-					type="button"
-					class="icon-button danger"
-					aria-label="Delete note"
-					title="Delete note"
-					onclick={remove}
-				>
-					<Trash2 size={20} />
-				</button>
-			{/if}
-			<button type="button" class="button primary" disabled={saving} onclick={save}>
-				<Check size={18} /> Save
-			</button>
+			<span class="save-status muted" role="status">
+				{#if status === 'saving'}Saving…{:else if status === 'saved'}Saved{:else if status}Not saved{/if}
+			</span>
 		{/snippet}
 	</PageHeader>
 
 	<div class="form">
+		{#if kept.deletedAt !== null}
+			<div class="banner">
+				<span>This note is in the trash.</span>
+				<button type="button" class="button" onclick={restore}>Restore</button>
+			</div>
+		{:else if kept.archived}
+			<div class="banner">
+				<span>This note is archived.</span>
+				<button type="button" class="button" onclick={toggleArchived}>Unarchive</button>
+			</div>
+		{/if}
+
 		<fieldset class="types">
 			<legend class="visually-hidden">Note type</legend>
 			{#each NOTE_TYPES as type (type)}
@@ -302,35 +378,33 @@
 			bind:value={draft.title}
 		/>
 
-		{#await loadEditor()}
-			<p class="muted">Loading editor…</p>
-		{:then { default: MarkdownEditor }}
-			<MarkdownEditor
+		{#if draft.type === 'todo'}
+			<TodoEditor
 				bind:this={editorRef}
 				value={untrack(() => draft.body)}
-				todo={draft.type === 'todo'}
+				startWithItem={original?.type !== 'todo'}
 				onchange={(markdown: string) => (draft.body = markdown)}
 				onattach={(id: string) => addedAttachments.push(id)}
 			/>
-		{:catch error}
-			<p role="alert">Failed to load the editor: {String(error)}</p>
-		{/await}
-
-		{#if draft.type === 'audio' || draft.type === 'video'}
-			<button
-				type="button"
-				class="button attach"
-				onclick={() => attachMedia(draft.type === 'audio' ? 'audio' : 'video')}
-			>
-				<Paperclip size={18} />
-				{draft.type === 'audio' ? 'Add audio file' : 'Add video file'}
-			</button>
+		{:else}
+			{#await loadEditor()}
+				<p class="muted">Loading editor…</p>
+			{:then { default: MarkdownEditor }}
+				<MarkdownEditor
+					bind:this={editorRef}
+					value={untrack(() => draft.body)}
+					onchange={(markdown: string) => (draft.body = markdown)}
+					onattach={(id: string) => addedAttachments.push(id)}
+				/>
+			{:catch error}
+				<p role="alert">Failed to load the editor: {String(error)}</p>
+			{/await}
 		{/if}
 
 		{#if media.length}
 			<ul class="media" aria-label="Attached recordings">
 				{#each media as ref (ref.id)}
-					<MediaItem id={ref.id} name={ref.name} />
+					<MediaItem url={attachmentUrl(ref.id)} name={ref.name} />
 				{/each}
 			</ul>
 		{/if}
@@ -417,6 +491,38 @@
 						}
 					/>
 				</label>
+
+				<fieldset>
+					<legend>Actions</legend>
+					<div class="row">
+						<button type="button" class="button" disabled={!stored} onclick={shareNote}>
+							<Share2 size={16} /> Share
+						</button>
+						<button type="button" class="button" disabled={!stored} onclick={exportNote}>
+							<Download size={16} /> Export
+						</button>
+						<button type="button" class="button" disabled={!stored} onclick={duplicateNote}>
+							<Copy size={16} /> Duplicate
+						</button>
+						{#if kept.deletedAt !== null}
+							<button type="button" class="button" onclick={restore}>
+								<RotateCcw size={16} /> Restore from trash
+							</button>
+						{:else}
+							<button type="button" class="button" disabled={!stored} onclick={toggleArchived}>
+								{#if kept.archived}
+									<ArchiveRestore size={16} /> Remove from archive
+								{:else}
+									<Archive size={16} /> Archive
+								{/if}
+							</button>
+						{/if}
+						<button type="button" class="button danger" disabled={!stored} onclick={remove}>
+							<Trash2 size={16} />
+							{kept.deletedAt === null ? 'Delete' : 'Delete permanently'}
+						</button>
+					</div>
+				</fieldset>
 			</div>
 		{/if}
 	</div>
@@ -427,6 +533,10 @@
 		display: grid;
 		gap: 14px;
 		padding-bottom: 48px;
+	}
+
+	.save-status {
+		font-size: 0.8rem;
 	}
 
 	fieldset {
@@ -453,7 +563,7 @@
 
 	.title {
 		width: 100%;
-		font-size: 1.2rem;
+		font-size: calc(1.2 * var(--note-font-size));
 		font-weight: 600;
 	}
 
@@ -463,9 +573,9 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		font-size: var(--note-font-size);
 	}
 
-	.attach,
 	.toggle {
 		justify-self: start;
 	}
@@ -502,27 +612,19 @@
 		justify-self: start;
 	}
 
-	.swatch {
-		display: grid;
-		place-items: center;
-		width: 32px;
-		height: 32px;
-		border: 2px solid transparent;
-		border-radius: 50%;
-		cursor: pointer;
+	.banner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 10px 14px;
+		border: 1px solid var(--accent);
+		border-radius: var(--radius);
+		background: var(--accent-soft);
 	}
 
-	.swatch span {
-		width: 22px;
-		height: 22px;
-		border-radius: 50%;
-	}
-
-	.swatch:has(:checked) {
-		border-color: var(--text);
-	}
-
-	.swatch:has(:focus-visible) {
-		outline: 2px solid var(--accent);
+	.danger {
+		color: var(--danger);
 	}
 </style>
