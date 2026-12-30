@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import packageInfo from '../package.json' with { type: 'json' };
 import {
 	advanced,
 	button,
@@ -386,6 +387,8 @@ test.describe('Settings', () => {
 	test('a tab stays picked when its section cannot reach the top', async ({ page }) => {
 		// Tall enough for the last two sections to fit on the screen together.
 		await page.setViewportSize({ width: 1000, height: 2000 });
+		// Without the animation, which would swallow the wheel while it runs.
+		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await openSettings(page);
 		const current = page
 			.getByRole('navigation', { name: 'On this page' })
@@ -399,9 +402,18 @@ test.describe('Settings', () => {
 		await expect(current).toHaveText('Done tasks in TODO lists');
 		// Once the user scrolls, the end of the page belongs to the last section.
 		await page.mouse.wheel(0, -100);
+		await expect.poll(atEnd).toBe(false);
 		await page.mouse.wheel(0, 200);
 		await expect.poll(atEnd).toBe(true);
 		await expect(current).toHaveText('Deleting');
+	});
+
+	test('the version and the commit of the build are shown at the end', async ({ page }) => {
+		await openSettings(page);
+
+		await expect(page.locator('footer.version')).toHaveText(
+			new RegExp(`^v${packageInfo.version.replaceAll('.', '\\.')}@[0-9a-f]{7,}$`)
+		);
 	});
 
 	test('a folded section opens again for the filter and for its link', async ({ page }) => {

@@ -65,6 +65,8 @@
 	{/each}
 
 	<p class="none muted">No settings match the filter.</p>
+
+	<footer class="version muted">{__APP_VERSION__}</footer>
 </main>
 
 {#if scrolled > 400}
@@ -115,6 +117,12 @@
 
 	.settings:not(:has(:global(.setting:not([hidden])))) .none {
 		display: block;
+	}
+
+	.version {
+		margin-top: 32px;
+		font-size: 0.8rem;
+		text-align: center;
 	}
 
 	.to-top {

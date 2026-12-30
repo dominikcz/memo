@@ -1,71 +1,60 @@
 # Memo
 
-Local, private notes and TODO lists in Markdown (SvelteKit, static PWA). No accounts, cloud or backend; data lives in the browser's IndexedDB. The only exception is dictation: it uses the speech recognition of the browser, which may send the recording to an online service, so the app asks first.
+**Notes and TODO lists that stay yours.** No account, no cloud, no tracking: what you write is kept on your device, as plain Markdown.
 
-## Getting started
+![The main screen of Memo with notes, TODO lists and pictures](doc/public/screenshots/home.png)
 
-The app runs in the `/memo/` subdirectory (set in [base-path.js](base-path.js)).
+## Write it down, find it later
 
-```sh
-npm install
-npm run dev            # http://localhost:5173/memo/
-npm run build          # static build in build/
-npm run preview        # after a build: http://localhost:4173/memo/
-```
+- **Just start typing.** There is no save button: everything is saved as you write.
+- **Notes with structure:** headings, bold and italic, lists, checkboxes and tables.
+- **Photos, audio and video** attached to any note and browsed right on its card.
+- **Dictate** instead of typing, where your browser can recognize speech.
+- **Search** titles, content and labels. Accents do not matter: `zolw` finds `Żółw`.
+- **Labels, colors and stars** to keep things in order.
 
-On a host, the contents of `build/` must be available under `/memo/`. The server must redirect `/memo` to `/memo/` and return `200.html` for unknown addresses (e.g. `/memo/note/<id>`). The service worker (offline support) works only in the build, over HTTPS or on `localhost`.
+## TODO lists that keep up with you
 
-## Quality
+- Press Enter for the next task. Drag to reorder, swipe or press Tab to make a subtask.
+- Check a task with subtasks and Memo offers to check them too.
+- Star what matters and give tasks a due date.
+- Done tasks stay in place, move to the end or fold away, as you prefer.
+- Changed your mind? Undo.
 
-```sh
-npm run check      # types and Svelte
-npm run lint       # Prettier + ESLint
-npm run test:unit  # Vitest
-npm run test:e2e   # Playwright against the static build
-```
+## Everything in its place
 
-## Structure
+**Notes**, **Important**, **Reminders**, **Archived** and **Deleted** are one menu away. Hold a card to select several, then archive, label, share, export, duplicate or delete them at once.
 
-| Directory            | Contents                                                                   |
-| -------------------- | -------------------------------------------------------------------------- |
-| `src/lib/domain`     | note model with validation, views, search, TODO operations, dates, sorting |
-| `src/lib/markdown`   | Markdown ↔ editor document and TODO list, card previews, export            |
-| `src/lib/editor`     | note editor (Tiptap), TODO editor, their toolbars                          |
-| `src/lib/platform`   | platform interfaces and their web version (for Capacitor/Tauri), sharing   |
-| `src/lib/storage`    | IndexedDB repositories and actions on notes (archive, trash, copies)       |
-| `src/lib/components` | cards, selection, note form, settings, first-run screen, notices           |
+<p>
+  <img src="doc/public/screenshots/phone.png" width="260" alt="Memo on a phone" />
+  <img src="doc/public/screenshots/views.png" width="260" alt="The menu of views on a phone" />
+  <img src="doc/public/screenshots/selection.png" width="260" alt="Actions on two selected notes" />
+</p>
 
-## Using the app
+Deleted something by mistake? It waits in the trash, which you empty yourself or let Memo empty after as many days as you choose.
 
-- The main screen has a search field and a view menu: **Notes**, **Important** (starred notes and unfinished starred tasks), **Reminders**, **Archived** and **Deleted** (the trash).
-- Hold a note (or press Space on it) to select several: archive or delete them, or label, share, export and duplicate them from the “More actions” menu. A group action changes all of the notes or none. The same actions are in the “Advanced” section of the editor.
-- Deleting moves a note to the trash. The trash can be turned off, emptied by hand or automatically after a number of days. A setting that would delete notes at once asks first.
-- Sharing uses the share sheet of the system, or the clipboard where there is none. Export downloads one `.md` file, or a `.zip` with the notes and their attachments in `media/`.
+## Make it yours
 
-## Saving
+Light or dark, your accent color, a list or a grid, the font and its size, the way dates are written and the way note colors look. The settings show you the effect before you leave them.
 
-There is no save button. A note is written shortly after each change and again when the editor is left or the tab is hidden. A new note is created once something is written in it. Attachments removed from a note are deleted when the editor is closed, so that undo can bring them back. Notes in the trash keep their attachments.
+![Choosing the accent color in the settings](doc/public/screenshots/appearance.png)
 
-## Content format
+![Memo in the dark color scheme](doc/public/screenshots/dark.png)
 
-A note is free-form Markdown. A TODO list keeps its photos and recordings first, then the tasks:
+## Private by design
 
-```md
-![Photo](memo://attachments/<id>)
+- Your notes stay on your device unless you share or export them. The one exception is dictation: the speech recognition of your browser may send the recording to its service, so Memo asks first.
+- Works offline after the first visit and can be installed like an app.
+- Nothing is locked in: take a note away as Markdown, or many of them with their attachments as a ZIP.
 
-[voice.wav](memo://attachments/<id>)
+## Good to know
 
-- [ ] ★ Important task [remind:2027-01-15 09:30]
-  - [ ] Subtask
-- [x] Done task [done:2027-01-10 18:05:12.000]
-```
+- Notes live in one browser. There is no synchronization, and clearing the data of the site removes them.
+- Export keeps a copy of what you care about, but Memo cannot import files yet.
+- In some browsers an attached file is only linked, so keep the original where it is.
+- Due dates are listed under Reminders; Memo does not send notifications.
+- The interface is in English. Memo is developed for Chromium-based browsers such as Chrome and Edge.
 
-The `[done:…]` time is recorded when a task is checked, so that done tasks can be listed in the order of completion at any time.
+## For developers
 
-Turning a note into a TODO list makes every paragraph, heading, table row and line of code a task with plain text. Switching back before any edit restores the original. Editing an existing list keeps the formatting and links of the tasks whose text did not change.
-
-Raw HTML from Markdown is shown as text and never executed.
-
-## Out of MVP scope
-
-Translations, import, notifications, label management and custom note colors, audio/video recording inside the app (existing files can be attached), Capacitor and Tauri.
+Running your own copy, hosting, the data format and the code are described in the [technical documentation](TECHNICAL.md).

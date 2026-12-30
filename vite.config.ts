@@ -1,9 +1,11 @@
+import { execSync } from 'node:child_process';
 import { createReadStream } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { BASE_PATH } from './base-path.js';
+import packageInfo from './package.json' with { type: 'json' };
 
 /** `vite preview` serves SvelteKit's output, which lacks the adapter's fallback page. */
 const previewFallback: Plugin = {
@@ -16,8 +18,30 @@ const previewFallback: Plugin = {
 	}
 };
 
+/**
+ * The version shown in the settings: the one from `package.json`, and in a build also the
+ * commit it was made from. SvelteKit's own `version` stays unique per build, because the
+ * service worker names its cache after it.
+ */
+const appVersion: Plugin = {
+	name: 'app-version',
+	config(_config, { command }) {
+		let version = `v${packageInfo.version}`;
+		if (command === 'build') {
+			try {
+				const hash = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
+				version += `@${hash}`;
+			} catch {
+				console.warn('No git commit found, the app version is shown without a hash.');
+			}
+		}
+		return { define: { __APP_VERSION__: JSON.stringify(version) } };
+	}
+};
+
 export default defineConfig({
 	plugins: [
+		appVersion,
 		previewFallback,
 		sveltekit({
 			compilerOptions: {
