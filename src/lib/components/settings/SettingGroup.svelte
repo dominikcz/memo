@@ -1,6 +1,6 @@
 <!--
-	Related parameters in one tile, with one preview of their combined effect. Each parameter
-	keeps its own title and description, and the filter hides them one by one.
+	Related parameters in one tile, with one preview of their combined effect if there is any to
+	show. Each parameter keeps its own title and description, and the filter hides them one by one.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -9,7 +9,7 @@
 	interface Props {
 		label: string;
 		children: Snippet;
-		preview: Snippet;
+		preview?: Snippet;
 	}
 
 	let { label, children, preview }: Props = $props();
@@ -17,9 +17,11 @@
 
 <div class="setting-group" role="group" aria-label={label}>
 	{@render children()}
-	<Preview>
-		{@render preview()}
-	</Preview>
+	{#if preview}
+		<Preview>
+			{@render preview()}
+		</Preview>
+	{/if}
 </div>
 
 <style>

@@ -279,7 +279,7 @@ dictation:
   not_allowed: У доступі до мікрофона відмовлено.
   service_not_allowed: Браузер не дозволяє розпізнавання мовлення.
   no_microphone: Не знайдено робочого мікрофона.
-  language_not_supported: Розпізнавання мовлення не підтримує мову вашого браузера ({language}).
+  language_not_supported: Розпізнавання мовлення не підтримує вибрану мову ({language}).
 
 recorder:
   title: Запис
@@ -406,9 +406,14 @@ settings:
   tab:
     labels_colors: Мітки
     done_tasks: Виконані
+  language_group: Мова
   language:
-    title: Мова
-    text: Мова застосунку. Ваші нотатки не перекладаються.
+    title: Мова застосунку
+    text: Ваші нотатки не перекладаються.
+  dictation:
+    title: Мова диктування
+    text: Мова, якою ви говорите під час диктування.
+    app: Як у застосунку
   theme:
     title: Колірна схема
     text: Світла, темна або як на пристрої.

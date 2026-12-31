@@ -17,7 +17,8 @@ Naciśnij <span class="icon i-settings"></span> **Ustawienia** w prawym górnym 
 
 | Ustawienie | Co można wybrać |
 | --- | --- |
-| **Język** | Angielski, czeski, francuski, niemiecki, polski lub ukraiński; zobacz [niżej](#language) |
+| **Język aplikacji** | Angielski, czeski, francuski, niemiecki, polski lub ukraiński; zobacz [niżej](#language) |
+| **Język dyktowania** | Ten, w którym mówisz podczas dyktowania: taki sam jak aplikacji albo jeden z około pięćdziesięciu |
 | **Motyw** | Jasny, ciemny albo taki jak na urządzeniu |
 | **Kolor akcentu** | Osiem gotowych kolorów lub własny; Memo dopasowuje odcień, żeby tekst był czytelny |
 | **Układ** | Jedna kolumna albo siatka |

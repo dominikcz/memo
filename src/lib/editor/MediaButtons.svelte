@@ -6,6 +6,7 @@
 	import Music from '@lucide/svelte/icons/music';
 	import Video from '@lucide/svelte/icons/video';
 	import { onDestroy } from 'svelte';
+	import { speechLocale } from '../i18n.ts';
 	import { m } from '../paraglide/messages.js';
 	import { platform } from '../platform/registry.ts';
 	import type { MediaKind, PickedFile, SpeechModel, SpeechPhase } from '../platform/types.ts';
@@ -25,6 +26,7 @@
 	let { onpick, onrecord, ondictate }: Props = $props();
 
 	const { speech, capture } = platform();
+	const language = $derived(speechLocale(settings.dictationLanguage, navigator.languages));
 
 	/** What the codes of the browser mean. */
 	const ERRORS: Record<string, () => string> = {
@@ -32,8 +34,7 @@
 		'not-allowed': m['dictation.not_allowed'],
 		'service-not-allowed': m['dictation.service_not_allowed'],
 		'audio-capture': m['dictation.no_microphone'],
-		'language-not-supported': () =>
-			m['dictation.language_not_supported']({ language: navigator.language })
+		'language-not-supported': () => m['dictation.language_not_supported']({ language })
 	};
 
 	let dictation = $state<{ phase: SpeechPhase; interim: string; local: boolean } | null>(null);
@@ -62,7 +63,7 @@
 		if (!speech.supported()) return notices.error(m['dictation.unsupported']());
 		starting = true;
 		offer = false;
-		const model = await speech.localModel();
+		const model = await speech.localModel(language);
 		// Recognition on the device sends nothing anywhere, so there is nothing to agree to.
 		const allowed = !destroyed && (model === 'ready' || (await consented()));
 		starting = false;
@@ -76,6 +77,7 @@
 		try {
 			dictation = { phase: 'starting', interim: '', local };
 			const end = speech.start({
+				language,
 				local,
 				ontext: (text) => {
 					if (dictation?.phase === 'starting') dictation.phase = 'listening';
@@ -112,7 +114,7 @@
 	async function download() {
 		downloading = true;
 		try {
-			const installed = await speech.installLocalModel();
+			const installed = await speech.installLocalModel(language);
 			if (!installed) notices.error(m['dictation.network']());
 			else if (!destroyed) listen('ready');
 		} catch (error) {

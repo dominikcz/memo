@@ -279,7 +279,7 @@ dictation:
   not_allowed: Přístup k mikrofonu byl odepřen.
   service_not_allowed: Prohlížeč nedovoluje rozpoznávání řeči.
   no_microphone: Nebyl nalezen žádný funkční mikrofon.
-  language_not_supported: Rozpoznávání řeči nepodporuje jazyk vašeho prohlížeče ({language}).
+  language_not_supported: Rozpoznávání řeči nepodporuje zvolený jazyk ({language}).
 
 recorder:
   title: Nahrávání
@@ -406,9 +406,14 @@ settings:
   tab:
     labels_colors: Štítky
     done_tasks: Hotové
+  language_group: Jazyk
   language:
-    title: Jazyk
-    text: Jazyk aplikace. Vaše poznámky se nepřekládají.
+    title: Jazyk aplikace
+    text: Vaše poznámky se nepřekládají.
+  dictation:
+    title: Jazyk diktování
+    text: Jazyk, kterým při diktování mluvíte.
+    app: Stejný jako v aplikaci
   theme:
     title: Barevné schéma
     text: Světlé, tmavé nebo podle zařízení.

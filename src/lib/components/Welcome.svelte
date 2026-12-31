@@ -20,7 +20,7 @@
 	</div>
 
 	<div class="choose">
-		<h2>{m['settings.language.title']()}</h2>
+		<h2>{m['settings.language_group']()}</h2>
 		<LanguagePicker />
 		<h2>{m['settings.accent.title']()}</h2>
 		<AccentPicker />

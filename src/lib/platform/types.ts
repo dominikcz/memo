@@ -89,10 +89,12 @@ export interface Transfer {
 /** `starting` until the microphone is open, `hearing` while someone speaks. */
 export type SpeechPhase = 'starting' | 'listening' | 'hearing';
 
-/** Whether speech in the language of the user can be recognized without any service. */
+/** Whether speech in a language can be recognized without any service. */
 export type SpeechModel = 'ready' | 'downloadable' | 'none';
 
 export interface DictationOptions {
+	/** What is going to be spoken, such as `pl-PL`. */
+	language: string;
 	/** Recognize on the device; only when its model is `ready`. */
 	local: boolean;
 	ontext: (text: string) => void;
@@ -105,9 +107,9 @@ export interface DictationOptions {
 
 export interface Speech {
 	supported(): boolean;
-	localModel(): Promise<SpeechModel>;
+	localModel(language: string): Promise<SpeechModel>;
 	/** Downloads the model; has to be called from a click. */
-	installLocalModel(): Promise<boolean>;
+	installLocalModel(language: string): Promise<boolean>;
 	/** Reports recognized phrases until the returned function is called or recognition ends. */
 	start(options: DictationOptions): () => void;
 }

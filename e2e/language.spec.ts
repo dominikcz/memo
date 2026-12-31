@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { button, card, seed } from './helpers.ts';
 
-const picker = (page: Page) => page.locator('select');
+const picker = (page: Page) => page.locator('select:visible');
 const language = (page: Page) => page.locator('html').getAttribute('lang');
 
 test.describe('Language', () => {

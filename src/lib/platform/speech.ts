@@ -42,9 +42,12 @@ function recognition(): RecognitionConstructor | undefined {
 
 const speechSupported = () => !!recognition();
 
-const localOptions = (): LocalOptions => ({ langs: [navigator.language], processLocally: true });
+const localOptions = (language: string): LocalOptions => ({
+	langs: [language],
+	processLocally: true
+});
 
-async function localModel(): Promise<SpeechModel> {
+async function localModel(language: string): Promise<SpeechModel> {
 	const Constructor = recognition();
 	if (!Constructor?.available) return 'none';
 	// Some browsers never answer; dictation must not wait for them.
@@ -52,7 +55,10 @@ async function localModel(): Promise<SpeechModel> {
 		setTimeout(() => resolve('unavailable'), 1500)
 	);
 	try {
-		const availability = await Promise.race([Constructor.available(localOptions()), silence]);
+		const availability = await Promise.race([
+			Constructor.available(localOptions(language)),
+			silence
+		]);
 		if (availability === 'available') return 'ready';
 		return availability !== 'unavailable' && Constructor.install ? 'downloadable' : 'none';
 	} catch (error) {
@@ -61,9 +67,10 @@ async function localModel(): Promise<SpeechModel> {
 	}
 }
 
-const installLocalModel = () => recognition()!.install!(localOptions());
+const installLocalModel = (language: string) => recognition()!.install!(localOptions(language));
 
 function startDictation({
+	language,
 	local,
 	ontext,
 	oninterim,
@@ -75,7 +82,7 @@ function startDictation({
 	const session = new Constructor();
 	session.continuous = true;
 	session.interimResults = true;
-	session.lang = navigator.language;
+	session.lang = language;
 	if (local) session.processLocally = true;
 	session.onaudiostart = () => onphase('listening');
 	session.onspeechstart = () => onphase('hearing');

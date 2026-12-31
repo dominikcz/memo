@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { formatLocale, LANGUAGES, preferredLocale } from './i18n.ts';
+import {
+	dictationLanguages,
+	formatLocale,
+	LANGUAGES,
+	preferredLocale,
+	speechLocale
+} from './i18n.ts';
 import { m } from './paraglide/messages.js';
 import { baseLocale, locales, type Locale } from './paraglide/runtime.js';
 
@@ -73,6 +79,25 @@ describe('Languages', () => {
 		[[], 'en']
 	])('takes the first language the app speaks of %j', (languages, expected) => {
 		expect(preferredLocale(languages)).toBe(expected);
+	});
+
+	it.each([
+		['app', ['en-US', 'pl-PL'], 'pl', 'pl-PL'],
+		['app', ['de-CH', 'de-DE'], 'de', 'de-CH'],
+		['app', ['pl', 'en-US'], 'pl', 'pl-PL'],
+		['app', ['ja'], 'uk', 'uk-UA'],
+		['it-IT', ['pl-PL'], 'pl', 'it-IT']
+	] as const)(
+		'with %s, %j and the app in %s listens for %s',
+		(chosen, languages, app, expected) => {
+			expect(speechLocale(chosen, languages, app)).toBe(expected);
+		}
+	);
+
+	it('names each dictation language, telling the variants apart', () => {
+		const names = dictationLanguages().map(({ name }) => name);
+		expect(names).toEqual(expect.arrayContaining(['Polski', 'Deutsch (Österreich)']));
+		expect(new Set(names).size).toBe(names.length);
 	});
 
 	it('writes dates in American English', () => {

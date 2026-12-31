@@ -152,7 +152,7 @@ A web app cannot plan a notification ahead without a push server, and Memo has n
 
 ## Dictation and recording
 
-Speech is recognized on the device when the browser reports its model as available, otherwise by the service of the browser. A phrase works like typing: it goes where the cursor is and replaces the selection. Recordings are made with `MediaRecorder`; sound alone is saved as `.weba`, `.ogg` or `.m4a`, depending on what the browser can write.
+Speech is recognized on the device when the browser reports its model as available, otherwise by the service of the browser. The language is that of the app or the one picked in the settings (`speechLocale` in `src/lib/i18n.ts`). A phrase works like typing: it goes where the cursor is and replaces the selection. Recordings are made with `MediaRecorder`; sound alone is saved as `.weba`, `.ogg` or `.m4a`, depending on what the browser can write.
 
 In the note editor a link to an audio or video attachment with plain text is a node of its own (`recording` in `editor/schema.ts`): a player with the name and a button that removes it. In Markdown it stays the same link.
 

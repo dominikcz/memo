@@ -1,9 +1,10 @@
 <!-- Appearance of the main screen. -->
 <script lang="ts">
+	import Mic from '@lucide/svelte/icons/mic';
 	import Plus from '@lucide/svelte/icons/plus';
 	import { ACCENTS } from '../../domain/color.ts';
 	import { NOTE_VIEWS, SORT_MODES, sortNotes, type NoteView } from '../../domain/list.ts';
-	import { LANGUAGES } from '../../i18n.ts';
+	import { dictationLanguages, LANGUAGE_OF_APP, LANGUAGES } from '../../i18n.ts';
 	import { m } from '../../paraglide/messages.js';
 	import { listView } from '../../state/list-view.svelte.ts';
 	import { settings, THEMES, updateSettings, VIEWS } from '../../state/settings.svelte.ts';
@@ -13,11 +14,13 @@
 	import Logo from '../Logo.svelte';
 	import { VIEW_ICONS } from '../view-icons.ts';
 	import Setting from './Setting.svelte';
+	import SettingGroup from './SettingGroup.svelte';
 	import { sortedNotes } from './samples.ts';
 
 	/** “Language” in every language, for someone who does not know the one in use. */
 	const LANGUAGE_WORDS = 'Language Jazyk Sprache Langue Język Мова';
 
+	const spoken = $derived(dictationLanguages());
 	const viewHint = $derived(m[`settings.home_view.${settings.homeView}_hint`]());
 
 	function setHomeView(homeView: NoteView) {
@@ -27,13 +30,35 @@
 	}
 </script>
 
-<Setting
-	title={m['settings.language.title']()}
-	description={m['settings.language.text']()}
-	keywords={[LANGUAGE_WORDS, ...Object.values(LANGUAGES)].join(' ')}
->
-	<div><LanguagePicker /></div>
-</Setting>
+<SettingGroup label={m['settings.language_group']()}>
+	<Setting
+		title={m['settings.language.title']()}
+		description={m['settings.language.text']()}
+		keywords={[LANGUAGE_WORDS, ...Object.values(LANGUAGES)].join(' ')}
+	>
+		<div><LanguagePicker /></div>
+	</Setting>
+
+	<Setting
+		title={m['settings.dictation.title']()}
+		description={m['settings.dictation.text']()}
+		keywords={spoken.map(({ name }) => name).join(' ')}
+	>
+		<label class="dictation">
+			<Mic size={20} />
+			<select
+				aria-label={m['settings.dictation.title']()}
+				value={settings.dictationLanguage}
+				onchange={(event) => updateSettings({ dictationLanguage: event.currentTarget.value })}
+			>
+				<option value={LANGUAGE_OF_APP}>{m['settings.dictation.app']()}</option>
+				{#each spoken as { tag, name } (tag)}
+					<option value={tag} lang={tag}>{name}</option>
+				{/each}
+			</select>
+		</label>
+	</Setting>
+</SettingGroup>
 
 <Setting
 	title={m['settings.theme.title']()}
@@ -147,6 +172,12 @@
 </Setting>
 
 <style>
+	.dictation {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
 	.tile {
 		align-items: center;
 		min-width: 5.5rem;

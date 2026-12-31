@@ -258,7 +258,7 @@ dictation:
   not_allowed: Access to the microphone was denied
   service_not_allowed: The browser does not allow speech recognition
   no_microphone: No working microphone was found
-  language_not_supported: Speech recognition does not support the language of your browser ({language})
+  language_not_supported: Speech recognition does not support the chosen language ({language})
 
 recorder:
   title: Record
@@ -375,9 +375,14 @@ settings:
   tab:
     labels_colors: Labels
     done_tasks: Done tasks
+  language_group: Language
   language:
-    title: Language
-    text: The language of the app. Your notes are not translated
+    title: App language
+    text: Your notes are not translated
+  dictation:
+    title: Dictation language
+    text: The language you speak when you dictate
+    app: Same as the app
   theme:
     title: Color scheme
     text: Light, dark or following the device

@@ -279,7 +279,7 @@ dictation:
   not_allowed: Odmówiono dostępu do mikrofonu
   service_not_allowed: Przeglądarka nie pozwala na rozpoznawanie mowy
   no_microphone: Nie znaleziono działającego mikrofonu
-  language_not_supported: Rozpoznawanie mowy nie obsługuje języka Twojej przeglądarki ({language})
+  language_not_supported: Rozpoznawanie mowy nie obsługuje wybranego języka ({language})
 
 recorder:
   title: Nagrywanie
@@ -406,9 +406,14 @@ settings:
   tab:
     labels_colors: Etykiety
     done_tasks: Wykonane
+  language_group: Język
   language:
-    title: Język
-    text: Język aplikacji. Twoje notatki nie są tłumaczone
+    title: Język aplikacji
+    text: Twoje notatki nie są tłumaczone
+  dictation:
+    title: Język dyktowania
+    text: Język, w którym mówisz podczas dyktowania
+    app: Taki sam jak aplikacji
   theme:
     title: Motyw
     text: Jasny, ciemny albo taki jak na urządzeniu

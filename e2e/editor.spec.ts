@@ -17,7 +17,8 @@ import {
 	storedAttachments,
 	storedNotes,
 	title,
-	undoNotice
+	undoNotice,
+	useSettings
 } from './helpers.ts';
 
 const bodyOf = async (page: Page) => (await storedNotes(page))[0].body;
@@ -204,6 +205,42 @@ test.describe('Dictation', () => {
 		await button(page, 'Dictate').click();
 		await expect(editor(page)).toHaveText('buy milk buy milk');
 		await expect(question(page)).toHaveCount(0);
+	});
+
+	test('listens for the language of the app, or the one picked in the settings', async ({
+		page
+	}) => {
+		await useSettings(page, { language: 'pl', speechConsent: true });
+		await page.addInitScript(() => {
+			const asked: string[] = [];
+			const fake = class {
+				static available = ({ langs }: { langs: string[] }) => {
+					asked.push(...langs);
+					return Promise.resolve('unavailable');
+				};
+				lang = '';
+				start() {
+					asked.push(this.lang);
+				}
+				stop() {}
+			};
+			Object.assign(window, { asked, SpeechRecognition: fake, webkitSpeechRecognition: fake });
+		});
+		const asked = () => page.evaluate(() => (window as unknown as { asked: string[] }).asked);
+		await page.goto('./');
+		await page.getByRole('link', { name: 'Nowa notatka' }).click();
+		await button(page, 'Dyktuj').click();
+		await expect.poll(asked).toEqual(['pl-PL', 'pl-PL']);
+
+		await button(page, 'Wstecz').click();
+		await page.getByRole('link', { name: 'Ustawienia' }).click();
+		await page
+			.getByRole('combobox', { name: 'Język dyktowania' })
+			.selectOption({ label: 'Italiano' });
+		await button(page, 'Wstecz').click();
+		await page.getByRole('link', { name: 'Nowa notatka' }).click();
+		await button(page, 'Dyktuj').click();
+		await expect.poll(asked).toEqual(['pl-PL', 'pl-PL', 'it-IT', 'it-IT']);
 	});
 
 	test('adds the phrase to the TODO item being edited', async ({ page }) => {

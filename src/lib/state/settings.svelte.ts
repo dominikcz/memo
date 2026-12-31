@@ -5,7 +5,7 @@ import { NOTE_VIEWS, SORT_MODES, type NoteView, type SortMode } from '../domain/
 import { normalizeLabels } from '../domain/note.ts';
 import { DEFAULT_COLORS, parsePalette, type PaletteColor } from '../domain/palette.ts';
 import { DONE_ORDERS, type DoneOrder } from '../domain/todo.ts';
-import { formatLocale, preferredLocale } from '../i18n.ts';
+import { DICTATION_LANGUAGES, formatLocale, LANGUAGE_OF_APP, preferredLocale } from '../i18n.ts';
 import { m } from '../paraglide/messages.js';
 import { locales, overwriteGetLocale, type Locale } from '../paraglide/runtime.js';
 import { platform } from '../platform/registry.ts';
@@ -23,6 +23,8 @@ export const MAX_TRASH_DAYS = 3650;
 
 export interface Settings {
 	language: Locale;
+	/** One of `DICTATION_LANGUAGES`, or `LANGUAGE_OF_APP`. */
+	dictationLanguage: string;
 	theme: (typeof THEMES)[number];
 	font: (typeof FONTS)[number];
 	/** Text size of notes, on cards and in the editors, in pixels. */
@@ -73,6 +75,11 @@ const integerIn = (value: unknown, min: number, max: number): value is number =>
 export function parseSettings(stored: Partial<Settings>, fallback: Settings): Settings {
 	return {
 		language: oneOf(locales, stored.language, fallback.language),
+		dictationLanguage: oneOf(
+			[LANGUAGE_OF_APP, ...DICTATION_LANGUAGES],
+			stored.dictationLanguage,
+			fallback.dictationLanguage
+		),
 		theme: oneOf(THEMES, stored.theme, fallback.theme),
 		font: oneOf(FONTS, stored.font, fallback.font),
 		size: integerIn(stored.size, FONT_SIZE.min, FONT_SIZE.max) ? stored.size : fallback.size,
@@ -112,6 +119,7 @@ export function parseSettings(stored: Partial<Settings>, fallback: Settings): Se
 function defaults(): Settings {
 	return {
 		language: preferredLocale(browser ? navigator.languages : []),
+		dictationLanguage: LANGUAGE_OF_APP,
 		theme: 'system',
 		font: 'sans',
 		size: FONT_SIZE.default,

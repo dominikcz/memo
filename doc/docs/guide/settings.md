@@ -17,7 +17,8 @@ Press <span class="icon i-settings"></span> **Settings** in the top right corner
 
 | Setting | What you can choose |
 | --- | --- |
-| **Language** | English, Czech, French, German, Polish or Ukrainian; see [below](#language) |
+| **App language** | English, Czech, French, German, Polish or Ukrainian; see [below](#language) |
+| **Dictation language** | The one you speak when you dictate: same as the app, or any of some fifty |
 | **Color scheme** | Light, dark, or the same as your device |
 | **Accent color** | Eight ready colors or your own; Memo adjusts the shade so that text stays readable |
 | **Layout** | One column or a grid |

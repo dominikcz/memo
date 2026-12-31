@@ -266,7 +266,7 @@ dictation:
   not_allowed: L’accès au micro a été refusé.
   service_not_allowed: Le navigateur n’autorise pas la reconnaissance vocale.
   no_microphone: Aucun micro en état de marche n’a été trouvé.
-  language_not_supported: La reconnaissance vocale ne prend pas en charge la langue de votre navigateur ({language}).
+  language_not_supported: La reconnaissance vocale ne prend pas en charge la langue choisie ({language}).
 
 recorder:
   title: Enregistrer
@@ -386,9 +386,14 @@ settings:
   tab:
     labels_colors: Étiquettes
     done_tasks: Terminées
+  language_group: Langue
   language:
-    title: Langue
-    text: La langue de l’application. Vos notes ne sont pas traduites.
+    title: Langue de l’application
+    text: Vos notes ne sont pas traduites.
+  dictation:
+    title: Langue de dictée
+    text: La langue dans laquelle vous dictez.
+    app: Celle de l’application
   theme:
     title: Thème
     text: Clair, sombre ou comme l’appareil.

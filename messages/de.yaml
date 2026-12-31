@@ -253,7 +253,7 @@ dictation:
   not_allowed: Der Zugriff auf das Mikrofon wurde verweigert.
   service_not_allowed: Der Browser erlaubt keine Spracherkennung.
   no_microphone: Kein funktionierendes Mikrofon gefunden.
-  language_not_supported: Die Spracherkennung unterstützt die Sprache deines Browsers nicht ({language}).
+  language_not_supported: Die Spracherkennung unterstützt die gewählte Sprache nicht ({language}).
 
 recorder:
   title: Aufnehmen
@@ -366,9 +366,14 @@ settings:
   tab:
     labels_colors: Labels
     done_tasks: Erledigt
+  language_group: Sprache
   language:
-    title: Sprache
-    text: Die Sprache der App. Deine Notizen werden nicht übersetzt.
+    title: App-Sprache
+    text: Deine Notizen werden nicht übersetzt.
+  dictation:
+    title: Diktiersprache
+    text: Die Sprache, in der du diktierst.
+    app: Wie in der App
   theme:
     title: Farbschema
     text: Hell, dunkel oder wie auf dem Gerät.
