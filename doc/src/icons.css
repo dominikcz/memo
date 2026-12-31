@@ -1,0 +1,186 @@
+/* The Lucide icons of the app, for showing its buttons in the text:
+   <span class="icon i-star"></span>. They take the color of the text around them. */
+.icon {
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    vertical-align: -0.22em;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.i-settings {
+    --icon: url('./icons/settings.svg');
+}
+
+.i-file-up {
+    --icon: url('./icons/file-up.svg');
+}
+
+.i-plus {
+    --icon: url('./icons/plus.svg');
+}
+
+.i-star {
+    --icon: url('./icons/star.svg');
+}
+
+.i-bell {
+    --icon: url('./icons/bell.svg');
+}
+
+.i-ellipsis-vertical {
+    --icon: url('./icons/ellipsis-vertical.svg');
+}
+
+.i-archive {
+    --icon: url('./icons/archive.svg');
+}
+
+.i-trash-2 {
+    --icon: url('./icons/trash-2.svg');
+}
+
+.i-mic {
+    --icon: url('./icons/mic.svg');
+}
+
+.i-circle-dot {
+    --icon: url('./icons/circle-dot.svg');
+}
+
+.i-image-plus {
+    --icon: url('./icons/image-plus.svg');
+}
+
+.i-music {
+    --icon: url('./icons/music.svg');
+}
+
+.i-video {
+    --icon: url('./icons/video.svg');
+}
+
+.i-undo-2 {
+    --icon: url('./icons/undo-2.svg');
+}
+
+.i-redo-2 {
+    --icon: url('./icons/redo-2.svg');
+}
+
+.i-grip-vertical {
+    --icon: url('./icons/grip-vertical.svg');
+}
+
+.i-bold {
+    --icon: url('./icons/bold.svg');
+}
+
+.i-italic {
+    --icon: url('./icons/italic.svg');
+}
+
+.i-heading-1 {
+    --icon: url('./icons/heading-1.svg');
+}
+
+.i-heading-2 {
+    --icon: url('./icons/heading-2.svg');
+}
+
+.i-list {
+    --icon: url('./icons/list.svg');
+}
+
+.i-list-ordered {
+    --icon: url('./icons/list-ordered.svg');
+}
+
+.i-list-todo {
+    --icon: url('./icons/list-todo.svg');
+}
+
+.i-indent-increase {
+    --icon: url('./icons/indent-increase.svg');
+}
+
+.i-indent-decrease {
+    --icon: url('./icons/indent-decrease.svg');
+}
+
+.i-table {
+    --icon: url('./icons/table.svg');
+}
+
+.i-between-horizontal-end {
+    --icon: url('./icons/between-horizontal-end.svg');
+}
+
+.i-between-vertical-end {
+    --icon: url('./icons/between-vertical-end.svg');
+}
+
+.i-table-rows-split {
+    --icon: url('./icons/table-rows-split.svg');
+}
+
+.i-table-columns-split {
+    --icon: url('./icons/table-columns-split.svg');
+}
+
+.i-grid-2x2-x {
+    --icon: url('./icons/grid-2x2-x.svg');
+}
+
+.i-share-2 {
+    --icon: url('./icons/share-2.svg');
+}
+
+.i-download {
+    --icon: url('./icons/download.svg');
+}
+
+.i-copy {
+    --icon: url('./icons/copy.svg');
+}
+
+.i-x {
+    --icon: url('./icons/x.svg');
+}
+
+.i-list-checks {
+    --icon: url('./icons/list-checks.svg');
+}
+
+.i-notebook {
+    --icon: url('./icons/notebook.svg');
+}
+
+.i-rotate-ccw {
+    --icon: url('./icons/rotate-ccw.svg');
+}
+
+.i-arrow-left {
+    --icon: url('./icons/arrow-left.svg');
+}
+
+.i-lock-keyhole {
+    --icon: url('./icons/lock-keyhole.svg');
+}
+
+.i-wifi-off {
+    --icon: url('./icons/wifi-off.svg');
+}
+
+.i-tags {
+    --icon: url('./icons/tags.svg');
+}
+
+.i-palette {
+    --icon: url('./icons/palette.svg');
+}
+
+.i-menu {
+    --icon: url('./icons/menu.svg');
+}

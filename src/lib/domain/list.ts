@@ -54,8 +54,9 @@ export const SORT_LABELS: Record<SortMode, string> = {
 	deadline: 'Nearest due date'
 };
 
-export function allLabels(notes: readonly Note[]): string[] {
-	return [...new Set(notes.flatMap((note) => note.labels))].sort((a, b) =>
+/** The labels of the notes and any `others`, each once. */
+export function allLabels(notes: readonly Note[], others: readonly string[] = []): string[] {
+	return [...new Set([...others, ...notes.flatMap((note) => note.labels)])].sort((a, b) =>
 		a.localeCompare(b, 'en')
 	);
 }

@@ -8,7 +8,8 @@
 	import { resolve } from '$app/paths';
 	import { formatDate } from '../domain/date-format.ts';
 	import { cardLabels } from '../domain/list.ts';
-	import { NOTE_COLOR_LABELS, stripLeadingStars, type Note } from '../domain/note.ts';
+	import { stripLeadingStars, type Note } from '../domain/note.ts';
+	import { colorName, findColor, inkFor } from '../domain/palette.ts';
 	import { parseDateTime } from '../domain/reminder.ts';
 	import { cardDeadline, cardMedia, cardPreview } from '../markdown/card-cache.ts';
 	import type { PreviewLine } from '../markdown/outline.ts';
@@ -53,6 +54,7 @@
 	const deadline = $derived(cardDeadline(note));
 	const labels = $derived(cardLabels(note.labels, settings.maxLabels));
 	const title = $derived(stripLeadingStars(note.title));
+	const color = $derived(findColor(settings.colors, note.color));
 	const date = $derived(formatDate(new Date(note.deletedAt ?? note.updatedAt), dateStyle()));
 	const due = $derived(
 		deadline && formatDate(parseDateTime(deadline), dateStyle(), { withTime: true })
@@ -94,9 +96,9 @@
 
 <div
 	bind:this={card}
-	class={['card', note.color && `color-${colorStyle}`, { selectable: onselect, selected }]}
-	style:--note-color={note.color && `var(--note-${note.color})`}
-	style:--note-ink={note.color && `var(--note-${note.color}-ink)`}
+	class={['card', color && `color-${colorStyle}`, { selectable: onselect, selected }]}
+	style:--note-color={color?.value}
+	style:--note-ink={color && inkFor(color.value)}
 	{@attach onselect && press}
 >
 	<div class="content" inert={selecting || sample}>
@@ -114,13 +116,13 @@
 			{onkeydown}
 		>
 			<!-- Color and star stay visible for a note without a title too. -->
-			{#if title || note.important || (note.color && colorStyle === 'marker')}
+			{#if title || note.important || (color && colorStyle === 'marker')}
 				<div class="heading">
-					{#if note.color}
+					{#if color}
 						<span
 							class={colorStyle === 'marker' ? 'color' : 'visually-hidden'}
 							role="img"
-							aria-label="color {NOTE_COLOR_LABELS[note.color]}"
+							aria-label="color {colorName(color.value)}"
 						></span>
 					{/if}
 					{#if title}
@@ -132,9 +134,8 @@
 						</span>
 					{/if}
 				</div>
-			{:else if note.color}
-				<span class="visually-hidden" role="img" aria-label="color {NOTE_COLOR_LABELS[note.color]}"
-				></span>
+			{:else if color}
+				<span class="visually-hidden" role="img" aria-label="color {colorName(color.value)}"></span>
 			{/if}
 
 			{#if preview.kind === 'lines'}

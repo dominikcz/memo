@@ -1,0 +1,340 @@
+@import './icons.css';
+
+/*
+ * Greg dressed as Memo: the same grays, accent, corners and fonts as in `src/lib/app.css` of
+ * the app. Greg sets its variables on `.greg[data-theme]`, so `#app` is needed to win.
+ */
+#app,
+#app .greg[data-theme='light'] {
+    --memo-surface: #ffffff;
+    --memo-subtle: #eeeeea;
+
+    --greg-background: #f5f5f2;
+    --greg-main-background: #f5f5f2;
+    --greg-header-background: #f5f5f2;
+    --greg-menu-background: #ffffff;
+    --greg-color: #1b1b19;
+    --greg-menu-color: #1b1b19;
+    --greg-menu-section-color: #5f5f59;
+    --greg-border-color: #dbdbd4;
+
+    --greg-accent: #2f52c4;
+    --greg-accent-light: #e1e6f6;
+    --greg-menu-active-background: #2f52c4;
+    --greg-menu-active-background-params: 47, 82, 196;
+    --greg-menu-active-color: #ffffff;
+
+    --greg-warning-text: #7a5200;
+    --greg-warning-border: #b2770073;
+    --greg-warning-bg: #b2770014;
+    --greg-danger-text: #b3261e;
+    --greg-danger-border: #b3261e73;
+    --greg-danger-bg: #b3261e12;
+
+    --memo-star: #b27700;
+}
+
+#app:has(.greg[data-theme='dark']),
+#app .greg[data-theme='dark'] {
+    --memo-surface: #1d1d21;
+    --memo-subtle: #2a2a30;
+
+    --greg-background: #131316;
+    --greg-main-background: #131316;
+    --greg-header-background: #131316;
+    --greg-menu-background: #1d1d21;
+    --greg-color: #ececee;
+    --greg-menu-color: #ececee;
+    --greg-menu-section-color: #a5a5ad;
+    --greg-border-color: #38383f;
+
+    --greg-accent: #6982d5;
+    --greg-accent-light: #282b3a;
+    --greg-menu-active-background: #6982d5;
+    --greg-menu-active-background-params: 105, 130, 213;
+    --greg-menu-active-color: #101114;
+
+    --greg-warning-text: #ffc84a;
+    --greg-warning-border: #ffc84a66;
+    --greg-warning-bg: #ffc84a14;
+    --greg-danger-text: #ffb4ab;
+    --greg-danger-border: #ffb4ab66;
+    --greg-danger-bg: #ffb4ab14;
+
+    --memo-star: #ffc84a;
+}
+
+/* What follows from the colors above, in both themes. */
+#app .greg[data-theme] {
+    --greg-menu-hover-background: var(--memo-subtle);
+    --greg-code-background: var(--memo-subtle);
+    --greg-code-color: var(--greg-color);
+    --greg-code-inline-color: var(--greg-color);
+
+    --greg-splitter-handler-background: var(--greg-border-color);
+    --greg-splitter-handler-color: var(--greg-menu-section-color);
+    --greg-splitter-active-border: var(--greg-accent);
+    --greg-splitter-active-handler-background: var(--greg-accent);
+    --greg-splitter-active-handler-color: var(--greg-menu-active-color);
+
+    --greg-toc-color: var(--greg-color);
+    --greg-toc-link-color: var(--greg-menu-section-color);
+    --greg-toc-link-hover: var(--greg-accent);
+
+    /* Memo uses only grays and the accent, so tips are not green here. */
+    --greg-tip-text: var(--greg-accent);
+    --greg-tip-border: color-mix(in srgb, var(--greg-accent) 45%, transparent);
+    --greg-tip-bg: var(--greg-accent-light);
+    --greg-info-text: var(--greg-menu-section-color);
+    --greg-info-border: var(--greg-border-color);
+    --greg-info-bg: var(--memo-surface);
+}
+
+#app .greg .markdown-body {
+    --fontStack-sansSerif: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --focus-outlineColor: var(--greg-accent);
+    --fgColor-default: var(--greg-color);
+    --fgColor-muted: var(--greg-menu-section-color);
+    --fgColor-accent: var(--greg-accent);
+    --bgColor-muted: var(--memo-surface);
+    --borderColor-default: var(--greg-border-color);
+    --borderColor-muted: var(--greg-border-color);
+    --borderColor-neutral-muted: var(--greg-border-color);
+    --borderColor-accent-emphasis: var(--greg-accent);
+    --greg-code-block-bg: var(--memo-surface);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.75;
+    font-weight: 400;
+    color-scheme: light dark;
+}
+
+#app {
+    width: 100%;
+    height: 100vh;
+}
+
+/* ---------- Text ---------- */
+
+#app .markdown-body h1 {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+#app .markdown-body h2 {
+    margin-top: 2.25rem;
+    color: var(--greg-accent);
+}
+
+#app .markdown-body pre {
+    border: 1px solid var(--greg-border-color);
+    border-radius: 10px;
+}
+
+#app .markdown-body kbd {
+    padding: 3px 6px;
+    font-size: 0.8em;
+    line-height: 1.2;
+    background: var(--memo-surface);
+}
+
+#app .custom-block {
+    border-radius: 10px;
+}
+
+#app .custom-block .custom-block-title {
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+#app .greg-steps {
+    --_bullet-fg: var(--greg-menu-active-color);
+}
+
+.icon.i-star {
+    color: var(--memo-star);
+}
+
+/* ---------- Home page: note cards and the buttons of the app ---------- */
+
+#app .Button.medium {
+    border-radius: 8px;
+}
+
+#app .Feature {
+    border-radius: 10px;
+}
+
+#app .Feature .icon {
+    margin-bottom: 14px;
+    border-radius: 0;
+    width: 28px;
+    height: 28px;
+    background-color: transparent;
+    color: var(--greg-accent);
+}
+
+#app .Feature .icon .icon {
+    margin: 0;
+    background: currentColor;
+}
+
+#app .Hero .image-bg {
+    opacity: 0.35;
+}
+
+#app .Hero .image-src {
+    max-width: 280px;
+    max-height: none;
+    height: auto;
+    border: 1px solid var(--greg-border-color);
+    border-radius: 22px;
+    box-shadow: 0 12px 36px rgb(0 0 0 / 0.18);
+}
+
+#app .Hero .image-container {
+    height: 560px;
+}
+
+@media (max-width: 959px) {
+    #app .Hero .image {
+        order: 3;
+        margin: 40px auto 0;
+    }
+
+    /* Narrower than Greg's 320px, which does not fit on the smallest phones. */
+    #app .Hero .image-container {
+        width: 280px;
+    }
+}
+
+/* ---------- Screenshots: a light and a dark one, and the theme shows one of them ---------- */
+
+.shots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    margin: 1.5rem 0;
+}
+
+.shots figure {
+    flex: 0 1 270px;
+    min-width: 0;
+    margin: 0;
+}
+
+.shots.wide figure {
+    flex-basis: 100%;
+}
+
+#app .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--greg-border-color);
+    border-radius: 10px;
+}
+
+.shots figcaption {
+    margin-top: 8px;
+    color: var(--greg-menu-section-color);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+#app .greg[data-theme='light'] .shots .dark,
+#app .greg[data-theme='dark'] .shots .light {
+    display: none;
+}
+
+/* ---------- Narrow screens: Greg keeps all of its columns, which leaves no room to read ---------- */
+
+.menu-button {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    #app .greg-aside-outline {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    #app .greg {
+        height: 100dvh;
+    }
+
+    #app main {
+        padding: 1.25rem 1rem 5rem;
+    }
+
+    #app main.layout-home {
+        padding-inline: 0;
+    }
+
+    #app .header-nav,
+    #app .header-social-links,
+    #app .search-trigger kbd,
+    #app .splitter {
+        display: none;
+    }
+
+    #app .greg-body > aside:not(.greg-aside-outline) {
+        position: fixed;
+        z-index: 20;
+        top: var(--greg-header-height);
+        bottom: 0;
+        left: 0;
+        width: min(300px, 85vw) !important;
+        padding-bottom: 5rem;
+        visibility: hidden;
+        translate: -100% 0;
+        transition: translate 0.2s, visibility 0.2s;
+    }
+
+    #app .menu-open .greg-body > aside:not(.greg-aside-outline) {
+        visibility: visible;
+        translate: 0;
+        box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.45);
+    }
+
+    #app:has(.greg-body > aside:not(.greg-aside-outline)) .menu-button {
+        position: fixed;
+        z-index: 21;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        left: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 14px;
+        background: var(--greg-accent);
+        color: var(--greg-menu-active-color);
+        box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
+        font: inherit;
+        font-weight: 600;
+        line-height: 1.4;
+        cursor: pointer;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #app .greg-body > aside {
+        transition: none;
+    }
+}

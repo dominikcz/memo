@@ -6,6 +6,7 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { BASE_PATH } from './base-path.js';
 import packageInfo from './package.json' with { type: 'json' };
+import { withServerRules } from './server-rules.ts';
 
 /** `vite preview` serves SvelteKit's output, which lacks the adapter's fallback page. */
 const previewFallback: Plugin = {
@@ -50,7 +51,11 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			// The fallback serves routes with ids that cannot be generated at build time.
-			adapter: adapter({ fallback: '200.html' }),
+			adapter: withServerRules(adapter({ pages: 'build', fallback: '200.html' }), {
+				base: BASE_PATH,
+				out: 'build',
+				fallback: '200.html'
+			}),
 			paths: { base: BASE_PATH }
 		})
 	],

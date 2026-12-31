@@ -1,8 +1,10 @@
 <script lang="ts">
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import favicon from '#lib/assets/favicon.svg';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import Notices from '#lib/components/Notices.svelte';
 	import Welcome from '#lib/components/Welcome.svelte';
+	import { dialogs } from '#lib/state/dialogs.svelte.ts';
 	import { markReturnable } from '#lib/state/navigation.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
 	import { purgeExpired } from '#lib/state/trash.ts';
@@ -10,6 +12,11 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	// “Back” leaves the screen the open question was about.
+	beforeNavigate(({ type }) => {
+		if (type === 'popstate') dialogs.current?.answer(false);
+	});
 
 	afterNavigate(({ type, to }) => {
 		// Only these navigations start inside the app, so “back” stays within it.
@@ -37,4 +44,5 @@
 {:else}
 	<Welcome />
 {/if}
+<ConfirmDialog />
 <Notices />

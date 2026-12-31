@@ -2,6 +2,8 @@ import { browser } from '$app/env';
 import { accentTones, DEFAULT_ACCENT, isHexColor } from '../domain/color.ts';
 import { DATE_FORMATS, DEFAULT_PATTERN, type DateFormat } from '../domain/date-format.ts';
 import { NOTE_VIEWS, SORT_MODES, type NoteView, type SortMode } from '../domain/list.ts';
+import { normalizeLabels } from '../domain/note.ts';
+import { DEFAULT_COLORS, parsePalette, type PaletteColor } from '../domain/palette.ts';
 import { DONE_ORDERS, type DoneOrder } from '../domain/todo.ts';
 import { notices } from './notices.svelte.ts';
 
@@ -35,6 +37,10 @@ export interface Settings {
 	dateFormat: DateFormat;
 	datePattern: string;
 	colorStyle: keyof typeof COLOR_STYLES;
+	/** The colors notes can be marked with, in the order they are offered. */
+	colors: PaletteColor[];
+	/** Labels added in the settings; offered even while no note has them. */
+	labels: string[];
 	doneOrder: DoneOrder;
 	groupDone: boolean;
 	useTrash: boolean;
@@ -46,6 +52,8 @@ export interface Settings {
 	onboarded: boolean;
 	/** The user agreed that dictation may use an online speech service. */
 	speechConsent: boolean;
+	/** When everything was last backed up, `null` = never. */
+	lastBackup: number | null;
 }
 
 /** The script in `app.html` reads the same key so the theme applies before the app starts. */
@@ -59,6 +67,44 @@ const flag = (value: unknown, fallback: boolean) => (typeof value === 'boolean' 
 
 const integerIn = (value: unknown, min: number, max: number): value is number =>
 	Number.isInteger(value) && (value as number) >= min && (value as number) <= max;
+
+/** Checks settings field by field; what is missing or invalid comes from `fallback`. */
+export function parseSettings(stored: Partial<Settings>, fallback: Settings): Settings {
+	return {
+		theme: oneOf(THEMES, stored.theme, fallback.theme),
+		font: oneOf(FONTS, stored.font, fallback.font),
+		size: integerIn(stored.size, FONT_SIZE.min, FONT_SIZE.max) ? stored.size : fallback.size,
+		accent: isHexColor(stored.accent) ? stored.accent : fallback.accent,
+		view: oneOf(VIEWS, stored.view, fallback.view),
+		sort: SORT_MODES.includes(stored.sort!) ? stored.sort! : fallback.sort,
+		homeView: oneOf(NOTE_VIEWS, stored.homeView, fallback.homeView),
+		maxLabels: integerIn(stored.maxLabels, MAX_LABELS.min, MAX_LABELS.max)
+			? stored.maxLabels
+			: fallback.maxLabels,
+		noteImages: flag(stored.noteImages, fallback.noteImages),
+		todoImages: flag(stored.todoImages, fallback.todoImages),
+		dateFormat: oneOf(DATE_FORMATS, stored.dateFormat, fallback.dateFormat),
+		datePattern: typeof stored.datePattern === 'string' ? stored.datePattern : fallback.datePattern,
+		colorStyle: oneOf(COLOR_STYLES, stored.colorStyle, fallback.colorStyle),
+		colors: parsePalette(stored.colors) ?? fallback.colors,
+		labels: Array.isArray(stored.labels)
+			? normalizeLabels(stored.labels.filter((label) => typeof label === 'string'))
+			: fallback.labels,
+		doneOrder: oneOf(DONE_ORDERS, stored.doneOrder, fallback.doneOrder),
+		groupDone: flag(stored.groupDone, fallback.groupDone),
+		useTrash: flag(stored.useTrash, fallback.useTrash),
+		trashDays:
+			stored.trashDays === null || integerIn(stored.trashDays, 1, MAX_TRASH_DAYS)
+				? stored.trashDays
+				: fallback.trashDays,
+		lastTrashDays: integerIn(stored.lastTrashDays, 1, MAX_TRASH_DAYS)
+			? stored.lastTrashDays
+			: fallback.lastTrashDays,
+		onboarded: flag(stored.onboarded, fallback.onboarded),
+		speechConsent: flag(stored.speechConsent, fallback.speechConsent),
+		lastBackup: typeof stored.lastBackup === 'number' ? stored.lastBackup : fallback.lastBackup
+	};
+}
 
 function load(): Settings {
 	const defaults: Settings = {
@@ -75,47 +121,23 @@ function load(): Settings {
 		dateFormat: 'system',
 		datePattern: DEFAULT_PATTERN,
 		colorStyle: 'marker',
+		colors: DEFAULT_COLORS.map((color) => ({ ...color })),
+		labels: [],
 		doneOrder: 'original',
 		groupDone: false,
 		useTrash: true,
 		trashDays: null,
 		lastTrashDays: 30,
 		onboarded: false,
-		speechConsent: false
+		speechConsent: false,
+		lastBackup: null
 	};
 	if (!browser) return defaults;
 	try {
-		const stored = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>;
-		const sort = SORT_MODES.includes(stored.sort!) ? stored.sort! : defaults.sort;
-		return {
-			theme: oneOf(THEMES, stored.theme, defaults.theme),
-			font: oneOf(FONTS, stored.font, defaults.font),
-			size: integerIn(stored.size, FONT_SIZE.min, FONT_SIZE.max) ? stored.size : defaults.size,
-			accent: isHexColor(stored.accent) ? stored.accent : defaults.accent,
-			view: oneOf(VIEWS, stored.view, defaults.view),
-			sort,
-			homeView: oneOf(NOTE_VIEWS, stored.homeView, defaults.homeView),
-			maxLabels: integerIn(stored.maxLabels, MAX_LABELS.min, MAX_LABELS.max)
-				? stored.maxLabels
-				: defaults.maxLabels,
-			noteImages: flag(stored.noteImages, defaults.noteImages),
-			todoImages: flag(stored.todoImages, defaults.todoImages),
-			dateFormat: oneOf(DATE_FORMATS, stored.dateFormat, defaults.dateFormat),
-			datePattern:
-				typeof stored.datePattern === 'string' ? stored.datePattern : defaults.datePattern,
-			colorStyle: oneOf(COLOR_STYLES, stored.colorStyle, defaults.colorStyle),
-			doneOrder: oneOf(DONE_ORDERS, stored.doneOrder, defaults.doneOrder),
-			groupDone: flag(stored.groupDone, defaults.groupDone),
-			useTrash: flag(stored.useTrash, defaults.useTrash),
-			trashDays: integerIn(stored.trashDays, 1, MAX_TRASH_DAYS)
-				? stored.trashDays
-				: defaults.trashDays,
-			lastTrashDays: integerIn(stored.lastTrashDays, 1, MAX_TRASH_DAYS)
-				? stored.lastTrashDays
-				: defaults.lastTrashDays,
-			onboarded: stored.onboarded === true,
-			speechConsent: stored.speechConsent === true
-		};
+		return parseSettings(
+			JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>,
+			defaults
+		);
 	} catch (error) {
 		notices.error('Failed to read the settings, defaults are used', error);
 		return defaults;
@@ -123,6 +145,14 @@ function load(): Settings {
 }
 
 export const settings = $state<Settings>(load());
+
+/** What belongs to this device and not into a backup. */
+const DEVICE_ONLY = ['onboarded', 'speechConsent', 'lastBackup'];
+
+export const backupSettings = () =>
+	JSON.stringify(settings, (key, value: unknown) =>
+		DEVICE_ONLY.includes(key) ? undefined : value
+	);
 
 /** The arguments of `formatDate` chosen by the user. */
 export const dateStyle = () => ({ format: settings.dateFormat, pattern: settings.datePattern });

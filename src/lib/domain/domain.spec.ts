@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ACCENTS, accentTones, contrast } from './color.ts';
+import { mergePalettes } from './palette.ts';
 import { formatDate, type DateFormat } from './date-format.ts';
 import {
 	allLabels,
@@ -44,7 +45,7 @@ describe('Stored record validation', () => {
 		['title', 1],
 		['body', null],
 		['labels', ['x', 2]],
-		['color', 'pink'],
+		['color', 'not an id'],
 		['important', 'yes'],
 		['remindAt', '2027-02-30 09:30'],
 		['createdAt', Number.NaN],
@@ -68,6 +69,26 @@ describe('Stored record validation', () => {
 		delete old.archived;
 		delete old.deletedAt;
 		expect(parseNote(old)).toMatchObject({ archived: false, deletedAt: null });
+	});
+});
+
+describe('Merged palettes', () => {
+	it('takes the restored colors, keeping what notes here point at', () => {
+		const current = [
+			{ id: 'mine', value: '#AA0000' },
+			{ id: 'used', value: '#00bb00' },
+			{ id: 'spare', value: '#0000cc' }
+		];
+		const restored = [
+			{ id: 'theirs', value: '#aa0000' },
+			{ id: 'new', value: '#123456' }
+		];
+
+		expect(mergePalettes(current, restored, new Set(['used']))).toEqual([
+			{ id: 'mine', value: '#aa0000' },
+			{ id: 'new', value: '#123456' },
+			{ id: 'used', value: '#00bb00' }
+		]);
 	});
 });
 

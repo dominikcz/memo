@@ -2,10 +2,12 @@ import { expect, test } from '@playwright/test';
 import { BASE_PATH } from '../base-path.js';
 import {
 	advanced,
+	answer,
 	button,
 	card,
 	clickIn,
 	editor,
+	errorMessages,
 	fab,
 	open,
 	save,
@@ -16,6 +18,7 @@ import {
 	storedNotes,
 	taskFields,
 	title,
+	undoNotice,
 	useSettings
 } from './helpers.ts';
 
@@ -39,12 +42,12 @@ test.describe('Saving and navigation', () => {
 			{ title: 'Beta', body: 'b' }
 		]);
 		await fab(page).click();
-		await expect(page).toHaveURL('note');
+		await expect(page).toHaveURL('note/');
 		await expect(page.getByRole('heading', { name: 'New note' })).toBeVisible();
 		await page.goBack();
 
 		await open(page, 'Beta');
-		await expect(page).toHaveURL('note/seed-1');
+		await expect(page).toHaveURL('note/seed-1/');
 		await page.reload();
 		await expect(title(page)).toHaveValue('Beta');
 		await expect(editor(page)).toHaveText('b');
@@ -229,15 +232,15 @@ test.describe('Saving and navigation', () => {
 		});
 		await title(page).fill('Unlucky');
 
-		page.once('dialog', (dialog) => void dialog.dismiss());
 		await button(page, 'Back').click();
-		await expect(page.getByRole('alert')).toContainText('Failed to save the note');
+		await answer(page, 'Stay');
+		await expect(errorMessages(page)).toContainText('Failed to save the note');
 		await expect(saveStatus(page)).toHaveText('Not saved');
 		await expect(title(page)).toHaveValue('Unlucky');
-		await expect(page).toHaveURL('note');
+		await expect(page).toHaveURL('note/');
 
-		page.once('dialog', (dialog) => void dialog.accept());
 		await button(page, 'Back').click();
+		await answer(page, 'Discard changes');
 		await expect(page).toHaveURL('./');
 		await expect(page.getByText('Start with one thought')).toBeVisible();
 	});
@@ -245,9 +248,9 @@ test.describe('Saving and navigation', () => {
 	test('user deletes a note after confirming and finds it in the trash', async ({ page }) => {
 		await seed(page, [{ title: 'Trash me' }]);
 		await open(page, 'Trash me');
-		page.once('dialog', (dialog) => void dialog.accept());
 		await advanced(page);
 		await button(page, 'Delete').click();
+		await answer(page, 'Move to trash');
 
 		await expect(page).toHaveURL('./');
 		await expect(page.getByText('Start with one thought')).toBeVisible();
@@ -268,13 +271,17 @@ test.describe('Saving and navigation', () => {
 		await useSettings(page, { useTrash: false });
 		await seed(page, [{ title: 'Trash me' }]);
 		await open(page, 'Trash me');
-		page.once('dialog', (dialog) => void dialog.accept());
 		await advanced(page);
 		await button(page, 'Delete permanently').or(button(page, 'Delete')).click();
+		await answer(page, 'Delete');
 
 		await expect(page).toHaveURL('./');
 		await expect(page.getByText('Start with one thought')).toBeVisible();
 		expect(await storedNotes(page)).toEqual([]);
+
+		await undoNotice(page).getByRole('button', { name: 'Undo' }).click();
+		await expect(card(page, 'Trash me')).toBeVisible();
+		expect((await storedNotes(page))[0].deletedAt).toBeNull();
 	});
 
 	test('old trash is emptied in the background', async ({ page }) => {
@@ -294,7 +301,7 @@ test.describe('Saving and navigation', () => {
 	test('a damaged record is reported instead of being shown as a note', async ({ page }) => {
 		await seed(page, [{ title: 'Good' }, { title: 'Bad', type: 'unknown' }]);
 
-		await expect(page.getByRole('alert')).toContainText('Skipped damaged notes (1)');
+		await expect(errorMessages(page)).toContainText('Skipped damaged notes (1)');
 		await expect(card(page, 'Good')).toBeVisible();
 		await expect(card(page, 'Bad')).toHaveCount(0);
 	});
@@ -317,7 +324,7 @@ test.describe('Saving and navigation', () => {
 		await page.goto('./');
 
 		await expect(page.getByText('Start with one thought')).toBeVisible();
-		await expect(page.getByRole('alert')).toHaveCount(0);
+		await expect(errorMessages(page)).toHaveCount(0);
 	});
 
 	test('updating the offline files leaves caches of other apps alone', async ({ page }) => {

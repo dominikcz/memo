@@ -5,7 +5,7 @@
 	import type { Attachment } from 'svelte/attachments';
 	import { docToMarkdown, markdownToDoc } from '../markdown/convert.ts';
 	import type { TodoMedia } from '../markdown/todo.ts';
-	import type { MediaKind } from '../platform/types.ts';
+	import type { MediaKind, PickedFile } from '../platform/types.ts';
 	import { notices } from '../state/notices.svelte.ts';
 	import {
 		indent,
@@ -15,6 +15,7 @@
 		type ToolbarState
 	} from './commands.ts';
 	import { deferred } from './deferred.ts';
+	import { spacing } from './dictation.ts';
 	import EditorToolbar from './EditorToolbar.svelte';
 	import { attach, imageFiles, pickAttachment } from './media.ts';
 	import { createTaskItem, MemoImage } from './node-views.ts';
@@ -74,15 +75,29 @@
 		if (added) insert(added);
 	}
 
+	async function addRecording(kind: MediaKind, picked: PickedFile) {
+		try {
+			insert(await attach(kind, picked, onattach));
+		} catch (error) {
+			notices.error('Failed to attach the recording', error);
+		}
+	}
+
 	function dictate(text: string) {
 		if (!editor) return;
-		const { from } = editor.state.selection;
-		const before = editor.state.doc.textBetween(Math.max(0, from - 1), from);
+		const { doc, selection } = editor.state;
+		const { from, to } = selection;
+		const { lead, trail } = spacing(
+			doc.textBetween(Math.max(0, from - 1), from),
+			doc.textBetween(to, Math.min(doc.content.size, to + 1))
+		);
 		editor
 			.chain()
 			.focus()
-			.insertContent({ type: 'text', text: /\S/.test(before) ? ` ${text}` : text })
+			.insertContent({ type: 'text', text: lead + text + trail })
 			.run();
+		// The next phrase belongs before the space added after this one.
+		if (trail) editor.commands.setTextSelection(editor.state.selection.from - trail.length);
 	}
 
 	/** Pasted and dropped images become attachments, not base64. */
@@ -165,6 +180,7 @@
 			{editor}
 			state={toolbar}
 			onmedia={addMedia}
+			onrecord={addRecording}
 			ondictate={dictate}
 			onreminder={openReminder}
 		/>

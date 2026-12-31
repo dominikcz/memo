@@ -69,6 +69,8 @@ export interface NoteTransfer {
 	share(notes: readonly Note[]): Promise<ShareOutcome>;
 	/** Saves the notes as files; reports the attachments that could not be read. */
 	export(notes: readonly Note[]): Promise<{ missing: string[] }>;
+	/** Saves one file with all of the notes and the settings; reports the same. */
+	backUp(notes: readonly Note[], settingsJson: string): Promise<{ missing: string[] }>;
 }
 
 /** Local notifications - next stage, only the contract for now. */

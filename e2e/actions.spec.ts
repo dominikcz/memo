@@ -3,14 +3,18 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import packageInfo from '../package.json' with { type: 'json' };
 import {
 	advanced,
+	answer,
 	button,
 	card,
+	errorMessages,
 	open,
+	question,
 	seed,
 	showView,
 	startNote,
 	storedNotes,
 	title,
+	undoNotice,
 	useSettings
 } from './helpers.ts';
 
@@ -86,10 +90,18 @@ test.describe('Selecting several notes', () => {
 
 	test('notes go to the trash, come back and can be deleted for good', async ({ page }) => {
 		await seed(page, notes);
-		page.on('dialog', (dialog) => void dialog.accept());
 		await hold(page, 'Alfa');
 		await check(page, 'Beta').click();
 		await button(page, 'Delete').click();
+		await answer(page, 'Move to trash');
+		await expect(cards(page)).toHaveText(['Gamma']);
+		await undoNotice(page).getByRole('button', { name: 'Undo' }).click();
+		await expect(cards(page)).toHaveText(['Alfa', 'Beta', 'Gamma']);
+
+		await hold(page, 'Alfa');
+		await check(page, 'Beta').click();
+		await button(page, 'Delete').click();
+		await answer(page, 'Move to trash');
 		await expect(cards(page)).toHaveText(['Gamma']);
 
 		await showView(page, 'Deleted');
@@ -98,6 +110,7 @@ test.describe('Selecting several notes', () => {
 		await expect(cards(page)).toHaveText(['Beta']);
 		await hold(page, 'Beta');
 		await button(page, 'Delete permanently').click();
+		await answer(page, 'Delete');
 		await expect(page.getByText('The trash is empty.')).toBeVisible();
 		expect(await titles(page)).toEqual(['Alfa', 'Gamma']);
 	});
@@ -141,7 +154,9 @@ test.describe('Selecting several notes', () => {
 		await more(page, 'Export');
 		let file = await download;
 		expect(file.suggestedFilename()).toBe('Alfa.md');
-		expect(await readFile(await file.path(), 'utf8')).toBe('# Alfa\n\nfirst\n');
+		expect(await readFile(await file.path(), 'utf8')).toMatch(
+			/^---\ntype: note\nid: seed-0\ncreated: [\dT:.-]+Z\nupdated: [\dT:.-]+Z\n---\n\n# Alfa\n\nfirst\n$/
+		);
 
 		await hold(page, 'Alfa');
 		await check(page, 'Beta').click();
@@ -223,7 +238,7 @@ test.describe('Selecting several notes', () => {
 		await advanced(page);
 		await button(page, 'Share').click();
 
-		await expect(page.getByRole('alert')).toContainText('without attachments (1)');
+		await expect(errorMessages(page)).toContainText('without attachments (1)');
 	});
 });
 
@@ -300,8 +315,15 @@ test.describe('Settings', () => {
 		const filter = page.getByRole('searchbox', { name: 'Filter settings' });
 
 		await filter.fill('COLOR');
-		await expect(settings).toHaveText(['Color scheme', 'Accent color', 'Note color']);
-		await expect(sections).toHaveText(['Main screen', 'Note appearance']);
+		// “Labels” is listed because its group is called “Labels and colors”.
+		await expect(settings).toHaveText([
+			'Color scheme',
+			'Accent color',
+			'Note color',
+			'Labels',
+			'Note colors'
+		]);
+		await expect(sections).toHaveText(['Main screen', 'Note appearance', 'Labels and colors']);
 		// The name of a choice and the name of the section count too.
 		await filter.fill('monospace');
 		await expect(settings).toHaveText(['Font']);
@@ -309,18 +331,14 @@ test.describe('Settings', () => {
 		await expect(settings).toHaveText(['Order of done tasks']);
 		// Only what is on screen counts: the hints of the other views do not.
 		await filter.fill('trash');
-		await expect(settings).toHaveText([
-			'Trash',
-			'Empty the trash automatically',
-			'Empty the trash now'
-		]);
+		await expect(settings).toHaveText(['Trash']);
 		await filter.fill('deleting never');
-		await expect(settings).toHaveText(['Empty the trash automatically']);
+		await expect(settings).toHaveText(['Trash']);
 		await filter.fill('nothing like this');
 		await expect(page.getByText('No settings match the filter.')).toBeVisible();
 		await expect(settings).toHaveCount(0);
 		await filter.fill('');
-		await expect(sections).toHaveCount(4);
+		await expect(sections).toHaveCount(6);
 	});
 
 	test('parameters that share an example sit in one tile and are filtered one by one', async ({
@@ -419,7 +437,7 @@ test.describe('Settings', () => {
 	test('a folded section opens again for the filter and for its link', async ({ page }) => {
 		await openSettings(page);
 		const toggle = page.getByRole('button', { name: 'Deleting' });
-		const trash = page.getByRole('checkbox', { name: 'Use the trash' });
+		const trash = page.getByRole('radio', { name: 'Use the trash' });
 		const filter = page.getByRole('searchbox', { name: 'Filter settings' });
 		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
@@ -486,20 +504,9 @@ test.describe('Trash settings', () => {
 	const DAY = 24 * 60 * 60 * 1000;
 	const openSettings = (page: Page) => page.getByRole('link', { name: 'Settings' }).click();
 
-	/** Collects the questions and answers them the way `agree` says at the time. */
-	function answer(page: Page) {
-		const dialogs = { agree: false, questions: [] as string[] };
-		page.on('dialog', (dialog) => {
-			dialogs.questions.push(dialog.message());
-			void (dialogs.agree ? dialog.accept() : dialog.dismiss());
-		});
-		return dialogs;
-	}
-
 	test('a click in the field of days chooses “After”', async ({ page }) => {
 		await seed(page, [{ title: 'Old', deletedAt: Date.now() - 40 * DAY }]);
 		await openSettings(page);
-		const dialogs = answer(page);
 		const never = page.getByRole('radio', { name: 'Never' });
 		const after = page.getByRole('radio', { name: 'After' });
 		const days = page.getByRole('spinbutton', { name: 'Days in the trash' });
@@ -519,7 +526,7 @@ test.describe('Trash settings', () => {
 		await never.click();
 		await expect(never).toBeChecked();
 		expect(await stored()).toBeNull();
-		expect(dialogs.questions).toEqual([]);
+		await expect(question(page)).toHaveCount(0);
 
 		// Nothing is saved, or asked about, before the number is complete.
 		await days.click();
@@ -528,7 +535,7 @@ test.describe('Trash settings', () => {
 		expect(await stored()).toBeNull();
 		await days.press('Enter');
 		await expect.poll(stored).toBe(90);
-		expect(dialogs.questions).toEqual([]);
+		await expect(question(page)).toHaveCount(0);
 		expect(await titles(page)).toEqual(['Old']);
 
 		// “Never” keeps the number for the next time, also after a reload.
@@ -540,13 +547,12 @@ test.describe('Trash settings', () => {
 		await expect.poll(stored).toBe(90);
 	});
 
-	test('a change that deletes notes at once asks first', async ({ page }) => {
+	test('a change that deletes notes at once asks first and can be undone', async ({ page }) => {
 		await seed(page, [
 			{ title: 'Older', deletedAt: Date.now() - 40 * DAY },
 			{ title: 'Old', deletedAt: Date.now() - 10 * DAY }
 		]);
 		await openSettings(page);
-		const dialogs = answer(page);
 		const never = page.getByRole('radio', { name: 'Never' });
 		const after = page.getByRole('radio', { name: 'After' });
 		const days = page.getByRole('spinbutton', { name: 'Days in the trash' });
@@ -556,25 +562,30 @@ test.describe('Trash settings', () => {
 		};
 
 		await after.click();
+		await expect(question(page)).toContainText('1 note in the trash for 30 days or longer');
+		await answer(page, 'Cancel');
 		await expect(never).toBeChecked();
 		expect(await titles(page)).toEqual(['Old', 'Older']);
 
-		dialogs.agree = true;
 		await after.click();
+		await answer(page, 'Delete');
 		await expect.poll(() => titles(page)).toEqual(['Old']);
 		await expect(after).toBeChecked();
 
-		dialogs.agree = false;
 		await setDays('7');
+		await answer(page, 'Cancel');
 		await expect(days).toHaveValue('30');
 		expect(await titles(page)).toEqual(['Old']);
 
-		dialogs.agree = true;
 		await setDays('7');
+		await answer(page, 'Delete');
 		await expect.poll(() => titles(page)).toEqual([]);
 		await expect(days).toHaveValue('7');
-		expect(dialogs.questions).toHaveLength(4);
-		expect(dialogs.questions[0]).toContain('1 note in the trash for 30 days or longer');
+
+		// Undoing also restores the setting, or the note would be deleted again.
+		await undoNotice(page).first().getByRole('button', { name: 'Undo' }).click();
+		await expect(days).toHaveValue('30');
+		await expect.poll(() => titles(page)).toEqual(['Old']);
 	});
 
 	test('a number of days that cannot be used is replaced by the one in force', async ({ page }) => {
@@ -597,12 +608,14 @@ test.describe('Trash settings', () => {
 		await useSettings(page, { useTrash: false, trashDays: 7 });
 		await seed(page, [{ title: 'Old', deletedAt: Date.now() - 10 * DAY }]);
 		await openSettings(page);
-		const dialogs = answer(page);
-		const useTrash = page.getByRole('checkbox', { name: 'Use the trash' });
+		const useTrash = page.getByRole('radio', { name: 'Use the trash' });
+		const immediately = page.getByRole('radio', { name: 'Delete immediately' });
+		await expect(immediately).toBeChecked();
 		await useTrash.click();
+		await answer(page, 'Cancel');
 
-		await expect(useTrash).not.toBeChecked();
-		expect(dialogs.questions).toHaveLength(1);
+		await expect(immediately).toBeChecked();
+		await expect(question(page)).toHaveCount(0);
 		expect(await titles(page)).toEqual(['Old']);
 	});
 });

@@ -1,6 +1,7 @@
 <!-- Appearance of the notes themselves. -->
 <script lang="ts">
 	import { DATE_FORMATS, formatDate, type DateFormat } from '../../domain/date-format.ts';
+	import { findColor } from '../../domain/palette.ts';
 	import {
 		COLOR_STYLES,
 		dateStyle,
@@ -27,6 +28,10 @@
 	const due = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2, 9, 30);
 	const example = (format: DateFormat) =>
 		formatDate(now, { format, pattern: settings.datePattern });
+
+	const sampleColor = $derived(
+		findColor(settings.colors, coloredNote.color)?.id ?? settings.colors[0]?.id ?? null
+	);
 </script>
 
 <SettingGroup label="Text and labels">
@@ -198,7 +203,7 @@
 					/>
 					<span>{label}</span>
 				</span>
-				<NoteCard note={coloredNote} {colorStyle} sample />
+				<NoteCard note={{ ...coloredNote, color: sampleColor }} {colorStyle} sample />
 			</label>
 		{/each}
 	</div>

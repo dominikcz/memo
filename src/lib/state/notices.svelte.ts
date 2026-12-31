@@ -1,29 +1,52 @@
+import { toast } from 'svelte-sonner';
+
+/** How long an action can be undone, in milliseconds. */
+export const UNDO_TIME = 10_000;
+
 /** Messages for the user; errors stay until dismissed, so nothing gets lost in the console. */
 class Notices {
-	items = $state<{ id: number; message: string; info?: boolean }[]>([]);
+	/** The notes that each offer to undo would change. */
+	#offers = new Map<string | number, readonly string[]>();
 	#next = 0;
 
 	error(context: string, error?: unknown) {
 		if (error !== undefined) console.error(context, error);
 		const detail = error instanceof Error && error.message ? ` (${error.message})` : '';
-		this.#add(context + detail);
+		// The message is the id as well, so that it is not shown twice.
+		const message = context + detail;
+		toast.error(message, { id: message, duration: Infinity, important: true });
 	}
 
 	/** A confirmation that disappears by itself. */
 	info(message: string) {
-		const id = this.#add(message, true);
-		if (id !== undefined) setTimeout(() => this.dismiss(id), 5000);
+		toast.info(message, { id: message, duration: 5000 });
 	}
 
-	#add(message: string, info?: boolean) {
-		if (this.items.some((item) => item.message === message)) return undefined;
-		const id = this.#next++;
-		this.items.push({ id, message, info });
+	/** A confirmation with a button that takes the action back. */
+	undoable(message: string, undo: () => void, about: readonly string[] = []) {
+		const id = `undo-${this.#next++}`;
+		const withdraw = () => void this.#offers.delete(id);
+		this.#offers.set(id, about);
+		toast.success(message, {
+			id,
+			duration: UNDO_TIME,
+			action: { label: 'Undo', onClick: () => undo() },
+			onDismiss: withdraw,
+			onAutoClose: withdraw
+		});
 		return id;
 	}
 
-	dismiss(id: number) {
-		this.items = this.items.filter((item) => item.id !== id);
+	/** Withdraws the offers to undo anything done to a note, e.g. once it is edited. */
+	forget(noteId: string) {
+		for (const [id, about] of this.#offers) {
+			if (about.includes(noteId)) this.dismiss(id);
+		}
+	}
+
+	dismiss(id: string | number) {
+		this.#offers.delete(id);
+		toast.dismiss(id);
 	}
 }
 

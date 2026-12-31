@@ -1,3 +1,5 @@
+import { isColorId } from './palette.ts';
+
 export const NOTE_TYPES = ['note', 'todo'] as const;
 export type NoteType = (typeof NOTE_TYPES)[number];
 
@@ -9,25 +11,14 @@ export const NOTE_TYPE_LABELS: Record<NoteType, string> = {
 /** Types that no longer exist; records using them are read as plain notes. */
 const RETIRED_TYPES = ['mixed', 'photo', 'audio', 'video'];
 
-export const NOTE_COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'] as const;
-export type NoteColor = (typeof NOTE_COLORS)[number];
-
-export const NOTE_COLOR_LABELS: Record<NoteColor, string> = {
-	red: 'red',
-	orange: 'orange',
-	yellow: 'yellow',
-	green: 'green',
-	blue: 'blue',
-	purple: 'purple'
-};
-
 export interface NoteDraft {
 	type: NoteType;
 	title: string;
 	/** Markdown, the portable source of the content. */
 	body: string;
 	labels: string[];
-	color: NoteColor | null;
+	/** Id of a color in the palette of the settings. */
+	color: string | null;
 	important: boolean;
 	/** Local due date in `YYYY-MM-DD HH:mm` format. */
 	remindAt: string | null;
@@ -135,7 +126,7 @@ export function parseNote(value: unknown): Note {
 	if (typeof body !== 'string') return fail('body');
 	if (!Array.isArray(labels) || !labels.every((l): l is string => typeof l === 'string'))
 		return fail('labels');
-	if (color !== null && !isOneOf(NOTE_COLORS, color)) return fail('color');
+	if (color !== null && !isColorId(color)) return fail('color');
 	if (typeof important !== 'boolean') return fail('important');
 	if (remindAt !== null && !(typeof remindAt === 'string' && isValidDateTime(remindAt)))
 		return fail('remindAt');

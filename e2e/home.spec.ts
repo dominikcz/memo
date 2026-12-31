@@ -44,7 +44,12 @@ test.describe('First run', () => {
 	test('a custom color stays readable', async ({ page }) => {
 		await page.emulateMedia({ colorScheme: 'light' });
 		await page.goto('./');
-		await page.locator('input[type="color"]').fill('#ffff00');
+		await button(page, 'Custom accent color').click();
+		await page.getByRole('textbox', { name: 'hex color' }).fill('#ffff00');
+		// The ready accents are on the screen already, so the popover has only the editor.
+		await expect(page.getByRole('group', { name: 'Ready colors' })).toHaveCount(0);
+		await page.keyboard.press('Escape');
+		await expect(button(page, 'Custom accent color (selected)')).toBeVisible();
 		await button(page, 'Get started').click();
 
 		// Pure yellow would be invisible on a light background, so a darker shade is used.

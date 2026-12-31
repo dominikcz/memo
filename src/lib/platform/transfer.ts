@@ -1,13 +1,16 @@
 /** Sending notes out of the app: the share sheet, or files to download. */
-import { zipSync, type Zippable } from 'fflate';
+import { strToU8, zipSync, type Zippable } from 'fflate';
 import type { Note } from '../domain/note.ts';
 import { attachmentRefs } from '../markdown/attachments.ts';
 import {
 	exportFiles,
 	fileName,
+	SETTINGS_FILE,
 	shareMarkdown,
-	type ExportedAttachment
+	type ExportedAttachment,
+	type ExportedFile
 } from '../markdown/export.ts';
+import { settings } from '../state/settings.svelte.ts';
 import { attachmentStore } from '../storage/attachments.ts';
 import type { NoteTransfer, ShareOutcome } from './types.ts';
 
@@ -60,22 +63,43 @@ function download(name: string, data: Uint8Array, type: string) {
 	setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
+function downloadZip(files: readonly ExportedFile[], name: string) {
+	const tree: Zippable = {};
+	// Recordings and pictures are compressed already.
+	for (const file of files)
+		tree[file.name] = [file.data, { level: /\.(md|json)$/.test(file.name) ? 6 : 0 }];
+	download(name, zipSync(tree), 'application/zip');
+}
+
+const today = () => new Date().toISOString().slice(0, 10);
+
 /** One `.md` file for a single note without attachments, otherwise a `.zip`. */
 async function exportNotes(notes: readonly Note[]): Promise<{ missing: string[] }> {
 	const { attachments, missing } = await loadAttachments(notes);
-	const files = exportFiles(notes, attachments);
+	const files = exportFiles(notes, attachments, settings.colors);
 	if (files.length === 1) {
 		download(files[0].name, files[0].data, 'text/markdown;charset=utf-8');
 	} else {
-		const tree: Zippable = {};
-		// Recordings and pictures are compressed already.
-		for (const { name, data } of files)
-			tree[name] = [data, { level: name.endsWith('.md') ? 6 : 0 }];
-		const date = new Date().toISOString().slice(0, 10);
 		const archive =
-			notes.length === 1 ? fileName(notes[0].title, '.zip', new Set()) : `memo-export-${date}.zip`;
-		download(archive, zipSync(tree), 'application/zip');
+			notes.length === 1
+				? fileName(notes[0].title, '.zip', new Set())
+				: `memo-export-${today()}.zip`;
+		downloadZip(files, archive);
 	}
+	return { missing };
+}
+
+/** All of the notes with their attachments, and the settings, in one `.zip`. */
+async function backUpNotes(
+	notes: readonly Note[],
+	settingsJson: string
+): Promise<{ missing: string[] }> {
+	const { attachments, missing } = await loadAttachments(notes);
+	const files = [
+		...exportFiles(notes, attachments, settings.colors),
+		{ name: SETTINGS_FILE, data: strToU8(settingsJson) }
+	];
+	downloadZip(files, `memo-backup-${today()}.zip`);
 	return { missing };
 }
 
@@ -114,4 +138,8 @@ async function shareNotes(notes: readonly Note[]): Promise<ShareOutcome> {
 	return { result: 'shared', missing, unsent };
 }
 
-export const noteTransfer: NoteTransfer = { share: shareNotes, export: exportNotes };
+export const noteTransfer: NoteTransfer = {
+	share: shareNotes,
+	export: exportNotes,
+	backUp: backUpNotes
+};

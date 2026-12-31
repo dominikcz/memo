@@ -2,6 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { DB_NAME } from '../src/lib/storage/db.ts';
 
 export interface SeedNote {
+	id?: string;
 	title: string;
 	body?: string;
 	type?: string;
@@ -94,6 +95,19 @@ export const button = (page: Page, name: string) => page.getByRole('button', { n
 export const card = (page: Page, name: string) =>
 	page.getByRole('link').filter({ has: page.getByRole('heading', { name, exact: true }) });
 export const fab = (page: Page) => page.getByRole('link', { name: 'New note' });
+
+/** A question asked in a dialog of the app. */
+export const question = (page: Page) => page.getByRole('alertdialog');
+export const answer = (page: Page, name: string) =>
+	question(page).getByRole('button', { name, exact: true }).click();
+/** Errors, confirmations and offers to undo, at the bottom of the screen. */
+export const messages = (page: Page) =>
+	page.getByRole('region', { name: /^Messages/ }).getByRole('listitem');
+export const errorMessages = (page: Page) =>
+	messages(page).and(page.locator('[data-type="error"]'));
+/** The message with the “Undo” button. */
+export const undoNotice = (page: Page) =>
+	messages(page).filter({ has: page.getByRole('button', { name: 'Undo' }) });
 
 /** Picks a view in the menu of the main screen. */
 export async function showView(page: Page, name: string) {

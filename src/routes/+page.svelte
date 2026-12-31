@@ -6,6 +6,7 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import { browser } from '$app/env';
 	import { resolve } from '$app/paths';
+	import ImportButton from '#lib/components/ImportButton.svelte';
 	import LabelDialog from '#lib/components/LabelDialog.svelte';
 	import Logo from '#lib/components/Logo.svelte';
 	import NoteList from '#lib/components/NoteList.svelte';
@@ -23,11 +24,13 @@
 		type NoteView
 	} from '#lib/domain/list.ts';
 	import { attachmentStore, mediaResolver, noteStore } from '#lib/platform/web.ts';
+	import { dialogs } from '#lib/state/dialogs.svelte.ts';
 	import { listView, selectedLabels } from '#lib/state/list-view.svelte.ts';
 	import { noteList } from '#lib/state/note-list.svelte.ts';
 	import { notices } from '#lib/state/notices.svelte.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
 	import { exportToFiles, share } from '#lib/state/transfer.ts';
+	import { perform } from '#lib/state/undo.ts';
 	import { addLabels, deleteForever, duplicate, setStatus } from '#lib/storage/note-actions.ts';
 
 	if (browser) void noteList.refresh();
@@ -104,7 +107,7 @@
 	async function onaction(action: SelectionAction) {
 		const notes = chosen;
 		const ids = notes.map((note) => note.id);
-		const count = `${ids.length} ${ids.length === 1 ? 'note' : 'notes'}`;
+		const counted = `${ids.length} ${ids.length === 1 ? 'note' : 'notes'}`;
 		switch (action) {
 			case 'label':
 				labelling = true;
@@ -133,15 +136,37 @@
 				break;
 			case 'delete':
 				if (view !== 'deleted' && settings.useTrash) {
-					if (!confirm(`Move ${count} to the trash?`)) return;
-					await change('Failed to delete the notes', () =>
-						setStatus(noteStore, ids, { deletedAt: Date.now() })
-					);
+					const agreed = await dialogs.ask({
+						title: `Move ${counted} to the trash?`,
+						confirm: 'Move to trash',
+						danger: true
+					});
+					if (!agreed) return;
+					stopSelecting();
+					const trashed = { deletedAt: Date.now() };
+					await perform({
+						message: `Moved ${counted} to the trash`,
+						failure: 'Failed to delete the notes',
+						noteIds: ids,
+						preview: () => noteList.preview(ids, (note) => ({ ...note, ...trashed })),
+						run: () => setStatus(noteStore, ids, trashed)
+					});
 				} else {
-					if (!confirm(`Delete ${count} permanently? This cannot be undone.`)) return;
-					await change('Failed to delete the notes', () =>
-						deleteForever(ids, noteStore, attachmentStore, mediaResolver)
-					);
+					const agreed = await dialogs.ask({
+						title: `Delete ${counted} permanently?`,
+						message: 'They will not go to the trash.',
+						confirm: 'Delete',
+						danger: true
+					});
+					if (!agreed) return;
+					stopSelecting();
+					await perform({
+						message: `Deleted ${counted} permanently`,
+						failure: 'Failed to delete the notes',
+						noteIds: ids,
+						preview: () => noteList.preview(ids, () => null),
+						run: () => deleteForever(ids, noteStore, attachmentStore, mediaResolver)
+					});
 				}
 				break;
 		}
@@ -160,7 +185,13 @@
 <svelte:window
 	onkeydown={(event: KeyboardEvent) => {
 		// Escape that closed the menu of the selection bar leaves the selection alone.
-		if (event.key === 'Escape' && selecting && !labelling && !event.defaultPrevented) {
+		if (
+			event.key === 'Escape' &&
+			selecting &&
+			!labelling &&
+			!dialogs.current &&
+			!event.defaultPrevented
+		) {
 			stopSelecting();
 		}
 	}}
@@ -238,6 +269,9 @@
 			<h2>Start with one thought</h2>
 			<p>Write a note, make a list or attach a file. Everything stays on this device.</p>
 			<p>Use the + button in the bottom right corner.</p>
+			<div>
+				<ImportButton buttonClass="link">Or import a backup</ImportButton>
+			</div>
 		</section>
 	{:else if inView.length === 0 && view !== 'notes'}
 		<p class="muted">{EMPTY[view]}</p>
@@ -252,7 +286,7 @@
 
 {#if labelling}
 	<LabelDialog
-		labels={allLabels(noteList.items ?? [])}
+		labels={allLabels(noteList.items ?? [], settings.labels)}
 		count={chosen.length}
 		onclose={() => (labelling = false)}
 		onapply={(added: string[]) => {
@@ -263,14 +297,17 @@
 {/if}
 
 {#if canCreate && !selecting}
-	<a class="fab" href={resolve('/note/[[id]]', {})} aria-label="New note" title="New note">
-		<Plus size={26} />
-	</a>
+	<div class="corner">
+		<a class="fab" href={resolve('/note/[[id]]', {})} aria-label="New note" title="New note">
+			<Plus size={26} />
+		</a>
+	</div>
 {/if}
 
 <style>
 	main {
-		padding-bottom: 96px;
+		/* Room for the two buttons in the corner. */
+		padding-bottom: 150px;
 	}
 
 	header {
@@ -374,7 +411,7 @@
 		overflow-wrap: anywhere;
 	}
 
-	.fab {
+	.corner {
 		position: fixed;
 		/* The right edge of the content, or of the screen when the content fills it. */
 		right: max(
@@ -383,6 +420,18 @@
 			(100% - var(--page-width)) / 2 + var(--page-gutter)
 		);
 		bottom: max(20px, env(safe-area-inset-bottom));
+	}
+
+	.empty :global(.link) {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--accent);
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	.fab {
 		display: grid;
 		place-items: center;
 		width: 56px;

@@ -19,7 +19,7 @@
 	import TableRowsSplit from '@lucide/svelte/icons/table-rows-split';
 	import Undo2 from '@lucide/svelte/icons/undo-2';
 	import type { Editor } from '@tiptap/core';
-	import type { MediaKind } from '../platform/types.ts';
+	import type { MediaKind, PickedFile } from '../platform/types.ts';
 	import { indent, outdent, setTaskAttribute, type ToolbarState } from './commands.ts';
 	import MediaButtons from './MediaButtons.svelte';
 	import ToolbarButton from './ToolbarButton.svelte';
@@ -28,11 +28,12 @@
 		editor: Editor;
 		state: ToolbarState;
 		onmedia: (kind: MediaKind) => void;
+		onrecord: (kind: MediaKind, picked: PickedFile) => void;
 		ondictate: (text: string) => void;
 		onreminder: (position: number) => void;
 	}
 
-	let { editor, state, onmedia, ondictate, onreminder }: Props = $props();
+	let { editor, state, onmedia, onrecord, ondictate, onreminder }: Props = $props();
 
 	const chain = () => editor.chain().focus();
 </script>
@@ -98,7 +99,7 @@
 		/>
 	</div>
 	<div class="toolbar-group">
-		<MediaButtons onpick={onmedia} {ondictate} />
+		<MediaButtons onpick={onmedia} {onrecord} {ondictate} />
 	</div>
 	<div class="toolbar-group">
 		<ToolbarButton

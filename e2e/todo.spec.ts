@@ -1,9 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
+	answer,
 	button,
 	card,
 	editor,
 	open,
+	question,
 	save,
 	seed,
 	showView,
@@ -268,30 +270,25 @@ test.describe('TODO editor', () => {
 
 	test('checking a task with subtasks asks whether to check them too', async ({ page }) => {
 		await openTodo(page, '- [ ] parent\n  - [ ] child\n    - [ ] grandchild\n- [ ] other');
-		const questions: string[] = [];
-		let agree = false;
-		page.on('dialog', (dialog) => {
-			questions.push(dialog.message());
-			void (agree ? dialog.accept() : dialog.dismiss());
-		});
 		const parent = () => taskRows(page).filter({ has: page.locator('[data-value="parent"]') });
 		const checked = () => taskRows(page).getByRole('checkbox', { checked: true });
 
 		await parent().getByRole('checkbox').click();
+		await expect(question(page)).toContainText('Mark the subtasks as done too?');
+		await answer(page, 'Only this task');
 		await expect(checked()).toHaveCount(1);
+		// Nothing to ask: no subtask would change.
 		await parent().getByRole('checkbox').click();
 		await expect(checked()).toHaveCount(0);
 
-		agree = true;
 		await parent().getByRole('checkbox').click();
+		await answer(page, 'Mark all');
 		await expect(checked()).toHaveCount(3);
 		await parent().getByRole('checkbox').click();
+		await expect(question(page)).toContainText('Mark the subtasks as not done too?');
+		await answer(page, 'Mark all');
 		await expect(checked()).toHaveCount(0);
-		expect(questions).toEqual([
-			'Also mark its subtasks as done?',
-			'Also mark its subtasks as done?',
-			'Also mark its subtasks as not done?'
-		]);
+		await expect(question(page)).toHaveCount(0);
 	});
 
 	test('changing the type turns every paragraph into an item and back', async ({ page }) => {
@@ -329,7 +326,7 @@ test.describe('TODO editor', () => {
 		await expect(card(page, 'Crucial')).toContainText('pending');
 		await expect(page.getByText('completed')).toHaveCount(0);
 		await open(page, 'Project');
-		await expect(page).toHaveURL('note/seed-0');
+		await expect(page).toHaveURL('note/seed-0/');
 		await button(page, 'Back').click();
 		await expect(cards).toHaveText(['Project', 'Crucial']);
 	});

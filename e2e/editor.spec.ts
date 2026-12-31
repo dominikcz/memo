@@ -1,17 +1,23 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
 	advanced,
+	answer,
 	button,
 	card,
 	clickIn,
 	editor,
+	errorMessages,
+	messages,
 	open,
+	question,
 	save,
 	seed,
+	showView,
 	startNote,
 	storedAttachments,
 	storedNotes,
-	title
+	title,
+	undoNotice
 } from './helpers.ts';
 
 const bodyOf = async (page: Page) => (await storedNotes(page))[0].body;
@@ -177,12 +183,8 @@ test.describe('Dictation', () => {
 	test('asks once about the online service and types the phrase', async ({ page }) => {
 		await fakeSpeech(page);
 		await startNote(page);
-		let questions = 0;
-		page.on('dialog', (dialog) => {
-			questions++;
-			void dialog.accept();
-		});
 		await button(page, 'Dictate').click();
+		await answer(page, 'Continue');
 		await expect(editor(page)).toHaveText('buy milk');
 		await expect(button(page, 'Dictate')).toHaveAttribute('aria-pressed', 'true');
 
@@ -190,7 +192,7 @@ test.describe('Dictation', () => {
 		await expect(button(page, 'Dictate')).toHaveAttribute('aria-pressed', 'false');
 		await button(page, 'Dictate').click();
 		await expect(editor(page)).toHaveText('buy milk buy milk');
-		expect(questions).toBe(1);
+		await expect(question(page)).toHaveCount(0);
 	});
 
 	test('adds the phrase to the TODO item being edited', async ({ page }) => {
@@ -199,20 +201,124 @@ test.describe('Dictation', () => {
 		const field = page.getByRole('textbox', { name: 'Task', exact: true });
 		await field.fill('Shop:');
 		await field.focus();
-		page.once('dialog', (dialog) => void dialog.accept());
 		await button(page, 'Dictate').click();
+		await answer(page, 'Continue');
 
 		await expect(field).toHaveValue('Shop: buy milk');
+	});
+
+	test('replaces the text selected in a note', async ({ page }) => {
+		await fakeSpeech(page);
+		await startNote(page);
+		await clickIn(editor(page));
+		await page.keyboard.type('call mom today');
+		for (let i = 0; i < 'today'.length; i++) await page.keyboard.press('ArrowLeft');
+		// The space after the word is selected too, as after a double click on Windows.
+		for (let i = 0; i < 'mom '.length; i++) await page.keyboard.press('Shift+ArrowLeft');
+		await button(page, 'Dictate').click();
+		await answer(page, 'Continue');
+		await expect(editor(page)).toHaveText('call buy milk today');
+
+		await button(page, 'Dictate').click();
+		await button(page, 'Dictate').click();
+		await expect(editor(page)).toHaveText('call buy milk buy milk today');
+	});
+
+	test('replaces the text selected in a TODO item and goes on from there', async ({ page }) => {
+		await fakeSpeech(page);
+		await startNote(page, 'TODO list');
+		const field = page.getByRole('textbox', { name: 'Task', exact: true });
+		await field.fill('call mom today');
+		// A double click on Windows takes the space after the word with it.
+		await field.evaluate((element: HTMLTextAreaElement) => element.setSelectionRange(5, 9));
+		await button(page, 'Dictate').click();
+		await answer(page, 'Continue');
+		await expect(field).toHaveValue('call buy milk today');
+
+		await button(page, 'Dictate').click();
+		await button(page, 'Dictate').click();
+		await expect(field).toHaveValue('call buy milk buy milk today');
 	});
 
 	test('records nothing when the user does not agree', async ({ page }) => {
 		await fakeSpeech(page);
 		await startNote(page);
-		page.once('dialog', (dialog) => void dialog.dismiss());
 		await button(page, 'Dictate').click();
+		await answer(page, 'Cancel');
 
 		await expect(button(page, 'Dictate')).toHaveAttribute('aria-pressed', 'false');
 		await expect(editor(page)).toHaveText('');
+	});
+
+	test('shows that it is listening and what it hears, until the browser ends', async ({ page }) => {
+		await page.addInitScript(() => {
+			const fake = class {
+				onaudiostart: (() => void) | null = null;
+				onspeechstart: (() => void) | null = null;
+				onresult: ((event: object) => void) | null = null;
+				onend: (() => void) | null = null;
+				start() {
+					setTimeout(() => {
+						this.onaudiostart?.();
+						this.onspeechstart?.();
+						const heard = Object.assign([{ transcript: 'buy' }], { isFinal: false });
+						this.onresult?.({ resultIndex: 0, results: [heard] });
+						Object.assign(window, { endDictation: () => this.onend?.() });
+					});
+				}
+				stop() {
+					this.onend?.();
+				}
+			};
+			Object.assign(window, { SpeechRecognition: fake, webkitSpeechRecognition: fake });
+		});
+		await startNote(page);
+		await button(page, 'Dictate').click();
+		await answer(page, 'Continue');
+
+		const panel = page.getByRole('region', { name: 'Dictation' });
+		await expect(panel).toContainText('Hearing you…');
+		await expect(panel).toContainText('buy');
+		await expect(editor(page)).toHaveText('');
+		await page.evaluate(() => (window as unknown as { endDictation(): void }).endDictation());
+
+		await expect(panel).toHaveCount(0);
+		await expect(messages(page)).toContainText('Dictation ended');
+	});
+
+	test('prefers the device and offers its model when the service fails', async ({ page }) => {
+		await page.addInitScript(() => {
+			let installed = false;
+			const fake = class {
+				static available = () => Promise.resolve(installed ? 'available' : 'downloadable');
+				static install = () => Promise.resolve((installed = true));
+				processLocally = false;
+				onresult: ((event: object) => void) | null = null;
+				onerror: ((event: { error: string }) => void) | null = null;
+				onend: (() => void) | null = null;
+				start() {
+					setTimeout(() => {
+						if (this.processLocally) {
+							this.onresult?.({ resultIndex: 0, results: [[{ transcript: 'local words' }]] });
+						} else {
+							this.onerror?.({ error: 'network' });
+							this.onend?.();
+						}
+					});
+				}
+				stop() {
+					this.onend?.();
+				}
+			};
+			Object.assign(window, { SpeechRecognition: fake, webkitSpeechRecognition: fake });
+		});
+		await startNote(page);
+		await button(page, 'Dictate').click();
+		await answer(page, 'Continue');
+		await button(page, 'Download').click();
+
+		await expect(editor(page)).toHaveText('local words');
+		await expect(page.getByRole('region', { name: 'Dictation' })).toContainText('on this device');
 	});
 
 	test('is not offered without speech recognition', async ({ page }) => {
@@ -326,7 +432,7 @@ test.describe('Attachments', () => {
 		await blockedPicker(page);
 		await startNote(page);
 		await addImage(page);
-		await expect(page.getByRole('alert')).toContainText('select it again');
+		await expect(errorMessages(page)).toContainText('select it again');
 
 		await chooseImage(page);
 	});
@@ -339,7 +445,7 @@ test.describe('Attachments', () => {
 			await startNote(page);
 
 			await chooseImage(page);
-			await expect(page.getByRole('alert')).toHaveCount(0);
+			await expect(errorMessages(page)).toHaveCount(0);
 		});
 	});
 
@@ -363,16 +469,33 @@ test.describe('Attachments', () => {
 		await open(page, 'Recording');
 
 		await expect(page.locator('audio')).toHaveAttribute('src', /^blob:/);
-		page.on('dialog', (dialog) => void dialog.accept());
 		await advanced(page);
 		await button(page, 'Delete').click();
+		await answer(page, 'Move to trash');
 		await page.waitForURL('./');
 		// A note in the trash keeps its attachments.
 		expect(await storedAttachments(page)).toHaveLength(1);
 		await page.getByRole('link', { name: 'Settings' }).click();
 		await button(page, 'Empty the trash (1)').click();
+		await answer(page, 'Delete');
 		await expect.poll(() => storedAttachments(page)).toEqual([]);
 		expect(await storedNotes(page)).toEqual([]);
+
+		// Undoing brings back the note with its recording, which can still be played.
+		await undoNotice(page)
+			.filter({ hasText: 'Emptied the trash' })
+			.getByRole('button', { name: 'Undo' })
+			.click();
+		await expect.poll(() => storedNotes(page)).toHaveLength(1);
+		await button(page, 'Back').click();
+		await showView(page, 'Deleted');
+		await open(page, 'Recording');
+		await expect(page.locator('audio')).toHaveAttribute('src', /^blob:/);
+		expect(
+			await page
+				.locator('audio')
+				.evaluate(async (audio: HTMLAudioElement) => (await fetch(audio.src)).text())
+		).toBe('RIFF');
 	});
 });
 

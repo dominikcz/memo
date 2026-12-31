@@ -9,7 +9,8 @@ export async function purgeExpired() {
 	const { useTrash, trashDays } = settings;
 	if (!useTrash || trashDays === null) return;
 	try {
-		if (await purgeTrash(trashDays, noteStore, attachmentStore, mediaResolver)) {
+		const { count } = await purgeTrash(trashDays, noteStore, attachmentStore, mediaResolver);
+		if (count) {
 			await noteList.refresh();
 		}
 	} catch (error) {

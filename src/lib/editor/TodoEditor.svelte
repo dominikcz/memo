@@ -26,10 +26,12 @@
 		type TodoItem
 	} from '../domain/todo.ts';
 	import { parseTodo, serializeTodo, type TodoMedia } from '../markdown/todo.ts';
-	import type { MediaKind } from '../platform/types.ts';
+	import type { MediaKind, PickedFile } from '../platform/types.ts';
+	import { dialogs } from '../state/dialogs.svelte.ts';
 	import { notices } from '../state/notices.svelte.ts';
 	import { dateStyle, settings } from '../state/settings.svelte.ts';
 	import { deferred } from './deferred.ts';
+	import { spacing } from './dictation.ts';
 	import { attach, imageFiles, pickAttachment } from './media.ts';
 	import MediaButtons from './MediaButtons.svelte';
 	import ReminderPanel from './ReminderPanel.svelte';
@@ -196,13 +198,16 @@
 	 * Checks or unchecks a task, and on request its subtasks too. The time of completion is
 	 * recorded whatever the order of done tasks, so that the order can be changed later.
 	 */
-	function check(id: number, checked: boolean) {
-		const index = indexOf(id);
-		const subtasks = rows.slice(index + 1, subtreeEnd(rows, index));
+	async function check(id: number, checked: boolean) {
+		const subtasks = () => rows.slice(indexOf(id) + 1, subtreeEnd(rows, indexOf(id)));
 		const all =
-			subtasks.some((row) => row.checked !== checked) &&
-			confirm(`Also mark its subtasks as ${checked ? 'done' : 'not done'}?`);
-		const targets = new Set([id, ...(all ? subtasks.map((row) => row.id) : [])]);
+			subtasks().some((row) => row.checked !== checked) &&
+			(await dialogs.ask({
+				title: `Mark the subtasks as ${checked ? 'done' : 'not done'} too?`,
+				confirm: 'Mark all',
+				cancel: 'Only this task'
+			}));
+		const targets = new Set([id, ...(all ? subtasks().map((row) => row.id) : [])]);
 		const doneAt = checked ? formatDoneAt(new Date()) : null;
 		// Subtasks already in the wanted state keep the time they were done.
 		commit(
@@ -370,6 +375,15 @@
 		if (added) commit(rows, [...media, added]);
 	}
 
+	async function addRecording(kind: MediaKind, picked: PickedFile) {
+		try {
+			const added = await attach(kind, picked, onattach);
+			commit(rows, [...media, added]);
+		} catch (error) {
+			notices.error('Failed to attach the recording', error);
+		}
+	}
+
 	/** Pasted and dropped images join the attached media. */
 	function takeImages(event: Event, files: FileList | undefined) {
 		const images = imageFiles(files);
@@ -387,14 +401,26 @@
 		})();
 	}
 
+	/** Works like typing in the item last edited: at its cursor, in place of the selection. */
 	function dictate(text: string) {
-		if (active) {
-			change(active.id, { text: `${active.text} ${text}`.trim() });
-		} else {
+		if (!active) {
 			const row = identify({ ...emptyItem(), text });
 			// A still empty list gets the phrase in its first item.
 			commit(rows.length === 1 && !rows[0].text ? [row] : [...rows, row]);
+			return;
 		}
+		// A hidden item, such as a collapsed done one, has no cursor to go by.
+		const field = inputs[active.id]?.isConnected ? inputs[active.id] : undefined;
+		const value = active.text;
+		const start = field?.selectionStart ?? value.length;
+		const end = field?.selectionEnd ?? value.length;
+		const { lead, trail } = spacing(value.slice(0, start), value.slice(end));
+		const phrase = lead + text + trail;
+		// Written to the field at once: the next phrase may come before the list is redrawn.
+		field?.setRangeText(phrase, start, end);
+		const cursor = start + phrase.length - trail.length;
+		field?.setSelectionRange(cursor, cursor);
+		change(active.id, { text: value.slice(0, start) + phrase + value.slice(end) });
 	}
 </script>
 
@@ -412,7 +438,7 @@
 	{#if !sample}
 		<div class="toolbar" role="toolbar" aria-label="List tools">
 			<div class="toolbar-group">
-				<MediaButtons onpick={addMedia} ondictate={dictate} />
+				<MediaButtons onpick={addMedia} onrecord={addRecording} ondictate={dictate} />
 			</div>
 			<div class="toolbar-group">
 				<ToolbarButton label="Undo" icon={Undo2} disabled={!past.length} onclick={undo} />

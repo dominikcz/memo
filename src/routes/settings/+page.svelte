@@ -2,8 +2,10 @@
 	import ArrowUp from '@lucide/svelte/icons/arrow-up';
 	import ShieldCheck from '@lucide/svelte/icons/shield-check';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import BackupSettings from '#lib/components/settings/BackupSettings.svelte';
 	import { setFilter } from '#lib/components/settings/filter.ts';
 	import HomeSettings from '#lib/components/settings/HomeSettings.svelte';
+	import LabelSettings from '#lib/components/settings/LabelSettings.svelte';
 	import NoteSettings from '#lib/components/settings/NoteSettings.svelte';
 	import { scrollBehavior } from '#lib/components/settings/scroll.ts';
 	import SectionTabs from '#lib/components/settings/SectionTabs.svelte';
@@ -16,7 +18,9 @@
 	const sections = [
 		{ id: 'main-screen', title: 'Main screen', component: HomeSettings },
 		{ id: 'note-appearance', title: 'Note appearance', component: NoteSettings },
+		{ id: 'labels-colors', title: 'Labels and colors', component: LabelSettings },
 		{ id: 'done-tasks', title: 'Done tasks in TODO lists', component: TodoSettings },
+		{ id: 'backup', title: 'Backup', component: BackupSettings },
 		{ id: 'deleting', title: 'Deleting', component: TrashSettings }
 	];
 

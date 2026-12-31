@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emptyDraft, type Note } from '../domain/note.ts';
 import type { AttachmentStore, NoteStore } from '../platform/types.ts';
-import { duplicate, purgeTrash } from './note-actions.ts';
+import { duplicate, purgeTrash, removeLabel } from './note-actions.ts';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -53,6 +53,17 @@ describe('Note actions', () => {
 		expect(new Set(copies.map((copy) => copy.id)).size).toBe(2);
 	});
 
+	it('undoes only what an action changed, keeping what was written since', async () => {
+		const { notes, records } = memory(note('a', { labels: ['Old', 'Home'], color: 'red' }));
+		const undo = await removeLabel(notes, 'Old');
+		const changed = records.get('a')!;
+		records.set('a', { ...changed, title: 'Edited', labels: [...changed.labels, 'New'] });
+		await undo();
+
+		expect(records.get('a')).toMatchObject({ title: 'Edited', color: 'red' });
+		expect(records.get('a')!.labels).toEqual(['Home', 'New', 'Old']);
+	});
+
 	it('purges only old trash, with the attachments nothing else uses', async () => {
 		const shared = '![a](memo://attachments/shared)';
 		const { notes, attachments, records, removed } = memory(
@@ -64,7 +75,7 @@ describe('Note actions', () => {
 			note('kept', { body: shared })
 		);
 
-		expect(await purgeTrash(7, notes, attachments)).toBe(1);
+		expect((await purgeTrash(7, notes, attachments)).count).toBe(1);
 		expect([...records.keys()]).toEqual(['recent', 'kept']);
 		expect(removed).toEqual(['own']);
 	});

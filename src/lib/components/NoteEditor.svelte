@@ -16,8 +16,6 @@
 		emptyDraft,
 		isBlankDraft,
 		normalizeDraft,
-		NOTE_COLOR_LABELS,
-		NOTE_COLORS,
 		NOTE_TYPE_LABELS,
 		NOTE_TYPES,
 		type Note,
@@ -26,6 +24,7 @@
 		type NoteType
 	} from '../domain/note.ts';
 	import { fromInputValue, toInputValue } from '../domain/reminder.ts';
+	import { colorName, type PaletteColor } from '../domain/palette.ts';
 	import TodoEditor from '../editor/TodoEditor.svelte';
 	import { deferred } from '../editor/deferred.ts';
 	import { attachmentRefs, attachmentUrl } from '../markdown/attachments.ts';
@@ -33,15 +32,20 @@
 	import { toPlainLists, toTaskLists } from '../markdown/lists.ts';
 	import { parseTodo, serializeTodo } from '../markdown/todo.ts';
 	import { attachmentStore, mediaResolver, noteStore } from '../platform/web.ts';
+	import { isRecording } from '../platform/recorder.ts';
 	import { closeView, replaceAddress } from '../state/navigation.ts';
+	import { dialogs } from '../state/dialogs.svelte.ts';
 	import { noteList } from '../state/note-list.svelte.ts';
 	import { notices } from '../state/notices.svelte.ts';
 	import { settings } from '../state/settings.svelte.ts';
 	import { exportToFiles, share } from '../state/transfer.ts';
+	import { offerUndo } from '../state/undo.ts';
 	import { deleteUnreferenced } from '../storage/cleanup.ts';
-	import { duplicate } from '../storage/note-actions.ts';
+	import { deleteForever, duplicate, setStatus as setNoteStatus } from '../storage/note-actions.ts';
 	import { noteWriter } from '../storage/note-writer.ts';
 	import { allLabels } from '../domain/list.ts';
+	import AddColor from './AddColor.svelte';
+	import AddLabel from './AddLabel.svelte';
 	import MediaItem from './MediaItem.svelte';
 	import PageHeader from './PageHeader.svelte';
 
@@ -90,15 +94,15 @@
 	let readdressing = false;
 
 	const labelOptions = $derived(
-		[...new Set([...allLabels(noteList.items ?? []), ...draft.labels])].sort((a, b) =>
-			a.localeCompare(b, 'en')
-		)
+		allLabels(noteList.items ?? [], [...settings.labels, ...draft.labels])
 	);
 	const media = $derived(
 		draft.type === 'note' ? attachmentRefs(draft.body).filter((ref) => !ref.image) : []
 	);
 
 	if (browser) void noteList.refresh();
+	// Undoing an earlier change now would be overwritten by the next save.
+	if (original) notices.forget(original.id);
 
 	const loadEditor = () => import('../editor/MarkdownEditor.svelte');
 
@@ -196,7 +200,16 @@
 		} else {
 			saved = await store();
 		}
-		if (!saved && !confirm('Saving failed. Leave and discard your changes?')) {
+		if (
+			!saved &&
+			!(await dialogs.ask({
+				title: 'Saving failed',
+				message: 'Leave and discard your changes?',
+				confirm: 'Discard changes',
+				cancel: 'Stay',
+				danger: true
+			}))
+		) {
 			leaving = false;
 			return;
 		}
@@ -266,28 +279,56 @@
 
 	async function remove() {
 		if (settings.useTrash && kept.deletedAt === null) {
-			if (!confirm('Move this note to the trash?')) return;
+			const agreed = await dialogs.ask({
+				title: 'Move this note to the trash?',
+				confirm: 'Move to trash',
+				danger: true
+			});
+			if (!agreed) return;
 			if (await setStatus({ deletedAt: Date.now() }, 'Failed to delete the note')) {
+				const id = writer.note!.id;
+				noteList.preview([id], () => null);
 				await closeView();
+				offerUndo(
+					'Moved the note to the trash',
+					() => setNoteStatus(noteStore, [id], { deletedAt: null }),
+					[id]
+				);
 			}
 			return;
 		}
-		if (!confirm('Delete this note permanently? This cannot be undone.')) return;
-		autosave.cancel();
+		const agreed = await dialogs.ask({
+			title: 'Delete this note permanently?',
+			message: 'It will not go to the trash.',
+			confirm: 'Delete',
+			danger: true
+		});
+		if (!agreed) return;
+		// What “undo” brings back is the stored version, so store the latest one first.
+		await store();
+		const id = writer.note?.id;
+		if (!id) return;
 		done = true;
+		let undo;
 		try {
-			await writer.delete();
+			undo = await deleteForever([id], noteStore, attachmentStore, mediaResolver);
 		} catch (error) {
 			done = false;
 			notices.error('Failed to delete the note', error);
 			return;
 		}
+		noteList.preview([id], () => null);
 		await closeView();
+		offerUndo('Deleted the note permanently', undo, [id]);
 	}
 
 	beforeNavigate((navigation) => {
 		// Receiving an address is not leaving; a “Back” pressed meanwhile still is.
 		if (done || (readdressing && navigation.type === 'goto')) return;
+		if (isRecording()) {
+			notices.info('Stop or discard the recording first');
+			return navigation.cancel();
+		}
 		if (leaving) return navigation.cancel();
 		const unsaved =
 			changed() || !!newLabel.trim() || writer.busy || (abandoned() && writer.note !== null);
@@ -435,21 +476,8 @@
 							</button>
 						{/each}
 					</div>
-					<div class="row">
-						<input
-							type="text"
-							placeholder="New label"
-							aria-label="New label"
-							maxlength="40"
-							bind:value={newLabel}
-							onkeydown={(event) => {
-								if (event.key === 'Enter') {
-									event.preventDefault();
-									addLabel();
-								}
-							}}
-						/>
-						<button type="button" class="button" onclick={addLabel}>Add</button>
+					<div class="adding">
+						<AddLabel bind:value={newLabel} onadd={addLabel} />
 					</div>
 				</fieldset>
 
@@ -460,19 +488,20 @@
 							<input type="radio" name="color" value={null} bind:group={draft.color} />
 							none
 						</label>
-						{#each NOTE_COLORS as color (color)}
-							<label class="swatch" title={NOTE_COLOR_LABELS[color]}>
+						{#each settings.colors as color (color.id)}
+							<label class="swatch" title={colorName(color.value)}>
 								<input
 									type="radio"
 									name="color"
 									class="visually-hidden"
-									value={color}
-									aria-label={NOTE_COLOR_LABELS[color]}
+									value={color.id}
+									aria-label={colorName(color.value)}
 									bind:group={draft.color}
 								/>
-								<span style:background="var(--note-{color})"></span>
+								<span style:background={color.value}></span>
 							</label>
 						{/each}
+						<AddColor onadd={(color: PaletteColor) => (draft.color = color.id)} />
 					</div>
 				</fieldset>
 
@@ -561,6 +590,10 @@
 		gap: 6px;
 	}
 
+	.adding {
+		margin-top: 8px;
+	}
+
 	.title {
 		width: 100%;
 		font-size: calc(1.2 * var(--note-font-size));
@@ -594,10 +627,6 @@
 		padding: 16px;
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
-	}
-
-	.advanced .row + .row {
-		margin-top: 8px;
 	}
 
 	.check {

@@ -8,10 +8,11 @@
 
 - **Just start typing.** There is no save button: everything is saved as you write.
 - **Notes with structure:** headings, bold and italic, lists, checkboxes and tables.
-- **Photos, audio and video** attached to any note and browsed right on its card.
-- **Dictate** instead of typing, where your browser can recognize speech.
+- **Photos, audio and video** attached to any note and browsed right on its card. Record them or take a picture without leaving the note.
+- **Dictate** instead of typing, where your browser can recognize speech. You see that it is listening and what it hears, and you can fix a passage by selecting it and saying it again.
 - **Search** titles, content and labels. Accents do not matter: `zolw` finds `Żółw`.
-- **Labels, colors and stars** to keep things in order.
+- **Labels, colors and stars** to keep things in order. Add a label or a color of your own right where you write, and rename a label everywhere at once.
+- **Bring your files:** Markdown, text, pictures and recordings become notes, and an export of Memo comes back as it was.
 
 ## TODO lists that keep up with you
 
@@ -31,7 +32,7 @@
   <img src="doc/public/screenshots/selection.png" width="260" alt="Actions on two selected notes" />
 </p>
 
-Deleted something by mistake? It waits in the trash, which you empty yourself or let Memo empty after as many days as you choose.
+Deleted something by mistake? Press **Undo**. Deleted notes also wait in the trash, which you empty yourself or let Memo empty after as many days as you choose.
 
 ## Make it yours
 
@@ -43,14 +44,15 @@ Light or dark, your accent color, a list or a grid, the font and its size, the w
 
 ## Private by design
 
-- Your notes stay on your device unless you share or export them. The one exception is dictation: the speech recognition of your browser may send the recording to its service, so Memo asks first.
+- Your notes stay on your device unless you share or export them. The one exception is dictation: unless your browser can recognize speech on the device, it may send the recording to its service, so Memo asks first.
 - Works offline after the first visit and can be installed like an app.
 - Nothing is locked in: take a note away as Markdown, or many of them with their attachments as a ZIP.
 
 ## Good to know
 
 - Notes live in one browser. There is no synchronization, and clearing the data of the site removes them.
-- Export keeps a copy of what you care about, but Memo cannot import files yet.
+- **Back up everything** in the settings puts your notes, the archive and your settings in one file, and **Import files** brings it back. Deleted notes are left out.
+- Dictation does not work in some versions of Microsoft Edge, whose speech service refuses the connection. Chrome and Firefox work.
 - In some browsers an attached file is only linked, so keep the original where it is.
 - Due dates are listed under Reminders; Memo does not send notifications.
 - The interface is in English. Memo is developed for Chromium-based browsers such as Chrome and Edge.
