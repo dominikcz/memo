@@ -6,6 +6,7 @@
 	import SwitchCamera from '@lucide/svelte/icons/switch-camera';
 	import { onDestroy, untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
+	import { m } from '../paraglide/messages.js';
 	import { platform } from '../platform/registry.ts';
 	import type { CaptureMode, Facing, MediaKind, PickedFile, Recording } from '../platform/types.ts';
 
@@ -18,7 +19,7 @@
 
 	const capture = platform().capture;
 
-	const MODES: Record<CaptureMode, string> = { audio: 'Audio', video: 'Video', photo: 'Photo' };
+	const MODES: readonly CaptureMode[] = ['audio', 'video', 'photo'];
 
 	let mode = $state<CaptureMode>('audio');
 	let facing: Facing = 'environment';
@@ -133,30 +134,31 @@
 		if (recording) event.preventDefault();
 	}}
 >
-	<h2 id="recorder-title">Record</h2>
-	<div class="modes" role="group" aria-label="What to record">
-		{#each Object.entries(MODES) as [value, label] (value)}
+	<h2 id="recorder-title">{m['recorder.title']()}</h2>
+	<div class="modes" role="group" aria-label={m['recorder.what']()}>
+		{#each MODES as value (value)}
 			<button
 				type="button"
 				class="chip"
 				aria-pressed={mode === value}
 				disabled={!!recording}
-				onclick={() => choose(value as CaptureMode)}
+				onclick={() => choose(value)}
 			>
-				{label}
+				{m[`recorder.${value}`]()}
 			</button>
 		{/each}
 	</div>
 
 	{#if mode !== 'audio'}
 		<div class="view">
-			<video autoplay muted playsinline aria-label="Camera preview" {@attach show}></video>
+			<video autoplay muted playsinline aria-label={m['recorder.camera_preview']()} {@attach show}
+			></video>
 			{#if cameras > 1 && !recording}
 				<button
 					type="button"
 					class="icon-button switch"
-					aria-label="Switch camera"
-					title="Switch camera"
+					aria-label={m['recorder.switch_camera']()}
+					title={m['recorder.switch_camera']()}
 					onclick={switchCamera}
 				>
 					<SwitchCamera size={20} />
@@ -170,11 +172,12 @@
 	{:else}
 		<p class={['state', { recording }]} aria-live="polite">
 			{#if recording}
-				<span class="dot" aria-hidden="true"></span> Recording <span class="clock">{clock}</span>
+				<span class="dot" aria-hidden="true"></span>
+				{m['recorder.recording']()} <span class="clock">{clock}</span>
 			{:else if stream}
-				Ready{mode === 'photo' ? '' : ' - the microphone is listening'}
+				{mode === 'photo' ? m['recorder.ready']() : m['recorder.ready_microphone']()}
 			{:else}
-				Waiting for access…
+				{m['recorder.waiting']()}
 			{/if}
 		</p>
 	{/if}
@@ -183,7 +186,7 @@
 		<div
 			class="meter"
 			role="meter"
-			aria-label="Microphone level"
+			aria-label={m['recorder.level']()}
 			aria-valuemin="0"
 			aria-valuemax="100"
 			aria-valuenow={Math.round(level * 100)}
@@ -194,21 +197,26 @@
 
 	<div class="actions">
 		<button type="button" class="button" onclick={onclose}>
-			{recording ? 'Discard' : 'Cancel'}
+			{recording ? m['recorder.discard']() : m['common.cancel']()}
 		</button>
 		{#if problem && !stream}
-			<button type="button" class="button primary" onclick={prepare}>Try again</button>
+			<button type="button" class="button primary" onclick={prepare}>
+				{m['recorder.try_again']()}
+			</button>
 		{:else if recording}
 			<button type="button" class="button primary" onclick={() => recording?.stop()}>
-				<Square size={14} fill="currentColor" /> Stop and add
+				<Square size={14} fill="currentColor" />
+				{m['recorder.stop_and_add']()}
 			</button>
 		{:else if mode === 'photo'}
 			<button type="button" class="button primary" disabled={!stream} onclick={shoot}>
-				<Camera size={16} /> Take photo
+				<Camera size={16} />
+				{m['recorder.take_photo']()}
 			</button>
 		{:else}
 			<button type="button" class="button primary" disabled={!stream} onclick={start}>
-				<Circle size={14} fill="currentColor" /> Start recording
+				<Circle size={14} fill="currentColor" />
+				{m['recorder.start']()}
 			</button>
 		{/if}
 	</div>

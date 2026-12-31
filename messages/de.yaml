@@ -1,0 +1,671 @@
+# Deutsch. How texts are written: messages/en.yaml.
+
+app:
+  new_version: Eine neue Version von Memo ist bereit
+  reload: Neu laden
+  messages: Meldungen
+  dismiss: Meldung schließen
+
+common:
+  add: Hinzufügen
+  add_label: Label hinzufügen
+  apply: Anwenden
+  back: Zurück
+  cancel: Abbrechen
+  close: Schließen
+  delete: Löschen
+  labels: Labels
+  loading: Wird geladen…
+  new_label: Neues Label
+  redo: Wiederholen
+  saved: Gespeichert
+  settings: Einstellungen
+  stop: Stopp
+  undo: Rückgängig
+
+notes:
+  count:
+    one: '{count} Notiz'
+    other: '{count} Notizen'
+  copy: Kopie
+  untitled: Notiz ohne Titel
+  untitled_task: Aufgabe ohne Text
+  type:
+    note: Notiz
+    todo: Aufgabenliste
+
+views:
+  label: Ansicht
+  current: 'Ansicht: {view}'
+  notes: Notizen
+  important: Wichtig
+  reminders: Termine
+  archived: Archiv
+  deleted: Papierkorb
+
+actions:
+  more: Weitere Aktionen
+  share: Teilen
+  copy_formatted: Formatiert kopieren
+  export: Exportieren
+  duplicate: Duplizieren
+  add_labels: Labels hinzufügen
+  archive: Archivieren
+  unarchive: Aus dem Archiv holen
+  restore: Wiederherstellen
+  restore_from_trash: Aus dem Papierkorb holen
+  delete: Löschen
+  delete_permanently: Endgültig löschen
+  move_to_trash: In den Papierkorb
+
+home:
+  search: Suchen
+  search_notes: Notizen durchsuchen
+  new_note: Neue Notiz
+  label_filter: Label-Filter
+  all_labels: Alle
+  no_label: Ohne Label
+  start_title: Beginne mit einem Gedanken
+  start_text: Schreibe eine Notiz, erstelle eine Liste oder füge eine Datei hinzu. Alles bleibt auf diesem Gerät.
+  start_hint: Nutze die Schaltfläche + unten rechts.
+  import_backup: Oder importiere eine Sicherung
+  empty_important: Nichts Wichtiges wartet.
+  empty_reminders: Keine offenen Termine.
+  empty_archived: Das Archiv ist leer.
+  empty_deleted: Der Papierkorb ist leer.
+  nothing_found: Keine Notiz passt zur Suche.
+  nothing_labeled: Keine Notizen mit den gewählten Labels.
+  trash_kept: Notizen bleiben hier, bis du sie endgültig löschst.
+  trash_days:
+    one: Notizen werden {count} Tag nach dem Verschieben endgültig gelöscht.
+    other: Notizen werden {count} Tage nach dem Verschieben endgültig gelöscht.
+
+selection:
+  toolbar: Auswahl
+  cancel: Auswahl beenden
+  selected:
+    one: ausgewählt
+    other: ausgewählt
+  select_all: Alle auswählen
+  deselect_all: Auswahl aufheben
+  labels_title:
+    one: Labels zu {count} Notiz hinzufügen
+    other: Labels zu {count} Notizen hinzufügen
+  archived:
+    one: '{count} Notiz wurde ins Archiv verschoben'
+    other: '{count} Notizen wurden ins Archiv verschoben'
+  unarchived:
+    one: '{count} Notiz wurde aus dem Archiv geholt'
+    other: '{count} Notizen wurden aus dem Archiv geholt'
+  restored:
+    one: '{count} Notiz wurde aus dem Papierkorb geholt'
+    other: '{count} Notizen wurden aus dem Papierkorb geholt'
+  trashed:
+    one: '{count} Notiz wurde in den Papierkorb verschoben'
+    other: '{count} Notizen wurden in den Papierkorb verschoben'
+  deleted:
+    one: '{count} Notiz wurde endgültig gelöscht'
+    other: '{count} Notizen wurden endgültig gelöscht'
+  ask_trash:
+    one: '{count} Notiz in den Papierkorb verschieben?'
+    other: '{count} Notizen in den Papierkorb verschieben?'
+  ask_delete:
+    one: '{count} Notiz endgültig löschen?'
+    other: '{count} Notizen endgültig löschen?'
+  ask_delete_hint:
+    one: Sie kommt nicht in den Papierkorb.
+    other: Sie kommen nicht in den Papierkorb.
+
+card:
+  done: erledigt
+  to_do: offen
+  important: wichtig
+  important_note: wichtige Notiz
+  due: fällig {date}
+  due_title: Fällig {date}
+  color: Farbe {color}
+  deleted: Gelöscht {date}
+  done_header: Erledigt
+  done_count:
+    one: '{count} erledigt'
+    other: '{count} erledigt'
+  select: „{title}“ auswählen
+  select_untitled: Notiz auswählen
+  open: Notiz öffnen
+
+media:
+  label: Medien
+  previous: Vorheriger Anhang
+  next: Nächster Anhang
+  show: Anhang {number} anzeigen
+  remove: '{name} entfernen'
+  restore_access: Dateizugriff wiederherstellen
+  restore_access_to: Zugriff auf die Datei „{name}“ wiederherstellen
+  download: Datei herunterladen
+  missing: Der Anhang ist nicht auf diesem Gerät.
+  unreadable: Die Datei „{name}“ kann nicht gelesen werden - vielleicht wurde sie verschoben oder gelöscht.
+  damaged: Der Anhang ist beschädigt.
+  images: Bilder
+  audio: Audioaufnahmen
+  video: Videoaufnahmen
+  select_again: der Browser erlaubt das Lesen der Datei nicht; wähle sie noch einmal aus, dann wird eine Kopie gespeichert
+
+editor:
+  new_title: Neue Notiz
+  edit_title: Notiz bearbeiten
+  note_type: Art der Notiz
+  title: Titel
+  content: Inhalt
+  saving: Wird gespeichert…
+  not_saved: Nicht gespeichert
+  loading: Editor wird geladen…
+  in_trash: Diese Notiz liegt im Papierkorb.
+  in_archive: Diese Notiz ist archiviert.
+  advanced: Erweitert
+  color: Farbe
+  no_color: keine
+  important: Wichtige Notiz
+  reminder: Termin
+  add_reminder: Termin hinzufügen
+  remove_reminder: Termin entfernen
+  not_found: Notiz nicht gefunden. Vielleicht wurde sie gelöscht.
+  back_to_list: Zurück zur Liste
+  stop_recording_first: Beende oder verwirf zuerst die Aufnahme
+  duplicated: Die Notiz wurde dupliziert. Du bearbeitest jetzt die Kopie
+  archived: Die Notiz wurde ins Archiv verschoben
+  unarchived: Die Notiz wurde aus dem Archiv geholt
+  restored: Die Notiz wurde aus dem Papierkorb geholt
+  trashed: Die Notiz wurde in den Papierkorb verschoben
+  deleted: Die Notiz wurde endgültig gelöscht
+  ask_trash: Diese Notiz in den Papierkorb verschieben?
+  ask_delete: Diese Notiz endgültig löschen?
+  ask_delete_hint: Sie kommt nicht in den Papierkorb.
+  ask_discard: Speichern fehlgeschlagen
+  ask_discard_hint: Verlassen und Änderungen verwerfen?
+  discard: Änderungen verwerfen
+  stay: Bleiben
+
+toolbar:
+  formatting: Formatierung
+  list_tools: Listenwerkzeuge
+  bold: Fett
+  italic: Kursiv
+  heading_1: Überschrift 1
+  heading_2: Überschrift 2
+  bulleted_list: Aufzählung
+  numbered_list: Nummerierte Liste
+  task_list: Aufgabenliste
+  decrease_indent: Einzug verkleinern
+  increase_indent: Einzug vergrößern
+  important_task: Wichtige Aufgabe
+  task_due_date: Termin der Aufgabe
+  insert_table: Tabelle einfügen
+  add_row: Zeile hinzufügen
+  delete_row: Zeile löschen
+  add_column: Spalte hinzufügen
+  delete_column: Spalte löschen
+  delete_table: Tabelle löschen
+  add_photo: Foto hinzufügen
+  add_audio: Audio hinzufügen
+  add_video: Video hinzufügen
+  record: Aufnehmen
+  dictate: Diktieren
+  set_due_date: Festlegen
+  remove_due_date: Termin entfernen
+
+todo:
+  editor: Editor der Aufgabenliste
+  sample: Beispielliste
+  tasks: Aufgaben
+  task: Aufgabe
+  placeholder: Was ist zu tun?
+  done: Erledigt
+  done_count: Erledigt ({count})
+  important: Wichtig
+  drag: Zum Umordnen ziehen
+  drag_hint: Zum Umordnen ziehen (Alt + Pfeiltasten)
+  delete_item: Eintrag löschen
+  add_item: Neuen Eintrag hinzufügen
+  ask_done: Auch die Unteraufgaben als erledigt markieren?
+  ask_not_done: Auch die Unteraufgaben als nicht erledigt markieren?
+  mark_all: Alle markieren
+  only_this: Nur diese Aufgabe
+
+dictation:
+  label: Diktat
+  starting: Mikrofon wird gestartet…
+  listening: Ich höre zu…
+  hearing: Ich höre dich…
+  speak_local: Sprich jetzt - auf diesem Gerät
+  speak_online: Sprich jetzt - Onlinedienst
+  ended: Diktat beendet
+  ask_title: Spracherkennung verwenden?
+  ask_text: Das Diktat nutzt die Spracherkennung deines Browsers, der die Aufnahme an einen Onlinedienst senden kann.
+  ask_confirm: Weiter
+  offer: Der Online-Sprachdienst ist nicht erreichbar. Stattdessen kann Sprache auf diesem Gerät erkannt werden, nach einmaligem Herunterladen des Sprachmodells.
+  download: Herunterladen
+  downloading: Wird heruntergeladen…
+  failed: Diktat fehlgeschlagen
+  failed_code: Diktat fehlgeschlagen ({code})
+  download_failed: Das Sprachmodell konnte nicht heruntergeladen werden
+  unsupported: Dieser Browser kann keine Sprache erkennen. Nutze auf dem Smartphone stattdessen das Mikrofon der Tastatur. Ein anderer Browser wie Chrome kann es vielleicht, hat aber eigene, getrennte Notizen.
+  network: Der Sprachdienst deines Browsers ist nicht erreichbar. Einige Versionen von Microsoft Edge haben dieses Problem; prüfe die Verbindung oder versuche es mit Chrome oder Firefox.
+  not_allowed: Der Zugriff auf das Mikrofon wurde verweigert.
+  service_not_allowed: Der Browser erlaubt keine Spracherkennung.
+  no_microphone: Kein funktionierendes Mikrofon gefunden.
+  language_not_supported: Die Spracherkennung unterstützt die Sprache deines Browsers nicht ({language}).
+
+recorder:
+  title: Aufnehmen
+  what: Was aufnehmen
+  audio: Audio
+  video: Video
+  photo: Foto
+  camera_preview: Kameravorschau
+  switch_camera: Kamera wechseln
+  recording: Aufnahme läuft
+  ready: Bereit
+  ready_microphone: Bereit - das Mikrofon hört zu
+  waiting: Warten auf Zugriff…
+  level: Mikrofonpegel
+  discard: Verwerfen
+  try_again: Erneut versuchen
+  stop_and_add: Beenden und hinzufügen
+  take_photo: Foto aufnehmen
+  start: Aufnahme starten
+  recording_file: Aufnahme
+  photo_file: Foto
+  failed: Aufnahme fehlgeschlagen
+  nothing_recorded: Es wurde nichts aufgenommen
+  no_picture: Die Kamera liefert noch kein Bild
+  microphone_blocked: 'Der Zugriff auf das Mikrofon ist blockiert. Um ihn zu erlauben, tippe auf das Symbol am Anfang der Adressleiste, ändere die Berechtigung für das Mikrofon und drücke „Erneut versuchen“. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
+  microphone_missing: Kein Mikrofon gefunden.
+  microphone_busy: Das Mikrofon wird von einer anderen Anwendung verwendet.
+  microphone_failed: 'Das Mikrofon kann nicht verwendet werden: {reason}'
+  camera_blocked: 'Der Zugriff auf die Kamera ist blockiert. Um ihn zu erlauben, tippe auf das Symbol am Anfang der Adressleiste, ändere die Berechtigung für die Kamera und drücke „Erneut versuchen“. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
+  camera_missing: Keine Kamera gefunden.
+  camera_busy: Die Kamera wird von einer anderen Anwendung verwendet.
+  camera_failed: 'Die Kamera kann nicht verwendet werden: {reason}'
+
+reminders:
+  on_title: Benachrichtigungen sind eingeschaltet
+  on_text: Memo sagt dir hier Bescheid, wenn etwas fällig ist.
+  off: Benachrichtigungen sind ausgeschaltet. Soll Memo dich benachrichtigen, wenn dies fällig ist?
+  turn_on: Einschalten
+  blocked: Benachrichtigungen sind blockiert, deshalb wird Memo dich nicht erinnern. Erlaube sie im Browser für diese Website und schalte sie dann in den Einstellungen unter Termine ein.
+
+share:
+  text_copied: Der Text wurde als Markdown in die Zwischenablage kopiert
+  formatted_copied: Der formatierte Text wurde in die Zwischenablage kopiert
+  text_copied_attach:
+    one: Text kopiert. Füge die Datei deiner Nachricht selbst hinzu.
+    other: Text kopiert. Füge die {count} Dateien deiner Nachricht selbst hinzu.
+  text_shared_attach:
+    one: Text geteilt. Füge die Datei deiner Nachricht selbst hinzu.
+    other: Text geteilt. Füge die {count} Dateien deiner Nachricht selbst hinzu.
+  formatted_copied_attach:
+    one: Formatierter Text kopiert. Füge die Datei deiner Nachricht selbst hinzu.
+    other: Formatierter Text kopiert. Füge die {count} Dateien deiner Nachricht selbst hinzu.
+  download_files:
+    one: Datei herunterladen
+    other: Dateien herunterladen
+  left_out: 'Nicht lesbare Anhänge ausgelassen: {names}'
+  damaged_left_out: 'Beschädigte Notizen, die in der Sicherung fehlen: {count}'
+  attachment: Anhang
+  due: fällig {date}
+
+import:
+  button: Dateien importieren
+  confirm: Importieren
+  ask_type: Was soll daraus werden?
+  all_as: 'Alle: {type}'
+  ask_settings: Auch die Einstellungen wiederherstellen?
+  ask_settings_hint: Die Sicherung enthält deine Einstellungen. Die Notizen werden in jedem Fall importiert.
+  restore_settings: Einstellungen wiederherstellen
+  notes_only: Nur Notizen
+  imported:
+    one: '{count} Notiz importiert'
+    other: '{count} Notizen importiert'
+  restored:
+    one: '{count} Notiz aus dem Papierkorb geholt'
+    other: '{count} Notizen aus dem Papierkorb geholt'
+  skipped:
+    one: '{count} schon vorhandene Notiz übersprungen'
+    other: '{count} schon vorhandene Notizen übersprungen'
+  settings_restored: Einstellungen wiederhergestellt
+  trash_settings_kept: 'Die Einstellungen des Papierkorbs bleiben: Die aus der Sicherung würden sofort Notizen löschen'
+  nothing: Es gab nichts zu importieren
+  problems: 'Nicht importiert: {files}'
+  damaged_archive: beschädigtes Archiv
+  damaged_settings: beschädigte Einstellungen
+  unknown_file: weder Text noch Bild, Audio oder Video
+
+welcome:
+  page_title: Willkommen
+  title: Willkommen bei Memo
+  text: Notizen und Aufgabenlisten, die auf diesem Gerät bleiben. Wähle, wie es aussehen soll; du kannst es später in den Einstellungen ändern.
+  start: Los geht’s
+
+settings:
+  filter: Filtern
+  filter_settings: Einstellungen filtern
+  privacy: 'Memo arbeitet lokal und privat. Notizen bleiben auf diesem Gerät - kein Konto, keine Cloud und kein Tracking. Das Diktat ist die Ausnahme: Dein Browser kann die Aufnahme an seinen Sprachdienst senden.'
+  nothing_found: Keine Einstellung passt zum Filter.
+  back_to_top: Nach oben
+  on_this_page: Auf dieser Seite
+  preview: Vorschau
+  section:
+    main_screen: Hauptbildschirm
+    note_appearance: Aussehen der Notizen
+    labels_colors: Labels und Farben
+    done_tasks: Erledigte Aufgaben in Listen
+    reminders: Termine
+    backup: Sicherung
+    deleting: Löschen
+    help: Hilfe
+  tab:
+    labels_colors: Labels
+    done_tasks: Erledigt
+  language:
+    title: Sprache
+    text: Die Sprache der App. Deine Notizen werden nicht übersetzt.
+  theme:
+    title: Farbschema
+    text: Hell, dunkel oder wie auf dem Gerät.
+    system: System
+    light: Hell
+    dark: Dunkel
+  accent:
+    title: Akzentfarbe
+    text: Für Schaltflächen, Links und Auswahl. Der Farbton wird so angepasst, dass er lesbar bleibt.
+    custom: Eigene Akzentfarbe
+    custom_selected: Eigene Akzentfarbe (ausgewählt)
+    custom_keyword: Eigene
+    sample_label: Label
+    sample_button: Schaltfläche
+    blue: Blau
+    teal: Petrol
+    green: Grün
+    brown: Braun
+    orange: Orange
+    raspberry: Himbeere
+    purple: Violett
+    graphite: Graphit
+  layout:
+    title: Layout
+    text: Eine Spalte oder ein Raster aus unterschiedlich hohen Karten.
+    list: Liste
+    grid: Raster
+  sort:
+    title: Sortierung
+    text: Die Reihenfolge der Notizen auf dem Hauptbildschirm.
+    preview: Vorschau der Sortierung
+    created: Zuletzt erstellt
+    created_hint: Die neuesten Notizen oben.
+    updated: Zuletzt geändert
+    updated_hint: Die zuletzt geänderten Notizen oben.
+    important: Wichtige zuerst
+    important_hint: Notizen mit Stern oben, dann die übrigen; die neuesten zuerst.
+    deadline: Nächster Termin
+    deadline_hint: Der nächste Termin oben; Notizen ohne Termin am Ende.
+  home_view:
+    title: Standardansicht
+    text: Die Ansicht, mit der sich der Hauptbildschirm öffnet.
+    notes_hint: Alle Notizen, die nicht archiviert oder gelöscht sind.
+    important_hint: Notizen mit Stern und offene Aufgaben mit Stern.
+    reminders_hint: Notizen mit einem noch offenen Termin.
+    archived_hint: Beiseitegelegte Notizen.
+    deleted_hint: Gelöschte Notizen.
+  text_group: Text und Labels
+  font:
+    title: Schrift
+    text: Gilt für die ganze App.
+    sans: Serifenlos
+    serif: Mit Serifen
+    mono: Feste Breite
+  font_size:
+    title: Schriftgröße
+    text: Text der Notizen auf Karten und im Editor, von {min} bis {max} Pixel.
+  card_labels:
+    title: Labels auf einer Karte
+    text: Weitere werden als +X gezählt; 0 blendet Labels aus.
+  images_group: Medien auf Karten
+  note_images:
+    title: Medien in Notizen
+    text: Fotos, Videos und Aufnahmen auf den Karten von Notizen.
+    option: Medien in Notizen anzeigen
+  todo_images:
+    title: Medien in Aufgabenlisten
+    text: Fotos, Videos und Aufnahmen auf den Karten von Aufgabenlisten.
+    option: Medien in Aufgabenlisten anzeigen
+  date:
+    title: Datum und Uhrzeit
+    text: Wie Daten von Notizen und Termine geschrieben werden.
+    system: Systemstandard
+    long: Lang
+    short: Kurz
+    relative: Relativ
+    iso: ISO
+    custom: Eigenes
+    pattern: Muster
+    pattern_hint: d, dd Tag · ddd, dddd Wochentag · M, MM, MMM, MMMM Monat · yy, yyyy Jahr · H, HH Stunde · mm Minuten · 'Text' unverändert
+    today: Heute
+    three_days_ago: Vor drei Tagen
+    due_date: Termin
+  note_color:
+    title: Farbe der Notiz
+    text: Wie die Farbe einer Notiz auf ihrer Karte aussieht.
+    marker: Nur Markierung
+    fill: Karte in der Farbe
+    tint: Karte leicht getönt
+  labels:
+    title: Labels
+    text: Füge Labels hinzu oder benenne und lösche sie in allen Notizen auf einmal.
+    keywords: Label hinzufügen Umbenennen Löschen Zusammenführen
+    none: Es gibt noch keine Labels.
+    name_of: Name des Labels {name}
+    delete: Label {name} löschen
+    exists: Das Label „{name}“ gibt es schon.
+    ask_rename: Label umbenennen?
+    ask_rename_text:
+      one: „{from}“ in {count} Notiz in „{to}“ umbenennen?
+      other: „{from}“ in {count} Notizen in „{to}“ umbenennen?
+    rename: Umbenennen
+    ask_merge: Labels zusammenführen?
+    ask_merge_unused: „{to}“ gibt es schon. „{from}“ damit zusammenführen?
+    ask_merge_text:
+      one: „{to}“ gibt es schon. „{from}“ in {count} Notiz damit zusammenführen?
+      other: „{to}“ gibt es schon. „{from}“ in {count} Notizen damit zusammenführen?
+    merge: Zusammenführen
+    renamed_unused: Das Label „{from}“ wurde in „{to}“ umbenannt
+    renamed:
+      one: Das Label „{from}“ wurde in {count} Notiz in „{to}“ umbenannt
+      other: Das Label „{from}“ wurde in {count} Notizen in „{to}“ umbenannt
+    merged_unused: Das Label „{from}“ wurde mit „{to}“ zusammengeführt
+    merged:
+      one: Das Label „{from}“ wurde in {count} Notiz mit „{to}“ zusammengeführt
+      other: Das Label „{from}“ wurde in {count} Notizen mit „{to}“ zusammengeführt
+    ask_delete: Label löschen?
+    ask_delete_unused: Das Label „{name}“ löschen?
+    ask_delete_text:
+      one: Das Label „{name}“ aus {count} Notiz entfernen?
+      other: Das Label „{name}“ aus {count} Notizen entfernen?
+    deleted_unused: Das Label „{name}“ wurde gelöscht
+    deleted:
+      one: Das Label „{name}“ wurde gelöscht und aus {count} Notiz entfernt
+      other: Das Label „{name}“ wurde gelöscht und aus {count} Notizen entfernt
+  colors:
+    title: Notizfarben
+    text: Die Farben, mit denen Notizen markiert werden können. Drücke auf eine, um sie zu ändern oder zu löschen; die Notizen folgen.
+    keywords: Farbe hinzufügen Farbe löschen Palette
+    color: Farbe {color}
+    add: Farbe hinzufügen
+    ready: Fertige Farben
+    hue: Farbton
+    saturation: Sättigung
+    brightness: Helligkeit
+    hex: Farbe als Hex-Code
+    exists: Diese Farbe ist schon in der Palette
+    ask_delete: Farbe löschen?
+    ask_delete_unused: Die Farbe {color} löschen?
+    ask_delete_text:
+      one: Die Farbe {color} löschen? {count} Notiz verliert sie.
+      other: Die Farbe {color} löschen? {count} Notizen verlieren sie.
+    deleted: Die Farbe {color} wurde gelöscht
+  done_group: Erledigte Aufgaben
+  done_order:
+    title: Reihenfolge erledigter Aufgaben
+    text: Wohin eine Aufgabe kommt, wenn sie abgehakt ist.
+    inline: Durchstreichen und an ihrem Platz lassen
+    original: Durchstreichen und ans Ende stellen, in der Reihenfolge der Liste
+    completion: Durchstreichen und ans Ende stellen, in der Reihenfolge der Erledigung
+  group_done:
+    title: Erledigte Aufgaben gruppieren
+    text: Erledigte Aufgaben kommen in eine Liste am Ende, die geschlossen bleibt, bis du sie öffnest. Eine erledigte Unteraufgabe steht dort unter ihrer Aufgabe.
+    option: Erledigte Aufgaben am Ende gruppieren
+  notifications:
+    title: Benachrichtigungen
+    text: Eine Systembenachrichtigung, wenn eine Notiz oder Aufgabe fällig wird, solange Memo geöffnet ist. Ein Smartphone kann eine App im Hintergrund schlafen legen; Verpasstes wird angezeigt, wenn du zu Memo zurückkehrst.
+    keywords: Erinnerungen Termine Hinweise
+    option: Benachrichtige mich, wenn etwas fällig ist
+    blocked: 'Benachrichtigungen sind blockiert. Um sie zu erlauben, tippe auf das Symbol am Anfang der Adressleiste, ändere die Berechtigung für Benachrichtigungen und setze das Häkchen erneut. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
+    unsupported: Dieser Browser kann keine Benachrichtigungen anzeigen.
+  backup:
+    title: Sicherung
+    text: Deine Notizen gibt es nur auf diesem Gerät. Eine Sicherung ist eine ZIP-Datei mit deinen Notizen, dem Archiv und deinen Einstellungen; gelöschte Notizen fehlen darin.
+    keywords: Alles sichern Dateien importieren wiederherstellen exportieren Backup
+    button: Alles sichern
+    last: 'Letzte Sicherung: {date}'
+    never: 'Letzte Sicherung: nie'
+    persisted: Der Browser behält deine Notizen, bis du sie löschst oder die Daten dieser Website entfernst.
+    not_persisted: Der Browser kann deine Notizen löschen, wenn auf dem Gerät der Speicherplatz knapp wird. Es hilft, Memo als App zu installieren.
+  trash:
+    title: Papierkorb
+    text: Was mit gelöschten Notizen und Listen geschieht.
+    keywords: Papierkorb verwenden Sofort löschen Papierkorb automatisch leeren Nie Nach Tagen Papierkorb jetzt leeren
+    group: Löschen
+    use: Papierkorb verwenden
+    use_hint: Gelöschte Notizen lassen sich daraus zurückholen.
+    immediately: Sofort löschen
+    immediately_hint: Gelöschte Notizen sind sofort weg.
+    automatically: Papierkorb automatisch leeren
+    never: Nie
+    after: Nach
+    days:
+      one: Tag
+      other: Tagen
+    days_field: Tage im Papierkorb
+    invalid_days: 'Gib eine ganze Zahl von Tagen zwischen 1 und {max} ein. Es bleibt bei: {current}.'
+    empty: Papierkorb leeren ({count})
+    ask_purge: Endgültig löschen?
+    ask_purge_text:
+      one: '{count} Notiz, die seit {period} oder länger im Papierkorb liegt, wird jetzt endgültig gelöscht.'
+      other: '{count} Notizen, die seit {period} oder länger im Papierkorb liegen, werden jetzt endgültig gelöscht.'
+    period:
+      one: '{count} Tag'
+      other: '{count} Tagen'
+    ask_empty: Papierkorb leeren?
+    ask_empty_text:
+      one: '{count} Notiz im Papierkorb endgültig löschen?'
+      other: '{count} Notizen im Papierkorb endgültig löschen?'
+    emptied:
+      one: Der Papierkorb wurde geleert ({count} Notiz)
+      other: Der Papierkorb wurde geleert ({count} Notizen)
+  help:
+    title: Dokumentation
+    text: Wie alles in Memo funktioniert, mit Bildern, Tastenkürzeln und Lösungen für häufige Probleme. Auf Englisch. Öffnet sich in einem neuen Tab und braucht eine Internetverbindung.
+    keywords: Hilfe Anleitung Handbuch
+    open: Dokumentation öffnen
+
+samples:
+  weekend: Wochenendpläne
+  weekend_text: Die Familie anrufen und einen Tisch reservieren.
+  family: Familie
+  home: Zuhause
+  ideas: Ideen
+  travel: Reisen
+  work: Arbeit
+  holiday: Urlaub
+  mountains: Berge
+  holiday_text: Der Blick von der Hütte.
+  packing: Packen
+  boots: Stiefel
+  map: Karte
+  fence: Zaun streichen
+  fence_text: Zwei Anstriche, **grün**.
+  created_today: Heute erstellt
+  edited_today: Heute geändert
+  important: Wichtig
+  due_tomorrow: Morgen fällig
+  bread: Brot
+  eggs: Eier
+  milk: Milch
+  party: Feier
+  balloons: Luftballons
+  cake: Torte
+
+colors:
+  red: Rot
+  orange: Orange
+  amber: Bernstein
+  yellow: Gelb
+  lime: Limette
+  grass_green: Grasgrün
+  green: Grün
+  teal: Petrol
+  cyan: Cyan
+  sky_blue: Himmelblau
+  blue: Blau
+  royal_blue: Königsblau
+  violet: Blauviolett
+  purple: Violett
+  plum: Pflaume
+  magenta: Magenta
+  pink: Pink
+  light_pink: Hellrosa
+  light_brown: Hellbraun
+  brown: Braun
+  sand: Sand
+  gray: Grau
+  slate: Schiefer
+  black: Schwarz
+
+errors:
+  save_note: Die Notiz konnte nicht gespeichert werden
+  load_note: 'Die Notiz konnte nicht geladen werden: {reason}'
+  load_editor: 'Der Editor konnte nicht geladen werden: {reason}'
+  load_notes: Die Notizen konnten nicht aus dem Gerätespeicher geladen werden
+  damaged_notes: 'Beschädigte Notizen übersprungen ({count}): {reason}'
+  invalid_field: Ungültiges Feld „{field}“ in einer gespeicherten Notiz
+  delete_empty_note: Die leere Notiz konnte nicht gelöscht werden
+  duplicate_note: Die Notiz konnte nicht dupliziert werden
+  duplicate_notes: Die Notizen konnten nicht dupliziert werden
+  archive_note: Die Notiz konnte nicht archiviert werden
+  archive_notes: Die Notizen konnten nicht archiviert werden
+  restore_note: Die Notiz konnte nicht wiederhergestellt werden
+  restore_notes: Die Notizen konnten nicht wiederhergestellt werden
+  delete_note: Die Notiz konnte nicht gelöscht werden
+  delete_notes: Die Notizen konnten nicht gelöscht werden
+  add_labels: Die Labels konnten nicht hinzugefügt werden
+  rename_label: Das Label konnte nicht umbenannt werden
+  delete_label: Das Label konnte nicht gelöscht werden
+  delete_color: Die Farbe konnte nicht gelöscht werden
+  empty_trash: Der Papierkorb konnte nicht geleert werden
+  read_trash: Der Papierkorb konnte nicht gelesen werden
+  undo: Rückgängigmachen fehlgeschlagen
+  read_settings: Die Einstellungen konnten nicht gelesen werden, es gelten die Standardwerte
+  save_settings: Die Einstellungen konnten nicht gespeichert werden
+  attach_file: Die Datei konnte nicht angehängt werden
+  attach_image: Das Bild konnte nicht angehängt werden
+  attach_recording: Die Aufnahme konnte nicht angehängt werden
+  load_attachment: 'Der Anhang konnte nicht geladen werden: {reason}'
+  load_image: Das Bild konnte nicht geladen werden
+  restore_access: Der Zugriff konnte nicht wiederhergestellt werden
+  delete_unused: Nicht verwendete Anhänge konnten nicht gelöscht werden
+  notifications: Benachrichtigungen können nicht angezeigt werden
+  share: Teilen fehlgeschlagen
+  copy: Kopieren fehlgeschlagen
+  export: Exportieren fehlgeschlagen
+  save_files: Die Dateien konnten nicht gespeichert werden
+  back_up: Sichern fehlgeschlagen
+  import: Importieren fehlgeschlagen

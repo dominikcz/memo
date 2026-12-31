@@ -46,7 +46,7 @@ function plainText(nodes: JSONContent[] = []): string {
 	return nodes
 		.map((node) => {
 			if (node.type === 'text') return node.text ?? '';
-			if (node.type === 'image') return (node.attrs?.alt as string | null) || 'Image';
+			if (node.type === 'image') return (node.attrs?.alt as string | null) || '🖼';
 			if (node.type === 'rawHtmlInline') return stripTags(String(node.attrs?.value ?? ''));
 			if (node.type === 'hardBreak') return '\n';
 			if (node.type === 'recording') return String(node.attrs?.name ?? '');

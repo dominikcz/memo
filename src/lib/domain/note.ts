@@ -3,11 +3,6 @@ import { isColorId } from './palette.ts';
 export const NOTE_TYPES = ['note', 'todo'] as const;
 export type NoteType = (typeof NOTE_TYPES)[number];
 
-export const NOTE_TYPE_LABELS: Record<NoteType, string> = {
-	note: 'Note',
-	todo: 'TODO list'
-};
-
 /** Types that no longer exist; records using them are read as plain notes. */
 const RETIRED_TYPES = ['mixed', 'photo', 'audio', 'video'];
 
@@ -56,11 +51,19 @@ export function normalizeLabels(labels: readonly string[]): string[] {
 	return [...new Set(labels.map((label) => label.trim()).filter(Boolean))];
 }
 
-/** “Title (copy)”, then “Title (copy 2)” and so on: the first one not yet `taken`. */
-export function copyTitle(title: string, taken: ReadonlySet<string>): string {
-	const base = title.replace(/\s*\(copy(?: \d+)?\)$/, '');
+/**
+ * “Title (copy)”, then “Title (copy 2)” and so on: the first one not yet `taken`. The first of
+ * the `words` marks the copy; any of them is taken for the mark of an earlier one.
+ */
+export function copyTitle(
+	title: string,
+	taken: ReadonlySet<string>,
+	words: readonly string[]
+): string {
+	const base = title.replace(new RegExp(`\\s*\\((?:${words.join('|')})(?: \\d+)?\\)$`), '');
 	for (let n = 1; ; n++) {
-		const candidate = [base, n === 1 ? '(copy)' : `(copy ${n})`].filter(Boolean).join(' ');
+		const mark = n === 1 ? `(${words[0]})` : `(${words[0]} ${n})`;
+		const candidate = [base, mark].filter(Boolean).join(' ');
 		if (!taken.has(candidate)) return candidate;
 	}
 }
@@ -84,7 +87,14 @@ export function isBlankDraft({ title, body }: Pick<NoteDraft, 'title' | 'body'>)
 	return !title.trim() && !body.replace(EMPTY_LIST_ITEM, '').trim();
 }
 
-export class InvalidNoteError extends Error {}
+export class InvalidNoteError extends Error {
+	readonly field: string;
+
+	constructor(field: string) {
+		super(`Invalid field “${field}” in a stored note`);
+		this.field = field;
+	}
+}
 
 const DATE_TIME = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/;
 
@@ -112,7 +122,7 @@ const isOneOf = <T extends string>(options: readonly T[], value: unknown): value
 /** Validates a record read from storage. Throws `InvalidNoteError` describing the problem. */
 export function parseNote(value: unknown): Note {
 	const fail = (field: string): never => {
-		throw new InvalidNoteError(`Invalid field “${field}” in a stored note`);
+		throw new InvalidNoteError(field);
 	};
 	if (!isRecord(value)) return fail('record');
 	const { id, title, body, labels, color, important, remindAt, createdAt, updatedAt } = value;

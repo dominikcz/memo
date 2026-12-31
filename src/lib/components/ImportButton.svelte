@@ -3,7 +3,8 @@
 	import FileUp from '@lucide/svelte/icons/file-up';
 	import type { Snippet } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
-	import { NOTE_TYPE_LABELS, NOTE_TYPES, type NoteType } from '../domain/note.ts';
+	import { NOTE_TYPES, type NoteType } from '../domain/note.ts';
+	import { m } from '../paraglide/messages.js';
 	import { platform } from '../platform/registry.ts';
 	import { importFiles, type Question } from '../state/import.ts';
 
@@ -45,18 +46,18 @@
 	{#if children}
 		{@render children()}
 	{:else}
-		<FileUp size={16} /> Import files
+		<FileUp size={16} /> {m['import.button']()}
 	{/if}
 </button>
 
 {#if asking}
 	<dialog aria-labelledby="import-title" {@attach openModal} oncancel={() => answer(null)}>
-		<h2 id="import-title">What should these become?</h2>
+		<h2 id="import-title">{m['import.ask_type']()}</h2>
 		{#if asking.questions.length > 1}
 			<div class="row">
 				{#each NOTE_TYPES as type (type)}
 					<button type="button" class="button" onclick={() => (types = types.map(() => type))}>
-						All: {NOTE_TYPE_LABELS[type]}
+						{m['import.all_as']({ type: m[`notes.type.${type}`]() })}
 					</button>
 				{/each}
 			</div>
@@ -75,7 +76,7 @@
 									value={type}
 									bind:group={types[index]}
 								/>
-								{NOTE_TYPE_LABELS[type]}
+								{m[`notes.type.${type}`]()}
 							</label>
 						{/each}
 					</fieldset>
@@ -83,9 +84,11 @@
 			{/each}
 		</ul>
 		<div class="actions">
-			<button type="button" class="button" onclick={() => answer(null)}>Cancel</button>
+			<button type="button" class="button" onclick={() => answer(null)}>
+				{m['common.cancel']()}
+			</button>
 			<button type="button" class="button primary" onclick={() => answer([...types])}>
-				Import
+				{m['import.confirm']()}
 			</button>
 		</div>
 	</dialog>

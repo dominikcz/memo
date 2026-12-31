@@ -17,6 +17,7 @@
 			try {
 				const s = JSON.parse(localStorage.getItem('dominikcz/memo:settings') || '{}');
 				const root = document.documentElement;
+				if (s.language) root.lang = s.language;
 				if (s.theme) root.dataset.theme = s.theme;
 				if (s.font) root.dataset.font = s.font;
 				if (s.size) root.style.setProperty('--note-font-size', Number(s.size) + 'px');

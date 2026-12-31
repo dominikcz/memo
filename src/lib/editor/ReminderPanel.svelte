@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { fromInputValue, suggestedDue, toInputValue } from '../domain/reminder.ts';
+	import { m } from '../paraglide/messages.js';
 
 	interface Props {
 		/** Current due date; the parent recreates the panel for another task. */
@@ -13,15 +14,17 @@
 	let input = $state(untrack(() => toInputValue(value ?? suggestedDue())));
 </script>
 
-<div class="reminder-panel" role="group" aria-label="Task due date">
+<div class="reminder-panel" role="group" aria-label={m['toolbar.task_due_date']()}>
 	<label>
-		Task due date
+		{m['toolbar.task_due_date']()}
 		<input type="datetime-local" bind:value={input} />
 	</label>
 	<button type="button" class="button primary" onclick={() => onsave(fromInputValue(input))}>
-		Set
+		{m['toolbar.set_due_date']()}
 	</button>
-	<button type="button" class="button" onclick={() => onsave(null)}>Remove due date</button>
+	<button type="button" class="button" onclick={() => onsave(null)}>
+		{m['toolbar.remove_due_date']()}
+	</button>
 </div>
 
 <style>

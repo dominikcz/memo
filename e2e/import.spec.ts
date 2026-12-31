@@ -128,7 +128,7 @@ test.describe('Import', () => {
 		await page.getByRole('link', { name: 'Settings' }).click();
 		await expect(page.getByText('Last backup: never')).toBeVisible();
 		const download = page.waitForEvent('download');
-		await button(page, 'Back up everything').click();
+		await button(page, 'Make a full backup').click();
 		const backup = await download;
 		expect(backup.suggestedFilename()).toMatch(/^memo-backup-\d{4}-\d{2}-\d{2}\.zip$/);
 		await expect(page.getByText('Last backup: never')).toHaveCount(0);
@@ -233,7 +233,7 @@ test.describe('Labels and colors', () => {
 		const newLabel = page.getByRole('textbox', { name: 'New label' });
 		await newLabel.fill('Home');
 		await newLabel.press('Enter');
-		await expect(page.getByRole('alert')).toContainText('There is a label called “Home” already.');
+		await expect(page.getByRole('alert')).toContainText('There is a label called “Home” already');
 		await newLabel.fill('Ideas');
 		await button(page, 'Add label').click();
 		await expect(labelName(page, 'Ideas')).toBeVisible();

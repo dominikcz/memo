@@ -27,7 +27,7 @@ test.describe('Recording', () => {
 	test('shows the microphone level and the time, and attaches the recording', async ({ page }) => {
 		await startNote(page);
 		await button(page, 'Record').click();
-		await expect(dialog(page)).toContainText('the microphone is listening');
+		await expect(dialog(page)).toContainText('the microphone is active');
 		await expect.poll(() => level(page).then(Number)).toBeGreaterThan(0);
 
 		await button(page, 'Start recording').click();

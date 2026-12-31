@@ -2,36 +2,23 @@
 <script lang="ts">
 	import Plus from '@lucide/svelte/icons/plus';
 	import { ACCENTS } from '../../domain/color.ts';
-	import {
-		NOTE_VIEWS,
-		SORT_LABELS,
-		SORT_MODES,
-		sortNotes,
-		type NoteView
-	} from '../../domain/list.ts';
+	import { NOTE_VIEWS, SORT_MODES, sortNotes, type NoteView } from '../../domain/list.ts';
+	import { LANGUAGES } from '../../i18n.ts';
+	import { m } from '../../paraglide/messages.js';
 	import { listView } from '../../state/list-view.svelte.ts';
 	import { settings, THEMES, updateSettings, VIEWS } from '../../state/settings.svelte.ts';
 	import AccentPicker from '../AccentPicker.svelte';
+	import LanguagePicker from '../LanguagePicker.svelte';
 	import LayoutPicker from '../LayoutPicker.svelte';
 	import Logo from '../Logo.svelte';
 	import { VIEW_ICONS } from '../view-icons.ts';
 	import Setting from './Setting.svelte';
 	import { sortedNotes } from './samples.ts';
 
-	const SORT_HINTS = {
-		created: 'The newest notes on top.',
-		updated: 'The notes changed last on top.',
-		important: 'Starred notes on top, then the recently changed ones.',
-		deadline: 'The nearest due date on top; notes without one at the end.'
-	};
+	/** “Language” in every language, for someone who does not know the one in use. */
+	const LANGUAGE_WORDS = 'Language Jazyk Sprache Langue Język Мова';
 
-	const VIEW_HINTS: Record<NoteView, string> = {
-		notes: 'All notes that are not archived or deleted.',
-		important: 'Starred notes and unfinished starred tasks.',
-		reminders: 'Notes with a due date still waiting.',
-		archived: 'Notes put aside.',
-		deleted: 'The trash.'
-	};
+	const viewHint = $derived(m[`settings.home_view.${settings.homeView}_hint`]());
 
 	function setHomeView(homeView: NoteView) {
 		updateSettings({ homeView });
@@ -41,61 +28,74 @@
 </script>
 
 <Setting
-	title="Color scheme"
-	description="Light, dark or following the device."
-	keywords={Object.values(THEMES).join(' ')}
+	title={m['settings.language.title']()}
+	description={m['settings.language.text']()}
+	keywords={[LANGUAGE_WORDS, ...Object.values(LANGUAGES)].join(' ')}
 >
-	<div class="choices" role="radiogroup" aria-label="Color scheme">
-		{#each Object.entries(THEMES) as [value, label] (value)}
-			{const theme = $derived(value as keyof typeof THEMES)}
+	<div><LanguagePicker /></div>
+</Setting>
+
+<Setting
+	title={m['settings.theme.title']()}
+	description={m['settings.theme.text']()}
+	keywords={THEMES.map((theme) => m[`settings.theme.${theme}`]()).join(' ')}
+>
+	<div class="choices" role="radiogroup" aria-label={m['settings.theme.title']()}>
+		{#each THEMES as theme (theme)}
 			<label class="choice tile">
 				<input
 					type="radio"
 					name="theme"
 					class="visually-hidden"
-					{value}
+					value={theme}
 					checked={settings.theme === theme}
 					onchange={() => updateSettings({ theme })}
 				/>
 				<span class="screen {theme}" aria-hidden="true"><span></span><span></span></span>
-				<span>{label}</span>
+				<span>{m[`settings.theme.${theme}`]()}</span>
 			</label>
 		{/each}
 	</div>
 </Setting>
 
 <Setting
-	title="Accent color"
-	description="Used for buttons, links and selections. The shade is adjusted to stay readable."
-	keywords={[...Object.values(ACCENTS), 'Custom'].join(' ')}
+	title={m['settings.accent.title']()}
+	description={m['settings.accent.text']()}
+	keywords={[
+		...Object.values(ACCENTS).map((id) => m[`settings.accent.${id}`]()),
+		m['settings.accent.custom_keyword']()
+	].join(' ')}
 >
 	<AccentPicker />
 	{#snippet preview()}
 		<div class="accent-preview" inert>
 			<Logo />
 			<strong>Memo</strong>
-			<span class="chip selected">Label</span>
+			<span class="chip selected">{m['settings.accent.sample_label']()}</span>
 			<input type="checkbox" checked />
-			<span class="button primary">Button</span>
+			<span class="button primary">{m['settings.accent.sample_button']()}</span>
 			<span class="sample-fab"><Plus size={20} /></span>
 		</div>
 	{/snippet}
 </Setting>
 
 <Setting
-	title="Layout"
-	description="One column, or a grid of cards of different heights."
-	keywords={Object.values(VIEWS).join(' ')}
+	title={m['settings.layout.title']()}
+	description={m['settings.layout.text']()}
+	keywords={VIEWS.map((view) => m[`settings.layout.${view}`]()).join(' ')}
 >
 	<LayoutPicker />
 </Setting>
 
 <Setting
-	title="Sort order"
-	description="The order of notes on the main screen."
-	keywords={[...Object.values(SORT_LABELS), ...Object.values(SORT_HINTS)].join(' ')}
+	title={m['settings.sort.title']()}
+	description={m['settings.sort.text']()}
+	keywords={SORT_MODES.flatMap((mode) => [
+		m[`settings.sort.${mode}`](),
+		m[`settings.sort.${mode}_hint`]()
+	]).join(' ')}
 >
-	<div class="stack" role="radiogroup" aria-label="Sort order">
+	<div class="stack" role="radiogroup" aria-label={m['settings.sort.title']()}>
 		{#each SORT_MODES as mode (mode)}
 			<label class="option">
 				<input
@@ -106,15 +106,15 @@
 					onchange={() => updateSettings({ sort: mode })}
 				/>
 				<span>
-					{SORT_LABELS[mode]}
-					<small>{SORT_HINTS[mode]}</small>
+					{m[`settings.sort.${mode}`]()}
+					<small>{m[`settings.sort.${mode}_hint`]()}</small>
 				</span>
 			</label>
 		{/each}
 	</div>
 	{#snippet preview()}
-		<ol class="order" aria-label="Sort order preview">
-			{#each sortNotes(sortedNotes, settings.sort) as note (note.id)}
+		<ol class="order" aria-label={m['settings.sort.preview']()}>
+			{#each sortNotes(sortedNotes(), settings.sort) as note (note.id)}
 				<li>{note.title}</li>
 			{/each}
 		</ol>
@@ -122,28 +122,28 @@
 </Setting>
 
 <Setting
-	title="Default view"
-	description="The view the main screen opens with."
-	keywords={[...Object.values(NOTE_VIEWS), VIEW_HINTS[settings.homeView]].join(' ')}
+	title={m['settings.home_view.title']()}
+	description={m['settings.home_view.text']()}
+	keywords={[...NOTE_VIEWS.map((view) => m[`views.${view}`]()), viewHint].join(' ')}
 >
-	<div class="choices" role="radiogroup" aria-label="Default view">
-		{#each Object.entries(NOTE_VIEWS) as [value, label] (value)}
-			{const Icon = $derived(VIEW_ICONS[value as NoteView])}
+	<div class="choices" role="radiogroup" aria-label={m['settings.home_view.title']()}>
+		{#each NOTE_VIEWS as view (view)}
+			{const Icon = $derived(VIEW_ICONS[view])}
 			<label class="choice tile">
 				<input
 					type="radio"
 					name="home-view"
 					class="visually-hidden"
-					{value}
-					checked={settings.homeView === value}
-					onchange={() => setHomeView(value as NoteView)}
+					value={view}
+					checked={settings.homeView === view}
+					onchange={() => setHomeView(view)}
 				/>
 				<Icon size={20} />
-				<span>{label}</span>
+				<span>{m[`views.${view}`]()}</span>
 			</label>
 		{/each}
 	</div>
-	<p class="hint">{VIEW_HINTS[settings.homeView]}</p>
+	<p class="hint">{viewHint}</p>
 </Setting>
 
 <style>

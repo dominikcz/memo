@@ -26,6 +26,7 @@
 		type TodoItem
 	} from '../domain/todo.ts';
 	import { parseTodo, serializeTodo, type TodoMedia } from '../markdown/todo.ts';
+	import { m } from '../paraglide/messages.js';
 	import type { MediaKind, PickedFile } from '../platform/types.ts';
 	import { dialogs } from '../state/dialogs.svelte.ts';
 	import { notices } from '../state/notices.svelte.ts';
@@ -197,9 +198,9 @@
 		const all =
 			subtasks().some((row) => row.checked !== checked) &&
 			(await dialogs.ask({
-				title: `Mark the subtasks as ${checked ? 'done' : 'not done'} too?`,
-				confirm: 'Mark all',
-				cancel: 'Only this task'
+				title: checked ? m['todo.ask_done']() : m['todo.ask_not_done'](),
+				confirm: m['todo.mark_all'](),
+				cancel: m['todo.only_this']()
 			}));
 		const targets = new Set([id, ...(all ? subtasks().map((row) => row.id) : [])]);
 		const doneAt = checked ? formatDoneAt(new Date()) : null;
@@ -374,7 +375,7 @@
 			const added = await attach(kind, picked);
 			commit(rows, [...media, added]);
 		} catch (error) {
-			notices.error('Failed to attach the recording', error);
+			notices.error(m['errors.attach_recording'](), error);
 		}
 	}
 
@@ -389,7 +390,7 @@
 					commit(rows, [...media, added]);
 				}
 			} catch (error) {
-				notices.error('Failed to attach the image', error);
+				notices.error(m['errors.attach_image'](), error);
 			}
 		})();
 	}
@@ -422,24 +423,34 @@
 <div
 	class={['todo-editor', { sample }]}
 	role="group"
-	aria-label={sample ? 'Sample list' : 'TODO editor'}
+	aria-label={sample ? m['todo.sample']() : m['todo.editor']()}
 	onkeydown={onshortcut}
 	onpaste={(event) => takeImages(event, pastedImages(event.clipboardData))}
 	ondragover={(event) => event.preventDefault()}
 	ondrop={(event) => takeImages(event, imageFiles(event.dataTransfer?.files))}
 >
 	{#if !sample}
-		<div class="toolbar" role="toolbar" aria-label="List tools">
+		<div class="toolbar" role="toolbar" aria-label={m['toolbar.list_tools']()}>
 			<div class="toolbar-group">
 				<MediaButtons onpick={addMedia} onrecord={addRecording} ondictate={dictate} />
 			</div>
 			<div class="toolbar-group">
-				<ToolbarButton label="Undo" icon={Undo2} disabled={!past.length} onclick={undo} />
-				<ToolbarButton label="Redo" icon={Redo2} disabled={!future.length} onclick={redo} />
+				<ToolbarButton
+					label={m['common.undo']()}
+					icon={Undo2}
+					disabled={!past.length}
+					onclick={undo}
+				/>
+				<ToolbarButton
+					label={m['common.redo']()}
+					icon={Redo2}
+					disabled={!future.length}
+					onclick={redo}
+				/>
 			</div>
 			<div class="toolbar-group">
 				<ToolbarButton
-					label="Important task"
+					label={m['toolbar.important_task']()}
 					icon={Star}
 					pressed={!!active?.important}
 					filled={!!active?.important}
@@ -447,7 +458,7 @@
 					onclick={() => active && change(active.id, { important: !active.important })}
 				/>
 				<ToolbarButton
-					label="Task due date"
+					label={m['toolbar.task_due_date']()}
 					icon={Bell}
 					disabled={!active}
 					onclick={() => (reminderId = activeId)}
@@ -470,7 +481,7 @@
 	{/if}
 
 	{#if media.length}
-		<ul class="carousel" aria-label="Media">
+		<ul class="carousel" aria-label={m['media.label']()}>
 			{#each media as item, index (item.url)}
 				<MediaItem
 					url={item.url}
@@ -481,16 +492,17 @@
 		</ul>
 	{/if}
 
-	<ul class="items" aria-label="Tasks" bind:this={listElement} {@attach swipe}>
+	<ul class="items" aria-label={m['todo.tasks']()} bind:this={listElement} {@attach swipe}>
 		{#each entries as entry (entry.key)}
 			{#if entry.index === undefined}
 				<li class="done-header">
 					{#if settings.groupDone}
 						<button type="button" aria-expanded={showDone} onclick={() => (showDone = !showDone)}>
-							<ChevronRight size="1em" class={showDone ? 'open' : ''} /> Done ({entry.count})
+							<ChevronRight size="1em" class={showDone ? 'open' : ''} />
+							{m['todo.done_count']({ count: entry.count })}
 						</button>
 					{:else}
-						Done
+						{m['todo.done']()}
 					{/if}
 				</li>
 			{:else if entry.context}
@@ -516,8 +528,8 @@
 						<button
 							type="button"
 							class="handle"
-							aria-label="Drag to reorder"
-							title="Drag to reorder (Alt + arrows)"
+							aria-label={m['todo.drag']()}
+							title={m['todo.drag_hint']()}
 							tabindex="-1"
 							onpointerdown={(event) => startDrag(event, row)}
 							onpointermove={moveDrag}
@@ -529,20 +541,20 @@
 					{/if}
 					<input
 						type="checkbox"
-						aria-label="Done"
+						aria-label={m['todo.done']()}
 						checked={row.checked}
 						onchange={(event) => check(row.id, event.currentTarget.checked)}
 					/>
 					{#if row.important}
-						<span class="star" role="img" aria-label="Important">
+						<span class="star" role="img" aria-label={m['todo.important']()}>
 							<Star size="0.95em" fill="currentColor" />
 						</span>
 					{/if}
 					<div class="grow" data-value={row.text}>
 						<textarea
 							rows="1"
-							aria-label="Task"
-							placeholder="What needs to be done?"
+							aria-label={m['todo.task']()}
+							placeholder={m['todo.placeholder']()}
 							value={row.text}
 							readonly={sample}
 							{@attach register(row.id)}
@@ -561,8 +573,8 @@
 						<button
 							type="button"
 							class="icon-button delete"
-							aria-label="Delete item"
-							title="Delete item"
+							aria-label={m['todo.delete_item']()}
+							title={m['todo.delete_item']()}
 							onclick={() => remove(row.id)}
 						>
 							<Trash2 size="1em" />
@@ -578,7 +590,8 @@
 
 	{#if !sample}
 		<button type="button" class="add" bind:this={addButton} onclick={addAtEnd}>
-			<Plus size="1em" /> Add new item
+			<Plus size="1em" />
+			{m['todo.add_item']()}
 		</button>
 	{/if}
 </div>

@@ -19,7 +19,6 @@
 		emptyDraft,
 		isBlankDraft,
 		normalizeDraft,
-		NOTE_TYPE_LABELS,
 		NOTE_TYPES,
 		type Note,
 		type NoteDraft,
@@ -27,12 +26,14 @@
 		type NoteType
 	} from '../domain/note.ts';
 	import { fromInputValue, suggestedDue, toInputValue } from '../domain/reminder.ts';
-	import { colorName, type PaletteColor } from '../domain/palette.ts';
+	import type { PaletteColor } from '../domain/palette.ts';
 	import TodoEditor from '../editor/TodoEditor.svelte';
 	import { deferred } from '../editor/deferred.ts';
 	import { docToMarkdown, markdownToDoc } from '../markdown/convert.ts';
 	import { toPlainLists, toTaskLists } from '../markdown/lists.ts';
 	import { parseTodo, serializeTodo } from '../markdown/todo.ts';
+	import { colorName, formatLocale } from '../i18n.ts';
+	import { m } from '../paraglide/messages.js';
 	import { platform } from '../platform/registry.ts';
 	import { closeView, replaceAddress } from '../state/navigation.ts';
 	import { dialogs } from '../state/dialogs.svelte.ts';
@@ -110,7 +111,7 @@
 	let readdressing = false;
 
 	const labelOptions = $derived(
-		allLabels(noteList.items ?? [], [...settings.labels, ...draft.labels])
+		allLabels(noteList.items ?? [], formatLocale(), [...settings.labels, ...draft.labels])
 	);
 
 	if (browser) void noteList.refresh();
@@ -172,7 +173,7 @@
 			record = await writer.save(data);
 		} catch (error) {
 			status = 'failed';
-			notices.error('Failed to save the note', error);
+			notices.error(m['errors.save_note'](), error);
 			return false;
 		}
 		savedSnapshot = snapshot;
@@ -206,7 +207,7 @@
 			saved = await writer.delete().then(
 				() => true,
 				(error: unknown) => {
-					notices.error('Failed to delete the empty note', error);
+					notices.error(m['errors.delete_empty_note'](), error);
 					return false;
 				}
 			);
@@ -216,10 +217,10 @@
 		if (
 			!saved &&
 			!(await dialogs.ask({
-				title: 'Saving failed',
-				message: 'Leave and discard your changes?',
-				confirm: 'Discard changes',
-				cancel: 'Stay',
+				title: m['editor.ask_discard'](),
+				message: m['editor.ask_discard_hint'](),
+				confirm: m['editor.discard'](),
+				cancel: m['editor.stay'](),
 				danger: true
 			}))
 		) {
@@ -268,9 +269,9 @@
 		try {
 			const [copy] = await duplicate(platform().notes, [current.id]);
 			await replaceAddress(resolve('/note/[[id]]', { id: copy.id }));
-			notices.info('The note has been duplicated. You are now editing the copy');
+			notices.info(m['editor.duplicated']());
 		} catch (error) {
-			notices.error('Failed to duplicate the note', error);
+			notices.error(m['errors.duplicate_note'](), error);
 		}
 	}
 
@@ -289,39 +290,39 @@
 	/** An archived note leaves the list it was opened from, so it can be taken back from there. */
 	async function toggleArchived() {
 		const archived = !kept.archived;
-		if (!(await setStatus({ archived }, 'Failed to archive the note'))) return;
+		if (!(await setStatus({ archived }, m['errors.archive_note']()))) return;
 		// Here the button that takes it back stays at hand.
-		if (!archived) return void notices.info('The note has been restored from the archive');
+		if (!archived) return void notices.info(m['editor.unarchived']());
 		const id = writer.note!.id;
 		noteList.preview([id], (note) => ({ ...note, archived }));
 		await closeView();
 		offerUndo(
-			'The note has been moved to the archive',
+			m['editor.archived'](),
 			() => setNoteStatus(platform().notes, [id], { archived: false }),
 			[id]
 		);
 	}
 
 	async function restore() {
-		if (await setStatus({ deletedAt: null }, 'Failed to restore the note')) {
-			notices.info('The note has been restored from the trash');
+		if (await setStatus({ deletedAt: null }, m['errors.restore_note']())) {
+			notices.info(m['editor.restored']());
 		}
 	}
 
 	async function remove() {
 		if (settings.useTrash && kept.deletedAt === null) {
 			const agreed = await dialogs.ask({
-				title: 'Move this note to the trash?',
-				confirm: 'Move to trash',
+				title: m['editor.ask_trash'](),
+				confirm: m['actions.move_to_trash'](),
 				danger: true
 			});
 			if (!agreed) return;
-			if (await setStatus({ deletedAt: Date.now() }, 'Failed to delete the note')) {
+			if (await setStatus({ deletedAt: Date.now() }, m['errors.delete_note']())) {
 				const id = writer.note!.id;
 				noteList.preview([id], () => null);
 				await closeView();
 				offerUndo(
-					'The note has been moved to the trash',
+					m['editor.trashed'](),
 					() => setNoteStatus(platform().notes, [id], { deletedAt: null }),
 					[id]
 				);
@@ -329,9 +330,9 @@
 			return;
 		}
 		const agreed = await dialogs.ask({
-			title: 'Delete this note permanently?',
-			message: 'It will not go to the trash.',
-			confirm: 'Delete',
+			title: m['editor.ask_delete'](),
+			message: m['editor.ask_delete_hint'](),
+			confirm: m['common.delete'](),
 			danger: true
 		});
 		if (!agreed) return;
@@ -345,30 +346,30 @@
 			undo = await deleteForever([id], platform().notes, platform().attachments, platform().media);
 		} catch (error) {
 			done = false;
-			notices.error('Failed to delete the note', error);
+			notices.error(m['errors.delete_note'](), error);
 			return;
 		}
 		noteList.preview([id], () => null);
 		await closeView();
-		offerUndo('The note has been permanently deleted', undo, [id]);
+		offerUndo(m['editor.deleted'](), undo, [id]);
 	}
 
 	type Action = 'share' | 'copy' | 'export' | 'duplicate' | 'restore' | 'archive' | 'delete';
 
 	/** The menu of the header; what can be done depends on where the note is. */
 	const noteActions = $derived<MenuItem<Action>[]>([
-		{ value: 'share', label: 'Share', icon: Share2 },
-		{ value: 'copy', label: 'Copy formatted', icon: ClipboardType },
-		{ value: 'export', label: 'Export', icon: Download },
-		{ value: 'duplicate', label: 'Duplicate', icon: Copy },
+		{ value: 'share', label: m['actions.share'](), icon: Share2 },
+		{ value: 'copy', label: m['actions.copy_formatted'](), icon: ClipboardType },
+		{ value: 'export', label: m['actions.export'](), icon: Download },
+		{ value: 'duplicate', label: m['actions.duplicate'](), icon: Copy },
 		kept.deletedAt !== null
-			? { value: 'restore', label: 'Restore from trash', icon: RotateCcw }
+			? { value: 'restore', label: m['actions.restore_from_trash'](), icon: RotateCcw }
 			: kept.archived
-				? { value: 'archive', label: 'Restore from archive', icon: ArchiveRestore }
-				: { value: 'archive', label: 'Archive', icon: Archive },
+				? { value: 'archive', label: m['actions.unarchive'](), icon: ArchiveRestore }
+				: { value: 'archive', label: m['actions.archive'](), icon: Archive },
 		{
 			value: 'delete',
-			label: kept.deletedAt === null ? 'Delete' : 'Delete permanently',
+			label: kept.deletedAt === null ? m['actions.delete']() : m['actions.delete_permanently'](),
 			icon: Trash2,
 			danger: true
 		}
@@ -390,7 +391,7 @@
 		// Receiving an address is not leaving; a “Back” pressed meanwhile still is.
 		if (done || (readdressing && navigation.type === 'goto')) return;
 		if (platform().capture.isRecording()) {
-			notices.info('Stop or discard the recording first');
+			notices.info(m['editor.stop_recording_first']());
 			return navigation.cancel();
 		}
 		if (leaving) return navigation.cancel();
@@ -430,14 +431,19 @@
 <svelte:document onvisibilitychange={() => document.visibilityState === 'hidden' && void store()} />
 
 <main class="page">
-	<PageHeader title={stored ? 'Edit note' : 'New note'} onback={closeView}>
+	<PageHeader
+		title={stored ? m['editor.edit_title']() : m['editor.new_title']()}
+		onback={closeView}
+	>
 		{#snippet actions()}
 			<span class="save-status muted" role="status">
-				{#if status === 'saving'}Saving…{:else if status === 'saved'}Saved{:else if status}Not saved{/if}
+				{#if status === 'saving'}{m['editor.saving']()}{:else if status === 'saved'}{m[
+						'common.saved'
+					]()}{:else if status}{m['editor.not_saved']()}{/if}
 			</span>
 			<DropdownMenu
-				label="More actions"
-				menuLabel="More actions"
+				label={m['actions.more']()}
+				menuLabel={m['actions.more']()}
 				buttonClass="icon-button"
 				items={noteActions}
 				disabled={!stored}
@@ -451,18 +457,20 @@
 	<div class="form">
 		{#if kept.deletedAt !== null}
 			<div class="banner">
-				<span>This note is in the trash.</span>
-				<button type="button" class="button" onclick={restore}>Restore</button>
+				<span>{m['editor.in_trash']()}</span>
+				<button type="button" class="button" onclick={restore}>{m['actions.restore']()}</button>
 			</div>
 		{:else if kept.archived}
 			<div class="banner">
-				<span>This note is archived.</span>
-				<button type="button" class="button" onclick={toggleArchived}>Restore from archive</button>
+				<span>{m['editor.in_archive']()}</span>
+				<button type="button" class="button" onclick={toggleArchived}>
+					{m['actions.unarchive']()}
+				</button>
 			</div>
 		{/if}
 
 		<fieldset class="types">
-			<legend class="visually-hidden">Note type</legend>
+			<legend class="visually-hidden">{m['editor.note_type']()}</legend>
 			{#each NOTE_TYPES as type (type)}
 				<label class="chip">
 					<input
@@ -473,7 +481,7 @@
 						checked={draft.type === type}
 						onchange={() => changeType(type)}
 					/>
-					{NOTE_TYPE_LABELS[type]}
+					{m[`notes.type.${type}`]()}
 				</label>
 			{/each}
 		</fieldset>
@@ -481,8 +489,8 @@
 		<input
 			class="title"
 			type="text"
-			placeholder="Title"
-			aria-label="Title"
+			placeholder={m['editor.title']()}
+			aria-label={m['editor.title']()}
 			bind:value={draft.title}
 		/>
 
@@ -495,7 +503,7 @@
 			/>
 		{:else}
 			{#await loadEditor()}
-				<p class="muted">Loading editor…</p>
+				<p class="muted">{m['editor.loading']()}</p>
 			{:then { default: MarkdownEditor }}
 				<MarkdownEditor
 					bind:this={editorRef}
@@ -503,7 +511,7 @@
 					onchange={(markdown: string) => (draft.body = markdown)}
 				/>
 			{:catch error}
-				<p role="alert">Failed to load the editor: {String(error)}</p>
+				<p role="alert">{m['errors.load_editor']({ reason: String(error) })}</p>
 			{/await}
 		{/if}
 
@@ -514,13 +522,14 @@
 			aria-controls="advanced"
 			onclick={() => (advanced = !advanced)}
 		>
-			<ChevronDown size={18} class={advanced ? 'open' : ''} /> Advanced
+			<ChevronDown size={18} class={advanced ? 'open' : ''} />
+			{m['editor.advanced']()}
 		</button>
 
 		{#if advanced}
 			<div id="advanced" class="advanced">
 				<fieldset>
-					<legend>Labels</legend>
+					<legend>{m['common.labels']()}</legend>
 					<div class="row">
 						{#each labelOptions as label (label)}
 							<button
@@ -539,11 +548,11 @@
 				</fieldset>
 
 				<fieldset>
-					<legend>Color</legend>
+					<legend>{m['editor.color']()}</legend>
 					<div class="row">
 						<label class="chip">
 							<input type="radio" name="color" value={null} bind:group={draft.color} />
-							none
+							{m['editor.no_color']()}
 						</label>
 						{#each settings.colors as color (color.id)}
 							<label class="swatch" title={colorName(color.value)}>
@@ -564,12 +573,12 @@
 
 				<label class="check">
 					<input type="checkbox" bind:checked={draft.important} />
-					Important note
+					{m['editor.important']()}
 				</label>
 
 				{#if reminderShown}
 					<div class="field">
-						<label for="{uid}-reminder">Reminder</label>
+						<label for="{uid}-reminder">{m['editor.reminder']()}</label>
 						<div class="row due">
 							<input
 								id="{uid}-reminder"
@@ -582,13 +591,16 @@
 									}
 								}
 							/>
-							<button type="button" class="button" onclick={removeReminder}>Remove reminder</button>
+							<button type="button" class="button" onclick={removeReminder}>
+								{m['editor.remove_reminder']()}
+							</button>
 						</div>
 					</div>
 				{:else}
 					<div class="row">
 						<button type="button" class="button" onclick={addReminder}>
-							<Bell size={16} /> Add reminder
+							<Bell size={16} />
+							{m['editor.add_reminder']()}
 						</button>
 					</div>
 				{/if}

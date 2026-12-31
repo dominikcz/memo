@@ -1,5 +1,6 @@
 import { attachmentUrl } from '../markdown/attachments.ts';
 import type { TodoMedia } from '../markdown/todo.ts';
+import { m } from '../paraglide/messages.js';
 import type { MediaKind, PickedFile } from '../platform/types.ts';
 import { platform } from '../platform/registry.ts';
 import { notices } from '../state/notices.svelte.ts';
@@ -22,7 +23,7 @@ export async function pickAttachment(kind: MediaKind): Promise<TodoMedia | null>
 		const picked = await platform().files.pick(kind);
 		return picked ? await attach(kind, picked) : null;
 	} catch (error) {
-		notices.error('Failed to attach the file', error);
+		notices.error(m['errors.attach_file'](), error);
 		return null;
 	}
 }

@@ -1,0 +1,735 @@
+# Polski. Zasady zapisu: messages/en.yaml.
+
+app:
+  new_version: Nowa wersja Memo jest gotowa
+  reload: Wczytaj
+  messages: Komunikaty
+  dismiss: Zamknij komunikat
+
+common:
+  add: Dodaj
+  add_label: Dodaj etykietę
+  apply: Zastosuj
+  back: Wstecz
+  cancel: Anuluj
+  close: Zamknij
+  delete: Usuń
+  labels: Etykiety
+  loading: Wczytywanie…
+  new_label: Nowa etykieta
+  redo: Ponów
+  saved: Zapisano
+  settings: Ustawienia
+  stop: Zatrzymaj
+  undo: Cofnij
+
+notes:
+  count:
+    one: '{count} notatka'
+    few: '{count} notatki'
+    many: '{count} notatek'
+    other: '{count} notatki'
+  copy: kopia
+  untitled: Notatka bez tytułu
+  untitled_task: Zadanie bez treści
+  type:
+    note: Notatka
+    todo: Lista zadań
+
+views:
+  label: Widok
+  current: 'Widok: {view}'
+  notes: Notatki
+  important: Ważne
+  reminders: Przypomnienia
+  archived: Archiwum
+  deleted: Kosz
+
+actions:
+  more: Więcej czynności
+  share: Udostępnij
+  copy_formatted: Kopiuj sformatowane
+  export: Eksportuj
+  duplicate: Duplikuj
+  add_labels: Dodaj etykiety
+  archive: Archiwizuj
+  unarchive: Przywróć z archiwum
+  restore: Przywróć
+  restore_from_trash: Przywróć z kosza
+  delete: Usuń
+  delete_permanently: Usuń trwale
+  move_to_trash: Przenieś do kosza
+
+home:
+  search: Szukaj
+  search_notes: Szukaj w notatkach
+  new_note: Nowa notatka
+  label_filter: Filtr etykiet
+  all_labels: Wszystkie
+  no_label: Bez etykiety
+  start_title: Zacznij od jednej myśli
+  start_text: Napisz notatkę, zrób listę albo dołącz plik. Wszystko zostaje na tym urządzeniu
+  start_hint: Użyj przycisku + w prawym dolnym rogu
+  import_backup: Albo zaimportuj kopię zapasową
+  empty_important: Nic ważnego nie czeka
+  empty_reminders: Brak nadchodzących terminów
+  empty_archived: Archiwum jest puste
+  empty_deleted: Kosz jest pusty
+  nothing_found: Żadna notatka nie pasuje do wyszukiwania
+  nothing_labeled: Brak notatek z wybranymi etykietami
+  trash_kept: Notatki zostają tu, dopóki nie usuniesz ich trwale
+  trash_days:
+    one: Notatki są trwale usuwane {count} dzień po przeniesieniu do kosza
+    few: Notatki są trwale usuwane {count} dni po przeniesieniu do kosza
+    many: Notatki są trwale usuwane {count} dni po przeniesieniu do kosza
+    other: Notatki są trwale usuwane {count} dnia po przeniesieniu do kosza
+
+selection:
+  toolbar: Zaznaczanie
+  cancel: Zakończ zaznaczanie
+  selected:
+    one: zaznaczona
+    few: zaznaczone
+    many: zaznaczonych
+    other: zaznaczonej
+  select_all: Zaznacz wszystkie
+  deselect_all: Odznacz wszystkie
+  labels_title:
+    one: Dodaj etykiety do {count} notatki
+    few: Dodaj etykiety do {count} notatek
+    many: Dodaj etykiety do {count} notatek
+    other: Dodaj etykiety do {count} notatki
+  archived:
+    one: Przeniesiono {count} notatkę do archiwum
+    few: Przeniesiono {count} notatki do archiwum
+    many: Przeniesiono {count} notatek do archiwum
+    other: Przeniesiono {count} notatki do archiwum
+  unarchived:
+    one: Przywrócono {count} notatkę z archiwum
+    few: Przywrócono {count} notatki z archiwum
+    many: Przywrócono {count} notatek z archiwum
+    other: Przywrócono {count} notatki z archiwum
+  restored:
+    one: Przywrócono {count} notatkę z kosza
+    few: Przywrócono {count} notatki z kosza
+    many: Przywrócono {count} notatek z kosza
+    other: Przywrócono {count} notatki z kosza
+  trashed:
+    one: Przeniesiono {count} notatkę do kosza
+    few: Przeniesiono {count} notatki do kosza
+    many: Przeniesiono {count} notatek do kosza
+    other: Przeniesiono {count} notatki do kosza
+  deleted:
+    one: Trwale usunięto {count} notatkę
+    few: Trwale usunięto {count} notatki
+    many: Trwale usunięto {count} notatek
+    other: Trwale usunięto {count} notatki
+  ask_trash:
+    one: Przenieść {count} notatkę do kosza?
+    few: Przenieść {count} notatki do kosza?
+    many: Przenieść {count} notatek do kosza?
+    other: Przenieść {count} notatki do kosza?
+  ask_delete:
+    one: Trwale usunąć {count} notatkę?
+    few: Trwale usunąć {count} notatki?
+    many: Trwale usunąć {count} notatek?
+    other: Trwale usunąć {count} notatki?
+  ask_delete_hint:
+    one: Nie trafi do kosza
+    few: Nie trafią do kosza
+    many: Nie trafią do kosza
+    other: Nie trafią do kosza
+
+card:
+  done: wykonane
+  to_do: do zrobienia
+  important: ważne
+  important_note: ważna notatka
+  due: termin {date}
+  due_title: Termin {date}
+  color: kolor {color}
+  deleted: Usunięto {date}
+  done_header: Wykonane
+  done_count:
+    one: '{count} wykonane'
+    few: '{count} wykonane'
+    many: '{count} wykonanych'
+    other: '{count} wykonanego'
+  select: Zaznacz „{title}”
+  select_untitled: Zaznacz notatkę
+  open: Otwórz notatkę
+
+media:
+  label: Multimedia
+  previous: Poprzedni załącznik
+  next: Następny załącznik
+  show: Pokaż załącznik {number}
+  remove: Usuń {name}
+  restore_access: Przywróć dostęp do pliku
+  restore_access_to: Przywróć dostęp do pliku „{name}”
+  download: Pobierz plik
+  missing: Tego załącznika nie ma na tym urządzeniu
+  unreadable: Nie można odczytać pliku „{name}” - mógł zostać przeniesiony lub usunięty
+  damaged: Załącznik jest uszkodzony
+  images: Obrazy
+  audio: Nagrania audio
+  video: Nagrania wideo
+  select_again: przeglądarka nie pozwala odczytać pliku; wybierz go ponownie, a zostanie zapisana kopia
+
+editor:
+  new_title: Nowa notatka
+  edit_title: Edycja notatki
+  note_type: Rodzaj notatki
+  title: Tytuł
+  content: Treść
+  saving: Zapisywanie…
+  not_saved: Nie zapisano
+  loading: Wczytywanie edytora…
+  in_trash: Ta notatka jest w koszu
+  in_archive: Ta notatka jest w archiwum
+  advanced: Zaawansowane
+  color: Kolor
+  no_color: brak
+  important: Ważna notatka
+  reminder: Przypomnienie
+  add_reminder: Dodaj przypomnienie
+  remove_reminder: Usuń przypomnienie
+  not_found: Nie znaleziono notatki. Mogła zostać usunięta
+  back_to_list: Wróć do listy
+  stop_recording_first: Najpierw zakończ lub odrzuć nagranie
+  duplicated: Notatka została zduplikowana. Edytujesz teraz kopię
+  archived: Notatka została przeniesiona do archiwum
+  unarchived: Notatka została przywrócona z archiwum
+  restored: Notatka została przywrócona z kosza
+  trashed: Notatka została przeniesiona do kosza
+  deleted: Notatka została trwale usunięta
+  ask_trash: Przenieść tę notatkę do kosza?
+  ask_delete: Trwale usunąć tę notatkę?
+  ask_delete_hint: Nie trafi do kosza
+  ask_discard: Nie udało się zapisać
+  ask_discard_hint: Wyjść i porzucić zmiany?
+  discard: Porzuć zmiany
+  stay: Zostań
+
+toolbar:
+  formatting: Formatowanie
+  list_tools: Narzędzia listy
+  bold: Pogrubienie
+  italic: Kursywa
+  heading_1: Nagłówek 1
+  heading_2: Nagłówek 2
+  bulleted_list: Lista punktowana
+  numbered_list: Lista numerowana
+  task_list: Lista zadań
+  decrease_indent: Zmniejsz wcięcie
+  increase_indent: Zwiększ wcięcie
+  important_task: Ważne zadanie
+  task_due_date: Termin zadania
+  insert_table: Wstaw tabelę
+  add_row: Dodaj wiersz
+  delete_row: Usuń wiersz
+  add_column: Dodaj kolumnę
+  delete_column: Usuń kolumnę
+  delete_table: Usuń tabelę
+  add_photo: Dodaj zdjęcie
+  add_audio: Dodaj audio
+  add_video: Dodaj wideo
+  record: Nagraj
+  dictate: Dyktuj
+  set_due_date: Ustaw przypomnienie
+  remove_due_date: Usuń przypomnienie
+
+todo:
+  editor: Edytor listy zadań
+  sample: Przykładowa lista
+  tasks: Zadania
+  task: Zadanie
+  placeholder: Co trzeba zrobić?
+  done: Wykonane
+  done_count: Wykonane ({count})
+  important: Ważne
+  drag: Przeciągnij, aby zmienić kolejność
+  drag_hint: Przeciągnij, aby zmienić kolejność (Alt + strzałki)
+  delete_item: Usuń zadanie
+  add_item: Dodaj nowe zadanie
+  ask_done: Czy oznaczyć również podzadania jako wykonane?
+  ask_not_done: Czy oznaczyć również podzadania jako niewykonane?
+  mark_all: Oznacz wszystkie
+  only_this: Tylko to zadanie
+
+dictation:
+  label: Dyktowanie
+  starting: Uruchamianie mikrofonu…
+  listening: Słucham…
+  hearing: Słyszę Cię…
+  speak_local: Mów teraz - analiza lokalna na urządzeniu
+  speak_online: Mów teraz - analiza w usłudze online
+  ended: Dyktowanie zakończone
+  ask_title: Użyć rozpoznawania mowy?
+  ask_text: Dyktowanie korzysta z rozpoznawania mowy przeglądarki, która może wysłać nagranie do usługi online
+  ask_confirm: Kontynuuj
+  offer: Usługa rozpoznawania mowy online jest nieosiągalna. Mowę można za to rozpoznawać na tym urządzeniu, po jednorazowym pobraniu modelu języka
+  download: Pobierz
+  downloading: Pobieranie…
+  failed: Dyktowanie nie powiodło się
+  failed_code: Dyktowanie nie powiodło się ({code})
+  download_failed: Nie udało się pobrać modelu mowy
+  unsupported: Ta przeglądarka nie rozpoznaje mowy. Na telefonie użyj mikrofonu na klawiaturze. Inna przeglądarka, na przykład Chrome, może to potrafić, ale zmieniając przeglądarkę, musisz przenieść ręcznie notatki
+  network: Usługa mowy Twojej przeglądarki jest nieosiągalna. Niektóre wersje Microsoft Edge mają ten problem; sprawdź połączenie albo spróbuj w Chrome lub Firefoksie
+  not_allowed: Odmówiono dostępu do mikrofonu
+  service_not_allowed: Przeglądarka nie pozwala na rozpoznawanie mowy
+  no_microphone: Nie znaleziono działającego mikrofonu
+  language_not_supported: Rozpoznawanie mowy nie obsługuje języka Twojej przeglądarki ({language})
+
+recorder:
+  title: Nagrywanie
+  what: Co nagrać
+  audio: Audio
+  video: Wideo
+  photo: Zdjęcie
+  camera_preview: Podgląd z kamery
+  switch_camera: Przełącz kamerę
+  recording: Nagrywanie
+  ready: Gotowe
+  ready_microphone: Gotowe - mikrofon aktywny
+  waiting: Czekam na dostęp…
+  level: Poziom mikrofonu
+  discard: Odrzuć
+  try_again: Spróbuj ponownie
+  stop_and_add: Zakończ i dodaj
+  take_photo: Zrób zdjęcie
+  start: Zacznij nagrywać
+  recording_file: Nagranie
+  photo_file: Zdjęcie
+  failed: Nagrywanie nie powiodło się
+  nothing_recorded: Nic się nie nagrało
+  no_picture: Kamera nie dała jeszcze obrazu
+  microphone_blocked: 'Dostęp do mikrofonu jest zablokowany. Aby go odblokować, dotknij ikony na początku paska adresu, zmień uprawnienie dla mikrofonu i naciśnij „Spróbuj ponownie”. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
+  microphone_missing: Nie znaleziono mikrofonu
+  microphone_busy: Mikrofonu używa inna aplikacja
+  microphone_failed: 'Nie można użyć mikrofonu: {reason}'
+  camera_blocked: 'Dostęp do kamery jest zablokowany. Aby go odblokować, dotknij ikony na początku paska adresu, zmień uprawnienie dla kamery i naciśnij „Spróbuj ponownie”. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
+  camera_missing: Nie znaleziono kamery
+  camera_busy: Kamery używa inna aplikacja
+  camera_failed: 'Nie można użyć kamery: {reason}'
+
+reminders:
+  on_title: Powiadomienia są włączone
+  on_text: Memo da Ci tu znać, gdy nadejdzie termin
+  off: Powiadomienia są wyłączone. Czy Memo ma Cię powiadomić, gdy nadejdzie ten termin?
+  turn_on: Włącz
+  blocked: Powiadomienia są zablokowane, więc Memo nie przypomni o terminie. Zezwól na nie dla tej strony w przeglądarce, a potem włącz je w Ustawieniach, w sekcji Przypomnienia
+
+share:
+  text_copied: Tekst został skopiowany do schowka jako Markdown
+  formatted_copied: Sformatowany tekst został skopiowany do schowka
+  text_copied_attach:
+    one: Skopiowano tekst. Plik dołącz do wiadomości samodzielnie
+    few: Skopiowano tekst. Dołącz {count} pliki do wiadomości samodzielnie
+    many: Skopiowano tekst. Dołącz {count} plików do wiadomości samodzielnie
+    other: Skopiowano tekst. Dołącz {count} pliku do wiadomości samodzielnie
+  text_shared_attach:
+    one: Udostępniono tekst. Plik dołącz do wiadomości samodzielnie
+    few: Udostępniono tekst. Dołącz {count} pliki do wiadomości samodzielnie
+    many: Udostępniono tekst. Dołącz {count} plików do wiadomości samodzielnie
+    other: Udostępniono tekst. Dołącz {count} pliku do wiadomości samodzielnie
+  formatted_copied_attach:
+    one: Skopiowano sformatowany tekst. Plik dołącz do wiadomości samodzielnie
+    few: Skopiowano sformatowany tekst. Dołącz {count} pliki do wiadomości samodzielnie
+    many: Skopiowano sformatowany tekst. Dołącz {count} plików do wiadomości samodzielnie
+    other: Skopiowano sformatowany tekst. Dołącz {count} pliku do wiadomości samodzielnie
+  download_files:
+    one: Pobierz plik
+    few: Pobierz pliki
+    many: Pobierz pliki
+    other: Pobierz pliki
+  left_out: 'Pominięto nieczytelne załączniki: {names}'
+  damaged_left_out: 'Uszkodzone notatki pominięte w kopii: {count}'
+  attachment: załącznik
+  due: termin {date}
+
+import:
+  button: Importuj pliki
+  confirm: Importuj
+  ask_type: Czym mają się stać?
+  all_as: 'Wszystkie: {type}'
+  ask_settings: Przywrócić też ustawienia?
+  ask_settings_hint: Kopia zawiera Twoje ustawienia. Notatki zostaną zaimportowane tak czy inaczej
+  restore_settings: Przywróć ustawienia
+  notes_only: Tylko notatki
+  imported:
+    one: Zaimportowano {count} notatkę
+    few: Zaimportowano {count} notatki
+    many: Zaimportowano {count} notatek
+    other: Zaimportowano {count} notatki
+  restored:
+    one: Przywrócono {count} notatkę z kosza
+    few: Przywrócono {count} notatki z kosza
+    many: Przywrócono {count} notatek z kosza
+    other: Przywrócono {count} notatki z kosza
+  skipped:
+    one: Pominięto {count} notatkę, która już tu jest
+    few: Pominięto {count} notatki, które już tu są
+    many: Pominięto {count} notatek, które już tu są
+    other: Pominięto {count} notatki, które już tu są
+  settings_restored: Przywrócono ustawienia
+  trash_settings_kept: 'Ustawienia kosza pozostają bez zmian: te z kopii od razu usunęłyby notatki'
+  nothing: Nie było nic do zaimportowania
+  problems: 'Nie zaimportowano: {files}'
+  damaged_archive: uszkodzone archiwum
+  damaged_settings: uszkodzone ustawienia
+  unknown_file: to nie jest tekst, obraz, audio ani wideo
+
+welcome:
+  page_title: Witaj
+  title: Witaj w Memo
+  text: Notatki i listy zadań, które zostają na tym urządzeniu. Wybierz wygląd; możesz go później zmienić w ustawieniach
+  start: Zaczynamy
+
+settings:
+  filter: Filtruj
+  filter_settings: Filtruj ustawienia
+  privacy: 'Memo działa lokalnie i prywatnie. Notatki zostają na tym urządzeniu - bez konta, bez chmury i bez śledzenia. Wyjątkiem jest dyktowanie: przeglądarka może wysłać nagranie do swojej usługi mowy'
+  nothing_found: Żadne ustawienie nie pasuje do filtra
+  back_to_top: Na górę
+  on_this_page: Na tej stronie
+  preview: Podgląd
+  section:
+    main_screen: Ekran główny
+    note_appearance: Wygląd notatek
+    labels_colors: Etykiety i kolory
+    done_tasks: Wykonane zadania na listach
+    reminders: Przypomnienia
+    backup: Kopia zapasowa
+    deleting: Usuwanie
+    help: Pomoc
+  tab:
+    labels_colors: Etykiety
+    done_tasks: Wykonane
+  language:
+    title: Język
+    text: Język aplikacji. Twoje notatki nie są tłumaczone
+  theme:
+    title: Motyw
+    text: Jasny, ciemny albo taki jak na urządzeniu
+    system: Systemowy
+    light: Jasny
+    dark: Ciemny
+  accent:
+    title: Kolor akcentu
+    text: Używany w przyciskach, linkach i zaznaczeniach. Odcień jest dopasowywany tak, by był czytelny
+    custom: Własny kolor akcentu
+    custom_selected: Własny kolor akcentu (wybrany)
+    custom_keyword: Własny
+    sample_label: Etykieta
+    sample_button: Przycisk
+    blue: Niebieski
+    teal: Morski
+    green: Zielony
+    brown: Brązowy
+    orange: Pomarańczowy
+    raspberry: Malinowy
+    purple: Fioletowy
+    graphite: Grafitowy
+  layout:
+    title: Układ
+    text: Jedna kolumna albo siatka kart o różnej wysokości
+    list: Lista
+    grid: Siatka
+  sort:
+    title: Sortowanie
+    text: Kolejność notatek na ekranie głównym
+    preview: Podgląd sortowania
+    created: Ostatnio utworzone
+    created_hint: Najnowsze notatki na górze
+    updated: Ostatnio zmienione
+    updated_hint: Na górze notatki zmienione jako ostatnie
+    important: Najpierw ważne
+    important_hint: Na górze notatki z gwiazdką, potem pozostałe; od najnowszych
+    deadline: Najbliższy termin
+    deadline_hint: Najbliższy termin na górze; notatki bez terminu na końcu
+  home_view:
+    title: Widok domyślny
+    text: Widok, z którym otwiera się ekran główny
+    notes_hint: Wszystkie notatki poza archiwum i koszem
+    important_hint: Oznaczone jako ważne - notatki lub zadania
+    reminders_hint: Notatki z ustawionym przypomnieniem
+    archived_hint: Notatki zarchiwizowane
+    deleted_hint: Usunięte notatki
+  text_group: Tekst i etykiety
+  font:
+    title: Czcionka
+    text: Używana w całej aplikacji
+    sans: Bezszeryfowa
+    serif: Szeryfowa
+    mono: Stałej szerokości
+  font_size:
+    title: Rozmiar czcionki
+    text: Tekst notatek na kartach i w edytorze, od {min} do {max} pikseli
+  card_labels:
+    title: Liczba etykiet na karcie
+    text: Pozostałe są prezentowane jako +X; 0 ukrywa etykiety
+  images_group: Multimedia na kartach
+  note_images:
+    title: Multimedia w notatkach
+    text: Zdjęcia, filmy lub nagrania na kartach notatek
+    option: Pokazuj multimedia w notatkach
+  todo_images:
+    title: Multimedia na listach zadań
+    text: Zdjęcia, filmy lub nagrania na kartach list zadań
+    option: Pokazuj multimedia na listach zadań
+  date:
+    title: Data i godzina
+    text: Zapis dat notatek i terminów
+    system: Domyślny systemowy
+    long: Długi
+    short: Krótki
+    relative: Względny
+    iso: ISO
+    custom: Własny
+    pattern: Wzorzec
+    pattern_hint: d, dd dzień · ddd, dddd dzień tygodnia · M, MM, MMM, MMMM miesiąc · yy, yyyy rok · H, HH godzina · mm minuty · 'tekst' bez zmian
+    today: Dzisiaj
+    three_days_ago: Trzy dni temu
+    due_date: Termin
+  note_color:
+    title: Kolor notatki
+    text: Jak kolor notatki wygląda na jej karcie
+    marker: Tylko znacznik
+    fill: Karta wypełniona kolorem
+    tint: Karta z odcieniem koloru
+  labels:
+    title: Etykiety
+    text: W tym miejscu możesz dodawać, zmieniać lub usuwać etykiety we wszystkich notatkach naraz
+    keywords: Dodaj etykietę Zmień nazwę Usuń Scal
+    none: Nie ma jeszcze etykiet
+    name_of: Nazwa etykiety {name}
+    delete: Usuń etykietę {name}
+    exists: Etykieta „{name}” już istnieje
+    ask_rename: Zmienić nazwę etykiety?
+    ask_rename_text:
+      one: Zmienić „{from}” na „{to}” w {count} notatce?
+      few: Zmienić „{from}” na „{to}” w {count} notatkach?
+      many: Zmienić „{from}” na „{to}” w {count} notatkach?
+      other: Zmienić „{from}” na „{to}” w {count} notatki?
+    rename: Zmień nazwę
+    ask_merge: Scalić etykiety?
+    ask_merge_unused: „{to}” już istnieje. Scalić z nią „{from}”?
+    ask_merge_text:
+      one: „{to}” już istnieje. Scalić z nią „{from}” w {count} notatce?
+      few: „{to}” już istnieje. Scalić z nią „{from}” w {count} notatkach?
+      many: „{to}” już istnieje. Scalić z nią „{from}” w {count} notatkach?
+      other: „{to}” już istnieje. Scalić z nią „{from}” w {count} notatki?
+    merge: Scal
+    renamed_unused: Nazwa etykiety „{from}” została zmieniona na „{to}”
+    renamed:
+      one: Nazwa etykiety „{from}” została zmieniona na „{to}” w {count} notatce
+      few: Nazwa etykiety „{from}” została zmieniona na „{to}” w {count} notatkach
+      many: Nazwa etykiety „{from}” została zmieniona na „{to}” w {count} notatkach
+      other: Nazwa etykiety „{from}” została zmieniona na „{to}” w {count} notatki
+    merged_unused: Etykieta „{from}” została scalona z „{to}”
+    merged:
+      one: Etykieta „{from}” została scalona z „{to}” w {count} notatce
+      few: Etykieta „{from}” została scalona z „{to}” w {count} notatkach
+      many: Etykieta „{from}” została scalona z „{to}” w {count} notatkach
+      other: Etykieta „{from}” została scalona z „{to}” w {count} notatki
+    ask_delete: Usunąć etykietę?
+    ask_delete_unused: Usunąć etykietę „{name}”?
+    ask_delete_text:
+      one: Usunąć etykietę „{name}” z {count} notatki?
+      few: Usunąć etykietę „{name}” z {count} notatek?
+      many: Usunąć etykietę „{name}” z {count} notatek?
+      other: Usunąć etykietę „{name}” z {count} notatki?
+    deleted_unused: Etykieta „{name}” została usunięta
+    deleted:
+      one: Etykieta „{name}” została usunięta, także z {count} notatki
+      few: Etykieta „{name}” została usunięta, także z {count} notatek
+      many: Etykieta „{name}” została usunięta, także z {count} notatek
+      other: Etykieta „{name}” została usunięta, także z {count} notatki
+  colors:
+    title: Kolory notatek
+    text: Kolory, którymi można oznaczać notatki. Naciśnij kolor, aby go zmienić lub usunąć; notatki zmienią się razem z nim
+    keywords: Dodaj kolor Usuń kolor paleta
+    color: Kolor {color}
+    add: Dodaj kolor
+    ready: Gotowe kolory
+    hue: barwa
+    saturation: nasycenie
+    brightness: jasność
+    hex: kolor szesnastkowo
+    exists: Ten kolor jest już w palecie
+    ask_delete: Usunąć kolor?
+    ask_delete_unused: Usunąć kolor {color}?
+    ask_delete_text:
+      one: Usunąć kolor {color}? Straci go {count} notatka
+      few: Usunąć kolor {color}? Stracą go {count} notatki
+      many: Usunąć kolor {color}? Straci go {count} notatek
+      other: Usunąć kolor {color}? Straci go {count} notatki
+    deleted: Kolor {color} został usunięty
+  done_group: Wykonane zadania
+  done_order:
+    title: Kolejność wykonanych zadań
+    text: Gdzie trafia zadanie po odhaczeniu
+    inline: Przekreśl i zostaw na miejscu
+    original: Przekreśl i przenieś na koniec, w kolejności listy
+    completion: Przekreśl i przenieś na koniec, w kolejności wykonania
+  group_done:
+    title: Grupowanie wykonanych zadań
+    text: Jeśli włączysz tę opcję, wykonane zadania będą trafiać na listę na końcu, zwiniętą, dopóki jej nie otworzysz. Wykonane podzadanie będzie tam wraz ze swoim zadaniem nadrzędnym
+    option: Grupuj wykonane zadania na końcu
+  notifications:
+    title: Powiadomienia
+    text: Zaznacz tę opcję, aby otrzymywać powiadomienia systemowe, gdy nadejdzie termin notatki lub zadania, a Memo jest otwarte. Telefon może uśpić aplikację w tle; wtedy to, co Cię ominęło, zobaczysz po powrocie do Memo
+    keywords: przypomnienia terminy alerty
+    option: Przypominaj mi o terminach
+    blocked: 'Powiadomienia są zablokowane. Aby je odblokować, dotknij ikony na początku paska adresu, zmień uprawnienie dla powiadomień i zaznacz to pole ponownie. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
+    unsupported: Ta przeglądarka nie potrafi pokazywać powiadomień
+  backup:
+    title: Kopia zapasowa
+    text: Twoje notatki istnieją tylko na tym urządzeniu. Kopia to jeden plik ZIP z notatkami, archiwum i ustawieniami; bez notatek usuniętych
+    keywords: Zapisz kopię wszystkiego całościową Importuj pliki przywracanie eksport
+    button: Zapisz kopię całościową
+    last: 'Ostatnia kopia: {date}'
+    never: 'Ostatnia kopia: nigdy'
+    persisted: Przeglądarka zachowa notatki, dopóki ich nie usuniesz albo nie wyczyścisz danych tej strony
+    not_persisted: Przeglądarka może usunąć notatki, gdy na urządzeniu zabraknie miejsca. Pomaga zainstalowanie Memo jako aplikacji
+  trash:
+    title: Sposób usuwania
+    text: Określ, co ma się dziać z usuniętymi notatkami i listami
+    keywords: Używaj kosza Usuwaj od razu Opróżniaj kosz automatycznie Nigdy Po dniach Opróżnij kosz teraz
+    group: Usuwanie
+    use: Używaj kosza
+    use_hint: Notatki trafiają do kosza, ale można je z niego przywrócić
+    immediately: Usuwaj od razu
+    immediately_hint: Notatki są natychmiast trwale usuwane
+    automatically: Opróżniaj kosz automatycznie
+    never: Nigdy
+    after: Po
+    days:
+      one: dniu
+      few: dniach
+      many: dniach
+      other: dnia
+    days_field: Liczba dni w koszu
+    invalid_days: 'Podaj całkowitą liczbę dni od 1 do {max}. Nadal obowiązuje: {current}'
+    empty: Opróżnij kosz ({count})
+    ask_purge: Usunąć trwale?
+    ask_purge_text:
+      one: '{count} notatka, która jest w koszu od {period} lub dłużej, zostanie teraz trwale usunięta'
+      few: '{count} notatki, które są w koszu od {period} lub dłużej, zostaną teraz trwale usunięte'
+      many: '{count} notatek, które są w koszu od {period} lub dłużej, zostanie teraz trwale usuniętych'
+      other: '{count} notatki, które są w koszu od {period} lub dłużej, zostanie teraz trwale usunięte'
+    period:
+      one: '{count} dnia'
+      few: '{count} dni'
+      many: '{count} dni'
+      other: '{count} dnia'
+    ask_empty: Opróżnić kosz?
+    ask_empty_text:
+      one: Trwale usunąć {count} notatkę z kosza?
+      few: Trwale usunąć {count} notatki z kosza?
+      many: Trwale usunąć {count} notatek z kosza?
+      other: Trwale usunąć {count} notatki z kosza?
+    emptied:
+      one: Kosz został opróżniony ({count} notatka)
+      few: Kosz został opróżniony ({count} notatki)
+      many: Kosz został opróżniony ({count} notatek)
+      other: Kosz został opróżniony ({count} notatki)
+  help:
+    title: Dokumentacja
+    text: Opisuje, jak działa wszystko w Memo, z obrazkami, skrótami klawiszowymi i rozwiązaniami typowych problemów. Otwiera się w nowej karcie i wymaga połączenia z internetem
+    keywords: pomoc przewodnik instrukcja
+    open: Otwórz dokumentację
+
+samples:
+  weekend: Plany na weekend
+  weekend_text: Zadzwonić do rodziny i zarezerwować stolik.
+  family: Rodzina
+  home: Dom
+  ideas: Pomysły
+  travel: Podróże
+  work: Praca
+  holiday: Wakacje
+  mountains: Góry
+  holiday_text: Widok z domku.
+  packing: Pakowanie
+  boots: Buty
+  map: Mapa
+  fence: Pomalować płot
+  fence_text: Dwie warstwy, **zielony**.
+  created_today: Utworzona dzisiaj
+  edited_today: Zmieniona dzisiaj
+  important: Ważna
+  due_tomorrow: Termin jutro
+  bread: Chleb
+  eggs: Jajka
+  milk: Mleko
+  party: Przyjęcie
+  balloons: Balony
+  cake: Tort
+
+colors:
+  red: czerwony
+  orange: pomarańczowy
+  amber: bursztynowy
+  yellow: żółty
+  lime: limonkowy
+  grass_green: trawiasty
+  green: zielony
+  teal: morski
+  cyan: turkusowy
+  sky_blue: błękitny
+  blue: niebieski
+  royal_blue: chabrowy
+  violet: fiołkowy
+  purple: fioletowy
+  plum: śliwkowy
+  magenta: magenta
+  pink: różowy
+  light_pink: jasnoróżowy
+  light_brown: jasnobrązowy
+  brown: brązowy
+  sand: piaskowy
+  gray: szary
+  slate: łupkowy
+  black: czarny
+
+errors:
+  save_note: Nie udało się zapisać notatki
+  load_note: 'Nie udało się wczytać notatki: {reason}'
+  load_editor: 'Nie udało się wczytać edytora: {reason}'
+  load_notes: Nie udało się wczytać notatek z pamięci urządzenia
+  damaged_notes: 'Pominięto uszkodzone notatki ({count}): {reason}'
+  invalid_field: Niepoprawne pole „{field}” w zapisanej notatce
+  delete_empty_note: Nie udało się usunąć pustej notatki
+  duplicate_note: Nie udało się zduplikować notatki
+  duplicate_notes: Nie udało się zduplikować notatek
+  archive_note: Nie udało się zarchiwizować notatki
+  archive_notes: Nie udało się zarchiwizować notatek
+  restore_note: Nie udało się przywrócić notatki
+  restore_notes: Nie udało się przywrócić notatek
+  delete_note: Nie udało się usunąć notatki
+  delete_notes: Nie udało się usunąć notatek
+  add_labels: Nie udało się dodać etykiet
+  rename_label: Nie udało się zmienić nazwy etykiety
+  delete_label: Nie udało się usunąć etykiety
+  delete_color: Nie udało się usunąć koloru
+  empty_trash: Nie udało się opróżnić kosza
+  read_trash: Nie udało się odczytać kosza
+  undo: Nie udało się cofnąć
+  read_settings: Nie udało się odczytać ustawień, używane są domyślne
+  save_settings: Nie udało się zapisać ustawień
+  attach_file: Nie udało się dołączyć pliku
+  attach_image: Nie udało się dołączyć obrazu
+  attach_recording: Nie udało się dołączyć nagrania
+  load_attachment: 'Nie udało się wczytać załącznika: {reason}'
+  load_image: Nie udało się wczytać obrazu
+  restore_access: Nie udało się przywrócić dostępu
+  delete_unused: Nie udało się usunąć nieużywanych załączników
+  notifications: Nie można pokazać powiadomień
+  share: Nie udało się udostępnić
+  copy: Nie udało się skopiować
+  export: Nie udało się wyeksportować
+  save_files: Nie udało się zapisać plików
+  back_up: Nie udało się zapisać kopii
+  import: Nie udało się zaimportować

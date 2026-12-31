@@ -4,6 +4,7 @@
  * them or none.
  */
 import { copyTitle, normalizeLabels, type Note, type NoteStatus } from '../domain/note.ts';
+import { copyWords } from '../i18n.ts';
 import { attachmentRefs } from '../markdown/attachments.ts';
 import type { AttachmentStore, MediaResolver, NoteStore } from '../platform/types.ts';
 import { deleteUnreferenced } from './cleanup.ts';
@@ -104,11 +105,12 @@ export async function duplicate(store: NoteStore, ids: readonly string[]): Promi
 	const { notes } = await store.list();
 	const byId = new Map(notes.map((note) => [note.id, note]));
 	const taken = new Set(notes.map((note) => note.title));
+	const words = copyWords();
 	const now = Date.now();
 	const copies = ids.flatMap((id, index): Note[] => {
 		const note = byId.get(id);
 		if (!note) return [];
-		const title = copyTitle(note.title, taken);
+		const title = copyTitle(note.title, taken, words);
 		taken.add(title);
 		return [
 			{

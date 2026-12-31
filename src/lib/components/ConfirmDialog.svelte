@@ -1,6 +1,7 @@
 <!-- Shows the question of `dialogs.ask`. -->
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments';
+	import { m } from '../paraglide/messages.js';
 	import { dialogs } from '../state/dialogs.svelte.ts';
 
 	const id = $props.id();
@@ -28,7 +29,7 @@
 		{/if}
 		<div class="actions">
 			<button type="button" class="button decline" onclick={() => question.answer(false)}>
-				{question.cancel ?? 'Cancel'}
+				{question.cancel ?? m['common.cancel']()}
 			</button>
 			<button
 				type="button"

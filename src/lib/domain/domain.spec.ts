@@ -132,7 +132,8 @@ describe('Label filter', () => {
 	];
 
 	it('lists every label once, alphabetically', () => {
-		expect(allLabels([...notes, note('again', { labels: ['Work'] })])).toEqual(['Home', 'Work']);
+		const labels = [...notes, note('again', { labels: ['Work'] })];
+		expect(allLabels(labels, 'en')).toEqual(['Home', 'Work']);
 	});
 
 	it('shows everything when nothing is selected', () => {
@@ -146,16 +147,18 @@ describe('Label filter', () => {
 
 describe('Sorting', () => {
 	const notes = [
-		note('old-important', { important: true, createdAt: 3, updatedAt: 1 }),
-		note('later', { remindAt: '2027-03-01 10:00', createdAt: 1, updatedAt: 2 }),
-		note('sooner', { body: '- [ ] a [remind:2027-02-01 10:00]', createdAt: 2, updatedAt: 3 })
+		note('old-important', { important: true, createdAt: 4, updatedAt: 1 }),
+		note('later', { remindAt: '2027-03-01 10:00', createdAt: 3, updatedAt: 2 }),
+		note('sooner', { body: '- [ ] a [remind:2027-02-01 10:00]', createdAt: 2, updatedAt: 3 }),
+		note('just-edited', { createdAt: 1, updatedAt: 4 })
 	];
 
+	// Editing moves a note only in the order of changes.
 	it.each([
-		['created', ['old-important', 'sooner', 'later']],
-		['updated', ['sooner', 'later', 'old-important']],
-		['important', ['old-important', 'sooner', 'later']],
-		['deadline', ['sooner', 'later', 'old-important']]
+		['created', ['old-important', 'later', 'sooner', 'just-edited']],
+		['updated', ['just-edited', 'sooner', 'later', 'old-important']],
+		['important', ['old-important', 'later', 'sooner', 'just-edited']],
+		['deadline', ['sooner', 'later', 'old-important', 'just-edited']]
 	] as const)('orders by %s', (mode, expected) => {
 		expect(ids(sortNotes(notes, mode))).toEqual(expected);
 	});
@@ -210,17 +213,24 @@ describe('Search', () => {
 
 describe('Copy title', () => {
 	it('numbers further copies and reuses the base of a copy', () => {
-		expect(copyTitle('Trip', new Set(['Trip']))).toBe('Trip (copy)');
-		expect(copyTitle('Trip (copy)', new Set(['Trip (copy)']))).toBe('Trip (copy 2)');
-		expect(copyTitle('', new Set(['(copy)']))).toBe('(copy 2)');
+		const copy = (title: string, taken: string) => copyTitle(title, new Set([taken]), ['copy']);
+		expect(copy('Trip', 'Trip')).toBe('Trip (copy)');
+		expect(copy('Trip (copy)', 'Trip (copy)')).toBe('Trip (copy 2)');
+		expect(copy('', '(copy)')).toBe('(copy 2)');
+	});
+
+	it('recognizes a copy made in another language', () => {
+		const words = ['kopia', 'copy', 'копія'];
+		expect(copyTitle('Trip (copy 2)', new Set(['Trip (copy 2)']), words)).toBe('Trip (kopia)');
+		expect(copyTitle('Trip (копія)', new Set(['Trip (kopia)']), words)).toBe('Trip (kopia 2)');
 	});
 });
 
 describe('Date format', () => {
 	const now = new Date(2026, 11, 29, 12, 0);
 	const date = (days: number) => new Date(2026, 11, 29 + days, 9, 5);
-	const format = (days: number, style: DateFormat, pattern = '') =>
-		formatDate(date(days), { format: style, pattern }, { now });
+	const format = (days: number, style: DateFormat, pattern = '', locale = 'en-US') =>
+		formatDate(date(days), { format: style, pattern, locale }, { now });
 
 	it.each([
 		[0, 'today'],
@@ -238,7 +248,21 @@ describe('Date format', () => {
 		expect(format(0, 'long')).toContain('Tuesday');
 		expect(format(0, 'custom', "d/M/yy 'at' H:mm")).toBe('29/12/26 at 9:05');
 		expect(
-			formatDate(date(0), { format: 'custom', pattern: 'dd MMM' }, { now, withTime: true })
+			formatDate(
+				date(0),
+				{ format: 'custom', pattern: 'dd MMM', locale: 'en-US' },
+				{ now, withTime: true }
+			)
 		).toBe('29 Dec 09:05');
+	});
+
+	it.each([
+		['en-US', 'Tuesday, December 29, 2026', '29 December', 'December 2026'],
+		['pl', 'wtorek, 29 grudnia 2026', '29 grudnia', 'grudzień 2026'],
+		['cs', 'úterý 29. prosince 2026', '29 prosince', 'prosinec 2026']
+	])('follows the language %s', (locale, long, day, month) => {
+		expect(format(0, 'long', '', locale)).toBe(long);
+		expect(format(0, 'custom', 'd MMMM', locale)).toBe(day);
+		expect(format(0, 'custom', 'MMMM yyyy', locale)).toBe(month);
 	});
 });

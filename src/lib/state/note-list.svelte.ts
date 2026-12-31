@@ -1,4 +1,5 @@
 import type { Note } from '../domain/note.ts';
+import { m } from '../paraglide/messages.js';
 import { platform } from '../platform/registry.ts';
 import { notices } from './notices.svelte.ts';
 import { protectData } from './protect.ts';
@@ -34,10 +35,10 @@ class NoteList {
 			this.items = notes;
 			if (notes.length) void protectData();
 			if (errors.length) {
-				notices.error(`Skipped damaged notes (${errors.length}): ${errors[0]}`);
+				notices.error(m['errors.damaged_notes']({ count: errors.length, reason: errors[0] }));
 			}
 		} catch (error) {
-			notices.error('Failed to load notes from device storage', error);
+			notices.error(m['errors.load_notes'](), error);
 		}
 	}
 }

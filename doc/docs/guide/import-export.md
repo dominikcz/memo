@@ -16,7 +16,7 @@ Memo keeps your notes in one browser and nowhere else, so this is worth doing no
 1. **Open the settings**
    Press <span class="icon i-settings"></span> and find **Backup**.
 
-2. **Back up everything**
+2. **Make a full backup**
    You get one ZIP file. Keep it somewhere other than this device.
 
 </Steps>

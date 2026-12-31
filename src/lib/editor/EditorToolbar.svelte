@@ -19,6 +19,7 @@
 	import TableRowsSplit from '@lucide/svelte/icons/table-rows-split';
 	import Undo2 from '@lucide/svelte/icons/undo-2';
 	import type { Editor } from '@tiptap/core';
+	import { m } from '../paraglide/messages.js';
 	import type { MediaKind, PickedFile } from '../platform/types.ts';
 	import { indent, outdent, setTaskAttribute, type ToolbarState } from './commands.ts';
 	import MediaButtons from './MediaButtons.svelte';
@@ -38,29 +39,29 @@
 	const chain = () => editor.chain().focus();
 </script>
 
-<div class="toolbar" role="toolbar" aria-label="Formatting">
+<div class="toolbar" role="toolbar" aria-label={m['toolbar.formatting']()}>
 	<!-- Every button stays in place; what does not apply to the cursor position is disabled. -->
 	<div class="toolbar-group">
 		<ToolbarButton
-			label="Bold"
+			label={m['toolbar.bold']()}
 			icon={Bold}
 			pressed={state.bold}
 			onclick={() => chain().toggleBold().run()}
 		/>
 		<ToolbarButton
-			label="Italic"
+			label={m['toolbar.italic']()}
 			icon={Italic}
 			pressed={state.italic}
 			onclick={() => chain().toggleItalic().run()}
 		/>
 		<ToolbarButton
-			label="Heading 1"
+			label={m['toolbar.heading_1']()}
 			icon={Heading1}
 			pressed={state.heading1}
 			onclick={() => chain().toggleHeading({ level: 1 }).run()}
 		/>
 		<ToolbarButton
-			label="Heading 2"
+			label={m['toolbar.heading_2']()}
 			icon={Heading2}
 			pressed={state.heading2}
 			onclick={() => chain().toggleHeading({ level: 2 }).run()}
@@ -68,31 +69,31 @@
 	</div>
 	<div class="toolbar-group">
 		<ToolbarButton
-			label="Bulleted list"
+			label={m['toolbar.bulleted_list']()}
 			icon={List}
 			pressed={state.bulletList}
 			onclick={() => chain().toggleBulletList().run()}
 		/>
 		<ToolbarButton
-			label="Numbered list"
+			label={m['toolbar.numbered_list']()}
 			icon={ListOrdered}
 			pressed={state.orderedList}
 			onclick={() => chain().toggleOrderedList().run()}
 		/>
 		<ToolbarButton
-			label="Task list"
+			label={m['toolbar.task_list']()}
 			icon={ListTodo}
 			pressed={state.taskList}
 			onclick={() => chain().toggleTaskList().run()}
 		/>
 		<ToolbarButton
-			label="Decrease indent"
+			label={m['toolbar.decrease_indent']()}
 			icon={IndentDecrease}
 			disabled={!state.canOutdent}
 			onclick={() => outdent(editor)}
 		/>
 		<ToolbarButton
-			label="Increase indent"
+			label={m['toolbar.increase_indent']()}
 			icon={IndentIncrease}
 			disabled={!state.canIndent}
 			onclick={() => indent(editor)}
@@ -103,13 +104,13 @@
 	</div>
 	<div class="toolbar-group">
 		<ToolbarButton
-			label="Undo"
+			label={m['common.undo']()}
 			icon={Undo2}
 			disabled={!state.canUndo}
 			onclick={() => chain().undo().run()}
 		/>
 		<ToolbarButton
-			label="Redo"
+			label={m['common.redo']()}
 			icon={Redo2}
 			disabled={!state.canRedo}
 			onclick={() => chain().redo().run()}
@@ -117,7 +118,7 @@
 	</div>
 	<div class="toolbar-group">
 		<ToolbarButton
-			label="Important task"
+			label={m['toolbar.important_task']()}
 			icon={Star}
 			pressed={state.important}
 			filled={state.important}
@@ -125,7 +126,7 @@
 			onclick={() => setTaskAttribute(editor, 'important', !state.important)}
 		/>
 		<ToolbarButton
-			label="Task due date"
+			label={m['toolbar.task_due_date']()}
 			icon={Bell}
 			disabled={state.taskPosition === null}
 			onclick={() => state.taskPosition !== null && onreminder(state.taskPosition)}
@@ -133,37 +134,37 @@
 	</div>
 	<div class="toolbar-group">
 		<ToolbarButton
-			label="Insert table"
+			label={m['toolbar.insert_table']()}
 			icon={Table}
 			disabled={state.inTable}
 			onclick={() => chain().insertTable({ rows: 3, cols: 2, withHeaderRow: true }).run()}
 		/>
 		<ToolbarButton
-			label="Add row"
+			label={m['toolbar.add_row']()}
 			icon={BetweenHorizontalEnd}
 			disabled={!state.inTable}
 			onclick={() => chain().addRowAfter().run()}
 		/>
 		<ToolbarButton
-			label="Delete row"
+			label={m['toolbar.delete_row']()}
 			icon={TableRowsSplit}
 			disabled={!state.inTable}
 			onclick={() => chain().deleteRow().run()}
 		/>
 		<ToolbarButton
-			label="Add column"
+			label={m['toolbar.add_column']()}
 			icon={BetweenVerticalEnd}
 			disabled={!state.inTable}
 			onclick={() => chain().addColumnAfter().run()}
 		/>
 		<ToolbarButton
-			label="Delete column"
+			label={m['toolbar.delete_column']()}
 			icon={TableColumnsSplit}
 			disabled={!state.inTable}
 			onclick={() => chain().deleteColumn().run()}
 		/>
 		<ToolbarButton
-			label="Delete table"
+			label={m['toolbar.delete_table']()}
 			icon={Grid2x2X}
 			disabled={!state.inTable}
 			onclick={() => chain().deleteTable().run()}

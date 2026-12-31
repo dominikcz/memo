@@ -2,6 +2,7 @@
 import { notesInView } from '../domain/list.ts';
 import type { Note } from '../domain/note.ts';
 import { parseDateTime, REMINDER_PREFIX } from '../domain/reminder.ts';
+import { m } from '../paraglide/messages.js';
 import type { Reminder } from '../platform/types.ts';
 import { buildPreview, extractTasks, flattenTasks, type PreviewLine } from './outline.ts';
 
@@ -27,9 +28,9 @@ function describe(note: Note): [string, PreviewLine[]] {
 	);
 	if (note.title) return [note.title, lines];
 	// The first line of a list is one task of many, so it would pass for the one that is due.
-	if (note.type === 'todo') return ['TODO list', lines];
+	if (note.type === 'todo') return [m['notes.type.todo'](), lines];
 	const [first, ...rest] = lines;
-	return [first?.text ?? 'Untitled note', rest];
+	return [first?.text ?? m['notes.untitled'](), rest];
 }
 
 /**
@@ -63,7 +64,7 @@ export function remindersOf(notes: readonly Note[], formatTime: (due: Date) => s
 			...tasks
 				.filter((task) => !task.checked && task.remindAt)
 				.map((task) => {
-					const text = task.text || 'Untitled task';
+					const text = task.text || m['notes.untitled_task']();
 					const title = note.title ? `${note.title}: ${text}` : text;
 					return reminder(task.remindAt!, text, star(task.important) + title, []);
 				})

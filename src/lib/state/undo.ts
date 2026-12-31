@@ -1,4 +1,5 @@
 /** Actions that are shown at once and can be taken back for a while. */
+import { m } from '../paraglide/messages.js';
 import type { Undo } from '../storage/note-actions.ts';
 import { noteList } from './note-list.svelte.ts';
 import { notices } from './notices.svelte.ts';
@@ -12,7 +13,7 @@ export function offerUndo(
 		try {
 			await undo();
 		} catch (error) {
-			notices.error('Failed to undo', error);
+			notices.error(m['errors.undo'](), error);
 		}
 		await noteList.refresh();
 	};

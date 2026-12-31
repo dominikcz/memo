@@ -4,6 +4,7 @@
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import type { Attachment } from 'svelte/attachments';
 	import type { TodoMedia } from '../markdown/todo.ts';
+	import { m } from '../paraglide/messages.js';
 	import MediaItem from './MediaItem.svelte';
 
 	interface Props {
@@ -57,7 +58,7 @@
 	style:--slide-width={slideWidth}
 	style:--media-height={height}
 >
-	<ul aria-label="Media" {@attach follow}>
+	<ul aria-label={m['media.label']()} {@attach follow}>
 		{#each media as item (item.url)}
 			<MediaItem url={item.url} name={item.name} {href} />
 		{/each}
@@ -66,7 +67,7 @@
 		<button
 			type="button"
 			class="arrow previous"
-			aria-label="Previous media"
+			aria-label={m['media.previous']()}
 			disabled={current === 0}
 			onclick={() => show(current - 1)}
 		>
@@ -75,7 +76,7 @@
 		<button
 			type="button"
 			class="arrow next"
-			aria-label="Next media"
+			aria-label={m['media.next']()}
 			disabled={current === media.length - 1}
 			onclick={() => show(current + 1)}
 		>
@@ -85,7 +86,7 @@
 			{#each media as item, index (item.url)}
 				<button
 					type="button"
-					aria-label="Show media {index + 1}"
+					aria-label={m['media.show']({ number: index + 1 })}
 					aria-current={index === current}
 					onclick={() => show(index)}
 				></button>

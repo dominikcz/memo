@@ -1,6 +1,7 @@
 import { formatDate } from '../domain/date-format.ts';
 import { parseDateTime } from '../domain/reminder.ts';
 import { remindersOf } from '../markdown/reminders.ts';
+import { m } from '../paraglide/messages.js';
 import { platform } from '../platform/registry.ts';
 import { notices } from './notices.svelte.ts';
 import { dateStyle, settings, updateSettings } from './settings.svelte.ts';
@@ -11,10 +12,7 @@ export const REMINDER_INTERVAL = 15_000;
 let offered = false;
 
 function explainBlocked() {
-	notices.offer(
-		'reminders',
-		'Notifications are blocked, so Memo will not remind you. Allow them for this site in your browser, then turn them on in Settings, under Reminders.'
-	);
+	notices.offer('reminders', m['reminders.blocked']());
 }
 
 async function turnOn() {
@@ -22,7 +20,7 @@ async function turnOn() {
 		if (await platform().notifications.enable()) updateSettings({ notifications: true });
 		else if (platform().notifications.permission() === 'denied') explainBlocked();
 	} catch (error) {
-		notices.error('Cannot show notifications', error);
+		notices.error(m['errors.notifications'](), error);
 	}
 }
 
@@ -38,8 +36,8 @@ export function offerNotifications(remindAt: string | null) {
 	if (settings.notifications && permission === 'granted') return;
 	offered = true;
 	if (permission === 'denied') return explainBlocked();
-	notices.offer('reminders', 'Notifications are off. Should Memo notify you when this is due?', {
-		label: 'Turn on',
+	notices.offer('reminders', m['reminders.off'](), {
+		label: m['reminders.turn_on'](),
 		onClick: () => void turnOn()
 	});
 }

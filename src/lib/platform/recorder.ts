@@ -1,6 +1,6 @@
 /** Recording sound and video and taking photos with the devices of the browser. */
 import { formatDoneAt } from '../domain/reminder.ts';
-
+import { m } from '../paraglide/messages.js';
 import type { Capture, CaptureMode, Facing, Recording } from './types.ts';
 
 const captureSupported = () =>
@@ -42,11 +42,14 @@ function captureError(error: unknown, mode: CaptureMode): string {
 	const device = mode === 'audio' ? 'microphone' : 'camera';
 	const name = error instanceof DOMException ? error.name : '';
 	if (name === 'NotAllowedError') {
-		return `Access to the ${device} is blocked. To allow it, tap the icon at the start of the address bar, change the permission for the ${device} and press “Try again”. An installed app has no address bar: do this with Memo open in the browser.`;
+		return m[`recorder.${device}_blocked`]();
 	}
-	if (name === 'NotFoundError' || name === 'OverconstrainedError') return `No ${device} found.`;
-	if (name === 'NotReadableError') return `The ${device} is being used by another application.`;
-	return `Cannot use the ${device}: ${error instanceof Error ? error.message : String(error)}`;
+	if (name === 'NotFoundError' || name === 'OverconstrainedError') {
+		return m[`recorder.${device}_missing`]();
+	}
+	if (name === 'NotReadableError') return m[`recorder.${device}_busy`]();
+	const reason = error instanceof Error ? error.message : String(error);
+	return m[`recorder.${device}_failed`]({ reason });
 }
 
 function watchLevel(stream: MediaStream, onlevel: (level: number) => void): () => void {
@@ -97,13 +100,13 @@ function startRecording(stream: MediaStream, mode: 'audio' | 'video'): Recording
 	const chunks: Blob[] = [];
 	const file = new Promise<File>((resolve, reject) => {
 		recorder.ondataavailable = (event) => chunks.push(event.data);
-		recorder.onerror = () => reject(new Error('Recording failed'));
+		recorder.onerror = () => reject(new Error(m['recorder.failed']()));
 		recorder.onstop = () => {
 			const [type, extension] = format ?? [`${mode}/webm`, mode === 'audio' ? 'weba' : 'webm'];
-			const name = fileName('Recording', extension);
+			const name = fileName(m['recorder.recording_file'](), extension);
 			const recording = new File(chunks, name, { type });
 			if (recording.size) resolve(recording);
-			else reject(new Error('Nothing was recorded'));
+			else reject(new Error(m['recorder.nothing_recorded']()));
 		};
 	}).finally(() => active--);
 	// In pieces, so that what was recorded survives a disconnected device.
@@ -126,8 +129,10 @@ function takePhoto(video: HTMLVideoElement): Promise<File> {
 		canvas.toBlob(
 			(blob) =>
 				blob
-					? resolve(new File([blob], fileName('Photo', 'jpg'), { type: 'image/jpeg' }))
-					: reject(new Error('The camera gave no picture yet')),
+					? resolve(
+							new File([blob], fileName(m['recorder.photo_file'](), 'jpg'), { type: 'image/jpeg' })
+						)
+					: reject(new Error(m['recorder.no_picture']())),
 			'image/jpeg',
 			0.9
 		)

@@ -19,7 +19,7 @@ export default defineConfig({
 	// Test addresses are relative (`./`, `note`) because ones starting with `/` would skip the subdirectory.
 	use: {
 		baseURL: `${ORIGIN}${BASE_PATH}/`,
-		locale: 'en-GB',
+		locale: 'en-US',
 		trace: 'retain-on-failure',
 		// Tests start past the first-run screen; `home.spec.ts` covers the screen itself.
 		storageState: {

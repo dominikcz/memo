@@ -1,0 +1,7 @@
+{
+	"$schema": "https://inlang.com/schema/project-settings",
+	"baseLocale": "en",
+	"locales": ["en", "pl", "de", "fr", "cs", "uk"],
+	"modules": ["./node_modules/inlang-plugin-yaml/dist/index.js"],
+	"plugin.felixhaeberle.yaml": { "pathPattern": "./messages/{locale}.yaml" }
+}

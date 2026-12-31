@@ -15,23 +15,37 @@
 	import TodoSettings from '#lib/components/settings/TodoSettings.svelte';
 	import TrashSettings from '#lib/components/settings/TrashSettings.svelte';
 	import { searchWords } from '#lib/domain/list.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import { closeView } from '#lib/state/navigation.ts';
 
-	const sections = [
-		{ id: 'main-screen', title: 'Main screen', component: HomeSettings },
-		{ id: 'note-appearance', title: 'Note appearance', component: NoteSettings },
-		{ id: 'labels-colors', title: 'Labels and colors', tab: 'Labels', component: LabelSettings },
+	const sections = $derived([
+		{
+			id: 'main-screen',
+			title: m['settings.section.main_screen'](),
+			component: HomeSettings
+		},
+		{
+			id: 'note-appearance',
+			title: m['settings.section.note_appearance'](),
+			component: NoteSettings
+		},
+		{
+			id: 'labels-colors',
+			title: m['settings.section.labels_colors'](),
+			tab: m['settings.tab.labels_colors'](),
+			component: LabelSettings
+		},
 		{
 			id: 'done-tasks',
-			title: 'Done tasks in TODO lists',
-			tab: 'Done tasks',
+			title: m['settings.section.done_tasks'](),
+			tab: m['settings.tab.done_tasks'](),
 			component: TodoSettings
 		},
-		{ id: 'reminders', title: 'Reminders', component: ReminderSettings },
-		{ id: 'backup', title: 'Backup', component: BackupSettings },
-		{ id: 'deleting', title: 'Deleting', component: TrashSettings },
-		{ id: 'help', title: 'Help', component: HelpSettings }
-	];
+		{ id: 'reminders', title: m['settings.section.reminders'](), component: ReminderSettings },
+		{ id: 'backup', title: m['settings.section.backup'](), component: BackupSettings },
+		{ id: 'deleting', title: m['settings.section.deleting'](), component: TrashSettings },
+		{ id: 'help', title: m['settings.section.help'](), component: HelpSettings }
+	]);
 
 	let query = $state('');
 	setFilter({
@@ -44,7 +58,7 @@
 </script>
 
 <svelte:head>
-	<title>Settings - Memo</title>
+	<title>{m['common.settings']()} - Memo</title>
 </svelte:head>
 
 <svelte:window bind:scrollY={scrolled} />
@@ -54,20 +68,25 @@
 {/snippet}
 
 <main class="page settings">
-	<PageHeader title="Settings" onback={closeView} below={query.trim() ? undefined : tabs}>
+	<PageHeader
+		title={m['common.settings']()}
+		onback={closeView}
+		below={query.trim() ? undefined : tabs}
+	>
 		{#snippet actions()}
-			<input type="search" aria-label="Filter settings" placeholder="Filter" bind:value={query} />
+			<input
+				type="search"
+				aria-label={m['settings.filter_settings']()}
+				placeholder={m['settings.filter']()}
+				bind:value={query}
+			/>
 		{/snippet}
 	</PageHeader>
 
 	{#if !query.trim()}
 		<p class="privacy">
 			<ShieldCheck size={24} />
-			<span>
-				Memo works locally and privately. Notes stay on this device - no account, no cloud and no
-				tracking. Dictation is the exception: your browser may send the recording to its speech
-				service.
-			</span>
+			<span>{m['settings.privacy']()}</span>
 		</p>
 	{/if}
 
@@ -77,7 +96,7 @@
 		</SettingsSection>
 	{/each}
 
-	<p class="none muted">No settings match the filter.</p>
+	<p class="none muted">{m['settings.nothing_found']()}</p>
 
 	<footer class="version muted">{__APP_VERSION__}</footer>
 </main>
@@ -86,8 +105,8 @@
 	<button
 		type="button"
 		class="to-top"
-		aria-label="Back to top"
-		title="Back to top"
+		aria-label={m['settings.back_to_top']()}
+		title={m['settings.back_to_top']()}
 		onclick={() => scrollTo({ top: 0, behavior: scrollBehavior() })}
 	>
 		<ArrowUp size={22} />

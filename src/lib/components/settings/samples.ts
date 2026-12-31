@@ -1,7 +1,8 @@
-/** Made-up notes that show the effect of the settings. */
+/** Made-up notes that show the effect of the settings, in the language of the app. */
 import { emptyDraft, type Note } from '../../domain/note.ts';
 import { formatDoneAt } from '../../domain/reminder.ts';
 import { emptyItem, type TodoItem } from '../../domain/todo.ts';
+import { m } from '../../paraglide/messages.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 const ago = (days: number) => Date.now() - days * DAY;
@@ -25,37 +26,65 @@ const sample = (id: string, fields: Partial<Note>): Note => ({
 	...fields
 });
 
-export const labelledNote = sample('labels', {
-	title: 'Weekend plans',
-	body: 'Call the family and book a table.',
-	labels: ['Family', 'Home', 'Ideas', 'Travel', 'Work']
-});
+export const labeledNote = () =>
+	sample('labels', {
+		title: m['samples.weekend'](),
+		body: m['samples.weekend_text'](),
+		labels: [
+			m['samples.family'](),
+			m['samples.home'](),
+			m['samples.ideas'](),
+			m['samples.travel'](),
+			m['samples.work']()
+		]
+	});
 
-export const pictureNote = sample('picture', {
-	title: 'Holiday',
-	body: `![Mountains](${PICTURE})\n\nThe view from the cabin.`
-});
+const picture = () => `![${m['samples.mountains']()}](${PICTURE})`;
 
-export const pictureTodo = sample('todo-picture', {
-	type: 'todo',
-	title: 'Packing',
-	body: `![Mountains](${PICTURE})\n\n- [ ] Boots\n- [ ] Map`
-});
+export const pictureNote = () =>
+	sample('picture', {
+		title: m['samples.holiday'](),
+		body: `${picture()}\n\n${m['samples.holiday_text']()}`
+	});
 
-export const coloredNote = sample('color', {
-	title: 'Paint the fence',
-	body: 'Two coats, **green**.',
-	color: 'yellow',
-	labels: ['Home'],
-	remindAt: dueIn(2)
-});
+export const pictureTodo = () =>
+	sample('todo-picture', {
+		type: 'todo',
+		title: m['samples.packing'](),
+		body: `${picture()}\n\n- [ ] ${m['samples.boots']()}\n- [ ] ${m['samples.map']()}`
+	});
+
+export const coloredNote = () =>
+	sample('color', {
+		title: m['samples.fence'](),
+		body: m['samples.fence_text'](),
+		color: 'yellow',
+		labels: [m['samples.home']()],
+		remindAt: dueIn(2)
+	});
 
 /** For the sort order: the titles tell which note has what. */
-export const sortedNotes = [
-	sample('sort-new', { title: 'Created today', createdAt: ago(0), updatedAt: ago(2) }),
-	sample('sort-edited', { title: 'Edited today', createdAt: ago(5), updatedAt: ago(0) }),
-	sample('sort-important', { title: 'Important', important: true, createdAt: ago(9) }),
-	sample('sort-due', { title: 'Due tomorrow', remindAt: dueIn(1), createdAt: ago(7) })
+export const sortedNotes = () => [
+	sample('sort-new', {
+		title: m['samples.created_today'](),
+		createdAt: ago(0),
+		updatedAt: ago(2)
+	}),
+	sample('sort-edited', {
+		title: m['samples.edited_today'](),
+		createdAt: ago(5),
+		updatedAt: ago(0)
+	}),
+	sample('sort-important', {
+		title: m['samples.important'](),
+		important: true,
+		createdAt: ago(9)
+	}),
+	sample('sort-due', {
+		title: m['samples.due_tomorrow'](),
+		remindAt: dueIn(1),
+		createdAt: ago(7)
+	})
 ];
 
 const item = (text: string, fields: Partial<TodoItem> = {}): TodoItem => ({
@@ -65,11 +94,11 @@ const item = (text: string, fields: Partial<TodoItem> = {}): TodoItem => ({
 });
 
 /** “Bread” was done after “Milk”, so the two completion orders differ. */
-export const sampleTasks: TodoItem[] = [
-	item('Bread', { checked: true, doneAt: '2027-01-02 10:00:00.000' }),
-	item('Eggs'),
-	item('Milk', { checked: true, doneAt: '2027-01-01 10:00:00.000' }),
-	item('Party'),
-	item('Balloons', { depth: 1, checked: true, doneAt: '2027-01-03 10:00:00.000' }),
-	item('Cake', { depth: 1 })
+export const sampleTasks = (): TodoItem[] => [
+	item(m['samples.bread'](), { checked: true, doneAt: '2027-01-02 10:00:00.000' }),
+	item(m['samples.eggs']()),
+	item(m['samples.milk'](), { checked: true, doneAt: '2027-01-01 10:00:00.000' }),
+	item(m['samples.party']()),
+	item(m['samples.balloons'](), { depth: 1, checked: true, doneAt: '2027-01-03 10:00:00.000' }),
+	item(m['samples.cake'](), { depth: 1 })
 ];

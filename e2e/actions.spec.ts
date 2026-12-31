@@ -146,7 +146,7 @@ test.describe('Selecting several notes', () => {
 		await hold(page, 'Beta');
 		await button(page, 'Delete permanently').click();
 		await answer(page, 'Delete');
-		await expect(page.getByText('The trash is empty.')).toBeVisible();
+		await expect(page.getByText('The trash is empty')).toBeVisible();
 		expect(await titles(page)).toEqual(['Alfa', 'Gamma']);
 	});
 
@@ -274,7 +274,7 @@ test.describe('Selecting several notes', () => {
 
 		await noteAction(page, 'Share');
 		await expect(messages(page)).toContainText(
-			'Text copied. Attach the file to your message yourself.'
+			'Text copied. Attach the file to your message yourself'
 		);
 		const download = page.waitForEvent('download');
 		await messages(page).getByRole('button', { name: 'Download file' }).click();
@@ -331,7 +331,7 @@ test.describe('Views and search', () => {
 		await expect(cards(page)).toHaveText(['Alfa', 'Beta']);
 
 		await search.fill('nothing');
-		await expect(page.getByText('No notes match the search.')).toBeVisible();
+		await expect(page.getByText('No notes match the search')).toBeVisible();
 	});
 
 	test('“Reminders” lists notes with a due date still waiting', async ({ page }) => {
@@ -390,11 +390,11 @@ test.describe('Settings', () => {
 		await expect(settings).toHaveText(['Order of done tasks']);
 		// Only what is on screen counts: the hints of the other views do not.
 		await filter.fill('trash');
-		await expect(settings).toHaveText(['Trash']);
+		await expect(settings).toHaveText(['How notes are deleted']);
 		await filter.fill('deleting never');
-		await expect(settings).toHaveText(['Trash']);
+		await expect(settings).toHaveText(['How notes are deleted']);
 		await filter.fill('nothing like this');
-		await expect(page.getByText('No settings match the filter.')).toBeVisible();
+		await expect(page.getByText('No settings match the filter')).toBeVisible();
 		await expect(settings).toHaveCount(0);
 		await filter.fill('');
 		await expect(sections).toHaveCount(8);
@@ -423,10 +423,10 @@ test.describe('Settings', () => {
 		const tile = page.getByRole('group', { name: 'Text and labels' });
 		const parameters = tile.getByRole('heading', { level: 3 });
 
-		await expect(parameters).toHaveText(['Font', 'Font size', 'Labels on a card']);
+		await expect(parameters).toHaveText(['Font', 'Font size', 'Number of labels on a card']);
 		await expect(tile.locator('.card')).toHaveCount(1);
 		await page.getByRole('searchbox', { name: 'Filter settings' }).fill('labels');
-		await expect(parameters).toHaveText(['Labels on a card']);
+		await expect(parameters).toHaveText(['Number of labels on a card']);
 		await expect(tile.locator('.card')).toBeVisible();
 	});
 
@@ -562,7 +562,7 @@ test.describe('Settings', () => {
 		await page.getByRole('link', { name: 'Settings' }).click();
 		const size = (locator: Locator) =>
 			locator.evaluate((element) => getComputedStyle(element).fontSize);
-		const description = page.getByText('The order of notes on the main screen.');
+		const description = page.getByText('The order of notes on the main screen');
 		const before = await size(description);
 
 		await page.getByRole('slider', { name: 'Font size' }).fill('30');
@@ -698,19 +698,20 @@ test.describe('Trash settings', () => {
 });
 
 test.describe('Card appearance', () => {
-	test('follows the settings for color, labels, images and dates', async ({ page }) => {
+	test('follows the settings for color, labels, media and dates', async ({ page }) => {
 		await useSettings(page, {
 			colorStyle: 'fill',
 			maxLabels: 1,
 			noteImages: false,
 			dateFormat: 'iso'
 		});
-		const picture = '![dot](data:image/gif;base64,R0lGODlhAQABAAAAACw=)';
+		const media =
+			'![dot](data:image/gif;base64,R0lGODlhAQABAAAAACw=)\n\n[tune.mp3](memo://attachments/tune)';
 		await seed(page, [
 			{
 				title: 'Blue',
 				color: 'blue',
-				body: picture,
+				body: media,
 				labels: ['a', 'b'],
 				remindAt: '2027-01-15 09:30'
 			}
@@ -723,6 +724,7 @@ test.describe('Card appearance', () => {
 			'+1'
 		]);
 		await expect(note.getByRole('img', { name: 'dot' })).toHaveCount(0);
+		await expect(note.getByRole('list', { name: 'Media' })).toHaveCount(0);
 		await expect(note).toContainText('2027-01-15 09:30');
 	});
 });

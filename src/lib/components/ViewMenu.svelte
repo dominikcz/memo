@@ -2,6 +2,7 @@
 <script lang="ts">
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import { NOTE_VIEWS, type NoteView } from '../domain/list.ts';
+	import { m } from '../paraglide/messages.js';
 	import DropdownMenu from './DropdownMenu.svelte';
 	import { VIEW_ICONS } from './view-icons.ts';
 
@@ -9,9 +10,9 @@
 
 	const Current = $derived(VIEW_ICONS[view]);
 	const items = $derived(
-		(Object.keys(NOTE_VIEWS) as NoteView[]).map((value) => ({
+		NOTE_VIEWS.map((value) => ({
 			value,
-			label: NOTE_VIEWS[value],
+			label: m[`views.${value}`](),
 			icon: VIEW_ICONS[value],
 			checked: value === view
 		}))
@@ -20,14 +21,14 @@
 
 <div class="view-menu">
 	<DropdownMenu
-		label="View: {NOTE_VIEWS[view]}"
-		menuLabel="View"
+		label={m['views.current']({ view: m[`views.${view}`]() })}
+		menuLabel={m['views.label']()}
 		buttonClass="button"
 		{items}
 		onchoose={onchange}
 	>
 		<Current size={18} />
-		<span class="name">{NOTE_VIEWS[view]}</span>
+		<span class="name">{m[`views.${view}`]()}</span>
 		<ChevronDown size={14} />
 	</DropdownMenu>
 </div>

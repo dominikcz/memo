@@ -40,12 +40,12 @@ See [Linked files and copies](/guide/media#linked-files-and-copies) for the reas
 
 ## Dictation does not work
 
-- **"This browser cannot recognize speech."** The browser does not have this feature at all; Firefox on Android is one of them. You can still dictate with your device:
+- **"This browser cannot recognize speech".** The browser does not have this feature at all; Firefox on Android is one of them. You can still dictate with your device:
   - on a phone or tablet, tap in the note and then the microphone on the keyboard
   - on Windows, click in the note and press <kbd>Windows</kbd>+<kbd>H</kbd>
 
   Another browser, such as Chrome, may work too, but it does not have the notes you keep in this one. To take them there, see [Moving to another device](/guide/import-export#moving-to-another-device).
-- **"The speech service of your browser cannot be reached."** Check your connection. If you use Microsoft Edge, the problem is most likely on its side: in some versions the speech service refuses to connect. Use Chrome or Firefox for dictating.
+- **"The speech service of your browser cannot be reached".** Check your connection. If you use Microsoft Edge, the problem is most likely on its side: in some versions the speech service refuses to connect. Use Chrome or Firefox for dictating.
 - **Memo offers to download a language model.** Accept, and speech will be recognized on your device from then on.
 - **Access to the microphone was denied.** Allow it in the browser, usually with the icon next to the address, and check the privacy settings of your system.
 - **It writes nonsense.** Dictation expects the language your browser is set to. Talking in another one confuses it.
@@ -72,11 +72,15 @@ Memo reads Markdown, text, pictures, sound, video and ZIP files with those insid
 
 ## Memo did not remind me
 
-- **Are notifications on?** Tick **Notify me when something is due** in the [settings](/guide/settings#reminders). A notification appears right away to show that it works.
+- **Are notifications on?** Tick **Remind me about due dates** in the [settings](/guide/settings#reminders). A notification appears right away to show that it works.
 - **No notification appeared then.** Check that your system allows notifications from your browser.
 - **Memo was closed or asleep.** It can notify you only while it is running. A phone may stop it in the background; what you missed is shown when you open it again.
 
 For something you must not miss, set an alarm as well.
+
+## The text of the app is wrong or odd
+
+Most of the translations have not been checked by native speakers yet. Please report a mistake on [GitHub](https://github.com/dominikcz/memo/issues){target="_blank" rel="noopener"}: the language, the text as you see it and how it should read. You can change the language in the [settings](/guide/settings#language) at any time.
 
 ## Something else
 

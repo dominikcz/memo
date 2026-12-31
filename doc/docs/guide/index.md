@@ -33,6 +33,6 @@ New here? [Getting started](./getting-started) takes about five minutes.
 
 ## Making it yours
 
-- [Settings](./settings): colors, fonts, layout and everything else you can change
+- [Settings](./settings): language, colors, fonts, layout and everything else you can change
 
 If something does not work the way you expect, try [Troubleshooting](/troubleshooting).

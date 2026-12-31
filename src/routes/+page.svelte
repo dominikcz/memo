@@ -17,14 +17,14 @@
 		allLabels,
 		filterNotes,
 		NO_LABEL,
-		NOTE_VIEWS,
-		notesHaveBeen,
 		notesInView,
 		searchNotes,
 		sortNotes,
 		type NoteView
 	} from '#lib/domain/list.ts';
 	import type { NoteStatus } from '#lib/domain/note.ts';
+	import { formatLocale } from '#lib/i18n.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import { platform } from '#lib/platform/registry.ts';
 	import { dialogs } from '#lib/state/dialogs.svelte.ts';
 	import { listView, selectedLabels } from '#lib/state/list-view.svelte.ts';
@@ -38,16 +38,9 @@
 
 	if (browser) void noteList.refresh();
 
-	const EMPTY: Record<Exclude<NoteView, 'notes'>, string> = {
-		important: 'Nothing important is waiting.',
-		reminders: 'No active reminders.',
-		archived: 'No archived notes.',
-		deleted: 'The trash is empty.'
-	};
-
 	const view = $derived(listView.view ?? settings.homeView);
 	const inView = $derived(notesInView(noteList.items ?? [], view));
-	const labels = $derived(allLabels(inView));
+	const labels = $derived(allLabels(inView, formatLocale()));
 	/** A label that no note has anymore stops filtering; without labels nothing is filtered. */
 	const selected = $derived(
 		new Set(
@@ -62,7 +55,7 @@
 	const canCreate = $derived(view !== 'archived' && view !== 'deleted');
 
 	let selecting = $state(false);
-	let labelling = $state(false);
+	let labeling = $state(false);
 	const picked = new SvelteSet<string>();
 	/** Only notes on screen take part, so that no action touches something out of sight. */
 	const chosen = $derived(visible.filter((note) => picked.has(note.id)));
@@ -88,7 +81,7 @@
 
 	function clearSelection() {
 		selecting = false;
-		labelling = false;
+		labeling = false;
 		picked.clear();
 	}
 
@@ -137,10 +130,10 @@
 	async function onaction(action: SelectionAction) {
 		const notes = chosen;
 		const ids = notes.map((note) => note.id);
-		const counted = `${ids.length} ${ids.length === 1 ? 'note' : 'notes'}`;
+		const count = ids.length;
 		switch (action) {
 			case 'label':
-				labelling = true;
+				labeling = true;
 				break;
 			case 'share':
 				await share(notes);
@@ -155,56 +148,46 @@
 				stopSelecting();
 				break;
 			case 'archive':
-				await move(
-					`${notesHaveBeen(ids.length)} moved to the archive`,
-					'Failed to archive the notes',
-					{ archived: true }
-				);
+				await move(m['selection.archived']({ count }), m['errors.archive_notes'](), {
+					archived: true
+				});
 				break;
 			case 'unarchive':
-				await move(
-					`${notesHaveBeen(ids.length)} restored from the archive`,
-					'Failed to restore the notes',
-					{ archived: false }
-				);
+				await move(m['selection.unarchived']({ count }), m['errors.restore_notes'](), {
+					archived: false
+				});
 				break;
 			case 'restore':
-				await move(
-					`${notesHaveBeen(ids.length)} restored from the trash`,
-					'Failed to restore the notes',
-					{ deletedAt: null }
-				);
+				await move(m['selection.restored']({ count }), m['errors.restore_notes'](), {
+					deletedAt: null
+				});
 				break;
 			case 'duplicate':
-				await change('Failed to duplicate the notes', () => duplicate(platform().notes, ids));
+				await change(m['errors.duplicate_notes'](), () => duplicate(platform().notes, ids));
 				break;
 			case 'delete':
 				if (view !== 'deleted' && settings.useTrash) {
 					const agreed = await dialogs.ask({
-						title: `Move ${counted} to the trash?`,
-						confirm: 'Move to trash',
+						title: m['selection.ask_trash']({ count }),
+						confirm: m['actions.move_to_trash'](),
 						danger: true
 					});
 					if (!agreed) return;
-					await move(
-						`${notesHaveBeen(ids.length)} moved to the trash`,
-						'Failed to delete the notes',
-						{
-							deletedAt: Date.now()
-						}
-					);
+					await move(m['selection.trashed']({ count }), m['errors.delete_notes'](), {
+						deletedAt: Date.now()
+					});
 				} else {
 					const agreed = await dialogs.ask({
-						title: `Delete ${counted} permanently?`,
-						message: 'They will not go to the trash.',
-						confirm: 'Delete',
+						title: m['selection.ask_delete']({ count }),
+						message: m['selection.ask_delete_hint']({ count }),
+						confirm: m['common.delete'](),
 						danger: true
 					});
 					if (!agreed) return;
 					stopSelecting();
 					await perform({
-						message: `${notesHaveBeen(ids.length)} permanently deleted`,
-						failure: 'Failed to delete the notes',
+						message: m['selection.deleted']({ count }),
+						failure: m['errors.delete_notes'](),
 						noteIds: ids,
 						preview: () => noteList.preview(ids, () => null),
 						run: () =>
@@ -232,7 +215,7 @@
 		if (
 			event.key === 'Escape' &&
 			selecting &&
-			!labelling &&
+			!labeling &&
 			!dialogs.current &&
 			!event.defaultPrevented
 		) {
@@ -259,38 +242,43 @@
 				<Search size={16} />
 				<input
 					type="search"
-					aria-label="Search notes"
-					placeholder="Search"
+					aria-label={m['home.search_notes']()}
+					placeholder={m['home.search']()}
 					bind:value={listView.search}
 				/>
 			</label>
 			<ViewMenu {view} onchange={(next: NoteView) => (listView.view = next)} />
-			<a class="icon-button" href={resolve('/settings')} aria-label="Settings" title="Settings">
+			<a
+				class="icon-button"
+				href={resolve('/settings')}
+				aria-label={m['common.settings']()}
+				title={m['common.settings']()}
+			>
 				<Settings size={20} />
 			</a>
 		{/if}
 	</header>
 
 	{#if view !== 'notes'}
-		<h2 class="view-name">{NOTE_VIEWS[view]}</h2>
+		<h2 class="view-name">{m[`views.${view}`]()}</h2>
 	{/if}
 	{#if view === 'deleted' && inView.length}
 		<p class="muted note">
 			{settings.useTrash && settings.trashDays !== null
-				? `Notes are deleted permanently ${settings.trashDays} days after moving here.`
-				: 'Notes stay here until you delete them permanently.'}
+				? m['home.trash_days']({ count: settings.trashDays })
+				: m['home.trash_kept']()}
 		</p>
 	{/if}
 
 	{#if labels.length}
-		<div class="labels" role="group" aria-label="Label filter">
+		<div class="labels" role="group" aria-label={m['home.label_filter']()}>
 			<button
 				type="button"
 				class="chip"
 				aria-pressed={selected.size === 0}
 				onclick={() => selectedLabels.clear()}
 			>
-				All
+				{m['home.all_labels']()}
 			</button>
 			{#each [NO_LABEL, ...labels] as value (value)}
 				<button
@@ -299,50 +287,60 @@
 					aria-pressed={selected.has(value)}
 					onclick={() => toggle(value)}
 				>
-					{value === NO_LABEL ? 'No label' : value}
+					{value === NO_LABEL ? m['home.no_label']() : value}
 				</button>
 			{/each}
 		</div>
 	{/if}
 
 	{#if noteList.items === null}
-		<p class="muted">Loading…</p>
+		<p class="muted">{m['common.loading']()}</p>
 	{:else if inView.length === 0 && view === 'notes'}
 		<section class="empty">
 			<Sparkle size={32} />
-			<h2>Start with one thought</h2>
-			<p>Write a note, make a list or attach a file. Everything stays on this device.</p>
-			<p>Use the + button in the bottom right corner.</p>
+			<h2>{m['home.start_title']()}</h2>
+			<p>{m['home.start_text']()}</p>
+			<p>{m['home.start_hint']()}</p>
 			<div>
-				<ImportButton buttonClass="link">Or import a backup</ImportButton>
+				<ImportButton buttonClass="link">{m['home.import_backup']()}</ImportButton>
 			</div>
 		</section>
 	{:else if inView.length === 0 && view !== 'notes'}
-		<p class="muted">{EMPTY[view]}</p>
+		<p class="muted">{m[`home.empty_${view}`]()}</p>
 	{:else if visible.length === 0}
 		<p class="muted">
-			{listView.search.trim() ? 'No notes match the search.' : 'No notes for the selected labels.'}
+			{listView.search.trim() ? m['home.nothing_found']() : m['home.nothing_labeled']()}
 		</p>
 	{:else}
-		<NoteList notes={visible} label="Notes" focusImportant={view === 'important'} {selection} />
+		<NoteList
+			notes={visible}
+			label={m['views.notes']()}
+			focusImportant={view === 'important'}
+			{selection}
+		/>
 	{/if}
 </main>
 
-{#if labelling}
+{#if labeling}
 	<LabelDialog
-		labels={allLabels(noteList.items ?? [], settings.labels)}
+		labels={allLabels(noteList.items ?? [], formatLocale(), settings.labels)}
 		count={chosen.length}
-		onclose={() => (labelling = false)}
+		onclose={() => (labeling = false)}
 		onapply={(added: string[]) => {
 			const ids = chosen.map((note) => note.id);
-			void change('Failed to add the labels', () => addLabels(platform().notes, ids, added));
+			void change(m['errors.add_labels'](), () => addLabels(platform().notes, ids, added));
 		}}
 	/>
 {/if}
 
 {#if canCreate && !selecting}
 	<div class="corner">
-		<a class="fab" href={resolve('/note/[[id]]', {})} aria-label="New note" title="New note">
+		<a
+			class="fab"
+			href={resolve('/note/[[id]]', {})}
+			aria-label={m['home.new_note']()}
+			title={m['home.new_note']()}
+		>
 			<Plus size={26} />
 		</a>
 	</div>

@@ -80,14 +80,14 @@ test.describe('TODO editor', () => {
 
 	test('the trash removes an item with its subtasks and undo brings it back', async ({ page }) => {
 		await openTodo(page, '- [ ] a\n  - [ ] a1\n- [ ] b');
-		await button(page, 'Delete item').first().click();
+		await button(page, 'Delete task').first().click();
 		expect(await taskTexts(page)).toEqual(['b']);
 
 		await button(page, 'Undo').click();
 		expect(await taskTexts(page)).toEqual(['a', 'a1', 'b']);
 		await button(page, 'Redo').click();
 		expect(await taskTexts(page)).toEqual(['b']);
-		await button(page, 'Add new item').click();
+		await button(page, 'Add new task').click();
 		await page.keyboard.type('c');
 		await save(page);
 
@@ -96,20 +96,20 @@ test.describe('TODO editor', () => {
 
 	test('the last item can be deleted and the list stays empty', async ({ page }) => {
 		await openTodo(page, '- [ ] only');
-		await button(page, 'Delete item').click();
+		await button(page, 'Delete task').click();
 		await expect(taskRows(page)).toHaveCount(0);
 		// The keyboard still belongs to the editor.
 		await page.keyboard.press('Control+z');
 		expect(await taskTexts(page)).toEqual(['only']);
-		await button(page, 'Delete item').click();
+		await button(page, 'Delete task').click();
 		await save(page);
 
 		expect(await bodyOf(page)).toBe('');
 		await expect(card(page, 'List').getByRole('img', { name: 'to do' })).toHaveCount(0);
 		await open(page, 'List');
-		await expect(button(page, 'Add new item')).toBeVisible();
+		await expect(button(page, 'Add new task')).toBeVisible();
 		await expect(taskRows(page)).toHaveCount(0);
-		await button(page, 'Add new item').click();
+		await button(page, 'Add new task').click();
 		await page.keyboard.press('Backspace');
 		await expect(taskRows(page)).toHaveCount(0);
 	});
@@ -228,13 +228,13 @@ test.describe('TODO editor', () => {
 		await field(page, 0).click();
 		await button(page, 'Task due date').click();
 		await page.locator('.reminder-panel input').fill('2027-01-15T09:30');
-		await button(page, 'Set').click();
-		await expect(taskRows(page)).toContainText('09:30');
+		await button(page, 'Set reminder').click();
+		await expect(taskRows(page)).toContainText(/9:30\sAM/);
 		await save(page);
 
 		expect(await bodyOf(page)).toBe('- [ ] Submit [remind:2027-01-15 09:30]');
 		await expect(card(page, 'List')).not.toContainText('remind');
-		await expect(card(page, 'List')).toContainText('09:30');
+		await expect(card(page, 'List')).toContainText(/9:30\sAM/);
 	});
 
 	test('Enter on a done item adds the new one directly below it', async ({ page }) => {
@@ -274,7 +274,7 @@ test.describe('TODO editor', () => {
 		const checked = () => taskRows(page).getByRole('checkbox', { checked: true });
 
 		await parent().getByRole('checkbox').click();
-		await expect(question(page)).toContainText('Mark the subtasks as done too?');
+		await expect(question(page)).toContainText('Should the subtasks be marked as done too?');
 		await answer(page, 'Only this task');
 		await expect(checked()).toHaveCount(1);
 		// Nothing to ask: no subtask would change.
@@ -285,7 +285,7 @@ test.describe('TODO editor', () => {
 		await answer(page, 'Mark all');
 		await expect(checked()).toHaveCount(3);
 		await parent().getByRole('checkbox').click();
-		await expect(question(page)).toContainText('Mark the subtasks as not done too?');
+		await expect(question(page)).toContainText('Should the subtasks be marked as not done too?');
 		await answer(page, 'Mark all');
 		await expect(checked()).toHaveCount(0);
 		await expect(question(page)).toHaveCount(0);

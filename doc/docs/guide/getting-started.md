@@ -9,12 +9,12 @@ Memo runs in your browser. There is nothing to sign up for: open it and it is yo
 
 ## The first run
 
-Memo asks two questions and then gets out of the way.
+Memo asks three questions and then gets out of the way.
 
 <div class="shots">
 <figure>
-<Image src="/screenshots/guide/welcome-light.png" dark="/screenshots/guide/welcome-dark.png" alt="The welcome screen with accent colors and two layouts" />
-<figcaption>Pick a color and a layout, then press Get started</figcaption>
+<Image src="/screenshots/guide/welcome-light.png" dark="/screenshots/guide/welcome-dark.png" alt="The welcome screen with the language, accent colors and two layouts" />
+<figcaption>Pick a language, a color and a layout, then press Get started</figcaption>
 </figure>
 <figure>
 <Image src="/screenshots/guide/phone-light.png" dark="/screenshots/guide/phone-dark.png" alt="The main screen on a phone" />
@@ -22,10 +22,11 @@ Memo asks two questions and then gets out of the way.
 </figure>
 </div>
 
+- **Language** is that of your browser, if Memo speaks it.
 - **Accent color** is used for buttons, links and selections.
 - **Layout** is either a single column (**List**) or cards side by side (**Grid**).
 
-Neither choice is final. Both are in the [settings](./settings), along with many more.
+None of these choices is final. They are all in the [settings](./settings), along with many more.
 
 ## Your first note
 

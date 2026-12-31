@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import type { Snippet } from 'svelte';
+	import { m } from '../paraglide/messages.js';
 
 	interface Props {
 		title: string;
@@ -15,7 +16,13 @@
 
 <header>
 	<div class="bar">
-		<button type="button" class="icon-button" aria-label="Back" title="Back" onclick={onback}>
+		<button
+			type="button"
+			class="icon-button"
+			aria-label={m['common.back']()}
+			title={m['common.back']()}
+			onclick={onback}
+		>
 			<ArrowLeft size={22} />
 		</button>
 		<h1>{title}</h1>

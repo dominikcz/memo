@@ -1,6 +1,7 @@
 <script lang="ts">
 	import X from '@lucide/svelte/icons/x';
 	import { attachmentId } from '../markdown/attachments.ts';
+	import { m } from '../paraglide/messages.js';
 	import { platform } from '../platform/registry.ts';
 	import type { MediaState } from '../platform/types.ts';
 
@@ -24,7 +25,7 @@
 	{#if href}
 		<!-- A layer of its own, so that the carousel can keep it clear of its navigation. -->
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-		<a class="open" {href} tabindex="-1" aria-label="Open note"></a>
+		<a class="open" {href} tabindex="-1" aria-label={m['card.open']()}></a>
 	{/if}
 {/snippet}
 
@@ -33,7 +34,7 @@
 		{@render picture(url)}
 	{:else}
 		{#await loaded}
-			<span>Loading…</span>
+			<span>{m['common.loading']()}</span>
 		{:then initial}
 			{const media = $derived(granted ?? initial)}
 			{#if media.status === 'error'}
@@ -44,7 +45,7 @@
 					class="button"
 					onclick={async () => (granted = await media.request())}
 				>
-					Restore file access
+					{m['media.restore_access']()}
 				</button>
 			{:else if media.mimeType.startsWith('image/')}
 				{@render picture(media.url)}
@@ -56,16 +57,23 @@
 			{:else}
 				<!-- A `blob:` address is a file to download, not an app route. -->
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-				<a href={media.url} download={media.name}>Download file</a>
+				<a href={media.url} download={media.name}>{m['media.download']()}</a>
 			{/if}
 		{:catch error}
-			<span role="alert" class="error">Failed to load the attachment: {String(error)}</span>
+			<span role="alert" class="error">
+				{m['errors.load_attachment']({ reason: String(error) })}
+			</span>
 		{/await}
 	{/if}
 	<div class="caption">
 		<span class="name">{name}</span>
 		{#if onremove}
-			<button type="button" class="icon-button" aria-label="Remove {name}" onclick={onremove}>
+			<button
+				type="button"
+				class="icon-button"
+				aria-label={m['media.remove']({ name })}
+				onclick={onremove}
+			>
 				<X size={16} />
 			</button>
 		{/if}

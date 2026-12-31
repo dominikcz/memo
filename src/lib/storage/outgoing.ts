@@ -12,6 +12,7 @@ import {
 	type ExportedAttachment,
 	type ExportedFile
 } from '../markdown/export.ts';
+import { m } from '../paraglide/messages.js';
 import type { MediaResolver, SharedContent } from '../platform/types.ts';
 
 type Media = Pick<MediaResolver, 'read'>;
@@ -105,7 +106,7 @@ export async function shareContent(
 		files.push(fileOf(unique, data, type));
 	}
 	return {
-		title: notes.length === 1 ? notes[0].title : `${notes.length} notes`,
+		title: notes.length === 1 ? notes[0].title : m['notes.count']({ count: notes.length }),
 		text: notes.map((note) => shareMarkdown(note, links)).join('\n\n---\n\n'),
 		files,
 		missing

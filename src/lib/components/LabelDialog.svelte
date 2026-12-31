@@ -2,6 +2,7 @@
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments';
 	import { SvelteSet } from 'svelte/reactivity';
+	import { m } from '../paraglide/messages.js';
 
 	interface Props {
 		/** Labels already in use. */
@@ -45,7 +46,7 @@
 </script>
 
 <dialog aria-labelledby="label-dialog-title" {@attach openModal} {onclose}>
-	<h2 id="label-dialog-title">Add labels to {count} {count === 1 ? 'note' : 'notes'}</h2>
+	<h2 id="label-dialog-title">{m['selection.labels_title']({ count })}</h2>
 	{#if options.length}
 		<div class="row">
 			{#each options as label (label)}
@@ -63,8 +64,8 @@
 	<div class="row">
 		<input
 			type="text"
-			placeholder="New label"
-			aria-label="New label"
+			placeholder={m['common.new_label']()}
+			aria-label={m['common.new_label']()}
 			maxlength="40"
 			bind:value={newLabel}
 			onkeydown={(event) => {
@@ -74,17 +75,17 @@
 				}
 			}}
 		/>
-		<button type="button" class="button" onclick={add}>Add</button>
+		<button type="button" class="button" onclick={add}>{m['common.add']()}</button>
 	</div>
 	<div class="actions">
-		<button type="button" class="button" onclick={onclose}>Cancel</button>
+		<button type="button" class="button" onclick={onclose}>{m['common.cancel']()}</button>
 		<button
 			type="button"
 			class="button primary"
 			disabled={!chosen.size && !newLabel.trim()}
 			onclick={apply}
 		>
-			Apply
+			{m['common.apply']()}
 		</button>
 	</div>
 </dialog>

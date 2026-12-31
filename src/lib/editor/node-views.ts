@@ -8,6 +8,7 @@ import MediaItem from '../components/MediaItem.svelte';
 import { formatDate } from '../domain/date-format.ts';
 import { parseDateTime } from '../domain/reminder.ts';
 import { attachmentId } from '../markdown/attachments.ts';
+import { m } from '../paraglide/messages.js';
 import { platform } from '../platform/registry.ts';
 import type { MediaState } from '../platform/types.ts';
 import { notices } from '../state/notices.svelte.ts';
@@ -31,13 +32,13 @@ export function createTaskItem(onReminder: (position: number) => void) {
 				label.contentEditable = 'false';
 				const checkbox = element('input');
 				checkbox.type = 'checkbox';
-				checkbox.setAttribute('aria-label', 'Done');
+				checkbox.setAttribute('aria-label', m['todo.done']());
 				label.append(checkbox);
 
 				const star = element('span', 'task-star');
 				star.contentEditable = 'false';
 				star.setAttribute('role', 'img');
-				star.setAttribute('aria-label', 'Important task');
+				star.setAttribute('aria-label', m['toolbar.important_task']());
 				const starIcon = mount(Star, { target: star, props: { size: '1em' } });
 
 				const content = element('div', 'task-content');
@@ -157,12 +158,12 @@ export const MemoImage = Image.extend({
 				} else if (state.status === 'permission') {
 					const button = element('button', 'memo-image-access');
 					button.type = 'button';
-					button.textContent = `Restore access to file “${state.name}”`;
+					button.textContent = m['media.restore_access_to']({ name: state.name });
 					button.addEventListener('mousedown', (event) => event.preventDefault());
 					button.addEventListener('click', () => {
 						state.request().then(
 							(next) => show(next, alt),
-							(error: unknown) => notices.error('Failed to restore access', error)
+							(error: unknown) => notices.error(m['errors.restore_access'](), error)
 						);
 					});
 					wrapper.replaceChildren(button);
@@ -188,7 +189,7 @@ export const MemoImage = Image.extend({
 					.media.resolve(id)
 					.then(
 						(state) => show(state, alt),
-						(error: unknown) => notices.error('Failed to load the image', error)
+						(error: unknown) => notices.error(m['errors.load_image'](), error)
 					);
 			};
 			render(node.attrs);

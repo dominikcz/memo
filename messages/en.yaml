@@ -1,0 +1,684 @@
+# American English: the base of the other languages, shown also where one of them lacks a text.
+# Text in {braces} is replaced by the app. A text with a number has one form for each plural
+# category of the language (one, few, many, other); src/lib/messages.spec.ts checks them all.
+
+app:
+  new_version: A new version of Memo is ready
+  reload: Reload
+  messages: Messages
+  dismiss: Dismiss message
+
+common:
+  add: Add
+  add_label: Add label
+  apply: Apply
+  back: Back
+  cancel: Cancel
+  close: Close
+  delete: Delete
+  labels: Labels
+  loading: Loading…
+  new_label: New label
+  redo: Redo
+  saved: Saved
+  settings: Settings
+  stop: Stop
+  undo: Undo
+
+notes:
+  count:
+    one: '{count} note'
+    other: '{count} notes'
+  # Added in parentheses to the title of a duplicate: “Shopping (copy)”, “Shopping (copy 2)”.
+  copy: copy
+  untitled: Untitled note
+  untitled_task: Untitled task
+  type:
+    note: Note
+    todo: TODO list
+
+views:
+  label: View
+  current: 'View: {view}'
+  notes: Notes
+  important: Important
+  reminders: Reminders
+  archived: Archived
+  deleted: Deleted
+
+actions:
+  more: More actions
+  share: Share
+  copy_formatted: Copy formatted
+  export: Export
+  duplicate: Duplicate
+  add_labels: Add labels
+  archive: Archive
+  unarchive: Restore from archive
+  restore: Restore
+  restore_from_trash: Restore from trash
+  delete: Delete
+  delete_permanently: Delete permanently
+  move_to_trash: Move to trash
+
+home:
+  search: Search
+  search_notes: Search notes
+  new_note: New note
+  label_filter: Label filter
+  all_labels: All
+  no_label: No label
+  start_title: Start with one thought
+  start_text: Write a note, make a list or attach a file. Everything stays on this device
+  start_hint: Use the + button in the bottom right corner
+  import_backup: Or import a backup
+  empty_important: Nothing important is waiting
+  empty_reminders: No active reminders
+  empty_archived: No archived notes
+  empty_deleted: The trash is empty
+  nothing_found: No notes match the search
+  nothing_labeled: No notes for the selected labels
+  trash_kept: Notes stay here until you delete them permanently
+  trash_days:
+    one: Notes are deleted permanently {count} day after moving here
+    other: Notes are deleted permanently {count} days after moving here
+
+selection:
+  toolbar: Selection
+  cancel: Cancel selection
+  # Follows a number; hidden on narrow screens.
+  selected:
+    one: selected
+    other: selected
+  select_all: Select all
+  deselect_all: Deselect all
+  labels_title:
+    one: Add labels to {count} note
+    other: Add labels to {count} notes
+  archived:
+    one: '{count} note has been moved to the archive'
+    other: '{count} notes have been moved to the archive'
+  unarchived:
+    one: '{count} note has been restored from the archive'
+    other: '{count} notes have been restored from the archive'
+  restored:
+    one: '{count} note has been restored from the trash'
+    other: '{count} notes have been restored from the trash'
+  trashed:
+    one: '{count} note has been moved to the trash'
+    other: '{count} notes have been moved to the trash'
+  deleted:
+    one: '{count} note has been permanently deleted'
+    other: '{count} notes have been permanently deleted'
+  ask_trash:
+    one: Move {count} note to the trash?
+    other: Move {count} notes to the trash?
+  ask_delete:
+    one: Delete {count} note permanently?
+    other: Delete {count} notes permanently?
+  ask_delete_hint:
+    one: It will not go to the trash
+    other: They will not go to the trash
+
+card:
+  done: done
+  to_do: to do
+  important: important
+  important_note: important note
+  due: due {date}
+  due_title: Due {date}
+  color: color {color}
+  deleted: Deleted {date}
+  done_header: Done
+  done_count:
+    one: '{count} done'
+    other: '{count} done'
+  select: Select “{title}”
+  select_untitled: Select note
+  open: Open note
+
+media:
+  label: Media
+  previous: Previous media
+  next: Next media
+  show: Show media {number}
+  remove: Remove {name}
+  restore_access: Restore file access
+  restore_access_to: Restore access to file “{name}”
+  download: Download file
+  missing: The attachment is not on this device
+  unreadable: Cannot read the file “{name}” - it may have been moved or deleted
+  damaged: The attachment is damaged
+  # Descriptions of file types in the dialog of the system.
+  images: Images
+  audio: Audio recordings
+  video: Video recordings
+  select_again: the browser does not allow reading the file; select it again and a copy will be saved
+
+editor:
+  new_title: New note
+  edit_title: Edit note
+  note_type: Note type
+  title: Title
+  content: Content
+  saving: Saving…
+  not_saved: Not saved
+  loading: Loading editor…
+  in_trash: This note is in the trash
+  in_archive: This note is archived
+  advanced: Advanced
+  color: Color
+  no_color: none
+  important: Important note
+  reminder: Reminder
+  add_reminder: Add reminder
+  remove_reminder: Remove reminder
+  not_found: Note not found. It may have been deleted
+  back_to_list: Back to list
+  stop_recording_first: Stop or discard the recording first
+  duplicated: The note has been duplicated. You are now editing the copy
+  archived: The note has been moved to the archive
+  unarchived: The note has been restored from the archive
+  restored: The note has been restored from the trash
+  trashed: The note has been moved to the trash
+  deleted: The note has been permanently deleted
+  ask_trash: Move this note to the trash?
+  ask_delete: Delete this note permanently?
+  ask_delete_hint: It will not go to the trash
+  ask_discard: Saving failed
+  ask_discard_hint: Leave and discard your changes?
+  discard: Discard changes
+  stay: Stay
+
+toolbar:
+  formatting: Formatting
+  list_tools: List tools
+  bold: Bold
+  italic: Italic
+  heading_1: Heading 1
+  heading_2: Heading 2
+  bulleted_list: Bulleted list
+  numbered_list: Numbered list
+  task_list: Task list
+  decrease_indent: Decrease indent
+  increase_indent: Increase indent
+  important_task: Important task
+  task_due_date: Task due date
+  insert_table: Insert table
+  add_row: Add row
+  delete_row: Delete row
+  add_column: Add column
+  delete_column: Delete column
+  delete_table: Delete table
+  add_photo: Add photo
+  add_audio: Add audio
+  add_video: Add video
+  record: Record
+  dictate: Dictate
+  set_due_date: Set reminder
+  remove_due_date: Remove reminder
+
+todo:
+  editor: TODO editor
+  sample: Sample list
+  tasks: Tasks
+  task: Task
+  placeholder: What needs to be done?
+  done: Done
+  done_count: Done ({count})
+  important: Important
+  drag: Drag to reorder
+  drag_hint: Drag to reorder (Alt + arrows)
+  delete_item: Delete task
+  add_item: Add new task
+  ask_done: Should the subtasks be marked as done too?
+  ask_not_done: Should the subtasks be marked as not done too?
+  mark_all: Mark all
+  only_this: Only this task
+
+dictation:
+  label: Dictation
+  starting: Starting the microphone…
+  listening: Listening…
+  hearing: Hearing you…
+  speak_local: Speak now - analyzed locally on this device
+  speak_online: Speak now - analyzed by an online service
+  ended: Dictation ended
+  ask_title: Use speech recognition?
+  ask_text: Dictation uses the speech recognition of your browser, which may send the recording to an online service
+  ask_confirm: Continue
+  offer: The online speech service cannot be reached. Speech can be recognized on this device instead, after a one-time download of the language model
+  download: Download
+  downloading: Downloading…
+  failed: Dictation failed
+  failed_code: Dictation failed ({code})
+  download_failed: Failed to download the speech model
+  unsupported: This browser cannot recognize speech. On a phone, use the microphone on the keyboard instead. Another browser, such as Chrome, may work, but you would have to move your notes there yourself
+  network: The speech service of your browser cannot be reached. Some versions of Microsoft Edge have this problem; check the connection or try Chrome or Firefox
+  not_allowed: Access to the microphone was denied
+  service_not_allowed: The browser does not allow speech recognition
+  no_microphone: No working microphone was found
+  language_not_supported: Speech recognition does not support the language of your browser ({language})
+
+recorder:
+  title: Record
+  what: What to record
+  audio: Audio
+  video: Video
+  photo: Photo
+  camera_preview: Camera preview
+  switch_camera: Switch camera
+  recording: Recording
+  ready: Ready
+  ready_microphone: Ready - the microphone is active
+  waiting: Waiting for access…
+  level: Microphone level
+  discard: Discard
+  try_again: Try again
+  stop_and_add: Stop and add
+  take_photo: Take photo
+  start: Start recording
+  # Names of the files, followed by the date.
+  recording_file: Recording
+  photo_file: Photo
+  failed: Recording failed
+  nothing_recorded: Nothing was recorded
+  no_picture: The camera gave no picture yet
+  microphone_blocked: 'Access to the microphone is blocked. To allow it, tap the icon at the start of the address bar, change the permission for the microphone and press “Try again”. An installed app has no address bar: do this with Memo open in the browser'
+  microphone_missing: No microphone found
+  microphone_busy: The microphone is being used by another application
+  microphone_failed: 'Cannot use the microphone: {reason}'
+  camera_blocked: 'Access to the camera is blocked. To allow it, tap the icon at the start of the address bar, change the permission for the camera and press “Try again”. An installed app has no address bar: do this with Memo open in the browser'
+  camera_missing: No camera found
+  camera_busy: The camera is being used by another application
+  camera_failed: 'Cannot use the camera: {reason}'
+
+reminders:
+  on_title: Notifications are on
+  on_text: Memo will tell you here when something is due
+  off: Notifications are off. Should Memo notify you when this is due?
+  turn_on: Turn on
+  blocked: Notifications are blocked, so Memo will not remind you. Allow them for this site in your browser, then turn them on in Settings, under Reminders
+
+share:
+  text_copied: The text has been copied to the clipboard as Markdown
+  formatted_copied: The formatted text has been copied to the clipboard
+  text_copied_attach:
+    one: Text copied. Attach the file to your message yourself
+    other: Text copied. Attach the {count} files to your message yourself
+  text_shared_attach:
+    one: Text shared. Attach the file to your message yourself
+    other: Text shared. Attach the {count} files to your message yourself
+  formatted_copied_attach:
+    one: Formatted text copied. Attach the file to your message yourself
+    other: Formatted text copied. Attach the {count} files to your message yourself
+  download_files:
+    one: Download file
+    other: Download files
+  left_out: 'Left out unreadable attachments: {names}'
+  damaged_left_out: 'Damaged notes left out of the backup: {count}'
+  # In a text that was copied: a file that did not come along, and the date of a task.
+  attachment: attachment
+  due: due {date}
+
+import:
+  button: Import files
+  confirm: Import
+  ask_type: What should these become?
+  all_as: 'All: {type}'
+  ask_settings: Restore the settings too?
+  ask_settings_hint: The backup has your settings. The notes are imported either way
+  restore_settings: Restore settings
+  notes_only: Notes only
+  imported:
+    one: Imported {count} note
+    other: Imported {count} notes
+  restored:
+    one: Restored {count} note from the trash
+    other: Restored {count} notes from the trash
+  skipped:
+    one: Skipped {count} note already here
+    other: Skipped {count} notes already here
+  settings_restored: Restored the settings
+  trash_settings_kept: 'The trash settings stay: the ones in the backup would delete notes now'
+  nothing: There was nothing to import
+  problems: 'Not imported: {files}'
+  # Added in parentheses to the name of a file.
+  damaged_archive: damaged archive
+  damaged_settings: damaged settings
+  unknown_file: not a text, picture, audio or video file
+
+welcome:
+  page_title: Welcome
+  title: Welcome to Memo
+  text: Notes and TODO lists that stay on this device. Pick how it should look; you can change it later in the settings
+  start: Get started
+
+settings:
+  filter: Filter
+  filter_settings: Filter settings
+  privacy: 'Memo works locally and privately. Notes stay on this device - no account, no cloud and no tracking. Dictation is the exception: your browser may send the recording to its speech service'
+  nothing_found: No settings match the filter
+  back_to_top: Back to top
+  on_this_page: On this page
+  preview: Preview
+  section:
+    main_screen: Main screen
+    note_appearance: Note appearance
+    labels_colors: Labels and colors
+    done_tasks: Done tasks in TODO lists
+    reminders: Reminders
+    backup: Backup
+    deleting: Deleting
+    help: Help
+  # Shorter names of two sections, for the row of links at the top.
+  tab:
+    labels_colors: Labels
+    done_tasks: Done tasks
+  language:
+    title: Language
+    text: The language of the app. Your notes are not translated
+  theme:
+    title: Color scheme
+    text: Light, dark or following the device
+    system: System
+    light: Light
+    dark: Dark
+  accent:
+    title: Accent color
+    text: Used for buttons, links and selections. The shade is adjusted to stay readable
+    custom: Custom accent color
+    custom_selected: Custom accent color (selected)
+    custom_keyword: Custom
+    sample_label: Label
+    sample_button: Button
+    blue: Blue
+    teal: Teal
+    green: Green
+    brown: Brown
+    orange: Orange
+    raspberry: Raspberry
+    purple: Purple
+    graphite: Graphite
+  layout:
+    title: Layout
+    text: One column, or a grid of cards of different heights
+    list: List
+    grid: Grid
+  sort:
+    title: Sort order
+    text: The order of notes on the main screen
+    preview: Sort order preview
+    created: Recently created
+    created_hint: The newest notes on top
+    updated: Recently updated
+    updated_hint: The notes changed last on top
+    important: Important first
+    important_hint: Starred notes on top, then the rest; the newest first
+    deadline: Nearest due date
+    deadline_hint: The nearest due date on top; notes without one at the end
+  home_view:
+    title: Default view
+    text: The view the main screen opens with
+    notes_hint: All notes that are not archived or deleted
+    important_hint: Marked as important - notes or tasks
+    reminders_hint: Notes with a reminder set
+    archived_hint: Archived notes
+    deleted_hint: Deleted notes
+  text_group: Text and labels
+  font:
+    title: Font
+    text: Used across the whole app
+    sans: Sans-serif
+    serif: Serif
+    mono: Monospace
+  font_size:
+    title: Font size
+    text: Text of notes on cards and in the editor, from {min} to {max} pixels
+  card_labels:
+    title: Number of labels on a card
+    text: The rest is shown as +X; 0 hides labels
+  images_group: Media on cards
+  note_images:
+    title: Media in notes
+    text: Photos, videos or recordings on the cards of notes
+    option: Show media in notes
+  todo_images:
+    title: Media in TODO lists
+    text: Photos, videos or recordings on the cards of TODO lists
+    option: Show media in TODO lists
+  date:
+    title: Date and time
+    text: How dates of notes and due dates are written
+    system: System default
+    long: Long
+    short: Short
+    relative: Relative
+    iso: ISO
+    custom: Custom
+    pattern: Pattern
+    pattern_hint: d, dd day · ddd, dddd weekday · M, MM, MMM, MMMM month · yy, yyyy year · H, HH hour · mm minutes · 'text' as written
+    today: Today
+    three_days_ago: Three days ago
+    due_date: Due date
+  note_color:
+    title: Note color
+    text: How the color of a note shows on its card
+    marker: Marker only
+    fill: Card filled with the color
+    tint: Card tinted with the color
+  labels:
+    title: Labels
+    text: Here you can add, change or delete labels in all notes at once
+    keywords: Add label Rename Delete Merge
+    none: There are no labels yet
+    name_of: Name of label {name}
+    delete: Delete label {name}
+    exists: There is a label called “{name}” already
+    ask_rename: Rename the label?
+    ask_rename_text:
+      one: Rename “{from}” to “{to}” in {count} note?
+      other: Rename “{from}” to “{to}” in {count} notes?
+    rename: Rename
+    ask_merge: Merge the labels?
+    ask_merge_unused: “{to}” exists already. Merge “{from}” into it?
+    ask_merge_text:
+      one: “{to}” exists already. Merge “{from}” into it in {count} note?
+      other: “{to}” exists already. Merge “{from}” into it in {count} notes?
+    merge: Merge
+    renamed_unused: The label “{from}” has been renamed to “{to}”
+    renamed:
+      one: The label “{from}” has been renamed to “{to}” in {count} note
+      other: The label “{from}” has been renamed to “{to}” in {count} notes
+    merged_unused: The label “{from}” has been merged into “{to}”
+    merged:
+      one: The label “{from}” has been merged into “{to}” in {count} note
+      other: The label “{from}” has been merged into “{to}” in {count} notes
+    ask_delete: Delete the label?
+    ask_delete_unused: Delete the label “{name}”?
+    ask_delete_text:
+      one: Remove the label “{name}” from {count} note?
+      other: Remove the label “{name}” from {count} notes?
+    deleted_unused: The label “{name}” has been deleted
+    deleted:
+      one: The label “{name}” has been deleted and removed from {count} note
+      other: The label “{name}” has been deleted and removed from {count} notes
+  colors:
+    title: Note colors
+    text: The colors a note can be marked with. Press one to change or delete it; notes follow
+    keywords: Add color Delete color palette
+    color: Color {color}
+    add: Add color
+    ready: Ready colors
+    hue: hue
+    saturation: saturation
+    brightness: brightness
+    hex: hex color
+    exists: This color is in the palette already
+    ask_delete: Delete the color?
+    ask_delete_unused: Delete the color {color}?
+    ask_delete_text:
+      one: Delete the color {color}? {count} note will lose it
+      other: Delete the color {color}? {count} notes will lose it
+    deleted: The color {color} has been deleted
+  done_group: Done tasks
+  done_order:
+    title: Order of done tasks
+    text: Where a task goes once it is checked
+    inline: Strike through and keep in place
+    original: Strike through and move to the end, in list order
+    completion: Strike through and move to the end, in the order of completion
+  group_done:
+    title: Group done tasks
+    text: With this option on, done tasks go to a list at the end, closed until you open it. A done subtask is there together with its parent task
+    option: Group done tasks at the end
+  notifications:
+    title: Notifications
+    text: Select this option to get system notifications when a note or a task becomes due while Memo is open. A phone may put the app to sleep in the background; you will then see what you missed when you come back to Memo
+    keywords: reminders due dates alerts
+    option: Remind me about due dates
+    blocked: 'Notifications are blocked. To allow them, tap the icon at the start of the address bar, change the permission for notifications and tick the box again. An installed app has no address bar: do this with Memo open in the browser'
+    unsupported: This browser cannot show notifications
+  backup:
+    title: Backup
+    text: Your notes exist only on this device. A backup is one ZIP file with your notes, the archive and your settings; deleted notes are left out
+    keywords: Back up everything Make a full backup Import files restore export
+    button: Make a full backup
+    last: 'Last backup: {date}'
+    never: 'Last backup: never'
+    persisted: The browser keeps your notes until you delete them or clear the data of this site
+    not_persisted: The browser may delete your notes when the device runs short of space. Installing Memo as an app helps
+  trash:
+    title: How notes are deleted
+    text: Choose what happens to deleted notes and lists
+    keywords: Use the trash Delete immediately Empty the trash automatically Never After days Empty the trash now
+    group: Deleting
+    use: Use the trash
+    use_hint: Notes go to the trash, from which they can be restored
+    immediately: Delete immediately
+    immediately_hint: Notes are permanently deleted right away
+    automatically: Empty the trash automatically
+    never: Never
+    # “After [30] days”: the number is a field between the two texts.
+    after: After
+    days:
+      one: day
+      other: days
+    days_field: Days in the trash
+    invalid_days: Enter a whole number of days from 1 to {max}. It stays at {current}
+    empty: Empty the trash ({count})
+    ask_purge: Delete permanently?
+    ask_purge_text:
+      one: '{count} note in the trash for {period} or longer will be deleted permanently now'
+      other: '{count} notes in the trash for {period} or longer will be deleted permanently now'
+    # The {period} of the text above.
+    period:
+      one: '{count} day'
+      other: '{count} days'
+    ask_empty: Empty the trash?
+    ask_empty_text:
+      one: Delete {count} note in the trash permanently?
+      other: Delete {count} notes in the trash permanently?
+    emptied:
+      one: The trash has been emptied ({count} note)
+      other: The trash has been emptied ({count} notes)
+  help:
+    title: Documentation
+    text: Describes how everything in Memo works, with pictures, keyboard shortcuts and solutions to common problems. Opens in a new tab and needs an internet connection
+    keywords: help guide manual
+    open: Open the documentation
+
+# Notes in the previews of the settings.
+samples:
+  weekend: Weekend plans
+  weekend_text: Call the family and book a table.
+  family: Family
+  home: Home
+  ideas: Ideas
+  travel: Travel
+  work: Work
+  holiday: Vacation
+  mountains: Mountains
+  holiday_text: The view from the cabin.
+  packing: Packing
+  boots: Boots
+  map: Map
+  fence: Paint the fence
+  # The word between the asterisks is shown in bold.
+  fence_text: Two coats, **green**.
+  created_today: Created today
+  edited_today: Edited today
+  important: Important
+  due_tomorrow: Due tomorrow
+  bread: Bread
+  eggs: Eggs
+  milk: Milk
+  party: Party
+  balloons: Balloons
+  cake: Cake
+
+colors:
+  red: red
+  orange: orange
+  amber: amber
+  yellow: yellow
+  lime: lime
+  grass_green: grass green
+  green: green
+  teal: teal
+  cyan: cyan
+  sky_blue: sky blue
+  blue: blue
+  royal_blue: royal blue
+  violet: violet
+  purple: purple
+  plum: plum
+  magenta: magenta
+  pink: pink
+  light_pink: light pink
+  light_brown: light brown
+  brown: brown
+  sand: sand
+  gray: gray
+  slate: slate
+  black: black
+
+errors:
+  save_note: Failed to save the note
+  load_note: 'Failed to load the note: {reason}'
+  load_editor: 'Failed to load the editor: {reason}'
+  load_notes: Failed to load notes from device storage
+  damaged_notes: 'Skipped damaged notes ({count}): {reason}'
+  invalid_field: Invalid field “{field}” in a stored note
+  delete_empty_note: Failed to delete the empty note
+  duplicate_note: Failed to duplicate the note
+  duplicate_notes: Failed to duplicate the notes
+  archive_note: Failed to archive the note
+  archive_notes: Failed to archive the notes
+  restore_note: Failed to restore the note
+  restore_notes: Failed to restore the notes
+  delete_note: Failed to delete the note
+  delete_notes: Failed to delete the notes
+  add_labels: Failed to add the labels
+  rename_label: Failed to rename the label
+  delete_label: Failed to delete the label
+  delete_color: Failed to delete the color
+  empty_trash: Failed to empty the trash
+  read_trash: Failed to read the trash
+  undo: Failed to undo
+  read_settings: Failed to read the settings, defaults are used
+  save_settings: Failed to save the settings
+  attach_file: Failed to attach the file
+  attach_image: Failed to attach the image
+  attach_recording: Failed to attach the recording
+  load_attachment: 'Failed to load the attachment: {reason}'
+  load_image: Failed to load the image
+  restore_access: Failed to restore access
+  delete_unused: Failed to delete unused attachments
+  notifications: Cannot show notifications
+  share: Failed to share
+  copy: Failed to copy
+  export: Failed to export
+  save_files: Failed to save the files
+  back_up: Failed to back up
+  import: Failed to import

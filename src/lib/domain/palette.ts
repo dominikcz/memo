@@ -25,36 +25,37 @@ export const findColor = (palette: readonly PaletteColor[], id: string | null) =
 export const findColorByValue = (palette: readonly PaletteColor[], value: string) =>
 	palette.find((color) => color.value.toLowerCase() === value.toLowerCase()) ?? null;
 
-/** Ready shades offered when choosing a color, with the names screen readers say. */
-export const PRESET_COLORS: Readonly<Record<string, string>> = {
+/** Ready shades offered when choosing a color; each has a name in `messages/`. */
+const PRESETS = {
 	'#e5484d': 'red',
 	'#f76b15': 'orange',
 	'#ffa01c': 'amber',
 	'#f5c518': 'yellow',
 	'#99c31a': 'lime',
-	'#46a758': 'grass green',
+	'#46a758': 'grass_green',
 	'#30a46c': 'green',
 	'#12a594': 'teal',
 	'#00a2c7': 'cyan',
-	'#0090ff': 'sky blue',
+	'#0090ff': 'sky_blue',
 	'#3b82f6': 'blue',
-	'#3e63dd': 'royal blue',
+	'#3e63dd': 'royal_blue',
 	'#6e56cf': 'violet',
 	'#8e4ec6': 'purple',
 	'#ab4aba': 'plum',
 	'#d6409f': 'magenta',
 	'#e93d82': 'pink',
-	'#f2a2a8': 'light pink',
-	'#a18072': 'light brown',
+	'#f2a2a8': 'light_pink',
+	'#a18072': 'light_brown',
 	'#7d5e54': 'brown',
 	'#978365': 'sand',
 	'#8b8d98': 'gray',
 	'#60646c': 'slate',
 	'#1f2328': 'black'
-};
+} as const;
 
-/** How a color is referred to in words: by its name when it is a ready one, else by its code. */
-export const colorName = (value: string) => PRESET_COLORS[value.toLowerCase()] ?? value;
+export const PRESET_COLORS: Readonly<
+	Partial<Record<string, (typeof PRESETS)[keyof typeof PRESETS]>>
+> = PRESETS;
 
 /**
  * The palette of a backup joined with the one here. A shade that is in both keeps the id used

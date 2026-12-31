@@ -4,7 +4,9 @@
 	import { browser } from '$app/env';
 	import { allLabels } from '../../domain/list.ts';
 	import { normalizeLabels } from '../../domain/note.ts';
-	import { colorName, type PaletteColor } from '../../domain/palette.ts';
+	import type { PaletteColor } from '../../domain/palette.ts';
+	import { colorName, formatLocale } from '../../i18n.ts';
+	import { m } from '../../paraglide/messages.js';
 	import { platform } from '../../platform/registry.ts';
 	import { dialogs } from '../../state/dialogs.svelte.ts';
 	import { noteList } from '../../state/note-list.svelte.ts';
@@ -23,7 +25,10 @@
 	const idsWith = (label: string) =>
 		notes.filter((note) => note.labels.includes(label)).map((note) => note.id);
 	const labels = $derived(
-		allLabels(notes, settings.labels).map((name) => ({ name, count: idsWith(name).length }))
+		allLabels(notes, formatLocale(), settings.labels).map((name) => ({
+			name,
+			count: idsWith(name).length
+		}))
 	);
 
 	/** The label just added or renamed, marked as saved for a moment. */
@@ -32,12 +37,11 @@
 	const idsOfColor = (color: string) =>
 		notes.filter((note) => note.color === color).map((note) => note.id);
 
-	const counted = (n: number) => (n === 1 ? '1 note' : `${n} notes`);
-	const inNotes = (n: number) => (n ? ` in ${counted(n)}` : '');
+	const counted = (count: number) => m['notes.count']({ count });
 
 	function addLabel(name: string) {
 		if (labels.some((label) => label.name === name)) {
-			return `There is a label called “${name}” already.`;
+			return m['settings.labels.exists']({ name });
 		}
 		updateSettings({ labels: [...settings.labels, name] });
 		savedLabel = name;
@@ -46,6 +50,7 @@
 	async function rename(from: string, input: HTMLInputElement) {
 		const to = input.value.trim();
 		const ids = idsWith(from);
+		const count = ids.length;
 		const merging = labels.some((label) => label.name === to);
 		// Renaming a label that no note has affects nothing else, unless it joins another one.
 		const agreed =
@@ -55,14 +60,16 @@
 				(await dialogs.ask(
 					merging
 						? {
-								title: 'Merge the labels?',
-								message: `“${to}” exists already. Merge “${from}” into it${inNotes(ids.length)}?`,
-								confirm: 'Merge'
+								title: m['settings.labels.ask_merge'](),
+								message: count
+									? m['settings.labels.ask_merge_text']({ from, to, count })
+									: m['settings.labels.ask_merge_unused']({ from, to }),
+								confirm: m['settings.labels.merge']()
 							}
 						: {
-								title: 'Rename the label?',
-								message: `Rename “${from}” to “${to}” in ${counted(ids.length)}?`,
-								confirm: 'Rename'
+								title: m['settings.labels.ask_rename'](),
+								message: m['settings.labels.ask_rename_text']({ from, to, count }),
+								confirm: m['settings.labels.rename']()
 							}
 				)));
 		if (!agreed) {
@@ -74,9 +81,12 @@
 		const listed = settings.labels.includes(from);
 		const targetListed = settings.labels.includes(to);
 		savedLabel = to;
+		const done = merging ? 'merged' : 'renamed';
 		await perform({
-			message: `The label “${from}” has been ${merging ? 'merged into' : 'renamed to'} “${to}”${inNotes(ids.length)}`,
-			failure: 'Failed to rename the label',
+			message: count
+				? m[`settings.labels.${done}`]({ from, to, count })
+				: m[`settings.labels.${done}_unused`]({ from, to }),
+			failure: m['errors.rename_label'](),
 			noteIds: ids,
 			preview: () => {
 				const restore = noteList.preview(ids, (note) => ({
@@ -97,19 +107,22 @@
 
 	async function deleteLabel(name: string) {
 		const ids = idsWith(name);
+		const count = ids.length;
 		const agreed = await dialogs.ask({
-			title: 'Delete the label?',
-			message: ids.length
-				? `Remove the label “${name}” from ${counted(ids.length)}?`
-				: `Delete the label “${name}”?`,
-			confirm: 'Delete',
+			title: m['settings.labels.ask_delete'](),
+			message: count
+				? m['settings.labels.ask_delete_text']({ name, count })
+				: m['settings.labels.ask_delete_unused']({ name }),
+			confirm: m['common.delete'](),
 			danger: true
 		});
 		if (!agreed) return;
 		const listed = settings.labels.includes(name);
 		await perform({
-			message: `The label “${name}” has been deleted${ids.length ? ` and removed from ${counted(ids.length)}` : ''}`,
-			failure: 'Failed to delete the label',
+			message: count
+				? m['settings.labels.deleted']({ name, count })
+				: m['settings.labels.deleted_unused']({ name }),
+			failure: m['errors.delete_label'](),
 			noteIds: ids,
 			preview: () => {
 				const restore = noteList.preview(ids, (note) => ({
@@ -135,17 +148,20 @@
 	async function deleteColor(color: PaletteColor) {
 		const ids = idsOfColor(color.id);
 		const name = colorName(color.value);
+		const count = ids.length;
 		const agreed = await dialogs.ask({
-			title: 'Delete the color?',
-			message: `Delete the color ${name}?${ids.length ? ` ${counted(ids.length)} will lose it.` : ''}`,
-			confirm: 'Delete',
+			title: m['settings.colors.ask_delete'](),
+			message: count
+				? m['settings.colors.ask_delete_text']({ color: name, count })
+				: m['settings.colors.ask_delete_unused']({ color: name }),
+			confirm: m['common.delete'](),
 			danger: true
 		});
 		if (!agreed) return;
 		const position = settings.colors.findIndex((other) => other.id === color.id);
 		await perform({
-			message: `The color ${name} has been deleted`,
-			failure: 'Failed to delete the color',
+			message: m['settings.colors.deleted']({ color: name }),
+			failure: m['errors.delete_color'](),
 			noteIds: ids,
 			preview: () => {
 				const restore = noteList.preview(ids, (note) => ({ ...note, color: null }));
@@ -162,17 +178,17 @@
 </script>
 
 <Setting
-	title="Labels"
-	description="Add labels, or rename and delete them in all notes at once."
-	keywords="Add label Rename Delete Merge"
+	title={m['settings.labels.title']()}
+	description={m['settings.labels.text']()}
+	keywords={m['settings.labels.keywords']()}
 >
 	{#if labels.length}
-		<ul aria-label="Labels">
+		<ul aria-label={m['common.labels']()}>
 			{#each labels as { name, count } (name)}
 				<li>
 					<input
 						type="text"
-						aria-label="Name of label {name}"
+						aria-label={m['settings.labels.name_of']({ name })}
 						maxlength="40"
 						value={name}
 						onchange={(event) => rename(name, event.currentTarget)}
@@ -187,8 +203,8 @@
 					<button
 						type="button"
 						class="icon-button danger"
-						aria-label="Delete label {name}"
-						title="Delete"
+						aria-label={m['settings.labels.delete']({ name })}
+						title={m['common.delete']()}
 						onclick={() => deleteLabel(name)}
 					>
 						<Trash2 size={18} />
@@ -197,7 +213,7 @@
 			{/each}
 		</ul>
 	{:else}
-		<p class="muted">There are no labels yet.</p>
+		<p class="muted">{m['settings.labels.none']()}</p>
 	{/if}
 	<div>
 		<AddLabel onadd={addLabel} />
@@ -205,16 +221,17 @@
 </Setting>
 
 <Setting
-	title="Note colors"
-	description="The colors a note can be marked with. Press one to change or delete it; notes follow."
-	keywords="Add color Delete color palette {settings.colors
-		.map((color) => colorName(color.value))
-		.join(' ')}"
+	title={m['settings.colors.title']()}
+	description={m['settings.colors.text']()}
+	keywords={[
+		m['settings.colors.keywords'](),
+		...settings.colors.map((color) => colorName(color.value))
+	].join(' ')}
 >
-	<div class="palette" role="group" aria-label="Note colors">
+	<div class="palette" role="group" aria-label={m['settings.colors.title']()}>
 		{#each settings.colors as color (color.id)}
 			<ColorPopover
-				label="Color {colorName(color.value)}"
+				label={m['settings.colors.color']({ color: colorName(color.value) })}
 				value={color.value}
 				onpick={(value: string) => repaint(color.id, value)}
 			>
@@ -227,7 +244,8 @@
 						popovertargetaction="hide"
 						onclick={() => deleteColor(color)}
 					>
-						<Trash2 size={16} /> Delete
+						<Trash2 size={16} />
+						{m['common.delete']()}
 					</button>
 				{/snippet}
 			</ColorPopover>

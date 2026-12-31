@@ -1,5 +1,6 @@
 <!-- Notifications about due notes and tasks. -->
 <script lang="ts">
+	import { m } from '../../paraglide/messages.js';
 	import { platform } from '../../platform/registry.ts';
 	import { notices } from '../../state/notices.svelte.ts';
 	import { settings, updateSettings } from '../../state/settings.svelte.ts';
@@ -15,7 +16,7 @@
 			updateSettings({ notifications: box.checked && (await notifications.enable()) });
 		} catch (error) {
 			updateSettings({ notifications: false });
-			notices.error('Cannot show notifications', error);
+			notices.error(m['errors.notifications'](), error);
 		}
 		permission = notifications.permission();
 		// A refusal changes no state, so the box would stay ticked.
@@ -24,24 +25,20 @@
 </script>
 
 <Setting
-	title="Notifications"
-	description="A system notification when a note or a task becomes due, while Memo is open. A phone may put an app in the background to sleep; what was missed is shown when you come back to Memo."
-	keywords="reminders due dates alerts"
+	title={m['settings.notifications.title']()}
+	description={m['settings.notifications.text']()}
+	keywords={m['settings.notifications.keywords']()}
 >
 	{#if supported}
 		<label class="option">
 			<input type="checkbox" checked={on} onchange={(event) => toggle(event.currentTarget)} />
-			<span>Notify me when something is due</span>
+			<span>{m['settings.notifications.option']()}</span>
 		</label>
 		{#if permission === 'denied'}
-			<p class="muted">
-				Notifications are blocked. To allow them, tap the icon at the start of the address bar,
-				change the permission for notifications and tick the box again. An installed app has no
-				address bar: do this with Memo open in the browser.
-			</p>
+			<p class="muted">{m['settings.notifications.blocked']()}</p>
 		{/if}
 	{:else}
-		<p class="muted">This browser cannot show notifications.</p>
+		<p class="muted">{m['settings.notifications.unsupported']()}</p>
 	{/if}
 </Setting>
 

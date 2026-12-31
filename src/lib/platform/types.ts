@@ -210,6 +210,6 @@ export interface Platform {
 	updates: AppUpdates;
 	notifications: Notifications;
 	windows: AppWindows;
-	/** The address of the documentation. */
+	/** The address of the documentation in English; the other languages are in folders below. */
 	documentation: string;
 }

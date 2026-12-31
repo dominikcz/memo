@@ -10,11 +10,34 @@ export default {
     useDynamicPageTitle: true,
     sidebar: 'auto',
     outline: [2, 3],
-    nav: [
-        { text: 'Guide', link: '/guide' },
-        { text: 'Reference', link: '/reference' },
-        { text: 'Troubleshooting', link: '/troubleshooting' },
-    ],
+    // Texts of the interface come with Greg, in the language given by `lang`.
+    locales: {
+        '/': {
+            lang: 'en-US',
+            label: 'English',
+            title: 'Memo Documentation',
+            themeConfig: {
+                nav: [
+                    { text: 'Guide', link: '/guide' },
+                    { text: 'Reference', link: '/reference' },
+                    { text: 'Troubleshooting', link: '/troubleshooting' },
+                ],
+            },
+        },
+        '/pl/': {
+            lang: 'pl-PL',
+            label: 'Polski',
+            title: 'Dokumentacja Memo',
+            themeConfig: {
+                outline: { level: [2, 3], label: 'Na tej stronie' },
+                nav: [
+                    { text: 'Przewodnik', link: '/pl/guide' },
+                    { text: 'Informacje', link: '/pl/reference' },
+                    { text: 'Rozwiązywanie problemów', link: '/pl/troubleshooting' },
+                ],
+            },
+        },
+    },
     socialLinks: [
         {
             icon: 'github',

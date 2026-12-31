@@ -18,7 +18,7 @@ order: 3
 
 ## Adding and removing tasks
 
-Press <kbd>Enter</kbd> and a new task opens right below the current one, ready for typing. **Add new item** adds one at the end of the list.
+Press <kbd>Enter</kbd> and a new task opens right below the current one, ready for typing. **Add new task** adds one at the end of the list.
 
 The <span class="icon i-trash-2"></span> trash next to a task removes it, together with its subtasks. Pressing <kbd>Backspace</kbd> in an empty task works too. Removed too much? <span class="icon i-undo-2"></span> **Undo** remembers the last hundred steps, until you leave the list.
 
@@ -48,11 +48,11 @@ Click a task and press <span class="icon i-star"></span> **Important task** to s
 
 ## Due dates
 
-Click a task, press <span class="icon i-bell"></span> **Task due date**, check the day and time and press **Set**. A new date starts at the next full hour. **Remove due date** takes it away again.
+Click a task, press <span class="icon i-bell"></span> **Task due date**, check the day and time and press **Set reminder**. A new date starts at the next full hour. **Remove reminder** takes it away again.
 
 A whole note or list can have a date too: open **Advanced** below the editor and press **Add reminder**.
 
-Due dates are shown on cards, at their task where the task is visible, and collected in the **Reminders** view. To be told when one arrives, tick **Notify me when something is due** in the [settings](./settings#reminders); if it is off when you set a date, Memo offers to turn it on.
+Due dates are shown on cards, at their task where the task is visible, and collected in the **Reminders** view. To be told when one arrives, tick **Remind me about due dates** in the [settings](./settings#reminders); if it is off when you set a date, Memo offers to turn it on.
 
 A notification of a task names its list and the task. That of a note has its title and the first lines of its content. **★** marks the important ones.
 

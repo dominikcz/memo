@@ -5,39 +5,41 @@ import { NOTE_VIEWS, SORT_MODES, type NoteView, type SortMode } from '../domain/
 import { normalizeLabels } from '../domain/note.ts';
 import { DEFAULT_COLORS, parsePalette, type PaletteColor } from '../domain/palette.ts';
 import { DONE_ORDERS, type DoneOrder } from '../domain/todo.ts';
+import { formatLocale, preferredLocale } from '../i18n.ts';
+import { m } from '../paraglide/messages.js';
+import { locales, overwriteGetLocale, type Locale } from '../paraglide/runtime.js';
 import { platform } from '../platform/registry.ts';
 import { notices } from './notices.svelte.ts';
 
-export const THEMES = { system: 'System', light: 'Light', dark: 'Dark' } as const;
-export const FONTS = { sans: 'Sans-serif', serif: 'Serif', mono: 'Monospace' } as const;
-export const VIEWS = { list: 'List', grid: 'Grid' } as const;
-export const COLOR_STYLES = {
-	marker: 'Marker only',
-	fill: 'Card filled with the color',
-	tint: 'Card tinted with the color'
-} as const;
+export const THEMES = ['system', 'light', 'dark'] as const;
+export const FONTS = ['sans', 'serif', 'mono'] as const;
+export const VIEWS = ['list', 'grid'] as const;
+/** A card has a mark of the color of its note, or is filled or tinted with it. */
+export const COLOR_STYLES = ['marker', 'fill', 'tint'] as const;
 
 export const FONT_SIZE = { min: 12, max: 40, default: 16 };
 export const MAX_LABELS = { min: 0, max: 10, default: 2 };
 export const MAX_TRASH_DAYS = 3650;
 
 export interface Settings {
-	theme: keyof typeof THEMES;
-	font: keyof typeof FONTS;
+	language: Locale;
+	theme: (typeof THEMES)[number];
+	font: (typeof FONTS)[number];
 	/** Text size of notes, on cards and in the editors, in pixels. */
 	size: number;
 	accent: string;
-	view: keyof typeof VIEWS;
+	view: (typeof VIEWS)[number];
 	sort: SortMode;
 	/** The view the main screen starts with. */
 	homeView: NoteView;
 	/** Labels shown on a card before the rest is counted. */
 	maxLabels: number;
+	/** Media of every kind on the cards; the names are from when it was images alone. */
 	noteImages: boolean;
 	todoImages: boolean;
 	dateFormat: DateFormat;
 	datePattern: string;
-	colorStyle: keyof typeof COLOR_STYLES;
+	colorStyle: (typeof COLOR_STYLES)[number];
 	/** The colors notes can be marked with, in the order they are offered. */
 	colors: PaletteColor[];
 	/** Labels added in the settings; offered even while no note has them. */
@@ -59,8 +61,8 @@ export interface Settings {
 	lastBackup: number | null;
 }
 
-const oneOf = <T extends string>(options: object, value: unknown, fallback: T): T =>
-	typeof value === 'string' && value in options ? (value as T) : fallback;
+const oneOf = <T extends string>(options: readonly T[], value: unknown, fallback: T): T =>
+	options.includes(value as T) ? (value as T) : fallback;
 
 const flag = (value: unknown, fallback: boolean) => (typeof value === 'boolean' ? value : fallback);
 
@@ -70,12 +72,13 @@ const integerIn = (value: unknown, min: number, max: number): value is number =>
 /** Checks settings field by field; what is missing or invalid comes from `fallback`. */
 export function parseSettings(stored: Partial<Settings>, fallback: Settings): Settings {
 	return {
+		language: oneOf(locales, stored.language, fallback.language),
 		theme: oneOf(THEMES, stored.theme, fallback.theme),
 		font: oneOf(FONTS, stored.font, fallback.font),
 		size: integerIn(stored.size, FONT_SIZE.min, FONT_SIZE.max) ? stored.size : fallback.size,
 		accent: isHexColor(stored.accent) ? stored.accent : fallback.accent,
 		view: oneOf(VIEWS, stored.view, fallback.view),
-		sort: SORT_MODES.includes(stored.sort!) ? stored.sort! : fallback.sort,
+		sort: oneOf(SORT_MODES, stored.sort, fallback.sort),
 		homeView: oneOf(NOTE_VIEWS, stored.homeView, fallback.homeView),
 		maxLabels: integerIn(stored.maxLabels, MAX_LABELS.min, MAX_LABELS.max)
 			? stored.maxLabels
@@ -108,6 +111,7 @@ export function parseSettings(stored: Partial<Settings>, fallback: Settings): Se
 
 function defaults(): Settings {
 	return {
+		language: preferredLocale(browser ? navigator.languages : []),
 		theme: 'system',
 		font: 'sans',
 		size: FONT_SIZE.default,
@@ -138,6 +142,9 @@ function defaults(): Settings {
 /** The defaults until `loadSettings`, which runs before anything is shown. */
 export const settings = $state<Settings>(defaults());
 
+// Every text asks for the language when it is shown, so a new one is shown at once.
+overwriteGetLocale(() => settings.language);
+
 /** What belongs to this device and not into a backup. */
 const DEVICE_ONLY = ['onboarded', 'speechConsent', 'notifications', 'lastBackup'];
 
@@ -147,7 +154,11 @@ export const backupSettings = () =>
 	);
 
 /** The arguments of `formatDate` chosen by the user. */
-export const dateStyle = () => ({ format: settings.dateFormat, pattern: settings.datePattern });
+export const dateStyle = () => ({
+	format: settings.dateFormat,
+	pattern: settings.datePattern,
+	locale: formatLocale()
+});
 
 /** The background of the two color schemes, as in `app.css` and `app.html`. */
 const BACKGROUND = { light: '#f5f5f2', dark: '#131316' };
@@ -162,6 +173,7 @@ function colorSystemBars() {
 
 function applyAppearance() {
 	const root = document.documentElement;
+	root.lang = settings.language;
 	root.dataset.theme = settings.theme;
 	root.dataset.font = settings.font;
 	root.style.setProperty('--note-font-size', `${settings.size}px`);
@@ -184,7 +196,7 @@ export async function loadSettings() {
 	try {
 		show(await store.load());
 	} catch (error) {
-		notices.error('Failed to read the settings, defaults are used', error);
+		notices.error(m['errors.read_settings'](), error);
 		show(null);
 	}
 	store.watch(show);
@@ -195,5 +207,5 @@ export function updateSettings(change: Partial<Settings>) {
 	applyAppearance();
 	platform()
 		.settings.save($state.snapshot(settings))
-		.catch((error: unknown) => notices.error('Failed to save the settings', error));
+		.catch((error: unknown) => notices.error(m['errors.save_settings'](), error));
 }

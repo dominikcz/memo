@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { DATE_FORMATS, formatDate, type DateFormat } from '../../domain/date-format.ts';
 	import { findColor } from '../../domain/palette.ts';
+	import { m } from '../../paraglide/messages.js';
 	import {
 		COLOR_STYLES,
 		dateStyle,
@@ -14,7 +15,7 @@
 	import NoteCard from '../NoteCard.svelte';
 	import Setting from './Setting.svelte';
 	import SettingGroup from './SettingGroup.svelte';
-	import { coloredNote, labelledNote, pictureNote, pictureTodo } from './samples.ts';
+	import { coloredNote, labeledNote, pictureNote, pictureTodo } from './samples.ts';
 
 	/** The same stacks as `--font` in `app.css`. */
 	const FONT_FAMILIES = {
@@ -26,49 +27,47 @@
 	const now = new Date();
 	const earlier = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 3);
 	const due = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2, 9, 30);
-	const example = (format: DateFormat) =>
-		formatDate(now, { format, pattern: settings.datePattern });
+	const example = (format: DateFormat) => formatDate(now, { ...dateStyle(), format });
 
 	const sampleColor = $derived(
-		findColor(settings.colors, coloredNote.color)?.id ?? settings.colors[0]?.id ?? null
+		findColor(settings.colors, coloredNote().color)?.id ?? settings.colors[0]?.id ?? null
 	);
 </script>
 
-<SettingGroup label="Text and labels">
+<SettingGroup label={m['settings.text_group']()}>
 	<Setting
-		title="Font"
-		description="Used across the whole app."
-		keywords={Object.values(FONTS).join(' ')}
+		title={m['settings.font.title']()}
+		description={m['settings.font.text']()}
+		keywords={FONTS.map((font) => m[`settings.font.${font}`]()).join(' ')}
 	>
-		<div class="choices" role="radiogroup" aria-label="Font">
-			{#each Object.entries(FONTS) as [value, label] (value)}
-				{const font = $derived(value as keyof typeof FONTS)}
+		<div class="choices" role="radiogroup" aria-label={m['settings.font.title']()}>
+			{#each FONTS as font (font)}
 				<label class="choice tile" style:font-family={FONT_FAMILIES[font]}>
 					<input
 						type="radio"
 						name="font"
 						class="visually-hidden"
-						{value}
+						value={font}
 						checked={settings.font === font}
 						onchange={() => updateSettings({ font })}
 					/>
 					<span class="letters" aria-hidden="true">Aa</span>
-					<span>{label}</span>
+					<span>{m[`settings.font.${font}`]()}</span>
 				</label>
 			{/each}
 		</div>
 	</Setting>
 
 	<Setting
-		title="Font size"
-		description="Text of notes on cards and in the editor, from {FONT_SIZE.min} to {FONT_SIZE.max} pixels."
+		title={m['settings.font_size.title']()}
+		description={m['settings.font_size.text']({ min: FONT_SIZE.min, max: FONT_SIZE.max })}
 	>
 		<label class="slider">
 			<input
 				type="range"
 				min={FONT_SIZE.min}
 				max={FONT_SIZE.max}
-				aria-label="Font size"
+				aria-label={m['settings.font_size.title']()}
 				value={settings.size}
 				oninput={(event) => updateSettings({ size: event.currentTarget.valueAsNumber })}
 			/>
@@ -76,13 +75,13 @@
 		</label>
 	</Setting>
 
-	<Setting title="Labels on a card" description="The rest is counted as +X; 0 hides labels.">
+	<Setting title={m['settings.card_labels.title']()} description={m['settings.card_labels.text']()}>
 		<label class="slider">
 			<input
 				type="range"
 				min={MAX_LABELS.min}
 				max={MAX_LABELS.max}
-				aria-label="Labels on a card"
+				aria-label={m['settings.card_labels.title']()}
 				value={settings.maxLabels}
 				oninput={(event) => updateSettings({ maxLabels: event.currentTarget.valueAsNumber })}
 			/>
@@ -91,15 +90,15 @@
 	</Setting>
 
 	{#snippet preview()}
-		<div class="sample"><NoteCard note={labelledNote} sample /></div>
+		<div class="sample"><NoteCard note={labeledNote()} sample /></div>
 	{/snippet}
 </SettingGroup>
 
-<SettingGroup label="Images on cards">
+<SettingGroup label={m['settings.images_group']()}>
 	<Setting
-		title="Images in notes"
-		description="Show pictures on the cards of notes."
-		keywords="Show images"
+		title={m['settings.note_images.title']()}
+		description={m['settings.note_images.text']()}
+		keywords={m['settings.note_images.option']()}
 	>
 		<label class="option">
 			<input
@@ -107,14 +106,14 @@
 				checked={settings.noteImages}
 				onchange={(event) => updateSettings({ noteImages: event.currentTarget.checked })}
 			/>
-			<span>Show images in notes</span>
+			<span>{m['settings.note_images.option']()}</span>
 		</label>
 	</Setting>
 
 	<Setting
-		title="Images in TODO lists"
-		description="Show pictures on the cards of TODO lists."
-		keywords="Show images"
+		title={m['settings.todo_images.title']()}
+		description={m['settings.todo_images.text']()}
+		keywords={m['settings.todo_images.option']()}
 	>
 		<label class="option">
 			<input
@@ -122,36 +121,38 @@
 				checked={settings.todoImages}
 				onchange={(event) => updateSettings({ todoImages: event.currentTarget.checked })}
 			/>
-			<span>Show images in TODO lists</span>
+			<span>{m['settings.todo_images.option']()}</span>
 		</label>
 	</Setting>
 
 	{#snippet preview()}
 		<div class="samples">
-			<div class="sample"><NoteCard note={pictureNote} sample /></div>
-			<div class="sample"><NoteCard note={pictureTodo} sample /></div>
+			<div class="sample"><NoteCard note={pictureNote()} sample /></div>
+			<div class="sample"><NoteCard note={pictureTodo()} sample /></div>
 		</div>
 	{/snippet}
 </SettingGroup>
 
 <Setting
-	title="Date and time"
-	description="How dates of notes and due dates are written."
-	keywords="{Object.values(DATE_FORMATS).join(' ')} default pattern"
+	title={m['settings.date.title']()}
+	description={m['settings.date.text']()}
+	keywords={[
+		...DATE_FORMATS.map((format) => m[`settings.date.${format}`]()),
+		m['settings.date.pattern']()
+	].join(' ')}
 >
-	<div class="stack" role="radiogroup" aria-label="Date and time">
-		{#each Object.entries(DATE_FORMATS) as [value, label] (value)}
-			{const format = $derived(value as DateFormat)}
+	<div class="stack" role="radiogroup" aria-label={m['settings.date.title']()}>
+		{#each DATE_FORMATS as format (format)}
 			<label class="option">
 				<input
 					type="radio"
 					name="date-format"
-					{value}
+					value={format}
 					checked={settings.dateFormat === format}
 					onchange={() => updateSettings({ dateFormat: format })}
 				/>
 				<span>
-					{label}{format === 'system' ? ' default' : ''}
+					{m[`settings.date.${format}`]()}
 					<small>{example(format)}</small>
 				</span>
 			</label>
@@ -159,51 +160,47 @@
 	</div>
 	{#if settings.dateFormat === 'custom'}
 		<label class="pattern">
-			Pattern
+			{m['settings.date.pattern']()}
 			<input
 				type="text"
 				spellcheck="false"
 				value={settings.datePattern}
 				oninput={(event) => updateSettings({ datePattern: event.currentTarget.value })}
 			/>
-			<small>
-				d, dd day · ddd, dddd weekday · M, MM, MMM, MMMM month · yy, yyyy year · H, HH hour · mm
-				minutes · 'text' as written
-			</small>
+			<small>{m['settings.date.pattern_hint']()}</small>
 		</label>
 	{/if}
 	{#snippet preview()}
 		<dl class="dates">
-			<dt>Today</dt>
+			<dt>{m['settings.date.today']()}</dt>
 			<dd>{formatDate(now, dateStyle())}</dd>
-			<dt>Three days ago</dt>
+			<dt>{m['settings.date.three_days_ago']()}</dt>
 			<dd>{formatDate(earlier, dateStyle())}</dd>
-			<dt>Due date</dt>
+			<dt>{m['settings.date.due_date']()}</dt>
 			<dd>{formatDate(due, dateStyle(), { withTime: true })}</dd>
 		</dl>
 	{/snippet}
 </Setting>
 
 <Setting
-	title="Note color"
-	description="How the color of a note shows on its card."
-	keywords={Object.values(COLOR_STYLES).join(' ')}
+	title={m['settings.note_color.title']()}
+	description={m['settings.note_color.text']()}
+	keywords={COLOR_STYLES.map((style) => m[`settings.note_color.${style}`]()).join(' ')}
 >
-	<div class="choices" role="radiogroup" aria-label="Note color">
-		{#each Object.entries(COLOR_STYLES) as [value, label] (value)}
-			{const colorStyle = $derived(value as keyof typeof COLOR_STYLES)}
+	<div class="choices" role="radiogroup" aria-label={m['settings.note_color.title']()}>
+		{#each COLOR_STYLES as colorStyle (colorStyle)}
 			<label class="choice color-choice">
 				<span class="option">
 					<input
 						type="radio"
 						name="color-style"
-						{value}
+						value={colorStyle}
 						checked={settings.colorStyle === colorStyle}
 						onchange={() => updateSettings({ colorStyle })}
 					/>
-					<span>{label}</span>
+					<span>{m[`settings.note_color.${colorStyle}`]()}</span>
 				</span>
-				<NoteCard note={{ ...coloredNote, color: sampleColor }} {colorStyle} sample />
+				<NoteCard note={{ ...coloredNote(), color: sampleColor }} {colorStyle} sample />
 			</label>
 		{/each}
 	</div>

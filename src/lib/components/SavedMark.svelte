@@ -1,6 +1,7 @@
 <!-- Tells that a change has been stored: a check is drawn, then everything fades away. -->
 <script lang="ts">
 	import Check from '@lucide/svelte/icons/check';
+	import { m } from '../paraglide/messages.js';
 
 	let { ondone }: { ondone: () => void } = $props();
 </script>
@@ -10,7 +11,8 @@
 	role="status"
 	onanimationend={(event) => event.target === event.currentTarget && ondone()}
 >
-	<Check size={18} strokeWidth={3} /> Saved
+	<Check size={18} strokeWidth={3} />
+	{m['common.saved']()}
 </span>
 
 <style>

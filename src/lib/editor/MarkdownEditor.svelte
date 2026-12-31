@@ -5,6 +5,7 @@
 	import type { Attachment } from 'svelte/attachments';
 	import { docToMarkdown, markdownToDoc } from '../markdown/convert.ts';
 	import type { TodoMedia } from '../markdown/todo.ts';
+	import { m } from '../paraglide/messages.js';
 	import type { MediaKind, PickedFile } from '../platform/types.ts';
 	import { notices } from '../state/notices.svelte.ts';
 	import { offerNotifications } from '../state/reminders.ts';
@@ -84,7 +85,7 @@
 		try {
 			insert(await attach(kind, picked));
 		} catch (error) {
-			notices.error('Failed to attach the recording', error);
+			notices.error(m['errors.attach_recording'](), error);
 		}
 	}
 
@@ -114,7 +115,7 @@
 					insert(await attach('image', { file, handle: null }));
 				}
 			} catch (error) {
-				notices.error('Failed to attach the image', error);
+				notices.error(m['errors.attach_image'](), error);
 			}
 		})();
 		return true;
@@ -158,7 +159,11 @@
 				}),
 				content: markdownToDoc(value),
 				editorProps: {
-					attributes: { 'aria-label': 'Content', role: 'textbox', 'aria-multiline': 'true' },
+					attributes: {
+						'aria-label': m['editor.content'](),
+						role: 'textbox',
+						'aria-multiline': 'true'
+					},
 					handlePaste: (_view: EditorView, event: ClipboardEvent) =>
 						takeImages(pastedImages(event.clipboardData)),
 					handleDrop: (_view: EditorView, event: DragEvent) =>

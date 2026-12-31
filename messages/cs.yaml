@@ -1,0 +1,735 @@
+# Čeština. How texts are written: messages/en.yaml.
+
+app:
+  new_version: Nová verze Memo je připravena
+  reload: Načíst
+  messages: Zprávy
+  dismiss: Zavřít zprávu
+
+common:
+  add: Přidat
+  add_label: Přidat štítek
+  apply: Použít
+  back: Zpět
+  cancel: Zrušit
+  close: Zavřít
+  delete: Smazat
+  labels: Štítky
+  loading: Načítání…
+  new_label: Nový štítek
+  redo: Znovu
+  saved: Uloženo
+  settings: Nastavení
+  stop: Zastavit
+  undo: Vrátit zpět
+
+notes:
+  count:
+    one: '{count} poznámka'
+    few: '{count} poznámky'
+    many: '{count} poznámky'
+    other: '{count} poznámek'
+  copy: kopie
+  untitled: Poznámka bez názvu
+  untitled_task: Úkol bez textu
+  type:
+    note: Poznámka
+    todo: Seznam úkolů
+
+views:
+  label: Zobrazení
+  current: 'Zobrazení: {view}'
+  notes: Poznámky
+  important: Důležité
+  reminders: Termíny
+  archived: Archiv
+  deleted: Koš
+
+actions:
+  more: Další akce
+  share: Sdílet
+  copy_formatted: Kopírovat s formátováním
+  export: Exportovat
+  duplicate: Duplikovat
+  add_labels: Přidat štítky
+  archive: Archivovat
+  unarchive: Vrátit z archivu
+  restore: Obnovit
+  restore_from_trash: Obnovit z koše
+  delete: Smazat
+  delete_permanently: Trvale smazat
+  move_to_trash: Přesunout do koše
+
+home:
+  search: Hledat
+  search_notes: Hledat v poznámkách
+  new_note: Nová poznámka
+  label_filter: Filtr štítků
+  all_labels: Všechny
+  no_label: Bez štítku
+  start_title: Začněte jednou myšlenkou
+  start_text: Napište poznámku, vytvořte seznam nebo připojte soubor. Všechno zůstává v tomto zařízení.
+  start_hint: Použijte tlačítko + v pravém dolním rohu.
+  import_backup: Nebo importujte zálohu
+  empty_important: Nic důležitého nečeká.
+  empty_reminders: Žádné nadcházející termíny.
+  empty_archived: Archiv je prázdný.
+  empty_deleted: Koš je prázdný.
+  nothing_found: Hledání neodpovídá žádná poznámka.
+  nothing_labeled: Žádné poznámky s vybranými štítky.
+  trash_kept: Poznámky tu zůstanou, dokud je trvale nesmažete.
+  trash_days:
+    one: Poznámky se trvale smažou {count} den po přesunutí do koše.
+    few: Poznámky se trvale smažou {count} dny po přesunutí do koše.
+    many: Poznámky se trvale smažou {count} dne po přesunutí do koše.
+    other: Poznámky se trvale smažou {count} dní po přesunutí do koše.
+
+selection:
+  toolbar: Výběr
+  cancel: Ukončit výběr
+  selected:
+    one: vybrána
+    few: vybrány
+    many: vybráno
+    other: vybráno
+  select_all: Vybrat vše
+  deselect_all: Zrušit výběr všech
+  labels_title:
+    one: Přidat štítky k {count} poznámce
+    few: Přidat štítky ke {count} poznámkám
+    many: Přidat štítky k {count} poznámky
+    other: Přidat štítky k {count} poznámkám
+  archived:
+    one: '{count} poznámka byla přesunuta do archivu'
+    few: '{count} poznámky byly přesunuty do archivu'
+    many: '{count} poznámky bylo přesunuto do archivu'
+    other: '{count} poznámek bylo přesunuto do archivu'
+  unarchived:
+    one: '{count} poznámka byla vrácena z archivu'
+    few: '{count} poznámky byly vráceny z archivu'
+    many: '{count} poznámky bylo vráceno z archivu'
+    other: '{count} poznámek bylo vráceno z archivu'
+  restored:
+    one: '{count} poznámka byla obnovena z koše'
+    few: '{count} poznámky byly obnoveny z koše'
+    many: '{count} poznámky bylo obnoveno z koše'
+    other: '{count} poznámek bylo obnoveno z koše'
+  trashed:
+    one: '{count} poznámka byla přesunuta do koše'
+    few: '{count} poznámky byly přesunuty do koše'
+    many: '{count} poznámky bylo přesunuto do koše'
+    other: '{count} poznámek bylo přesunuto do koše'
+  deleted:
+    one: '{count} poznámka byla trvale smazána'
+    few: '{count} poznámky byly trvale smazány'
+    many: '{count} poznámky bylo trvale smazáno'
+    other: '{count} poznámek bylo trvale smazáno'
+  ask_trash:
+    one: Přesunout {count} poznámku do koše?
+    few: Přesunout {count} poznámky do koše?
+    many: Přesunout {count} poznámky do koše?
+    other: Přesunout {count} poznámek do koše?
+  ask_delete:
+    one: Trvale smazat {count} poznámku?
+    few: Trvale smazat {count} poznámky?
+    many: Trvale smazat {count} poznámky?
+    other: Trvale smazat {count} poznámek?
+  ask_delete_hint:
+    one: Nepřesune se do koše.
+    few: Nepřesunou se do koše.
+    many: Nepřesunou se do koše.
+    other: Nepřesunou se do koše.
+
+card:
+  done: hotovo
+  to_do: k vyřízení
+  important: důležité
+  important_note: důležitá poznámka
+  due: termín {date}
+  due_title: Termín {date}
+  color: barva {color}
+  deleted: Smazáno {date}
+  done_header: Hotové
+  done_count:
+    one: '{count} hotový'
+    few: '{count} hotové'
+    many: '{count} hotového'
+    other: '{count} hotových'
+  select: Vybrat „{title}“
+  select_untitled: Vybrat poznámku
+  open: Otevřít poznámku
+
+media:
+  label: Média
+  previous: Předchozí příloha
+  next: Další příloha
+  show: Zobrazit přílohu {number}
+  remove: Odebrat {name}
+  restore_access: Obnovit přístup k souboru
+  restore_access_to: Obnovit přístup k souboru „{name}“
+  download: Stáhnout soubor
+  missing: Příloha v tomto zařízení není.
+  unreadable: Soubor „{name}“ nelze přečíst - možná byl přesunut nebo smazán.
+  damaged: Příloha je poškozená.
+  images: Obrázky
+  audio: Zvukové nahrávky
+  video: Videonahrávky
+  select_again: prohlížeč nedovoluje soubor přečíst; vyberte ho znovu a uloží se kopie
+
+editor:
+  new_title: Nová poznámka
+  edit_title: Úprava poznámky
+  note_type: Druh poznámky
+  title: Název
+  content: Obsah
+  saving: Ukládání…
+  not_saved: Neuloženo
+  loading: Načítání editoru…
+  in_trash: Tato poznámka je v koši.
+  in_archive: Tato poznámka je v archivu.
+  advanced: Pokročilé
+  color: Barva
+  no_color: žádná
+  important: Důležitá poznámka
+  reminder: Termín
+  add_reminder: Přidat termín
+  remove_reminder: Odebrat termín
+  not_found: Poznámka nebyla nalezena. Možná byla smazána.
+  back_to_list: Zpět na seznam
+  stop_recording_first: Nejdřív ukončete nebo zahoďte nahrávání
+  duplicated: Poznámka byla duplikována. Teď upravujete kopii
+  archived: Poznámka byla přesunuta do archivu
+  unarchived: Poznámka byla vrácena z archivu
+  restored: Poznámka byla obnovena z koše
+  trashed: Poznámka byla přesunuta do koše
+  deleted: Poznámka byla trvale smazána
+  ask_trash: Přesunout tuto poznámku do koše?
+  ask_delete: Trvale smazat tuto poznámku?
+  ask_delete_hint: Nepřesune se do koše.
+  ask_discard: Uložení se nezdařilo
+  ask_discard_hint: Odejít a zahodit změny?
+  discard: Zahodit změny
+  stay: Zůstat
+
+toolbar:
+  formatting: Formátování
+  list_tools: Nástroje seznamu
+  bold: Tučné
+  italic: Kurzíva
+  heading_1: Nadpis 1
+  heading_2: Nadpis 2
+  bulleted_list: Seznam s odrážkami
+  numbered_list: Číslovaný seznam
+  task_list: Seznam úkolů
+  decrease_indent: Zmenšit odsazení
+  increase_indent: Zvětšit odsazení
+  important_task: Důležitý úkol
+  task_due_date: Termín úkolu
+  insert_table: Vložit tabulku
+  add_row: Přidat řádek
+  delete_row: Smazat řádek
+  add_column: Přidat sloupec
+  delete_column: Smazat sloupec
+  delete_table: Smazat tabulku
+  add_photo: Přidat fotku
+  add_audio: Přidat zvuk
+  add_video: Přidat video
+  record: Nahrát
+  dictate: Diktovat
+  set_due_date: Nastavit
+  remove_due_date: Odebrat termín
+
+todo:
+  editor: Editor seznamu úkolů
+  sample: Ukázkový seznam
+  tasks: Úkoly
+  task: Úkol
+  placeholder: Co je potřeba udělat?
+  done: Hotové
+  done_count: Hotové ({count})
+  important: Důležité
+  drag: Přetažením změníte pořadí
+  drag_hint: Přetažením změníte pořadí (Alt + šipky)
+  delete_item: Smazat položku
+  add_item: Přidat novou položku
+  ask_done: Označit jako hotové i dílčí úkoly?
+  ask_not_done: Označit jako nehotové i dílčí úkoly?
+  mark_all: Označit vše
+  only_this: Jen tento úkol
+
+dictation:
+  label: Diktování
+  starting: Spouštění mikrofonu…
+  listening: Poslouchám…
+  hearing: Slyším vás…
+  speak_local: Mluvte - v tomto zařízení
+  speak_online: Mluvte - online služba
+  ended: Diktování skončilo
+  ask_title: Použít rozpoznávání řeči?
+  ask_text: Diktování využívá rozpoznávání řeči prohlížeče, který může nahrávku odeslat online službě.
+  ask_confirm: Pokračovat
+  offer: Online služba rozpoznávání řeči není dostupná. Řeč lze místo toho rozpoznávat v tomto zařízení, po jednorázovém stažení jazykového modelu.
+  download: Stáhnout
+  downloading: Stahování…
+  failed: Diktování se nezdařilo
+  failed_code: Diktování se nezdařilo ({code})
+  download_failed: Model řeči se nepodařilo stáhnout
+  unsupported: Tento prohlížeč neumí rozpoznávat řeč. V telefonu použijte mikrofon na klávesnici. Jiný prohlížeč, například Chrome, to možná umí, ale má vlastní, oddělené poznámky.
+  network: Služba řeči vašeho prohlížeče není dostupná. Tento problém mají některé verze Microsoft Edge; zkontrolujte připojení nebo zkuste Chrome či Firefox.
+  not_allowed: Přístup k mikrofonu byl odepřen.
+  service_not_allowed: Prohlížeč nedovoluje rozpoznávání řeči.
+  no_microphone: Nebyl nalezen žádný funkční mikrofon.
+  language_not_supported: Rozpoznávání řeči nepodporuje jazyk vašeho prohlížeče ({language}).
+
+recorder:
+  title: Nahrávání
+  what: Co nahrát
+  audio: Zvuk
+  video: Video
+  photo: Fotka
+  camera_preview: Náhled kamery
+  switch_camera: Přepnout kameru
+  recording: Nahrává se
+  ready: Připraveno
+  ready_microphone: Připraveno - mikrofon poslouchá
+  waiting: Čeká se na přístup…
+  level: Úroveň mikrofonu
+  discard: Zahodit
+  try_again: Zkusit znovu
+  stop_and_add: Ukončit a přidat
+  take_photo: Vyfotit
+  start: Začít nahrávat
+  recording_file: Nahrávka
+  photo_file: Fotka
+  failed: Nahrávání se nezdařilo
+  nothing_recorded: Nic se nenahrálo
+  no_picture: Kamera zatím neposkytla obraz
+  microphone_blocked: 'Přístup k mikrofonu je zablokován. Chcete-li ho povolit, klepněte na ikonu na začátku adresního řádku, změňte oprávnění pro mikrofon a stiskněte „Zkusit znovu“. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
+  microphone_missing: Nebyl nalezen žádný mikrofon.
+  microphone_busy: Mikrofon používá jiná aplikace.
+  microphone_failed: 'Mikrofon nelze použít: {reason}'
+  camera_blocked: 'Přístup ke kameře je zablokován. Chcete-li ho povolit, klepněte na ikonu na začátku adresního řádku, změňte oprávnění pro kameru a stiskněte „Zkusit znovu“. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
+  camera_missing: Nebyla nalezena žádná kamera.
+  camera_busy: Kameru používá jiná aplikace.
+  camera_failed: 'Kameru nelze použít: {reason}'
+
+reminders:
+  on_title: Oznámení jsou zapnutá
+  on_text: Memo vám tu dá vědět, až nastane termín.
+  off: Oznámení jsou vypnutá. Má vás Memo upozornit, až tento termín nastane?
+  turn_on: Zapnout
+  blocked: Oznámení jsou zablokovaná, takže vás Memo neupozorní. Povolte je pro tento web v prohlížeči a pak je zapněte v Nastavení, v části Termíny.
+
+share:
+  text_copied: Text byl zkopírován do schránky jako Markdown
+  formatted_copied: Formátovaný text byl zkopírován do schránky
+  text_copied_attach:
+    one: Text zkopírován. Soubor připojte ke zprávě sami.
+    few: Text zkopírován. {count} soubory připojte ke zprávě sami.
+    many: Text zkopírován. {count} souboru připojte ke zprávě sami.
+    other: Text zkopírován. {count} souborů připojte ke zprávě sami.
+  text_shared_attach:
+    one: Text sdílen. Soubor připojte ke zprávě sami.
+    few: Text sdílen. {count} soubory připojte ke zprávě sami.
+    many: Text sdílen. {count} souboru připojte ke zprávě sami.
+    other: Text sdílen. {count} souborů připojte ke zprávě sami.
+  formatted_copied_attach:
+    one: Formátovaný text zkopírován. Soubor připojte ke zprávě sami.
+    few: Formátovaný text zkopírován. {count} soubory připojte ke zprávě sami.
+    many: Formátovaný text zkopírován. {count} souboru připojte ke zprávě sami.
+    other: Formátovaný text zkopírován. {count} souborů připojte ke zprávě sami.
+  download_files:
+    one: Stáhnout soubor
+    few: Stáhnout soubory
+    many: Stáhnout soubory
+    other: Stáhnout soubory
+  left_out: 'Vynechány nečitelné přílohy: {names}'
+  damaged_left_out: 'Poškozené poznámky vynechané ze zálohy: {count}'
+  attachment: příloha
+  due: termín {date}
+
+import:
+  button: Importovat soubory
+  confirm: Importovat
+  ask_type: Co se z nich má stát?
+  all_as: 'Všechny: {type}'
+  ask_settings: Obnovit i nastavení?
+  ask_settings_hint: Záloha obsahuje vaše nastavení. Poznámky se importují v každém případě.
+  restore_settings: Obnovit nastavení
+  notes_only: Jen poznámky
+  imported:
+    one: Importována {count} poznámka
+    few: Importovány {count} poznámky
+    many: Importováno {count} poznámky
+    other: Importováno {count} poznámek
+  restored:
+    one: Obnovena {count} poznámka z koše
+    few: Obnoveny {count} poznámky z koše
+    many: Obnoveno {count} poznámky z koše
+    other: Obnoveno {count} poznámek z koše
+  skipped:
+    one: Přeskočena {count} poznámka, která tu už je
+    few: Přeskočeny {count} poznámky, které tu už jsou
+    many: Přeskočeno {count} poznámky, které tu už jsou
+    other: Přeskočeno {count} poznámek, které tu už jsou
+  settings_restored: Nastavení obnoveno
+  trash_settings_kept: 'Nastavení koše zůstává beze změny: to ze zálohy by poznámky hned smazalo'
+  nothing: Nebylo co importovat
+  problems: 'Neimportováno: {files}'
+  damaged_archive: poškozený archiv
+  damaged_settings: poškozené nastavení
+  unknown_file: není to text, obrázek, zvuk ani video
+
+welcome:
+  page_title: Vítejte
+  title: Vítejte v Memo
+  text: Poznámky a seznamy úkolů, které zůstávají v tomto zařízení. Vyberte si vzhled; později ho můžete změnit v nastavení.
+  start: Začít
+
+settings:
+  filter: Filtrovat
+  filter_settings: Filtrovat nastavení
+  privacy: 'Memo funguje místně a soukromě. Poznámky zůstávají v tomto zařízení - bez účtu, bez cloudu a bez sledování. Výjimkou je diktování: prohlížeč může nahrávku odeslat své službě řeči.'
+  nothing_found: Filtru neodpovídá žádné nastavení.
+  back_to_top: Nahoru
+  on_this_page: Na této stránce
+  preview: Náhled
+  section:
+    main_screen: Hlavní obrazovka
+    note_appearance: Vzhled poznámek
+    labels_colors: Štítky a barvy
+    done_tasks: Hotové úkoly v seznamech
+    reminders: Termíny
+    backup: Záloha
+    deleting: Mazání
+    help: Nápověda
+  tab:
+    labels_colors: Štítky
+    done_tasks: Hotové
+  language:
+    title: Jazyk
+    text: Jazyk aplikace. Vaše poznámky se nepřekládají.
+  theme:
+    title: Barevné schéma
+    text: Světlé, tmavé nebo podle zařízení.
+    system: Podle systému
+    light: Světlé
+    dark: Tmavé
+  accent:
+    title: Barva zvýraznění
+    text: Používá se pro tlačítka, odkazy a výběr. Odstín se upraví, aby zůstal čitelný.
+    custom: Vlastní barva zvýraznění
+    custom_selected: Vlastní barva zvýraznění (vybraná)
+    custom_keyword: Vlastní
+    sample_label: Štítek
+    sample_button: Tlačítko
+    blue: Modrá
+    teal: Modrozelená
+    green: Zelená
+    brown: Hnědá
+    orange: Oranžová
+    raspberry: Malinová
+    purple: Fialová
+    graphite: Grafitová
+  layout:
+    title: Rozvržení
+    text: Jeden sloupec, nebo mřížka různě vysokých karet.
+    list: Seznam
+    grid: Mřížka
+  sort:
+    title: Řazení
+    text: Pořadí poznámek na hlavní obrazovce.
+    preview: Náhled řazení
+    created: Naposledy vytvořené
+    created_hint: Nejnovější poznámky nahoře.
+    updated: Naposledy změněné
+    updated_hint: Naposledy změněné poznámky nahoře.
+    important: Nejdřív důležité
+    important_hint: Nahoře poznámky s hvězdičkou, pak ostatní; od nejnovějších.
+    deadline: Nejbližší termín
+    deadline_hint: Nejbližší termín nahoře; poznámky bez termínu na konci.
+  home_view:
+    title: Výchozí zobrazení
+    text: Zobrazení, se kterým se otevírá hlavní obrazovka.
+    notes_hint: Všechny poznámky, které nejsou v archivu ani v koši.
+    important_hint: Poznámky s hvězdičkou a nehotové úkoly s hvězdičkou.
+    reminders_hint: Poznámky s termínem, který ještě čeká.
+    archived_hint: Odložené poznámky.
+    deleted_hint: Smazané poznámky.
+  text_group: Text a štítky
+  font:
+    title: Písmo
+    text: Používá se v celé aplikaci.
+    sans: Bezpatkové
+    serif: Patkové
+    mono: Neproporcionální
+  font_size:
+    title: Velikost písma
+    text: Text poznámek na kartách a v editoru, od {min} do {max} pixelů.
+  card_labels:
+    title: Štítky na kartě
+    text: Ostatní se počítají jako +X; 0 štítky skryje.
+  images_group: Média na kartách
+  note_images:
+    title: Média v poznámkách
+    text: Fotky, videa a nahrávky na kartách poznámek.
+    option: Zobrazovat média v poznámkách
+  todo_images:
+    title: Média v seznamech úkolů
+    text: Fotky, videa a nahrávky na kartách seznamů úkolů.
+    option: Zobrazovat média v seznamech úkolů
+  date:
+    title: Datum a čas
+    text: Jak se zapisují data poznámek a termíny.
+    system: Výchozí podle systému
+    long: Dlouhý
+    short: Krátký
+    relative: Relativní
+    iso: ISO
+    custom: Vlastní
+    pattern: Vzor
+    pattern_hint: d, dd den · ddd, dddd den v týdnu · M, MM, MMM, MMMM měsíc · yy, yyyy rok · H, HH hodina · mm minuty · 'text' beze změny
+    today: Dnes
+    three_days_ago: Před třemi dny
+    due_date: Termín
+  note_color:
+    title: Barva poznámky
+    text: Jak se barva poznámky ukáže na její kartě.
+    marker: Jen značka
+    fill: Karta vyplněná barvou
+    tint: Karta s nádechem barvy
+  labels:
+    title: Štítky
+    text: Přidávejte štítky nebo je přejmenujte a smažte ve všech poznámkách najednou.
+    keywords: Přidat štítek Přejmenovat Smazat Sloučit
+    none: Zatím tu nejsou žádné štítky.
+    name_of: Název štítku {name}
+    delete: Smazat štítek {name}
+    exists: Štítek „{name}“ už existuje.
+    ask_rename: Přejmenovat štítek?
+    ask_rename_text:
+      one: Přejmenovat „{from}“ na „{to}“ v {count} poznámce?
+      few: Přejmenovat „{from}“ na „{to}“ ve {count} poznámkách?
+      many: Přejmenovat „{from}“ na „{to}“ v {count} poznámky?
+      other: Přejmenovat „{from}“ na „{to}“ v {count} poznámkách?
+    rename: Přejmenovat
+    ask_merge: Sloučit štítky?
+    ask_merge_unused: „{to}“ už existuje. Sloučit s ním „{from}“?
+    ask_merge_text:
+      one: „{to}“ už existuje. Sloučit s ním „{from}“ v {count} poznámce?
+      few: „{to}“ už existuje. Sloučit s ním „{from}“ ve {count} poznámkách?
+      many: „{to}“ už existuje. Sloučit s ním „{from}“ v {count} poznámky?
+      other: „{to}“ už existuje. Sloučit s ním „{from}“ v {count} poznámkách?
+    merge: Sloučit
+    renamed_unused: Štítek „{from}“ byl přejmenován na „{to}“
+    renamed:
+      one: Štítek „{from}“ byl přejmenován na „{to}“ v {count} poznámce
+      few: Štítek „{from}“ byl přejmenován na „{to}“ ve {count} poznámkách
+      many: Štítek „{from}“ byl přejmenován na „{to}“ v {count} poznámky
+      other: Štítek „{from}“ byl přejmenován na „{to}“ v {count} poznámkách
+    merged_unused: Štítek „{from}“ byl sloučen s „{to}“
+    merged:
+      one: Štítek „{from}“ byl sloučen s „{to}“ v {count} poznámce
+      few: Štítek „{from}“ byl sloučen s „{to}“ ve {count} poznámkách
+      many: Štítek „{from}“ byl sloučen s „{to}“ v {count} poznámky
+      other: Štítek „{from}“ byl sloučen s „{to}“ v {count} poznámkách
+    ask_delete: Smazat štítek?
+    ask_delete_unused: Smazat štítek „{name}“?
+    ask_delete_text:
+      one: Odebrat štítek „{name}“ z {count} poznámky?
+      few: Odebrat štítek „{name}“ ze {count} poznámek?
+      many: Odebrat štítek „{name}“ z {count} poznámky?
+      other: Odebrat štítek „{name}“ z {count} poznámek?
+    deleted_unused: Štítek „{name}“ byl smazán
+    deleted:
+      one: Štítek „{name}“ byl smazán a odebrán z {count} poznámky
+      few: Štítek „{name}“ byl smazán a odebrán ze {count} poznámek
+      many: Štítek „{name}“ byl smazán a odebrán z {count} poznámky
+      other: Štítek „{name}“ byl smazán a odebrán z {count} poznámek
+  colors:
+    title: Barvy poznámek
+    text: Barvy, kterými lze poznámky označit. Stisknutím barvu změníte nebo smažete; poznámky se změní s ní.
+    keywords: Přidat barvu Smazat barvu paleta
+    color: Barva {color}
+    add: Přidat barvu
+    ready: Hotové barvy
+    hue: odstín
+    saturation: sytost
+    brightness: jas
+    hex: barva v hex kódu
+    exists: Tato barva už v paletě je
+    ask_delete: Smazat barvu?
+    ask_delete_unused: Smazat barvu {color}?
+    ask_delete_text:
+      one: Smazat barvu {color}? Přijde o ni {count} poznámka.
+      few: Smazat barvu {color}? Přijdou o ni {count} poznámky.
+      many: Smazat barvu {color}? Přijde o ni {count} poznámky.
+      other: Smazat barvu {color}? Přijde o ni {count} poznámek.
+    deleted: Barva {color} byla smazána
+  done_group: Hotové úkoly
+  done_order:
+    title: Pořadí hotových úkolů
+    text: Kam se úkol přesune po odškrtnutí.
+    inline: Přeškrtnout a nechat na místě
+    original: Přeškrtnout a přesunout na konec, v pořadí seznamu
+    completion: Přeškrtnout a přesunout na konec, v pořadí dokončení
+  group_done:
+    title: Seskupení hotových úkolů
+    text: Hotové úkoly se přesunou do seznamu na konci, který je zavřený, dokud ho neotevřete. Hotový dílčí úkol je tam uveden pod svým úkolem.
+    option: Seskupit hotové úkoly na konci
+  notifications:
+    title: Oznámení
+    text: Systémové oznámení, když nastane termín poznámky nebo úkolu a Memo je otevřené. Telefon může aplikaci na pozadí uspat; co jste zmeškali, uvidíte po návratu do Memo.
+    keywords: připomínky termíny upozornění
+    option: Upozornit mě, když nastane termín
+    blocked: 'Oznámení jsou zablokovaná. Chcete-li je povolit, klepněte na ikonu na začátku adresního řádku, změňte oprávnění pro oznámení a políčko znovu zaškrtněte. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
+    unsupported: Tento prohlížeč neumí zobrazovat oznámení.
+  backup:
+    title: Záloha
+    text: Vaše poznámky existují jen v tomto zařízení. Záloha je jeden soubor ZIP s poznámkami, archivem a nastavením; smazané poznámky v ní nejsou.
+    keywords: Zálohovat vše Importovat soubory obnovit export
+    button: Zálohovat vše
+    last: 'Poslední záloha: {date}'
+    never: 'Poslední záloha: nikdy'
+    persisted: Prohlížeč vaše poznámky uchová, dokud je nesmažete nebo nevymažete data tohoto webu.
+    not_persisted: Prohlížeč může vaše poznámky smazat, když v zařízení dojde místo. Pomůže nainstalovat Memo jako aplikaci.
+  trash:
+    title: Koš
+    text: Co se stane se smazanými poznámkami a seznamy.
+    keywords: Používat koš Mazat hned Vysypávat koš automaticky Nikdy Po dnech Vysypat koš hned
+    group: Mazání
+    use: Používat koš
+    use_hint: Smazané poznámky z něj lze obnovit.
+    immediately: Mazat hned
+    immediately_hint: Smazané poznámky okamžitě zmizí.
+    automatically: Vysypávat koš automaticky
+    never: Nikdy
+    after: Po
+    days:
+      one: dni
+      few: dnech
+      many: dne
+      other: dnech
+    days_field: Počet dní v koši
+    invalid_days: 'Zadejte celý počet dní od 1 do {max}. Dál platí: {current}.'
+    empty: Vysypat koš ({count})
+    ask_purge: Trvale smazat?
+    ask_purge_text:
+      one: '{count} poznámka, která je v koši {period} nebo déle, bude nyní trvale smazána.'
+      few: '{count} poznámky, které jsou v koši {period} nebo déle, budou nyní trvale smazány.'
+      many: '{count} poznámky, které jsou v koši {period} nebo déle, bude nyní trvale smazáno.'
+      other: '{count} poznámek, které jsou v koši {period} nebo déle, bude nyní trvale smazáno.'
+    period:
+      one: '{count} den'
+      few: '{count} dny'
+      many: '{count} dne'
+      other: '{count} dní'
+    ask_empty: Vysypat koš?
+    ask_empty_text:
+      one: Trvale smazat {count} poznámku z koše?
+      few: Trvale smazat {count} poznámky z koše?
+      many: Trvale smazat {count} poznámky z koše?
+      other: Trvale smazat {count} poznámek z koše?
+    emptied:
+      one: Koš byl vysypán ({count} poznámka)
+      few: Koš byl vysypán ({count} poznámky)
+      many: Koš byl vysypán ({count} poznámky)
+      other: Koš byl vysypán ({count} poznámek)
+  help:
+    title: Dokumentace
+    text: Jak všechno v Memo funguje, s obrázky, klávesovými zkratkami a řešením běžných problémů. V angličtině. Otevře se na nové kartě a vyžaduje připojení k internetu.
+    keywords: nápověda průvodce příručka
+    open: Otevřít dokumentaci
+
+samples:
+  weekend: Plány na víkend
+  weekend_text: Zavolat rodině a rezervovat stůl.
+  family: Rodina
+  home: Domov
+  ideas: Nápady
+  travel: Cestování
+  work: Práce
+  holiday: Dovolená
+  mountains: Hory
+  holiday_text: Výhled z chaty.
+  packing: Balení
+  boots: Boty
+  map: Mapa
+  fence: Natřít plot
+  fence_text: Dva nátěry, **zelená**.
+  created_today: Vytvořeno dnes
+  edited_today: Změněno dnes
+  important: Důležité
+  due_tomorrow: Termín zítra
+  bread: Chléb
+  eggs: Vejce
+  milk: Mléko
+  party: Oslava
+  balloons: Balónky
+  cake: Dort
+
+colors:
+  red: červená
+  orange: oranžová
+  amber: jantarová
+  yellow: žlutá
+  lime: limetková
+  grass_green: trávově zelená
+  green: zelená
+  teal: modrozelená
+  cyan: azurová
+  sky_blue: nebesky modrá
+  blue: modrá
+  royal_blue: královská modrá
+  violet: modrofialová
+  purple: fialová
+  plum: švestková
+  magenta: purpurová
+  pink: růžová
+  light_pink: světle růžová
+  light_brown: světle hnědá
+  brown: hnědá
+  sand: písková
+  gray: šedá
+  slate: břidlicová
+  black: černá
+
+errors:
+  save_note: Poznámku se nepodařilo uložit
+  load_note: 'Poznámku se nepodařilo načíst: {reason}'
+  load_editor: 'Editor se nepodařilo načíst: {reason}'
+  load_notes: Poznámky se nepodařilo načíst z úložiště zařízení
+  damaged_notes: 'Přeskočeny poškozené poznámky ({count}): {reason}'
+  invalid_field: Neplatné pole „{field}“ v uložené poznámce
+  delete_empty_note: Prázdnou poznámku se nepodařilo smazat
+  duplicate_note: Poznámku se nepodařilo duplikovat
+  duplicate_notes: Poznámky se nepodařilo duplikovat
+  archive_note: Poznámku se nepodařilo archivovat
+  archive_notes: Poznámky se nepodařilo archivovat
+  restore_note: Poznámku se nepodařilo obnovit
+  restore_notes: Poznámky se nepodařilo obnovit
+  delete_note: Poznámku se nepodařilo smazat
+  delete_notes: Poznámky se nepodařilo smazat
+  add_labels: Štítky se nepodařilo přidat
+  rename_label: Štítek se nepodařilo přejmenovat
+  delete_label: Štítek se nepodařilo smazat
+  delete_color: Barvu se nepodařilo smazat
+  empty_trash: Koš se nepodařilo vysypat
+  read_trash: Koš se nepodařilo přečíst
+  undo: Akci se nepodařilo vrátit zpět
+  read_settings: Nastavení se nepodařilo přečíst, použije se výchozí
+  save_settings: Nastavení se nepodařilo uložit
+  attach_file: Soubor se nepodařilo připojit
+  attach_image: Obrázek se nepodařilo připojit
+  attach_recording: Nahrávku se nepodařilo připojit
+  load_attachment: 'Přílohu se nepodařilo načíst: {reason}'
+  load_image: Obrázek se nepodařilo načíst
+  restore_access: Přístup se nepodařilo obnovit
+  delete_unused: Nepoužívané přílohy se nepodařilo smazat
+  notifications: Oznámení nelze zobrazit
+  share: Sdílení se nezdařilo
+  copy: Kopírování se nezdařilo
+  export: Export se nezdařil
+  save_files: Soubory se nepodařilo uložit
+  back_up: Zálohování se nezdařilo
+  import: Import se nezdařil

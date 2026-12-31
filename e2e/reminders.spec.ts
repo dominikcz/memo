@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { button, card, messages, question, seed, useSettings } from './helpers.ts';
 
 const settingsToggle = (page: Page) =>
-	page.getByRole('checkbox', { name: 'Notify me when something is due' });
+	page.getByRole('checkbox', { name: 'Remind me about due dates' });
 
 /** The notifications shown so far, as the service worker of the app lists them. */
 const shown = (page: Page) =>
@@ -50,8 +50,8 @@ test.describe('Reminders', () => {
 		await expect
 			.poll(() => shown(page))
 			.toEqual([
-				{ title: 'Call Ann', body: expect.stringContaining('09:30') },
-				{ title: 'Shopping: Buy milk', body: expect.stringContaining('09:30') }
+				{ title: 'Call Ann', body: expect.stringMatching(/9:30\sAM/) },
+				{ title: 'Shopping: Buy milk', body: expect.stringMatching(/9:30\sAM/) }
 			]);
 
 		await page.evaluate(async () => {
@@ -110,12 +110,15 @@ test.describe('Reminders', () => {
 		const dates = (name: string) => card(page, name).getByRole('img', { name: /^due / });
 
 		await expect(
-			card(page, 'Trip').getByRole('listitem').filter({ hasText: 'Book' }).getByRole('img', {
-				name: 'due 15 Jan 2099, 09:30'
-			})
+			card(page, 'Trip')
+				.getByRole('listitem')
+				.filter({ hasText: 'Book' })
+				.getByRole('img', {
+					name: /^due Jan 15, 2099, 9:30\sAM$/
+				})
 		).toBeVisible();
 		await expect(dates('Trip')).toHaveCount(1);
-		await expect(card(page, 'Trip').getByLabel('due 1 Mar 2099, 08:00')).toBeVisible();
+		await expect(card(page, 'Trip').getByLabel(/^due Mar 1, 2099, 8:00\sAM$/)).toBeVisible();
 		// The only date of this card is at its task, so it is not repeated below.
 		await expect(card(page, 'Bills').getByLabel(/^due /)).toHaveCount(1);
 	});

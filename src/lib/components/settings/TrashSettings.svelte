@@ -2,7 +2,8 @@
 <script lang="ts">
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import { browser } from '$app/env';
-	import { notesHaveBeen, notesInView } from '../../domain/list.ts';
+	import { notesInView } from '../../domain/list.ts';
+	import { m } from '../../paraglide/messages.js';
 	import { platform } from '../../platform/registry.ts';
 	import { dialogs } from '../../state/dialogs.svelte.ts';
 	import { noteList } from '../../state/note-list.svelte.ts';
@@ -27,8 +28,6 @@
 	let days = $derived<number | null>(settings.trashDays ?? settings.lastTrashDays);
 	let problem = $state('');
 
-	const counted = (n: number) => (n === 1 ? '1 note' : `${n} notes`);
-
 	function revert() {
 		mode = settings.trashDays === null ? 'never' : 'after';
 		days = settings.trashDays ?? settings.lastTrashDays;
@@ -43,14 +42,17 @@
 			const ids = expiredNotes((await platform().notes.list()).notes, limit).map((note) => note.id);
 			if (!ids.length) return ids;
 			const agreed = await dialogs.ask({
-				title: 'Delete permanently?',
-				message: `${counted(ids.length)} in the trash for ${limit} days or longer will be deleted permanently now.`,
-				confirm: 'Delete',
+				title: m['settings.trash.ask_purge'](),
+				message: m['settings.trash.ask_purge_text']({
+					count: ids.length,
+					period: m['settings.trash.period']({ count: limit })
+				}),
+				confirm: m['common.delete'](),
 				danger: true
 			});
 			return agreed ? ids : null;
 		} catch (error) {
-			notices.error('Failed to read the trash', error);
+			notices.error(m['errors.read_trash'](), error);
 			return null;
 		}
 	}
@@ -60,8 +62,8 @@
 		if (!ids.length) return updateSettings(change);
 		const previous = { useTrash: settings.useTrash, trashDays: settings.trashDays };
 		return perform({
-			message: `${notesHaveBeen(ids.length)} permanently deleted`,
-			failure: 'Failed to empty the trash',
+			message: m['selection.deleted']({ count: ids.length }),
+			failure: m['errors.empty_trash'](),
 			noteIds: ids,
 			preview: () => {
 				const restore = noteList.preview(ids, () => null);
@@ -90,8 +92,10 @@
 		if (mode !== 'after' || value === settings.trashDays) return;
 		problem = '';
 		if (value === null || !Number.isInteger(value) || value < 1 || value > MAX_TRASH_DAYS) {
-			const current = settings.trashDays === null ? 'Never' : settings.trashDays;
-			problem = `Enter a whole number of days from 1 to ${MAX_TRASH_DAYS}. It stays at ${current}.`;
+			problem = m['settings.trash.invalid_days']({
+				max: MAX_TRASH_DAYS,
+				current: settings.trashDays ?? m['settings.trash.never']()
+			});
 		} else {
 			const ids = await confirmPurge(value);
 			// “Never” may have been chosen while the trash was being read.
@@ -121,16 +125,16 @@
 
 	async function empty() {
 		const agreed = await dialogs.ask({
-			title: 'Empty the trash?',
-			message: `Delete ${counted(count)} in the trash permanently?`,
-			confirm: 'Delete',
+			title: m['settings.trash.ask_empty'](),
+			message: m['settings.trash.ask_empty_text']({ count }),
+			confirm: m['common.delete'](),
 			danger: true
 		});
 		if (!agreed) return;
 		const ids = trashed;
 		await perform({
-			message: `The trash has been emptied (${counted(ids.length)})`,
-			failure: 'Failed to empty the trash',
+			message: m['settings.trash.emptied']({ count: ids.length }),
+			failure: m['errors.empty_trash'](),
 			noteIds: ids,
 			preview: () => noteList.preview(ids, () => null),
 			run: async () =>
@@ -140,11 +144,11 @@
 </script>
 
 <Setting
-	title="Trash"
-	description="What happens to deleted notes and lists."
-	keywords="Use the trash Delete immediately Empty the trash automatically Never After days Empty the trash now"
+	title={m['settings.trash.title']()}
+	description={m['settings.trash.text']()}
+	keywords={m['settings.trash.keywords']()}
 >
-	<div class="stack" role="radiogroup" aria-label="Deleting">
+	<div class="stack" role="radiogroup" aria-label={m['settings.trash.group']()}>
 		<!-- Keeps the focus where it is, or leaving the field of days would save it first. -->
 		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<label class="option" onmousedown={(event) => event.preventDefault()}>
@@ -155,7 +159,7 @@
 				bind:group={deleting}
 				onchange={() => setUseTrash(true)}
 			/>
-			<span>Use the trash<small>Deleted notes can be restored from it.</small></span>
+			<span>{m['settings.trash.use']()}<small>{m['settings.trash.use_hint']()}</small></span>
 		</label>
 		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<label class="option" onmousedown={(event) => event.preventDefault()}>
@@ -166,13 +170,15 @@
 				bind:group={deleting}
 				onchange={() => setUseTrash(false)}
 			/>
-			<span>Delete immediately<small>Deleted notes are gone at once.</small></span>
+			<span>
+				{m['settings.trash.immediately']()}<small>{m['settings.trash.immediately_hint']()}</small>
+			</span>
 		</label>
 	</div>
 
 	{#if settings.useTrash}
-		<div class="stack part" role="radiogroup" aria-label="Empty the trash automatically">
-			<span aria-hidden="true">Empty the trash automatically</span>
+		<div class="stack part" role="radiogroup" aria-label={m['settings.trash.automatically']()}>
+			<span aria-hidden="true">{m['settings.trash.automatically']()}</span>
 			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 			<label class="option" onmousedown={(event) => event.preventDefault()}>
 				<input
@@ -182,7 +188,7 @@
 					bind:group={mode}
 					onchange={keepForever}
 				/>
-				<span>Never</span>
+				<span>{m['settings.trash.never']()}</span>
 			</label>
 			<div class="after">
 				<label class="option">
@@ -193,13 +199,13 @@
 						bind:group={mode}
 						onchange={saveDays}
 					/>
-					<span>After</span>
+					<span>{m['settings.trash.after']()}</span>
 				</label>
 				<input
 					type="number"
 					min="1"
 					max={MAX_TRASH_DAYS}
-					aria-label="Days in the trash"
+					aria-label={m['settings.trash.days_field']()}
 					class={{ unused: mode !== 'after' }}
 					bind:value={days}
 					onfocus={() => (mode = 'after')}
@@ -211,7 +217,7 @@
 					onblur={saveDays}
 					onkeydown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
 				/>
-				<span>days</span>
+				<span>{m['settings.trash.days']({ count: days ?? 0 })}</span>
 			</div>
 			{#if problem}
 				<p class="problem" role="alert">{problem}</p>
@@ -221,7 +227,8 @@
 
 	<div class="part">
 		<button type="button" class="button empty" disabled={!count} onclick={empty}>
-			<Trash2 size={16} /> Empty the trash ({count})
+			<Trash2 size={16} />
+			{m['settings.trash.empty']({ count })}
 		</button>
 	</div>
 </Setting>

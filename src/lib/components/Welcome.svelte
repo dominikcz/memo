@@ -1,34 +1,35 @@
 <!-- Shown instead of the app until the basic choices have been made. -->
 <script lang="ts">
+	import { m } from '../paraglide/messages.js';
 	import { updateSettings } from '../state/settings.svelte.ts';
 	import AccentPicker from './AccentPicker.svelte';
+	import LanguagePicker from './LanguagePicker.svelte';
 	import LayoutPicker from './LayoutPicker.svelte';
 	import Logo from './Logo.svelte';
 </script>
 
 <svelte:head>
-	<title>Welcome - Memo</title>
+	<title>{m['welcome.page_title']()} - Memo</title>
 </svelte:head>
 
 <main class="page welcome">
 	<div class="intro">
 		<span class="big"><Logo /></span>
-		<h1>Welcome to Memo</h1>
-		<p class="muted">
-			Notes and TODO lists that stay on this device. Pick how it should look; you can change it
-			later in the settings.
-		</p>
+		<h1>{m['welcome.title']()}</h1>
+		<p class="muted">{m['welcome.text']()}</p>
 	</div>
 
 	<div class="choose">
-		<h2>Accent color</h2>
+		<h2>{m['settings.language.title']()}</h2>
+		<LanguagePicker />
+		<h2>{m['settings.accent.title']()}</h2>
 		<AccentPicker />
-		<h2>Layout</h2>
+		<h2>{m['settings.layout.title']()}</h2>
 		<LayoutPicker />
 	</div>
 
 	<button type="button" class="button primary" onclick={() => updateSettings({ onboarded: true })}>
-		Get started
+		{m['welcome.start']()}
 	</button>
 </main>
 

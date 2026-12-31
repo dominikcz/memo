@@ -51,11 +51,13 @@ Light or dark, your accent color, a list or a grid, the font and its size, the w
 ## Good to know
 
 - Notes live in one browser. There is no synchronization, and clearing the data of the site removes them.
-- **Back up everything** in the settings puts your notes, the archive and your settings in one file, and **Import files** brings it back. Deleted notes are left out.
+- **Make a full backup** in the settings puts your notes, the archive and your settings in one file, and **Import files** brings it back. Deleted notes are left out.
 - Dictation does not work in some versions of Microsoft Edge, whose speech service refuses the connection, nor in Firefox on Android, which cannot recognize speech yet. Chrome and Firefox on a computer work; on a phone, the microphone on the keyboard is a good replacement.
 - In some browsers an attached file is only linked, so keep the original where it is.
 - Due dates are listed under Reminders. Memo can also notify you about them, but only while it is running: a phone may put it to sleep, so do not rely on it for what you must not miss.
-- The interface is in English. Memo is developed for Chromium-based browsers such as Chrome and Edge.
+- Memo speaks English, Czech, French, German, Polish and Ukrainian. It starts in the language of your browser, and you can pick another in the settings. The guide is in English and Polish.
+- **Found a mistake in a translation?** Please [report it on GitHub](https://github.com/dominikcz/memo/issues): the language, the text as you see it and how it should read. Most of the translations have not been checked by native speakers yet, so every report helps.
+- Memo is developed for Chromium-based browsers such as Chrome and Edge.
 
 ## For developers
 

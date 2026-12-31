@@ -3,14 +3,14 @@
  * until they stay readable on the light and on the dark theme.
  */
 export const ACCENTS = {
-	'#2f52c4': 'Blue',
-	'#0f766e': 'Teal',
-	'#2e7d32': 'Green',
-	'#9d5c2d': 'Brown',
-	'#c2410c': 'Orange',
-	'#b0255f': 'Raspberry',
-	'#7040b8': 'Purple',
-	'#55555c': 'Graphite'
+	'#2f52c4': 'blue',
+	'#0f766e': 'teal',
+	'#2e7d32': 'green',
+	'#9d5c2d': 'brown',
+	'#c2410c': 'orange',
+	'#b0255f': 'raspberry',
+	'#7040b8': 'purple',
+	'#55555c': 'graphite'
 } as const;
 
 export const DEFAULT_ACCENT = '#2f52c4';

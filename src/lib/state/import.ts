@@ -1,6 +1,7 @@
 /** Importing files chosen by the user, with the outcome reported. */
 import { normalizeLabels, type Note, type NoteType } from '../domain/note.ts';
 import { mergePalettes } from '../domain/palette.ts';
+import { m } from '../paraglide/messages.js';
 import { platform } from '../platform/registry.ts';
 import { applyImport, readImport, type ImportFile } from '../storage/import.ts';
 import { expiredNotes } from '../storage/note-actions.ts';
@@ -14,8 +15,6 @@ export interface Question {
 	source: string;
 	title: string;
 }
-
-const counted = (n: number) => (n === 1 ? '1 note' : `${n} notes`);
 
 /**
  * What the settings become when those of a backup are restored. Nothing here gets lost: labels
@@ -66,10 +65,10 @@ export async function importFiles(
 		const wanted =
 			!!plan.settings &&
 			(await dialogs.ask({
-				title: 'Restore the settings too?',
-				message: 'The backup has your settings. The notes are imported either way.',
-				confirm: 'Restore settings',
-				cancel: 'Notes only'
+				title: m['import.ask_settings'](),
+				message: m['import.ask_settings_hint'](),
+				confirm: m['import.restore_settings'](),
+				cancel: m['import.notes_only']()
 			}));
 		// Worked out before the notes are stored, so that they get the colors of the backup.
 		const restoring = wanted
@@ -86,18 +85,18 @@ export async function importFiles(
 		if (restoring) updateSettings({ ...restoring.change, colors: palette });
 		else if (palette.length !== colors.length) updateSettings({ colors: palette });
 		const summary = [
-			added && `Imported ${counted(added)}`,
-			restored && `Restored ${counted(restored)} from the trash`,
-			skipped && `Skipped ${counted(skipped)} already here`,
-			restoring && 'Restored the settings',
-			restoring?.keptTrash &&
-				'The trash settings stay: the ones in the backup would delete notes now'
+			added && m['import.imported']({ count: added }),
+			restored && m['import.restored']({ count: restored }),
+			skipped && m['import.skipped']({ count: skipped }),
+			restoring && m['import.settings_restored'](),
+			restoring?.keptTrash && m['import.trash_settings_kept']()
 		].filter(Boolean);
 		if (summary.length) notices.info(summary.join('. '));
-		else if (!plan.problems.length) notices.info('There was nothing to import');
-		if (plan.problems.length) notices.error(`Not imported: ${plan.problems.join(', ')}`);
+		else if (!plan.problems.length) notices.info(m['import.nothing']());
+		if (plan.problems.length)
+			notices.error(m['import.problems']({ files: plan.problems.join(', ') }));
 	} catch (error) {
-		notices.error('Failed to import', error);
+		notices.error(m['errors.import'](), error);
 	}
 	await noteList.refresh();
 }

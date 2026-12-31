@@ -126,13 +126,10 @@ export function displayOrder<T extends TodoItem>(
 	return order(0, items.length);
 }
 
-export const DONE_ORDERS = {
-	inline: 'Keep in place',
-	original: 'Move to the end, in list order',
-	completion: 'Move to the end, in the order of completion'
-} as const;
+/** Done items stay in place, or go to the end: as they are listed, or as they were done. */
+export const DONE_ORDERS = ['inline', 'original', 'completion'] as const;
 
-export type DoneOrder = keyof typeof DONE_ORDERS;
+export type DoneOrder = (typeof DONE_ORDERS)[number];
 
 export interface Arranged {
 	index: number;

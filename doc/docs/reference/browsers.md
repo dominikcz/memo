@@ -15,4 +15,4 @@ Memo is built and tested with browsers based on Chromium, such as Chrome and Edg
 
 What **linked** and **copied** mean for you is explained in [Linked files and copies](/guide/media#linked-files-and-copies).
 
-The interface of Memo is in English. You can write in any language, and dates can follow the format of your device.
+The interface of Memo is in English, Czech, French, German, Polish and Ukrainian; see [Language](/guide/settings#language). You can write in any language, and dates can follow the format of your device.

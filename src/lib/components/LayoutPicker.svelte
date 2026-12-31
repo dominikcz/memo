@@ -1,5 +1,6 @@
 <!-- List or grid, shown as miniatures of the screen. -->
 <script lang="ts">
+	import { m } from '../paraglide/messages.js';
 	import { settings, updateSettings, VIEWS } from '../state/settings.svelte.ts';
 
 	/** Block heights of each column, in pixels. */
@@ -13,15 +14,14 @@
 	};
 </script>
 
-<div class="choices" role="radiogroup" aria-label="Layout">
-	{#each Object.entries(VIEWS) as [value, label] (value)}
-		{const view = $derived(value as keyof typeof VIEWS)}
+<div class="choices" role="radiogroup" aria-label={m['settings.layout.title']()}>
+	{#each VIEWS as view (view)}
 		<label class="choice">
 			<input
 				type="radio"
 				name="view"
 				class="visually-hidden"
-				{value}
+				value={view}
 				checked={settings.view === view}
 				onchange={() => updateSettings({ view })}
 			/>
@@ -34,7 +34,7 @@
 					</span>
 				{/each}
 			</span>
-			<span>{label}</span>
+			<span>{m[`settings.layout.${view}`]()}</span>
 		</label>
 	{/each}
 </div>

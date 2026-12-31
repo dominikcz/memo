@@ -3,6 +3,7 @@
 	import NoteEditor from '#lib/components/NoteEditor.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import type { Note } from '#lib/domain/note.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import { platform } from '#lib/platform/registry.ts';
 	import { closeView } from '#lib/state/navigation.ts';
 	import type { PageProps } from './$types';
@@ -27,14 +28,14 @@
 </script>
 
 <svelte:head>
-	<title>{params.id ? 'Edit note' : 'New note'} - Memo</title>
+	<title>{params.id ? m['editor.edit_title']() : m['editor.new_title']()} - Memo</title>
 </svelte:head>
 
 {#snippet problem(message: string)}
 	<main class="page">
-		<PageHeader title="Edit note" onback={closeView} />
+		<PageHeader title={m['editor.edit_title']()} onback={closeView} />
 		<p role="alert">{message}</p>
-		<a class="button" href={resolve('/')}>Back to list</a>
+		<a class="button" href={resolve('/')}>{m['editor.back_to_list']()}</a>
 	</main>
 {/snippet}
 
@@ -43,16 +44,16 @@
 		<NoteEditor note={null} {onstored} />
 	{:else}
 		{#await session.note}
-			<main class="page"><p class="muted">Loading…</p></main>
+			<main class="page"><p class="muted">{m['common.loading']()}</p></main>
 		{:then note}
 			{#if note}
 				<NoteEditor {note} {onstored} />
 			{:else}
-				{@render problem('Note not found. It may have been deleted.')}
+				{@render problem(m['editor.not_found']())}
 			{/if}
 		{:catch error}
 			{@render problem(
-				`Failed to load the note: ${error instanceof Error ? error.message : String(error)}`
+				m['errors.load_note']({ reason: error instanceof Error ? error.message : String(error) })
 			)}
 		{/await}
 	{/if}

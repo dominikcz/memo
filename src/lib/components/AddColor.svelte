@@ -2,6 +2,7 @@
 <script lang="ts">
 	import Plus from '@lucide/svelte/icons/plus';
 	import { findColorByValue, type PaletteColor } from '../domain/palette.ts';
+	import { m } from '../paraglide/messages.js';
 	import { notices } from '../state/notices.svelte.ts';
 	import { settings, updateSettings } from '../state/settings.svelte.ts';
 	import ColorPopover from './ColorPopover.svelte';
@@ -13,7 +14,7 @@
 
 	function add() {
 		let color = findColorByValue(settings.colors, value);
-		if (color) notices.info('This color is in the palette already');
+		if (color) notices.info(m['settings.colors.exists']());
 		else {
 			color = { id: crypto.randomUUID(), value };
 			updateSettings({ colors: [...settings.colors, color] });
@@ -23,7 +24,7 @@
 </script>
 
 <ColorPopover
-	label="Add color"
+	label={m['settings.colors.add']()}
 	{value}
 	onpick={(picked: string) => (value = picked)}
 	buttonClass="swatch dashed"
@@ -38,7 +39,8 @@
 			popovertargetaction="hide"
 			onclick={add}
 		>
-			<Plus size={16} /> Add
+			<Plus size={16} />
+			{m['common.add']()}
 		</button>
 	{/snippet}
 </ColorPopover>

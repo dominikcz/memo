@@ -1,4 +1,5 @@
 import { toast } from 'svelte-sonner';
+import { m } from '../paraglide/messages.js';
 
 /** How long an action can be undone, in milliseconds. */
 export const UNDO_TIME = 10_000;
@@ -29,10 +30,10 @@ class Notices {
 
 	/** A new version of the app is ready to take over. */
 	update(apply: () => void) {
-		toast.info('A new version of Memo is ready', {
+		toast.info(m['app.new_version'](), {
 			id: 'update',
 			duration: Infinity,
-			action: { label: 'Reload', onClick: apply }
+			action: { label: m['app.reload'](), onClick: apply }
 		});
 	}
 
@@ -44,7 +45,7 @@ class Notices {
 		toast.success(message, {
 			id,
 			duration: UNDO_TIME,
-			action: { label: 'Undo', onClick: () => undo() },
+			action: { label: m['common.undo'](), onClick: () => undo() },
 			onDismiss: withdraw,
 			onAutoClose: withdraw
 		});

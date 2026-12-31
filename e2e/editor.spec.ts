@@ -97,7 +97,7 @@ test.describe('Editor', () => {
 		await button(page, 'Important task').click();
 		await button(page, 'Task due date').click();
 		await page.locator('.reminder-panel input').fill('2027-01-15T09:30');
-		await button(page, 'Set').click();
+		await button(page, 'Set reminder').click();
 		await save(page);
 
 		expect(await bodyOf(page)).toBe('- [ ] ★ call [remind:2027-01-15 09:30]');
@@ -163,7 +163,7 @@ test.describe('Editor', () => {
 		const meetingCard = card(page, 'Meeting');
 		await expect(meetingCard.getByRole('img', { name: 'important note' })).toBeVisible();
 		await expect(meetingCard.getByRole('img', { name: 'color green' })).toBeVisible();
-		await expect(meetingCard).toContainText('09:30');
+		await expect(meetingCard).toContainText(/9:30\sAM/);
 		await expect(meetingCard).toContainText('Work');
 
 		await open(page, 'Meeting');

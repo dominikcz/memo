@@ -2,6 +2,7 @@ import { execSync } from 'node:child_process';
 import { createReadStream } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
+import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { BASE_PATH } from './base-path.js';
@@ -42,6 +43,7 @@ const appVersion: Plugin = {
 
 export default defineConfig({
 	plugins: [
+		paraglideVitePlugin({ project: './project.inlang' }),
 		appVersion,
 		previewFallback,
 		sveltekit({
@@ -61,7 +63,7 @@ export default defineConfig({
 	],
 	// The editor is loaded lazily; without this, dev would reload the page on the first visit.
 	optimizeDeps: {
-		entries: ['src/routes/**/*.svelte', 'src/lib/**/*.{svelte,ts}', '!**/*.spec.ts']
+		entries: ['src/routes/**/*.svelte', 'src/lib/**/*.{svelte,ts}', '!**/*.{spec,d}.ts']
 	},
 	test: {
 		expect: { requireAssertions: true },

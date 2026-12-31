@@ -258,7 +258,7 @@ test.describe('Saving and navigation', () => {
 		await expect(card(page, 'Trash me')).toContainText('Deleted');
 
 		await open(page, 'Trash me');
-		await expect(page.getByText('This note is in the trash.')).toBeVisible();
+		await expect(page.getByText('This note is in the trash')).toBeVisible();
 		await button(page, 'Restore').click();
 		await button(page, 'Back').click();
 		await showView(page, 'Notes');

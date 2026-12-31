@@ -17,11 +17,22 @@ Press <span class="icon i-settings"></span> **Settings** in the top right corner
 
 | Setting | What you can choose |
 | --- | --- |
+| **Language** | English, Czech, French, German, Polish or Ukrainian; see [below](#language) |
 | **Color scheme** | Light, dark, or the same as your device |
 | **Accent color** | Eight ready colors or your own; Memo adjusts the shade so that text stays readable |
 | **Layout** | One column or a grid |
-| **Sort order** | Recently created, recently updated, important first, or nearest due date |
+| **Sort order** | Recently created, recently updated, important first, or nearest due date; what is equal goes from the newest |
 | **Default view** | What you see when Memo opens |
+
+### Language
+
+Memo starts in the language of your browser, or in English when it does not speak that one. A change shows at once and applies to the whole app, with its dates and the order of labels. Your notes are left as you wrote them. This documentation is in English and Polish; switch at the top of the page.
+
+If you ended up in a language you cannot read, open the settings with the gear in the top right corner: the language is the first setting, and each is listed by its own name.
+
+::: tip Found a mistake in a translation?
+Please [report it on GitHub](https://github.com/dominikcz/memo/issues){target="_blank" rel="noopener"}: the language, the text as you see it and how it should read. Most of the translations have not been checked by native speakers yet, so every report helps.
+:::
 
 ## Note appearance
 
@@ -29,14 +40,14 @@ Press <span class="icon i-settings"></span> **Settings** in the top right corner
 | --- | --- |
 | **Font** | Sans-serif, serif or monospace, for the whole app |
 | **Font size** | From 12 to 40 pixels, for the text of notes |
-| **Labels on a card** | How many to show before the rest becomes "+2" |
-| **Images in notes**, **Images in TODO lists** | Whether cards show pictures |
+| **Number of labels on a card** | How many to show before the rest becomes "+2" |
+| **Media in notes**, **Media in TODO lists** | Whether cards show photos, videos and recordings |
 | **Date and time** | Several ways of writing dates, from "3 days ago" to your own pattern |
 | **Note color** | A small marker, a tinted card or a card filled with the color |
 
 ::: details Writing your own date pattern
 
-Choose **Custom** and build the pattern from these pieces. The example is Tuesday, 5 January 2027, 9:30.
+Choose **Custom** and build the pattern from these pieces. The example is Tuesday, January 5, 2027, 9:30. Names of days and months are in the language of the app.
 
 | Piece | Result |
 | --- | --- |
@@ -64,7 +75,7 @@ The preview is a working list. Check something off and see what happens.
 
 ## Reminders
 
-**Notify me when something is due** shows a notification of your system when a note or a task becomes due. Your browser asks for permission first. It is off until you tick it, and it applies to this device only.
+**Remind me about due dates** shows a notification of your system when a note or a task becomes due. Your browser asks for permission first. It is off until you tick it, and it applies to this device only.
 
 Memo can do this only while it is running. A phone may put it to sleep in the background; what you missed is shown when you open Memo again. Tap a notification to open its note.
 

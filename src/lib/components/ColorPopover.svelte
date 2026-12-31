@@ -5,6 +5,8 @@
 	import type { Attachment } from 'svelte/attachments';
 	import { isHexColor } from '../domain/color.ts';
 	import { PRESET_COLORS } from '../domain/palette.ts';
+	import { colorName } from '../i18n.ts';
+	import { m } from '../paraglide/messages.js';
 
 	interface Props {
 		/** Accessible name of the button. */
@@ -95,8 +97,9 @@
 >
 	{#if open}
 		{#if presets}
-			<div class="presets" role="group" aria-label="Ready colors">
-				{#each Object.entries(PRESET_COLORS) as [preset, name] (preset)}
+			<div class="presets" role="group" aria-label={m['settings.colors.ready']()}>
+				{#each Object.keys(PRESET_COLORS) as preset (preset)}
+					{const name = $derived(colorName(preset))}
 					<button
 						type="button"
 						class="preset"
@@ -112,6 +115,14 @@
 		<ColorPicker
 			hex={value}
 			label=""
+			texts={{
+				label: {
+					h: m['settings.colors.hue'](),
+					s: m['settings.colors.saturation'](),
+					v: m['settings.colors.brightness'](),
+					hex: m['settings.colors.hex']()
+				}
+			}}
 			isDialog={false}
 			isAlpha={false}
 			textInputModes={['hex']}

@@ -6,6 +6,7 @@
 	import Music from '@lucide/svelte/icons/music';
 	import Video from '@lucide/svelte/icons/video';
 	import { onDestroy } from 'svelte';
+	import { m } from '../paraglide/messages.js';
 	import { platform } from '../platform/registry.ts';
 	import type { MediaKind, PickedFile, SpeechModel, SpeechPhase } from '../platform/types.ts';
 	import { dialogs } from '../state/dialogs.svelte.ts';
@@ -25,15 +26,14 @@
 
 	const { speech, capture } = platform();
 
-	const ERRORS: Record<string, string> = {
-		unsupported:
-			'This browser cannot recognize speech. On a phone, use the microphone on the keyboard instead. Another browser, such as Chrome, may work, but it has its own, separate notes.',
-		network:
-			'The speech service of your browser cannot be reached. Some versions of Microsoft Edge have this problem; check the connection or try Chrome or Firefox.',
-		'not-allowed': 'Access to the microphone was denied.',
-		'service-not-allowed': 'The browser does not allow speech recognition.',
-		'audio-capture': 'No working microphone was found.',
-		'language-not-supported': `Speech recognition does not support the language of your browser (${navigator.language}).`
+	/** What the codes of the browser mean. */
+	const ERRORS: Record<string, () => string> = {
+		network: m['dictation.network'],
+		'not-allowed': m['dictation.not_allowed'],
+		'service-not-allowed': m['dictation.service_not_allowed'],
+		'audio-capture': m['dictation.no_microphone'],
+		'language-not-supported': () =>
+			m['dictation.language_not_supported']({ language: navigator.language })
 	};
 
 	let dictation = $state<{ phase: SpeechPhase; interim: string; local: boolean } | null>(null);
@@ -48,10 +48,9 @@
 	async function consented() {
 		if (settings.speechConsent) return true;
 		const agreed = await dialogs.ask({
-			title: 'Use speech recognition?',
-			message:
-				'Dictation uses the speech recognition of your browser, which may send the recording to an online service.',
-			confirm: 'Continue'
+			title: m['dictation.ask_title'](),
+			message: m['dictation.ask_text'](),
+			confirm: m['dictation.ask_confirm']()
 		});
 		if (agreed) updateSettings({ speechConsent: true });
 		return agreed;
@@ -60,7 +59,7 @@
 	async function toggleDictation() {
 		if (stop) return stop();
 		if (starting) return;
-		if (!speech.supported()) return notices.error(ERRORS.unsupported);
+		if (!speech.supported()) return notices.error(m['dictation.unsupported']());
 		starting = true;
 		offer = false;
 		const model = await speech.localModel();
@@ -91,13 +90,13 @@
 				onerror: (reason) => {
 					failed = true;
 					if (reason === 'network' && model === 'downloadable') offer = true;
-					else notices.error(ERRORS[reason] ?? `Dictation failed (${reason})`);
+					else notices.error(ERRORS[reason]?.() ?? m['dictation.failed_code']({ code: reason }));
 				},
 				onend: () => {
 					stop = null;
 					dictation = null;
 					// Browsers end a session after a longer silence, which is easy to miss.
-					if (!stopped && !failed && !destroyed) notices.info('Dictation ended');
+					if (!stopped && !failed && !destroyed) notices.info(m['dictation.ended']());
 				}
 			});
 			stop = () => {
@@ -106,7 +105,7 @@
 			};
 		} catch (error) {
 			dictation = null;
-			notices.error('Dictation failed', error);
+			notices.error(m['dictation.failed'](), error);
 		}
 	}
 
@@ -114,10 +113,10 @@
 		downloading = true;
 		try {
 			const installed = await speech.installLocalModel();
-			if (!installed) notices.error(ERRORS.network);
+			if (!installed) notices.error(m['dictation.network']());
 			else if (!destroyed) listen('ready');
 		} catch (error) {
-			notices.error('Failed to download the speech model', error);
+			notices.error(m['dictation.download_failed'](), error);
 		}
 		downloading = false;
 		offer = false;
@@ -129,12 +128,12 @@
 	});
 </script>
 
-<ToolbarButton label="Add photo" icon={Camera} onclick={() => onpick('image')} />
-<ToolbarButton label="Add audio" icon={Music} onclick={() => onpick('audio')} />
-<ToolbarButton label="Add video" icon={Video} onclick={() => onpick('video')} />
+<ToolbarButton label={m['toolbar.add_photo']()} icon={Camera} onclick={() => onpick('image')} />
+<ToolbarButton label={m['toolbar.add_audio']()} icon={Music} onclick={() => onpick('audio')} />
+<ToolbarButton label={m['toolbar.add_video']()} icon={Video} onclick={() => onpick('video')} />
 {#if capture.supported()}
 	<ToolbarButton
-		label="Record"
+		label={m['toolbar.record']()}
 		icon={CircleDot}
 		onclick={() => {
 			// The recorder needs the microphone for itself.
@@ -144,7 +143,12 @@
 	/>
 {/if}
 <!-- Shown even where it cannot work: there it says what to use instead. -->
-<ToolbarButton label="Dictate" icon={Mic} pressed={!!dictation} onclick={toggleDictation} />
+<ToolbarButton
+	label={m['toolbar.dictate']()}
+	icon={Mic}
+	pressed={!!dictation}
+	onclick={toggleDictation}
+/>
 
 {#if dictation}
 	<DictationPanel {...dictation} onstop={() => stop?.()} />
@@ -152,14 +156,13 @@
 
 {#if offer}
 	<div class="offer" role="alert">
-		<span>
-			The online speech service cannot be reached. Speech can be recognized on this device instead,
-			after a one-time download of the language model.
-		</span>
+		<span>{m['dictation.offer']()}</span>
 		<div>
-			<button type="button" class="button" onclick={() => (offer = false)}>Close</button>
+			<button type="button" class="button" onclick={() => (offer = false)}>
+				{m['common.close']()}
+			</button>
 			<button type="button" class="button primary" disabled={downloading} onclick={download}>
-				{downloading ? 'Downloading…' : 'Download'}
+				{downloading ? m['dictation.downloading']() : m['dictation.download']()}
 			</button>
 		</div>
 	</div>

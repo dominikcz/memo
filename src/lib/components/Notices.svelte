@@ -5,6 +5,7 @@
 	import Info from '@lucide/svelte/icons/info';
 	import X from '@lucide/svelte/icons/x';
 	import { Toaster } from 'svelte-sonner';
+	import { m } from '../paraglide/messages.js';
 	import { UNDO_TIME } from '../state/notices.svelte.ts';
 </script>
 
@@ -17,8 +18,8 @@
 		offset={20}
 		mobileOffset={{ left: 12, right: 12, bottom: 'calc(88px + env(safe-area-inset-bottom))' }}
 		closeButton
-		closeButtonAriaLabel="Dismiss message"
-		containerAriaLabel="Messages"
+		closeButtonAriaLabel={m['app.dismiss']()}
+		containerAriaLabel={m['app.messages']()}
 		toastOptions={{
 			unstyled: true,
 			classes: {

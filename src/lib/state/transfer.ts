@@ -2,34 +2,31 @@
 import { formatDate } from '../domain/date-format.ts';
 import type { Note } from '../domain/note.ts';
 import { shareHtml, shareText } from '../markdown/html.ts';
+import { m } from '../paraglide/messages.js';
 import { platform } from '../platform/registry.ts';
 import { packBackup, packExport, shareContent } from '../storage/outgoing.ts';
 import { notices } from './notices.svelte.ts';
 import { backupSettings, dateStyle, settings, updateSettings } from './settings.svelte.ts';
 
 function reportMissing(missing: string[]) {
-	if (missing.length) notices.error(`Left out unreadable attachments: ${missing.join(', ')}`);
+	if (missing.length) notices.error(m['share.left_out']({ names: missing.join(', ') }));
 }
 
 async function saveFiles(files: File[]) {
 	try {
 		await platform().transfer.save(files);
 	} catch (error) {
-		notices.error('Failed to save the files', error);
+		notices.error(m['errors.save_files'](), error);
 	}
 }
 
 /** What stayed behind is offered as files, to be attached by hand. */
-function offerFiles(done: string, files: File[]) {
-	const one = files.length === 1;
-	notices.offer(
-		'share',
-		`${done}. Attach the ${one ? 'file' : `${files.length} files`} to your message yourself.`,
-		{
-			label: one ? 'Download file' : 'Download files',
-			onClick: () => void saveFiles(files)
-		}
-	);
+function offerFiles(done: 'text_copied' | 'text_shared' | 'formatted_copied', files: File[]) {
+	const count = files.length;
+	notices.offer('share', m[`share.${done}_attach`]({ count }), {
+		label: m['share.download_files']({ count }),
+		onClick: () => void saveFiles(files)
+	});
 }
 
 export async function share(notes: readonly Note[]) {
@@ -37,12 +34,11 @@ export async function share(notes: readonly Note[]) {
 		const { missing, ...content } = await shareContent(notes, platform().media);
 		const { result, unsent } = await platform().transfer.share(content);
 		if (result === 'cancelled') return;
-		if (unsent.length) offerFiles(result === 'copied' ? 'Text copied' : 'Text shared', unsent);
-		else if (result === 'copied')
-			notices.info('The text has been copied to the clipboard as Markdown');
+		if (unsent.length) offerFiles(result === 'copied' ? 'text_copied' : 'text_shared', unsent);
+		else if (result === 'copied') notices.info(m['share.text_copied']());
 		reportMissing(missing);
 	} catch (error) {
-		notices.error('Failed to share', error);
+		notices.error(m['errors.share'](), error);
 	}
 }
 
@@ -60,11 +56,11 @@ export async function copyFormatted(notes: readonly Note[]) {
 			html: shareHtml(notes, formatDue),
 			text: shareText(notes, formatDue)
 		});
-		if (files.length) offerFiles('Formatted text copied', files);
-		else notices.info('The formatted text has been copied to the clipboard');
+		if (files.length) offerFiles('formatted_copied', files);
+		else notices.info(m['share.formatted_copied']());
 		reportMissing(missing);
 	} catch (error) {
-		notices.error('Failed to copy', error);
+		notices.error(m['errors.copy'](), error);
 	}
 }
 
@@ -74,7 +70,7 @@ export async function exportToFiles(notes: readonly Note[]) {
 		await platform().transfer.save([file]);
 		reportMissing(missing);
 	} catch (error) {
-		notices.error('Failed to export', error);
+		notices.error(m['errors.export'](), error);
 	}
 }
 
@@ -89,10 +85,10 @@ export async function backUp() {
 			backupSettings()
 		);
 		await platform().transfer.save([file]);
-		if (errors.length) notices.error(`Damaged notes left out of the backup: ${errors.length}`);
+		if (errors.length) notices.error(m['share.damaged_left_out']({ count: errors.length }));
 		reportMissing(missing);
 		updateSettings({ lastBackup: Date.now() });
 	} catch (error) {
-		notices.error('Failed to back up', error);
+		notices.error(m['errors.back_up'](), error);
 	}
 }

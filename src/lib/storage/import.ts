@@ -6,6 +6,7 @@ import { unzipSync } from 'fflate';
 import { isMediaType, mimeFromName } from '../domain/files.ts';
 import { copyTitle, normalizeDraft, type Note, type NoteType } from '../domain/note.ts';
 import { findColor, findColorByValue, type PaletteColor } from '../domain/palette.ts';
+import { copyWords } from '../i18n.ts';
 import { attachmentUrl } from '../markdown/attachments.ts';
 import { SETTINGS_FILE } from '../markdown/export.ts';
 import {
@@ -18,6 +19,7 @@ import {
 	type ImportedMeta
 } from '../markdown/import.ts';
 import { serializeTodo } from '../markdown/todo.ts';
+import { m } from '../paraglide/messages.js';
 import type { AttachmentRecord, AttachmentStore, NoteStore } from '../platform/types.ts';
 
 export interface ImportFile {
@@ -93,7 +95,7 @@ function unpack(files: readonly ImportFile[], problems: string[]): ImportFile[] 
 				.map(([path, data]) => ({ name: `${file.name}/${path}`, type: '', data }));
 		} catch (error) {
 			console.error('Failed to unpack an archive', error);
-			problems.push(`${file.name} (damaged archive)`);
+			problems.push(`${file.name} (${m['import.damaged_archive']()})`);
 			return [];
 		}
 	});
@@ -135,7 +137,7 @@ export function readImport(files: readonly ImportFile[]): ImportPlan {
 	for (const { name, type, data } of unpack(files, problems)) {
 		if (baseName(name) === SETTINGS_FILE) {
 			settings = parseSettingsFile(data);
-			if (!settings) problems.push(`${name} (damaged settings)`);
+			if (!settings) problems.push(`${name} (${m['import.damaged_settings']()})`);
 			continue;
 		}
 		const known = mimeFromName(name);
@@ -145,7 +147,7 @@ export function readImport(files: readonly ImportFile[]): ImportPlan {
 		else if (isMediaType(known || type)) {
 			media.set(name, { name: baseName(name), mimeType: known || type, data });
 		} else {
-			problems.push(`${name} (not a text, picture, audio or video file)`);
+			problems.push(`${name} (${m['import.unknown_file']()})`);
 		}
 	}
 
@@ -241,7 +243,7 @@ export async function applyImport(
 				}
 				// A different version is kept next to the one that is here.
 				id = null;
-				title = copyTitle(title, titles);
+				title = copyTitle(title, titles, copyWords());
 			}
 			const links = new Map<string, string>();
 			for (const [url, path] of planned.media) {

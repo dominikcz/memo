@@ -2,14 +2,16 @@
 <script lang="ts">
 	import Plus from '@lucide/svelte/icons/plus';
 	import { ACCENTS } from '../domain/color.ts';
+	import { m } from '../paraglide/messages.js';
 	import { settings, updateSettings } from '../state/settings.svelte.ts';
 	import ColorPopover from './ColorPopover.svelte';
 
 	const custom = $derived(!(settings.accent in ACCENTS));
 </script>
 
-<div class="row" role="radiogroup" aria-label="Accent color">
-	{#each Object.entries(ACCENTS) as [value, label] (value)}
+<div class="row" role="radiogroup" aria-label={m['settings.accent.title']()}>
+	{#each Object.entries(ACCENTS) as [value, id] (value)}
+		{const label = $derived(m[`settings.accent.${id}`]())}
 		<label class="swatch" title={label}>
 			<input
 				type="radio"
@@ -25,7 +27,7 @@
 	{/each}
 	<!-- A color of one's own takes the place of the “+” and, like a choice above, gets the ring. -->
 	<ColorPopover
-		label={custom ? 'Custom accent color (selected)' : 'Custom accent color'}
+		label={custom ? m['settings.accent.custom_selected']() : m['settings.accent.custom']()}
 		value={settings.accent}
 		onpick={(accent: string) => updateSettings({ accent })}
 		buttonClass={custom ? 'swatch selected' : 'swatch dashed'}

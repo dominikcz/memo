@@ -1,4 +1,5 @@
 /** Removes what has been in the trash longer than the settings allow. */
+import { m } from '../paraglide/messages.js';
 import { platform } from '../platform/registry.ts';
 import { purgeTrash } from '../storage/note-actions.ts';
 import { noteList } from './note-list.svelte.ts';
@@ -19,6 +20,6 @@ export async function purgeExpired() {
 			await noteList.refresh();
 		}
 	} catch (error) {
-		notices.error('Failed to empty the trash', error);
+		notices.error(m['errors.empty_trash'](), error);
 	}
 }

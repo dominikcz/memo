@@ -1,6 +1,7 @@
 <!-- Adds a label, wherever labels are chosen or managed. -->
 <script lang="ts">
 	import Plus from '@lucide/svelte/icons/plus';
+	import { m } from '../paraglide/messages.js';
 
 	interface Props {
 		/** The text typed so far, for a parent that keeps it when the form is left. */
@@ -25,14 +26,15 @@
 <form class="add-form" onsubmit={add}>
 	<input
 		type="text"
-		aria-label="New label"
-		placeholder="New label"
+		aria-label={m['common.new_label']()}
+		placeholder={m['common.new_label']()}
 		maxlength="40"
 		bind:value
 		oninput={() => (problem = '')}
 	/>
 	<button type="submit" class="button" disabled={!value.trim()}>
-		<Plus size={16} /> Add label
+		<Plus size={16} />
+		{m['common.add_label']()}
 	</button>
 </form>
 {#if problem}

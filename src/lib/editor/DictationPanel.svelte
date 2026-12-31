@@ -2,6 +2,7 @@
 <script lang="ts">
 	import Mic from '@lucide/svelte/icons/mic';
 	import Square from '@lucide/svelte/icons/square';
+	import { m } from '../paraglide/messages.js';
 	import type { SpeechPhase } from '../platform/types.ts';
 
 	interface Props {
@@ -14,24 +15,19 @@
 	}
 
 	let { phase, interim, local, onstop }: Props = $props();
-
-	const TITLES: Record<SpeechPhase, string> = {
-		starting: 'Starting the microphone…',
-		listening: 'Listening…',
-		hearing: 'Hearing you…'
-	};
 </script>
 
-<section class={['panel', phase]} aria-label="Dictation">
+<section class={['panel', phase]} aria-label={m['dictation.label']()}>
 	<span class="mic" aria-hidden="true"><Mic size={22} /></span>
 	<div class="text" aria-live="polite">
-		<strong>{TITLES[phase]}</strong>
+		<strong>{m[`dictation.${phase}`]()}</strong>
 		<span class="muted">
-			{interim || (local ? 'Speak now - on this device' : 'Speak now - online service')}
+			{interim || (local ? m['dictation.speak_local']() : m['dictation.speak_online']())}
 		</span>
 	</div>
 	<button type="button" class="button" onclick={onstop}>
-		<Square size={14} fill="currentColor" /> Stop
+		<Square size={14} fill="currentColor" />
+		{m['common.stop']()}
 	</button>
 </section>
 

@@ -2,7 +2,7 @@
 
 What the app does is described in the [README](README.md).
 
-Memo is a static PWA without a backend: Svelte 5 (runes), SvelteKit 3, TypeScript and Vite. The note editor is built on Tiptap, Markdown is processed with `mdast` and `micromark`, data is stored in IndexedDB (`idb`), ZIP files are made with `fflate` and the icons come from Lucide.
+Memo is a static PWA without a backend: Svelte 5 (runes), SvelteKit 3, TypeScript and Vite. The note editor is built on Tiptap, Markdown is processed with `mdast` and `micromark`, data is stored in IndexedDB (`idb`), ZIP files are made with `fflate`, texts are compiled by Paraglide JS and the icons come from Lucide.
 
 ## Getting started
 
@@ -54,6 +54,24 @@ npm run test:e2e   # Playwright against a fresh static build
 ## Platform services
 
 Everything that differs between a browser, Capacitor and Tauri is described in `platform/types.ts`: stores, settings, file picker, media, sharing, speech, capture, protection of the data, updates, notifications, other open windows and the address of the documentation. The app asks `platform()` from `platform/registry.ts` for them. The web version is `platform/web.ts`, provided at start by `src/hooks.client.ts`, which then loads the settings; another platform provides its own there. ESLint forbids importing an implementation anywhere else, and forbids the platform to import `state`, `components` or `editor`: what is shared or saved is put together in `storage/outgoing.ts`, and the platform only passes it on.
+
+## Languages
+
+The texts are in `messages/`, one YAML file per language; `en.yaml` (American English) is the base. [Paraglide JS](https://paraglidejs.com) compiles them to typed functions in `src/lib/paraglide` (not in the repository): `m['selection.archived']({ count })`. Vite does it by itself, also while a file is edited; `npm run check` and `npm install` do it with `npm run i18n`. The languages are listed in `project.inlang/settings.json`, and their names in `src/lib/i18n.ts`.
+
+- A text with a number is a group of plural forms, one for each category the language has (`one`, `few`, `many`, `other`), and its parameter is called `count`.
+- Whole sentences are translated, never put together from pieces, because the order and the forms of words differ.
+- The build does not mind a missing text and shows the English one. `src/lib/messages.spec.ts` does: it compares the keys, parameters and plural forms of every language.
+- The language is a setting, and `getLocale` of Paraglide is told to read it (`state/settings.svelte.ts`). As the settings are reactive, a new language is shown without a reload. A text must therefore be asked for when it is shown, not kept in a constant.
+- `domain` has no texts, only identifiers such as `deadline`; the components turn them into words.
+
+The documentation is in English and Polish: `doc/docs` and, with the same names of files, `doc/docs/pl`, joined by `locales` in [doc/greg.config.ts](doc/greg.config.ts). A change goes into both. Polish headings have the English anchors (`{#due-dates}`), so that links and switching the language keep working, and names of buttons are those of `messages/pl.yaml`. Its screenshots are in `doc/public/screenshots/pl`. **Help** in the settings opens the version given by `docsPath` in `src/lib/i18n.ts`.
+
+To add a language, copy `en.yaml`, translate it, and add the language to `project.inlang/settings.json` and `LANGUAGES`.
+
+The YAML plugin of Paraglide is not in the npm registry, so it is installed from GitHub, pinned to a commit in `package-lock.json`. npm refuses such packages by default; `.npmrc` allows them for the direct dependencies of this project (`allow-git=root`).
+
+Mistakes in translations are reported as [issues on GitHub](https://github.com/dominikcz/memo/issues).
 
 ## Updates and keeping the data
 

@@ -1,5 +1,6 @@
 /** The implementation of the platform services for browsers. */
 import { BASE_PATH, DOCS_DIR } from '../../../base-path.js';
+import { m } from '../paraglide/messages.js';
 import { attachmentStore } from '../storage/attachments.ts';
 import { noteStore } from '../storage/notes.ts';
 import { webNotifications } from './notifications.ts';
@@ -20,13 +21,13 @@ import type {
 } from './types.ts';
 import { webUpdates } from './updates.ts';
 
-const ACCEPT: Record<MediaKind, { description: string; extensions: string[] }> = {
+const ACCEPT: Record<MediaKind, { description: () => string; extensions: string[] }> = {
 	image: {
-		description: 'Images',
+		description: m['media.images'],
 		extensions: ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.svg']
 	},
-	audio: { description: 'Audio recordings', extensions: ['.mp3', '.wav', '.ogg', '.m4a', '.webm'] },
-	video: { description: 'Video recordings', extensions: ['.mp4', '.webm', '.ogv', '.mov'] }
+	audio: { description: m['media.audio'], extensions: ['.mp3', '.wav', '.ogg', '.m4a', '.webm'] },
+	video: { description: m['media.video'], extensions: ['.mp4', '.webm', '.ogv', '.mov'] }
 };
 
 function openFileDialog(options: { accept?: string; multiple?: boolean }): Promise<File[]> {
@@ -67,7 +68,7 @@ const filePicker: FilePicker = {
 			const [handle] = await window.showOpenFilePicker!({
 				types: [
 					{
-						description: ACCEPT[kind].description,
+						description: ACCEPT[kind].description(),
 						accept: { [`${kind}/*`]: ACCEPT[kind].extensions }
 					}
 				]
@@ -79,10 +80,7 @@ const filePicker: FilePicker = {
 			if (error.name !== 'NotAllowedError') throw error;
 			// A second dialog cannot be opened without another click from the user.
 			handlesBlocked = true;
-			throw new Error(
-				'the browser does not allow reading the file; select it again and a copy will be saved',
-				{ cause: error }
-			);
+			throw new Error(m['media.select_again'](), { cause: error });
 		}
 	}
 };
@@ -126,7 +124,7 @@ async function resolveRecord(record: AttachmentRecord): Promise<MediaState> {
 		if (!(error instanceof DOMException)) throw error;
 		return {
 			status: 'error',
-			message: `Cannot read the file “${record.name}” - it may have been moved or deleted.`
+			message: m['media.unreadable']({ name: record.name })
 		};
 	}
 }
@@ -134,9 +132,7 @@ async function resolveRecord(record: AttachmentRecord): Promise<MediaState> {
 const mediaResolver: MediaResolver = {
 	async resolve(id) {
 		const record = await attachmentStore.get(id);
-		return record
-			? resolveRecord(record)
-			: { status: 'error', message: 'The attachment is not on this device.' };
+		return record ? resolveRecord(record) : { status: 'error', message: m['media.missing']() };
 	},
 	async read(id) {
 		const record = await attachmentStore.get(id);

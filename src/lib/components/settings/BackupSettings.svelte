@@ -2,6 +2,7 @@
 <script lang="ts">
 	import Download from '@lucide/svelte/icons/download';
 	import { formatDate } from '../../domain/date-format.ts';
+	import { m } from '../../paraglide/messages.js';
 	import { platform } from '../../platform/registry.ts';
 	import { dateStyle, settings } from '../../state/settings.svelte.ts';
 	import { backUp } from '../../state/transfer.ts';
@@ -19,28 +20,28 @@
 </script>
 
 <Setting
-	title="Backup"
-	description="Your notes exist only on this device. A backup is one ZIP file with your notes, the archive and your settings; deleted notes are left out."
-	keywords="Back up everything Import files restore export"
+	title={m['settings.backup.title']()}
+	description={m['settings.backup.text']()}
+	keywords={m['settings.backup.keywords']()}
 >
 	<div class="actions">
 		<button type="button" class="button primary" disabled={busy} onclick={save}>
-			<Download size={16} /> Back up everything
+			<Download size={16} />
+			{m['settings.backup.button']()}
 		</button>
 		<ImportButton />
 	</div>
 	<p class="muted">
-		Last backup:
 		{settings.lastBackup
-			? formatDate(new Date(settings.lastBackup), dateStyle(), { withTime: true })
-			: 'never'}
+			? m['settings.backup.last']({
+					date: formatDate(new Date(settings.lastBackup), dateStyle(), { withTime: true })
+				})
+			: m['settings.backup.never']()}
 	</p>
 	{#await persisted then kept}
 		{#if kept !== null}
 			<p class="muted">
-				{kept
-					? 'The browser keeps your notes until you delete them or clear the data of this site.'
-					: 'The browser may delete your notes when the device runs short of space. Installing Memo as an app helps.'}
+				{kept ? m['settings.backup.persisted']() : m['settings.backup.not_persisted']()}
 			</p>
 		{/if}
 	{/await}

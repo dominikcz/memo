@@ -9,10 +9,12 @@
 	import { formatDate } from '../domain/date-format.ts';
 	import { cardLabels } from '../domain/list.ts';
 	import { stripLeadingStars, type Note } from '../domain/note.ts';
-	import { colorName, findColor, inkFor } from '../domain/palette.ts';
+	import { findColor, inkFor } from '../domain/palette.ts';
 	import { parseDateTime } from '../domain/reminder.ts';
+	import { colorName } from '../i18n.ts';
 	import { cardDeadline, cardMedia, cardPreview } from '../markdown/card-cache.ts';
 	import type { PreviewLine } from '../markdown/outline.ts';
+	import { m } from '../paraglide/messages.js';
 	import { dateStyle, settings } from '../state/settings.svelte.ts';
 	import { longPress } from './long-press.ts';
 	import MediaCarousel from './MediaCarousel.svelte';
@@ -49,8 +51,8 @@
 			focusImportant
 		})
 	);
-	const showImages = $derived(note.type === 'todo' ? settings.todoImages : settings.noteImages);
-	const media = $derived(cardMedia(note).filter((item) => showImages || !item.image));
+	const showMedia = $derived(note.type === 'todo' ? settings.todoImages : settings.noteImages);
+	const media = $derived(showMedia ? cardMedia(note) : []);
 	const lines = $derived(
 		preview.kind === 'lines' ? preview.lines : [...preview.open, ...preview.done]
 	);
@@ -84,7 +86,11 @@
 {#snippet line(item: PreviewLine)}
 	<li class={[item.kind, { checked: item.checked }]}>
 		{#if item.kind === 'task'}
-			<span class="marker" role="img" aria-label={item.checked ? 'done' : 'to do'}>
+			<span
+				class="marker"
+				role="img"
+				aria-label={item.checked ? m['card.done']() : m['card.to_do']()}
+			>
 				{#if item.checked}<SquareCheck size="1em" />{:else}<Square size="1em" />{/if}
 			</span>
 		{:else if item.kind === 'bullet'}
@@ -93,14 +99,19 @@
 			<span class="marker" aria-hidden="true">{item.number}.</span>
 		{/if}
 		{#if item.important}
-			<span class="star" role="img" aria-label="important">
+			<span class="star" role="img" aria-label={m['card.important']()}>
 				<Star size="0.9em" fill="currentColor" />
 			</span>
 		{/if}
 		<span class="text">{item.text}</span>
 		{#if item.remindAt}
 			{const due = $derived(formatDue(item.remindAt))}
-			<span class="task-due" role="img" aria-label="due {due}" title="Due {due}">
+			<span
+				class="task-due"
+				role="img"
+				aria-label={m['card.due']({ date: due })}
+				title={m['card.due_title']({ date: due })}
+			>
 				<Bell size="1em" />
 				<span>{due}</span>
 			</span>
@@ -136,20 +147,24 @@
 						<span
 							class={colorStyle === 'marker' ? 'color' : 'visually-hidden'}
 							role="img"
-							aria-label="color {colorName(color.value)}"
+							aria-label={m['card.color']({ color: colorName(color.value) })}
 						></span>
 					{/if}
 					{#if title}
 						<h2>{title}</h2>
 					{/if}
 					{#if note.important}
-						<span class="star" role="img" aria-label="important note">
+						<span class="star" role="img" aria-label={m['card.important_note']()}>
 							<Star size="1em" fill="currentColor" />
 						</span>
 					{/if}
 				</div>
 			{:else if color}
-				<span class="visually-hidden" role="img" aria-label="color {colorName(color.value)}"></span>
+				<span
+					class="visually-hidden"
+					role="img"
+					aria-label={m['card.color']({ color: colorName(color.value) })}
+				></span>
 			{/if}
 
 			{#if preview.kind === 'lines'}
@@ -165,7 +180,7 @@
 					{/each}
 				</ul>
 				{#if preview.done.length}
-					<p class="done-header">Done</p>
+					<p class="done-header">{m['card.done_header']()}</p>
 					<ul class="preview">
 						{#each preview.done as item, index (index)}
 							{@render line(item)}
@@ -173,21 +188,21 @@
 					</ul>
 				{/if}
 				{#if preview.hiddenDone}
-					<p class="done-header">{preview.hiddenDone} done</p>
+					<p class="done-header">{m['card.done_count']({ count: preview.hiddenDone })}</p>
 				{/if}
 			{/if}
 
 			<footer>
-				<span>{note.deletedAt === null ? '' : 'Deleted '}{date}</span>
+				<span>{note.deletedAt === null ? date : m['card.deleted']({ date })}</span>
 				{#if deadline}
 					{const due = $derived(formatDue(deadline))}
-					<span class="deadline" aria-label="due {due}">
+					<span class="deadline" aria-label={m['card.due']({ date: due })}>
 						<Bell size="1em" />
 						{due}
 					</span>
 				{/if}
 				{#if labels.shown.length}
-					<ul class="tags" aria-label="Labels">
+					<ul class="tags" aria-label={m['common.labels']()}>
 						{#each labels.shown as label (label)}
 							<li>{label}</li>
 						{/each}
@@ -206,7 +221,7 @@
 			class="select"
 			role="checkbox"
 			aria-checked={selected}
-			aria-label="Select {title ? `“${title}”` : 'note'}"
+			aria-label={title ? m['card.select']({ title }) : m['card.select_untitled']()}
 			onclick={onselect}
 		>
 			<span class="mark">

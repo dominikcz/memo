@@ -3,6 +3,7 @@
  * so what becomes due is shown while the app is running, and what was missed when it runs again.
  */
 import { asset } from '$app/paths';
+import { m } from '../paraglide/messages.js';
 import type { Notifications } from './types.ts';
 
 /** Everything due up to this time has been shown; shared by the tabs. */
@@ -22,8 +23,8 @@ export const webNotifications: Notifications = {
 	async enable() {
 		if (!supported() || (await Notification.requestPermission()) !== 'granted') return false;
 		localStorage.setItem(SHOWN_UNTIL, String(Date.now()));
-		await show('Notifications are on', {
-			body: 'Memo will tell you here when something is due.',
+		await show(m['reminders.on_title'](), {
+			body: m['reminders.on_text'](),
 			tag: 'memo'
 		});
 		return true;

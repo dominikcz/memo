@@ -5,6 +5,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
+	import { m } from '../../paraglide/messages.js';
 	import { collapsedSections } from '../../state/settings-view.svelte.ts';
 	import { scrollBehavior } from './scroll.ts';
 
@@ -69,7 +70,7 @@
 
 <svelte:window onscroll={track} onwheel={forget} ontouchstart={forget} onkeydown={forget} />
 
-<nav aria-label="On this page" {@attach follow}>
+<nav aria-label={m['settings.on_this_page']()} {@attach follow}>
 	{#each sections as { id, title, tab } (id)}
 		<a
 			class="chip"

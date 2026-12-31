@@ -1,12 +1,13 @@
 <!-- The effect of a setting, or of several that share the example. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { m } from '../../paraglide/messages.js';
 
 	let { children }: { children: Snippet } = $props();
 </script>
 
 <div class="preview">
-	<p class="preview-title">Preview</p>
+	<p class="preview-title">{m['settings.preview']()}</p>
 	{@render children()}
 </div>
 

@@ -12,6 +12,7 @@ import { gfmStrikethrough, gfmStrikethroughHtml } from 'micromark-extension-gfm-
 import { gfmTable, gfmTableHtml } from 'micromark-extension-gfm-table';
 import type { Note } from '../domain/note.ts';
 import { parseDateTime, REMINDER_MARKER } from '../domain/reminder.ts';
+import { m } from '../paraglide/messages.js';
 import { attachmentId } from './attachments.ts';
 import { shareMarkdown } from './export.ts';
 import { parseMarkdown, stringifyMarkdown, walk } from './mdast.ts';
@@ -23,13 +24,13 @@ function forReader(tree: Root, formatDue: (due: Date) => string) {
 			let name = node.type === 'image' ? (node.alt ?? '') : '';
 			if (node.type === 'link')
 				walk(node, (child) => child.type === 'text' && (name += child.value));
-			return { type: 'text', value: `📎 ${name || 'attachment'}` };
+			return { type: 'text', value: `📎 ${name || m['share.attachment']()}` };
 		}
 		if (node.type === 'text') {
 			const value = node.value.replace(
 				REMINDER_MARKER,
 				(_marker, date: string, time: string) =>
-					`(due ${formatDue(parseDateTime(`${date} ${time}`))})`
+					`(${m['share.due']({ date: formatDue(parseDateTime(`${date} ${time}`)) })})`
 			);
 			return { ...node, value };
 		}

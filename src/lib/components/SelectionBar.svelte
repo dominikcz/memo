@@ -13,6 +13,7 @@
 	import Tag from '@lucide/svelte/icons/tag';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import X from '@lucide/svelte/icons/x';
+	import { m } from '../paraglide/messages.js';
 	import DropdownMenu from './DropdownMenu.svelte';
 	import type { MenuItem } from './menu.ts';
 	import type { SelectionAction } from './selection.ts';
@@ -33,35 +34,37 @@
 	const actions = $derived(
 		view === 'deleted'
 			? ([
-					['restore', 'Restore', RotateCcw],
-					['delete', 'Delete permanently', Trash2]
+					['restore', m['actions.restore'](), RotateCcw],
+					['delete', m['actions.delete_permanently'](), Trash2]
 				] as const)
 			: ([
 					view === 'archived'
-						? (['unarchive', 'Restore from archive', ArchiveRestore] as const)
-						: (['archive', 'Archive', Archive] as const),
-					['delete', 'Delete', Trash2]
+						? (['unarchive', m['actions.unarchive'](), ArchiveRestore] as const)
+						: (['archive', m['actions.archive'](), Archive] as const),
+					['delete', m['actions.delete'](), Trash2]
 				] as const)
 	);
-	const more: MenuItem<SelectionAction>[] = [
-		{ value: 'label', label: 'Add labels', icon: Tag },
-		{ value: 'share', label: 'Share', icon: Share2 },
-		{ value: 'copy', label: 'Copy formatted', icon: ClipboardType },
-		{ value: 'export', label: 'Export', icon: Download },
-		{ value: 'duplicate', label: 'Duplicate', icon: Copy }
-	];
+	const more = $derived<MenuItem<SelectionAction>[]>([
+		{ value: 'label', label: m['actions.add_labels'](), icon: Tag },
+		{ value: 'share', label: m['actions.share'](), icon: Share2 },
+		{ value: 'copy', label: m['actions.copy_formatted'](), icon: ClipboardType },
+		{ value: 'export', label: m['actions.export'](), icon: Download },
+		{ value: 'duplicate', label: m['actions.duplicate'](), icon: Copy }
+	]);
 </script>
 
-<div class="bar" role="toolbar" aria-label="Selection">
-	<button type="button" class="icon-button" aria-label="Cancel selection" onclick={onclose}>
+<div class="bar" role="toolbar" aria-label={m['selection.toolbar']()}>
+	<button type="button" class="icon-button" aria-label={m['selection.cancel']()} onclick={onclose}>
 		<X size={22} />
 	</button>
-	<span class="count" aria-live="polite">{count} <span class="word">selected</span></span>
+	<span class="count" aria-live="polite">
+		{count} <span class="word">{m['selection.selected']({ count })}</span>
+	</span>
 	<button
 		type="button"
 		class="icon-button"
-		aria-label={allSelected ? 'Deselect all' : 'Select all'}
-		title={allSelected ? 'Deselect all' : 'Select all'}
+		aria-label={allSelected ? m['selection.deselect_all']() : m['selection.select_all']()}
+		title={allSelected ? m['selection.deselect_all']() : m['selection.select_all']()}
 		onclick={ontoggleall}
 	>
 		{#if allSelected}<ListX size={22} />{:else}<ListChecks size={22} />{/if}
@@ -81,8 +84,8 @@
 		{/each}
 		{#if view !== 'deleted'}
 			<DropdownMenu
-				label="More actions"
-				menuLabel="More actions"
+				label={m['actions.more']()}
+				menuLabel={m['actions.more']()}
 				buttonClass="icon-button"
 				items={more}
 				disabled={!count}

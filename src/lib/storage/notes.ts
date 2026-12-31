@@ -1,5 +1,6 @@
 import type { IDBPTransaction } from 'idb';
 import { InvalidNoteError, parseNote, type Note } from '../domain/note.ts';
+import { m } from '../paraglide/messages.js';
 import type { NoteStore } from '../platform/types.ts';
 import { withDatabase, type MemoDB } from './db.ts';
 
@@ -25,6 +26,8 @@ const atomically = <T>(work: (notes: NotesInTransaction) => Promise<T>): Promise
 
 type NotesInTransaction = IDBPTransaction<MemoDB, ['notes'], 'readwrite'>['store'];
 
+const describe = (error: InvalidNoteError) => m['errors.invalid_field']({ field: error.field });
+
 export const noteStore: NoteStore = {
 	async list() {
 		const records = await withDatabase((db) => db.getAll('notes'));
@@ -35,14 +38,20 @@ export const noteStore: NoteStore = {
 				notes.push(parseNote(record));
 			} catch (error) {
 				if (!(error instanceof InvalidNoteError)) throw error;
-				errors.push(error.message);
+				errors.push(describe(error));
 			}
 		}
 		return { notes, errors };
 	},
 	async get(id) {
 		const record = await withDatabase((db) => db.get('notes', id));
-		return record === undefined ? null : parseNote(record);
+		if (record === undefined) return null;
+		try {
+			return parseNote(record);
+		} catch (error) {
+			if (!(error instanceof InvalidNoteError)) throw error;
+			throw new Error(describe(error), { cause: error });
+		}
 	},
 	async save(note) {
 		const record = parseNote(note);

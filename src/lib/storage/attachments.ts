@@ -1,3 +1,4 @@
+import { m } from '../paraglide/messages.js';
 import type { AttachmentRecord, AttachmentStore } from '../platform/types.ts';
 import { withDatabase } from './db.ts';
 
@@ -11,7 +12,7 @@ function parseAttachment(value: unknown): AttachmentRecord {
 		typeof record.createdAt === 'number' &&
 		((record.source === 'copy' && record.blob instanceof Blob) ||
 			(record.source === 'handle' && typeof record.handle === 'object' && record.handle !== null));
-	if (!valid) throw new Error('Damaged attachment record');
+	if (!valid) throw new Error(m['media.damaged']());
 	return record as unknown as AttachmentRecord;
 }
 

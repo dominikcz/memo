@@ -3,6 +3,7 @@
  * dropped. They stay until the app is started again, because undo or pasting into another note
  * may still bring them back.
  */
+import { m } from '../paraglide/messages.js';
 import { platform } from '../platform/registry.ts';
 import { deleteUnreferenced } from '../storage/cleanup.ts';
 import { notices } from './notices.svelte.ts';
@@ -15,6 +16,6 @@ export async function deleteLeftovers() {
 			await deleteUnreferenced(await attachments.ids(), notes, attachments);
 		});
 	} catch (error) {
-		notices.error('Failed to delete unused attachments', error);
+		notices.error(m['errors.delete_unused'](), error);
 	}
 }

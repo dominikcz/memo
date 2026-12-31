@@ -8,6 +8,7 @@
 		"src",
 		"e2e",
 		"base-path.js",
+		"project.inlang/paraglide.config.js",
 		"build-docs.js",
 		"server-rules.ts",
 		"vite.config.ts",
