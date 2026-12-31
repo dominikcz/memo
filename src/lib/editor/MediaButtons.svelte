@@ -6,16 +6,8 @@
 	import Music from '@lucide/svelte/icons/music';
 	import Video from '@lucide/svelte/icons/video';
 	import { onDestroy } from 'svelte';
-	import { captureSupported } from '../platform/recorder.ts';
-	import {
-		installLocalModel,
-		localModel,
-		speechSupported,
-		startDictation,
-		type SpeechModel,
-		type SpeechPhase
-	} from '../platform/speech.ts';
-	import type { MediaKind, PickedFile } from '../platform/types.ts';
+	import { platform } from '../platform/registry.ts';
+	import type { MediaKind, PickedFile, SpeechModel, SpeechPhase } from '../platform/types.ts';
 	import { dialogs } from '../state/dialogs.svelte.ts';
 	import { notices } from '../state/notices.svelte.ts';
 	import { settings, updateSettings } from '../state/settings.svelte.ts';
@@ -30,6 +22,8 @@
 	}
 
 	let { onpick, onrecord, ondictate }: Props = $props();
+
+	const { speech, capture } = platform();
 
 	const ERRORS: Record<string, string> = {
 		unsupported:
@@ -66,10 +60,10 @@
 	async function toggleDictation() {
 		if (stop) return stop();
 		if (starting) return;
-		if (!speechSupported()) return notices.error(ERRORS.unsupported);
+		if (!speech.supported()) return notices.error(ERRORS.unsupported);
 		starting = true;
 		offer = false;
-		const model = await localModel();
+		const model = await speech.localModel();
 		// Recognition on the device sends nothing anywhere, so there is nothing to agree to.
 		const allowed = !destroyed && (model === 'ready' || (await consented()));
 		starting = false;
@@ -82,7 +76,7 @@
 		const local = model === 'ready';
 		try {
 			dictation = { phase: 'starting', interim: '', local };
-			const end = startDictation({
+			const end = speech.start({
 				local,
 				ontext: (text) => {
 					if (dictation?.phase === 'starting') dictation.phase = 'listening';
@@ -119,7 +113,7 @@
 	async function download() {
 		downloading = true;
 		try {
-			const installed = await installLocalModel();
+			const installed = await speech.installLocalModel();
 			if (!installed) notices.error(ERRORS.network);
 			else if (!destroyed) listen('ready');
 		} catch (error) {
@@ -138,7 +132,7 @@
 <ToolbarButton label="Add photo" icon={Camera} onclick={() => onpick('image')} />
 <ToolbarButton label="Add audio" icon={Music} onclick={() => onpick('audio')} />
 <ToolbarButton label="Add video" icon={Video} onclick={() => onpick('video')} />
-{#if captureSupported()}
+{#if capture.supported()}
 	<ToolbarButton
 		label="Record"
 		icon={CircleDot}

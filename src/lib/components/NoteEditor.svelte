@@ -31,8 +31,7 @@
 	import { docToMarkdown, markdownToDoc } from '../markdown/convert.ts';
 	import { toPlainLists, toTaskLists } from '../markdown/lists.ts';
 	import { parseTodo, serializeTodo } from '../markdown/todo.ts';
-	import { attachmentStore, mediaResolver, noteStore } from '../platform/web.ts';
-	import { isRecording } from '../platform/recorder.ts';
+	import { platform } from '../platform/registry.ts';
 	import { closeView, replaceAddress } from '../state/navigation.ts';
 	import { dialogs } from '../state/dialogs.svelte.ts';
 	import { noteList } from '../state/note-list.svelte.ts';
@@ -84,7 +83,7 @@
 	let conversion: { before: string; after: string } | null = null;
 	const addedAttachments: string[] = [];
 
-	const writer = noteWriter(noteStore, original);
+	const writer = noteWriter(platform().notes, original);
 	/** The draft as last written; anything else still has to be saved. */
 	let savedSnapshot = JSON.stringify(baseDraft);
 	const autosave = deferred(() => void store(), 500);
@@ -248,7 +247,7 @@
 		const current = await written();
 		if (!current) return;
 		try {
-			const [copy] = await duplicate(noteStore, [current.id]);
+			const [copy] = await duplicate(platform().notes, [current.id]);
 			await replaceAddress(resolve('/note/[[id]]', { id: copy.id }));
 			notices.info('Duplicated - you are now editing the copy');
 		} catch (error) {
@@ -291,7 +290,7 @@
 				await closeView();
 				offerUndo(
 					'Moved the note to the trash',
-					() => setNoteStatus(noteStore, [id], { deletedAt: null }),
+					() => setNoteStatus(platform().notes, [id], { deletedAt: null }),
 					[id]
 				);
 			}
@@ -311,7 +310,7 @@
 		done = true;
 		let undo;
 		try {
-			undo = await deleteForever([id], noteStore, attachmentStore, mediaResolver);
+			undo = await deleteForever([id], platform().notes, platform().attachments, platform().media);
 		} catch (error) {
 			done = false;
 			notices.error('Failed to delete the note', error);
@@ -325,7 +324,7 @@
 	beforeNavigate((navigation) => {
 		// Receiving an address is not leaving; a “Back” pressed meanwhile still is.
 		if (done || (readdressing && navigation.type === 'goto')) return;
-		if (isRecording()) {
+		if (platform().capture.isRecording()) {
 			notices.info('Stop or discard the recording first');
 			return navigation.cancel();
 		}
@@ -356,9 +355,12 @@
 		autosave.cancel();
 		// Attachments are kept while editing, because undo may bring them back.
 		const candidates = [...addedAttachments, ...attachmentRefs(initial.body).map((r) => r.id)];
-		void deleteUnreferenced(candidates, noteStore, attachmentStore, mediaResolver).catch(
-			(error: unknown) => notices.error('Failed to delete unused attachments', error)
-		);
+		void deleteUnreferenced(
+			candidates,
+			platform().notes,
+			platform().attachments,
+			platform().media
+		).catch((error: unknown) => notices.error('Failed to delete unused attachments', error));
 	});
 
 	function onkeydown(event: KeyboardEvent) {

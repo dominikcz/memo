@@ -21,7 +21,7 @@ npm run preview        # after a build: http://localhost:4173/memo/
 
 On a host, the contents of `build/` must be available under `/memo/`. The app is not prerendered: the build has a single page, `200.html`, and no `index.html`. The server has to use `200.html` as the default document and answer with it every address that is no file. The build writes these rules for both common servers ([server-rules.ts](server-rules.ts)):
 
-- Apache: `.htaccess`, needs `mod_rewrite` and `AllowOverride` with `FileInfo` and `Indexes` (or `All`),
+- Apache: `.htaccess`, needs `mod_rewrite` and `AllowOverride All`, or at least `FileInfo Indexes Options=MultiViews`. The last one is for the documentation, which turns `MultiViews` off: with it Apache answers addresses like `doc/troubleshooting` with 404, because of the Markdown file of the same name. Where this is not allowed, the documentation answers with 500 and the app keeps working.
 - IIS: `web.config`, needs the [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) module.
 
 Other servers need the same rules by hand, for the app and again for the documentation in `doc/`. The service worker (offline support) works only in the build, over HTTPS or on `localhost`; it leaves the documentation to the server, so the documentation is not available offline. **Help** in the settings links to it; the link works only where both are deployed, not in `npm run dev` or `npm run preview`.
@@ -39,17 +39,27 @@ npm run test:e2e   # Playwright against a fresh static build
 
 ## Structure
 
-| Directory            | Contents                                                                                       |
-| -------------------- | ---------------------------------------------------------------------------------------------- |
-| `src/routes`         | screens: main screen, note editor, settings                                                    |
-| `src/lib/components` | cards, selection, note form, settings, first-run screen, notices                               |
-| `src/lib/editor`     | note editor (Tiptap), TODO editor, their toolbars                                              |
-| `src/lib/domain`     | note model with validation, views, search, TODO operations, dates, sorting                     |
-| `src/lib/markdown`   | Markdown ↔ editor document and TODO list, card previews, export                                |
-| `src/lib/platform`   | platform interfaces and their web version (for Capacitor/Tauri), sharing, speech and recording |
-| `src/lib/storage`    | IndexedDB repositories and actions on notes (archive, trash, copies, labels), import           |
-| `src/lib/state`      | settings, loaded notes, filters, messages, navigation                                          |
-| `src/service-worker` | offline support                                                                                |
+| Directory            | Contents                                                                                            |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| `src/routes`         | screens: main screen, note editor, settings                                                         |
+| `src/lib/components` | cards, selection, note form, settings, first-run screen, notices                                    |
+| `src/lib/editor`     | note editor (Tiptap), TODO editor, their toolbars                                                   |
+| `src/lib/domain`     | note model with validation, views, search, TODO operations, dates, sorting                          |
+| `src/lib/markdown`   | Markdown ↔ editor document and TODO list, card previews, export                                     |
+| `src/lib/platform`   | platform interfaces, their registry and the web version: files, sharing, speech, recording, updates |
+| `src/lib/storage`    | IndexedDB repositories and actions on notes (archive, trash, copies, labels), import                |
+| `src/lib/state`      | settings, loaded notes, filters, messages, navigation                                               |
+| `src/service-worker` | offline support                                                                                     |
+
+## Platform services
+
+Everything that differs between a browser, Capacitor and Tauri is described in `platform/types.ts`: stores, file picker, media, sharing, speech, capture, protection of the data and updates. The app asks `platform()` from `platform/registry.ts` for them. The web version is `platform/web.ts`, provided at start by `src/hooks.client.ts`; another platform provides its own there. ESLint forbids importing an implementation anywhere else.
+
+## Updates and keeping the data
+
+A new build brings a new service worker, which waits while any tab still uses the old one, so reloading alone does not update the app. The app says that a new version is ready, and **Reload** switches to it (`platform/updates.ts`). It looks for one when the page is loaded, when the tab comes back to the front and every hour.
+
+Once there are notes, the app asks the browser to keep its data (`navigator.storage.persist()`), so that it is not deleted to free space. Chromium decides by itself, Firefox asks the user. The **Backup** settings show the result.
 
 ## Data
 

@@ -1,7 +1,7 @@
 /** Importing files chosen by the user, with the outcome reported. */
 import { normalizeLabels, type Note, type NoteType } from '../domain/note.ts';
 import { mergePalettes } from '../domain/palette.ts';
-import { attachmentStore, noteStore } from '../platform/web.ts';
+import { platform } from '../platform/registry.ts';
 import { applyImport, readImport, type ImportFile } from '../storage/import.ts';
 import { expiredNotes } from '../storage/note-actions.ts';
 import { dialogs } from './dialogs.svelte.ts';
@@ -73,14 +73,14 @@ export async function importFiles(
 			}));
 		// Worked out before the notes are stored, so that they get the colors of the backup.
 		const restoring = wanted
-			? restoredSettings(plan.settings!, (await noteStore.list()).notes)
+			? restoredSettings(plan.settings!, (await platform().notes.list()).notes)
 			: null;
 		const colors = restoring?.change.colors ?? settings.colors;
 		const { added, skipped, restored, palette } = await applyImport(
 			plan,
 			types,
-			noteStore,
-			attachmentStore,
+			platform().notes,
+			platform().attachments,
 			colors
 		);
 		if (restoring) updateSettings({ ...restoring.change, colors: palette });

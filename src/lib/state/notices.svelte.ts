@@ -22,6 +22,15 @@ class Notices {
 		toast.info(message, { id: message, duration: 5000 });
 	}
 
+	/** A new version of the app is ready to take over. */
+	update(apply: () => void) {
+		toast.info('A new version of Memo is ready', {
+			id: 'update',
+			duration: Infinity,
+			action: { label: 'Reload', onClick: apply }
+		});
+	}
+
 	/** A confirmation with a button that takes the action back. */
 	undoable(message: string, undo: () => void, about: readonly string[] = []) {
 		const id = `undo-${this.#next++}`;

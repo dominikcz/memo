@@ -3,7 +3,7 @@
 	import NoteEditor from '#lib/components/NoteEditor.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import type { Note } from '#lib/domain/note.ts';
-	import { noteStore } from '#lib/platform/web.ts';
+	import { platform } from '#lib/platform/registry.ts';
 	import { closeView } from '#lib/state/navigation.ts';
 	import type { PageProps } from './$types';
 
@@ -16,7 +16,7 @@
 	const session = $derived.by(() => {
 		const { id } = params;
 		if (!current || current.id !== id) {
-			current = { id, note: id === undefined ? null : noteStore.get(id) };
+			current = { id, note: id === undefined ? null : platform().notes.get(id) };
 		}
 		return current;
 	});

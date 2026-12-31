@@ -1,7 +1,7 @@
 <script lang="ts">
 	import X from '@lucide/svelte/icons/x';
 	import { attachmentId } from '../markdown/attachments.ts';
-	import { mediaResolver } from '../platform/web.ts';
+	import { platform } from '../platform/registry.ts';
 	import type { MediaState } from '../platform/types.ts';
 
 	interface Props {
@@ -15,7 +15,7 @@
 	let { url, name, href, onremove }: Props = $props();
 
 	const id = $derived(attachmentId(url));
-	const loaded = $derived(id === null ? null : mediaResolver.resolve(id));
+	const loaded = $derived(id === null ? null : platform().media.resolve(id));
 	let granted = $state.raw<MediaState | null>(null);
 </script>
 

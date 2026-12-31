@@ -1,15 +1,20 @@
+/** The implementation of the platform services for browsers. */
 import { attachmentStore } from '../storage/attachments.ts';
 import { noteStore } from '../storage/notes.ts';
+import { webCapture } from './recorder.ts';
+import { webSpeech } from './speech.ts';
+import { noteTransfer } from './transfer.ts';
 import type {
 	AttachmentRecord,
+	DataProtection,
 	FilePicker,
 	MediaKind,
 	MediaResolver,
 	MediaState,
-	PickedFile
+	PickedFile,
+	Platform
 } from './types.ts';
-
-export { attachmentStore, noteStore };
+import { webUpdates } from './updates.ts';
 
 const ACCEPT: Record<MediaKind, { description: string; extensions: string[] }> = {
 	image: {
@@ -46,7 +51,7 @@ let handlesBlocked = false;
 const canUseHandles = () =>
 	!!window.showOpenFilePicker && !handlesBlocked && !/\bElectron\//.test(navigator.userAgent);
 
-export const filePicker: FilePicker = {
+const filePicker: FilePicker = {
 	async pick(kind) {
 		if (!canUseHandles()) return pickWithInput(kind);
 		try {
@@ -72,22 +77,6 @@ export const filePicker: FilePicker = {
 		}
 	}
 };
-
-/** Saves a reference to the file, or a local copy when that is not possible. */
-export async function saveAttachment({ file, handle }: PickedFile): Promise<AttachmentRecord> {
-	const meta = {
-		id: crypto.randomUUID(),
-		name: file.name || 'file',
-		mimeType: file.type,
-		size: file.size,
-		createdAt: Date.now()
-	};
-	const record: AttachmentRecord = handle
-		? { ...meta, source: 'handle', handle }
-		: { ...meta, source: 'copy', blob: file };
-	await attachmentStore.put(record);
-	return record;
-}
 
 const urls = new Map<string, { url: string; version: number }>();
 
@@ -133,7 +122,7 @@ async function resolveRecord(record: AttachmentRecord): Promise<MediaState> {
 	}
 }
 
-export const mediaResolver: MediaResolver = {
+const mediaResolver: MediaResolver = {
 	async resolve(id) {
 		const record = await attachmentStore.get(id);
 		return record
@@ -145,4 +134,22 @@ export const mediaResolver: MediaResolver = {
 		if (cached) URL.revokeObjectURL(cached.url);
 		urls.delete(id);
 	}
+};
+
+// `navigator.storage` is missing on insecure addresses and in old browsers.
+const protection: DataProtection = {
+	persisted: async () => (await navigator.storage?.persisted?.()) ?? null,
+	persist: async () => (await navigator.storage?.persist?.()) ?? false
+};
+
+export const webPlatform: Platform = {
+	notes: noteStore,
+	attachments: attachmentStore,
+	files: filePicker,
+	media: mediaResolver,
+	transfer: noteTransfer,
+	speech: webSpeech,
+	capture: webCapture,
+	protection,
+	updates: webUpdates
 };

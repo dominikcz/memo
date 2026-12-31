@@ -9,6 +9,7 @@ import {
 	editor,
 	errorMessages,
 	fab,
+	messages,
 	open,
 	save,
 	saveStatus,
@@ -354,6 +355,54 @@ test.describe('Saving and navigation', () => {
 
 		await page.goto('note/seed-0');
 		await expect(editor(page)).toHaveText('no network');
+	});
+
+	test('offers to switch to a new version of the app, and reloads into it', async ({ page }) => {
+		await page.goto('./');
+		await page.evaluate(async () => {
+			await navigator.serviceWorker.ready;
+		});
+		await page.reload();
+		const script = () => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL ?? '');
+		await expect.poll(script).toMatch(/service-worker\.js$/);
+		await expect(messages(page)).toHaveCount(0);
+
+		// A worker under another address stands in for that of a new build.
+		await page.evaluate(async () => {
+			const { scope } = await navigator.serviceWorker.ready;
+			await navigator.serviceWorker.register('service-worker.js?new', { scope });
+		});
+		await expect(messages(page)).toContainText('A new version of Memo is ready');
+		// It waits until the user agrees.
+		expect(await script()).toMatch(/service-worker\.js$/);
+		await page.evaluate(() => Object.assign(window, { beforeReload: true }));
+		await messages(page).getByRole('button', { name: 'Reload' }).click();
+
+		await page.waitForFunction(() => !('beforeReload' in window));
+		await expect.poll(script).toContain('service-worker.js?new');
+	});
+
+	test('asks to keep the data once there are notes, and tells in the settings', async ({
+		page
+	}) => {
+		await page.addInitScript(() => {
+			navigator.storage.persisted = () => Promise.resolve(sessionStorage.getItem('asked') !== null);
+			navigator.storage.persist = () => {
+				sessionStorage.setItem('asked', String(Number(sessionStorage.getItem('asked')) + 1));
+				return Promise.resolve(true);
+			};
+		});
+		const asked = () => page.evaluate(() => sessionStorage.getItem('asked'));
+		await page.goto('./settings');
+		await expect(page.getByText('may delete your notes')).toBeVisible();
+		await page.goto('./');
+		await expect(page.getByText('Start with one thought')).toBeVisible();
+		expect(await asked()).toBeNull();
+
+		await seed(page, [{ title: 'Keep me' }]);
+		await expect.poll(asked).toBe('1');
+		await page.getByRole('link', { name: 'Settings' }).click();
+		await expect(page.getByText('The browser keeps your notes')).toBeVisible();
 	});
 
 	test('the service worker leaves the documentation to the server', async ({ page }) => {

@@ -1,7 +1,6 @@
 /** Share, export and backup as the screens offer them, with the outcome reported. */
 import type { Note } from '../domain/note.ts';
-import { noteTransfer } from '../platform/transfer.ts';
-import { noteStore } from '../platform/web.ts';
+import { platform } from '../platform/registry.ts';
 import { notices } from './notices.svelte.ts';
 import { backupSettings, updateSettings } from './settings.svelte.ts';
 
@@ -11,7 +10,7 @@ function reportMissing(missing: string[]) {
 
 export async function share(notes: readonly Note[]) {
 	try {
-		const { result, missing, unsent } = await noteTransfer.share(notes);
+		const { result, missing, unsent } = await platform().transfer.share(notes);
 		if (result === 'cancelled') return;
 		if (result === 'copied') notices.info('Copied to the clipboard as Markdown');
 		if (unsent) {
@@ -25,7 +24,7 @@ export async function share(notes: readonly Note[]) {
 
 export async function exportToFiles(notes: readonly Note[]) {
 	try {
-		reportMissing((await noteTransfer.export(notes)).missing);
+		reportMissing((await platform().transfer.export(notes)).missing);
 	} catch (error) {
 		notices.error('Failed to export', error);
 	}
@@ -34,8 +33,8 @@ export async function exportToFiles(notes: readonly Note[]) {
 /** Saves everything but the trash in one file, the archive included. */
 export async function backUp() {
 	try {
-		const { notes, errors } = await noteStore.list();
-		const { missing } = await noteTransfer.backUp(
+		const { notes, errors } = await platform().notes.list();
+		const { missing } = await platform().transfer.backUp(
 			notes.filter((note) => note.deletedAt === null),
 			backupSettings()
 		);

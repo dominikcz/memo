@@ -3,7 +3,7 @@
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import { browser } from '$app/env';
 	import { notesInView } from '../../domain/list.ts';
-	import { attachmentStore, mediaResolver, noteStore } from '../../platform/web.ts';
+	import { platform } from '../../platform/registry.ts';
 	import { dialogs } from '../../state/dialogs.svelte.ts';
 	import { noteList } from '../../state/note-list.svelte.ts';
 	import { notices } from '../../state/notices.svelte.ts';
@@ -40,7 +40,7 @@
 	 */
 	async function confirmPurge(limit: number): Promise<string[] | null> {
 		try {
-			const ids = expiredNotes((await noteStore.list()).notes, limit).map((note) => note.id);
+			const ids = expiredNotes((await platform().notes.list()).notes, limit).map((note) => note.id);
 			if (!ids.length) return ids;
 			const agreed = await dialogs.ask({
 				title: 'Delete permanently?',
@@ -71,7 +71,12 @@
 				};
 			},
 			run: async () => {
-				const undo = await deleteForever(ids, noteStore, attachmentStore, mediaResolver);
+				const undo = await deleteForever(
+					ids,
+					platform().notes,
+					platform().attachments,
+					platform().media
+				);
 				// Only now, or the background cleanup would get to the notes first.
 				updateSettings(change);
 				return undo;
@@ -128,7 +133,8 @@
 			failure: 'Failed to empty the trash',
 			noteIds: ids,
 			preview: () => noteList.preview(ids, () => null),
-			run: async () => (await purgeTrash(0, noteStore, attachmentStore, mediaResolver)).undo
+			run: async () =>
+				(await purgeTrash(0, platform().notes, platform().attachments, platform().media)).undo
 		});
 	}
 </script>

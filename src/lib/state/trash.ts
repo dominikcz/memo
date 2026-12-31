@@ -1,5 +1,5 @@
 /** Removes what has been in the trash longer than the settings allow. */
-import { attachmentStore, mediaResolver, noteStore } from '../platform/web.ts';
+import { platform } from '../platform/registry.ts';
 import { purgeTrash } from '../storage/note-actions.ts';
 import { noteList } from './note-list.svelte.ts';
 import { notices } from './notices.svelte.ts';
@@ -9,7 +9,12 @@ export async function purgeExpired() {
 	const { useTrash, trashDays } = settings;
 	if (!useTrash || trashDays === null) return;
 	try {
-		const { count } = await purgeTrash(trashDays, noteStore, attachmentStore, mediaResolver);
+		const { count } = await purgeTrash(
+			trashDays,
+			platform().notes,
+			platform().attachments,
+			platform().media
+		);
 		if (count) {
 			await noteList.refresh();
 		}

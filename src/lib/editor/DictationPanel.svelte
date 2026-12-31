@@ -2,7 +2,7 @@
 <script lang="ts">
 	import Mic from '@lucide/svelte/icons/mic';
 	import Square from '@lucide/svelte/icons/square';
-	import type { SpeechPhase } from '../platform/speech.ts';
+	import type { SpeechPhase } from '../platform/types.ts';
 
 	interface Props {
 		phase: SpeechPhase;

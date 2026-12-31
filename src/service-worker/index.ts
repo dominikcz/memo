@@ -22,7 +22,14 @@ const PRECACHE = dev
 		];
 
 self.addEventListener('install', (event) => {
-	event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
+	// Past the cache of the browser, which may still hold files of the previous version.
+	const fresh = PRECACHE.map((path) => new Request(path, { cache: 'reload' }));
+	event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(fresh)));
+});
+
+// Sent when the user agrees, so that nothing changes under a page that is in use.
+self.addEventListener('message', (event) => {
+	if (event.data === 'skip-waiting') void self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {

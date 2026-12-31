@@ -4,8 +4,10 @@
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import Notices from '#lib/components/Notices.svelte';
 	import Welcome from '#lib/components/Welcome.svelte';
+	import { platform } from '#lib/platform/registry.ts';
 	import { dialogs } from '#lib/state/dialogs.svelte.ts';
 	import { markReturnable } from '#lib/state/navigation.ts';
+	import { notices } from '#lib/state/notices.svelte.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
 	import { purgeExpired } from '#lib/state/trash.ts';
 	import '#lib/app.css';
@@ -22,6 +24,8 @@
 		// Only these navigations start inside the app, so “back” stays within it.
 		if (to && (type === 'link' || type === 'goto')) markReturnable(to.url.pathname);
 	});
+
+	$effect(() => platform().updates.watch((apply) => notices.update(apply)));
 
 	// Emptying the trash runs in the background: on start, hourly and after a settings change.
 	$effect(() => {

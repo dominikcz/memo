@@ -22,11 +22,17 @@ export interface ServerRules {
 	inside?: boolean;
 }
 
+/**
+ * Pages of the documentation share their names with the Markdown files beside them. Where
+ * Apache has `MultiViews` on, it answers such an address with “not found” before any rule.
+ */
+const NO_MULTIVIEWS = 'Options -MultiViews\n\n';
+
 const htaccess = ({ base, fallback, files, inside }: ServerRules) => `# Written by the build.
 DirectoryIndex ${fallback}
 AddType application/manifest+json .webmanifest
 
-RewriteEngine On
+${inside ? NO_MULTIVIEWS : ''}RewriteEngine On
 RewriteBase ${base}/
 RewriteCond %{REQUEST_FILENAME} !-f
 ${inside ? '' : 'RewriteCond %{REQUEST_FILENAME} !-d\n'}RewriteRule !^${files}/ ${fallback} [L]

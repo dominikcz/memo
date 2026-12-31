@@ -24,6 +24,8 @@ Only in these cases:
 - Writing in a private window: everything disappears when you close it
 - A browser that cleans up on its own when space runs out, or when a site has not been used for a long time
 
+Memo asks the browser not to do the last one. Some browsers ask you; say yes. The others decide by themselves, and are more willing once Memo is [installed](./getting-started#install-it-like-an-app). **Backup** in the settings tells you where you stand.
+
 There is no other copy, so none of this can be undone unless you have made [a backup](./import-export#making-a-backup).
 
 ## Who else can see them

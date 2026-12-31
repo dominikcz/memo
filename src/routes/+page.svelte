@@ -23,7 +23,7 @@
 		sortNotes,
 		type NoteView
 	} from '#lib/domain/list.ts';
-	import { attachmentStore, mediaResolver, noteStore } from '#lib/platform/web.ts';
+	import { platform } from '#lib/platform/registry.ts';
 	import { dialogs } from '#lib/state/dialogs.svelte.ts';
 	import { listView, selectedLabels } from '#lib/state/list-view.svelte.ts';
 	import { noteList } from '#lib/state/note-list.svelte.ts';
@@ -123,16 +123,16 @@
 			case 'archive':
 			case 'unarchive':
 				await change('Failed to archive the notes', () =>
-					setStatus(noteStore, ids, { archived: action === 'archive' })
+					setStatus(platform().notes, ids, { archived: action === 'archive' })
 				);
 				break;
 			case 'restore':
 				await change('Failed to restore the notes', () =>
-					setStatus(noteStore, ids, { deletedAt: null })
+					setStatus(platform().notes, ids, { deletedAt: null })
 				);
 				break;
 			case 'duplicate':
-				await change('Failed to duplicate the notes', () => duplicate(noteStore, ids));
+				await change('Failed to duplicate the notes', () => duplicate(platform().notes, ids));
 				break;
 			case 'delete':
 				if (view !== 'deleted' && settings.useTrash) {
@@ -149,7 +149,7 @@
 						failure: 'Failed to delete the notes',
 						noteIds: ids,
 						preview: () => noteList.preview(ids, (note) => ({ ...note, ...trashed })),
-						run: () => setStatus(noteStore, ids, trashed)
+						run: () => setStatus(platform().notes, ids, trashed)
 					});
 				} else {
 					const agreed = await dialogs.ask({
@@ -165,7 +165,8 @@
 						failure: 'Failed to delete the notes',
 						noteIds: ids,
 						preview: () => noteList.preview(ids, () => null),
-						run: () => deleteForever(ids, noteStore, attachmentStore, mediaResolver)
+						run: () =>
+							deleteForever(ids, platform().notes, platform().attachments, platform().media)
 					});
 				}
 				break;
@@ -291,7 +292,7 @@
 		onclose={() => (labelling = false)}
 		onapply={(added: string[]) => {
 			const ids = chosen.map((note) => note.id);
-			void change('Failed to add the labels', () => addLabels(noteStore, ids, added));
+			void change('Failed to add the labels', () => addLabels(platform().notes, ids, added));
 		}}
 	/>
 {/if}

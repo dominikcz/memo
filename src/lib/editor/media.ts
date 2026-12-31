@@ -1,8 +1,9 @@
 import { attachmentUrl } from '../markdown/attachments.ts';
 import type { TodoMedia } from '../markdown/todo.ts';
 import type { MediaKind, PickedFile } from '../platform/types.ts';
-import { filePicker, saveAttachment } from '../platform/web.ts';
+import { platform } from '../platform/registry.ts';
 import { notices } from '../state/notices.svelte.ts';
+import { saveAttachment } from '../storage/save-attachment.ts';
 
 /** Stores the file and describes how to reference it from Markdown. */
 export async function attach(
@@ -10,7 +11,7 @@ export async function attach(
 	picked: PickedFile,
 	onattach: (id: string) => void
 ): Promise<TodoMedia> {
-	const record = await saveAttachment(picked);
+	const record = await saveAttachment(picked, platform().attachments);
 	onattach(record.id);
 	const image = kind === 'image';
 	return {
@@ -26,7 +27,7 @@ export async function pickAttachment(
 	onattach: (id: string) => void
 ): Promise<TodoMedia | null> {
 	try {
-		const picked = await filePicker.pick(kind);
+		const picked = await platform().files.pick(kind);
 		return picked ? await attach(kind, picked, onattach) : null;
 	} catch (error) {
 		notices.error('Failed to attach the file', error);

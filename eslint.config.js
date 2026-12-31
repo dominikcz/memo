@@ -39,6 +39,27 @@ export default defineConfig(
 		}
 	},
 	{
+		// The app works with any platform, as long as it asks for its services.
+		files: ['src/**/*.{ts,svelte}'],
+		ignores: ['src/lib/platform/**', 'src/hooks.client.ts', 'src/**/*.spec.ts'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					patterns: [
+						{
+							group: [
+								'**/platform/{web,transfer,speech,recorder,updates}*',
+								'**/storage/{notes,attachments}.ts'
+							],
+							message: 'Use platform() from platform/registry.ts.'
+						}
+					]
+				}
+			]
+		}
+	},
+	{
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
 		rules: {}

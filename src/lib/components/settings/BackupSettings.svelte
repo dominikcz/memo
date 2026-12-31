@@ -2,12 +2,14 @@
 <script lang="ts">
 	import Download from '@lucide/svelte/icons/download';
 	import { formatDate } from '../../domain/date-format.ts';
+	import { platform } from '../../platform/registry.ts';
 	import { dateStyle, settings } from '../../state/settings.svelte.ts';
 	import { backUp } from '../../state/transfer.ts';
 	import ImportButton from '../ImportButton.svelte';
 	import Setting from './Setting.svelte';
 
 	let busy = $state(false);
+	const persisted = platform().protection.persisted();
 
 	async function save() {
 		busy = true;
@@ -33,6 +35,15 @@
 			? formatDate(new Date(settings.lastBackup), dateStyle(), { withTime: true })
 			: 'never'}
 	</p>
+	{#await persisted then kept}
+		{#if kept !== null}
+			<p class="muted">
+				{kept
+					? 'The browser keeps your notes until you delete them or clear the data of this site.'
+					: 'The browser may delete your notes when the device runs short of space. Installing Memo as an app helps.'}
+			</p>
+		{/if}
+	{/await}
 </Setting>
 
 <style>

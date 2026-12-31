@@ -1,5 +1,7 @@
 /** Dictation with the speech recognition built into the browser. */
 type Availability = 'unavailable' | 'downloadable' | 'downloading' | 'available';
+import type { DictationOptions, Speech, SpeechModel } from './types.ts';
+
 interface LocalOptions {
 	langs: string[];
 	processLocally: boolean;
@@ -30,12 +32,6 @@ interface RecognitionConstructor {
 	install?(options: LocalOptions): Promise<boolean>;
 }
 
-/** `starting` until the microphone is open, `hearing` while someone speaks. */
-export type SpeechPhase = 'starting' | 'listening' | 'hearing';
-
-/** Whether speech in the language of the browser can be recognized without any service. */
-export type SpeechModel = 'ready' | 'downloadable' | 'none';
-
 function recognition(): RecognitionConstructor | undefined {
 	const scope = window as {
 		SpeechRecognition?: RecognitionConstructor;
@@ -44,11 +40,11 @@ function recognition(): RecognitionConstructor | undefined {
 	return scope.SpeechRecognition ?? scope.webkitSpeechRecognition;
 }
 
-export const speechSupported = () => !!recognition();
+const speechSupported = () => !!recognition();
 
 const localOptions = (): LocalOptions => ({ langs: [navigator.language], processLocally: true });
 
-export async function localModel(): Promise<SpeechModel> {
+async function localModel(): Promise<SpeechModel> {
 	const Constructor = recognition();
 	if (!Constructor?.available) return 'none';
 	// Some browsers never answer; dictation must not wait for them.
@@ -65,27 +61,16 @@ export async function localModel(): Promise<SpeechModel> {
 	}
 }
 
-/** Downloads the model; has to be called from a click. */
-export const installLocalModel = () => recognition()!.install!(localOptions());
+const installLocalModel = () => recognition()!.install!(localOptions());
 
-/** Reports recognized phrases until the returned function is called or the browser stops. */
-export function startDictation({
+function startDictation({
 	local,
 	ontext,
 	oninterim,
 	onphase,
 	onerror,
 	onend
-}: {
-	/** Recognize on the device; only when its model is `ready`. */
-	local: boolean;
-	ontext: (text: string) => void;
-	/** What is being heard, before it is settled. */
-	oninterim: (text: string) => void;
-	onphase: (phase: SpeechPhase) => void;
-	onerror: (reason: string) => void;
-	onend: () => void;
-}): () => void {
+}: DictationOptions): () => void {
 	const Constructor = recognition()!;
 	const session = new Constructor();
 	session.continuous = true;
@@ -112,3 +97,10 @@ export function startDictation({
 	session.start();
 	return () => session.stop();
 }
+
+export const webSpeech: Speech = {
+	supported: speechSupported,
+	localModel,
+	installLocalModel,
+	start: startDictation
+};

@@ -6,18 +6,8 @@
 	import SwitchCamera from '@lucide/svelte/icons/switch-camera';
 	import { onDestroy, untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
-	import {
-		cameraCount,
-		captureError,
-		closeStream,
-		openStream,
-		startRecording,
-		takePhoto,
-		watchLevel,
-		type CaptureMode,
-		type Facing
-	} from '../platform/recorder.ts';
-	import type { MediaKind, PickedFile } from '../platform/types.ts';
+	import { platform } from '../platform/registry.ts';
+	import type { CaptureMode, Facing, MediaKind, PickedFile, Recording } from '../platform/types.ts';
 
 	interface Props {
 		onsave: (kind: MediaKind, picked: PickedFile) => void;
@@ -26,12 +16,14 @@
 
 	let { onsave, onclose }: Props = $props();
 
+	const capture = platform().capture;
+
 	const MODES: Record<CaptureMode, string> = { audio: 'Audio', video: 'Video', photo: 'Photo' };
 
 	let mode = $state<CaptureMode>('audio');
 	let facing: Facing = 'environment';
 	let stream = $state.raw<MediaStream | null>(null);
-	let recording = $state.raw<ReturnType<typeof startRecording> | null>(null);
+	let recording = $state.raw<Recording | null>(null);
 	let problem = $state('');
 	let level = $state(0);
 	let seconds = $state(0);
@@ -50,7 +42,7 @@
 		stopLevel?.();
 		stopLevel = undefined;
 		level = 0;
-		if (stream) closeStream(stream);
+		if (stream) capture.close(stream);
 		stream = null;
 	}
 
@@ -60,13 +52,13 @@
 		problem = '';
 		const current = request;
 		try {
-			const opened = await openStream(mode, facing);
-			if (current !== request) return closeStream(opened);
+			const opened = await capture.open(mode, facing);
+			if (current !== request) return capture.close(opened);
 			stream = opened;
-			if (mode !== 'photo') stopLevel = watchLevel(opened, (value) => (level = value));
-			cameras = await cameraCount();
+			if (mode !== 'photo') stopLevel = capture.watchLevel(opened, (value) => (level = value));
+			cameras = await capture.cameraCount();
 		} catch (error) {
-			if (current === request) problem = captureError(error, mode);
+			if (current === request) problem = capture.describeError(error, mode);
 		}
 	}
 
@@ -84,7 +76,7 @@
 		if (!stream || mode === 'photo') return;
 		const kind = mode;
 		try {
-			const session = startRecording(stream, kind);
+			const session = capture.record(stream, kind);
 			recording = session;
 			seconds = 0;
 			const started = Date.now();
@@ -101,7 +93,7 @@
 	async function shoot() {
 		if (!preview) return;
 		try {
-			finish('image', await takePhoto(preview));
+			finish('image', await capture.takePhoto(preview));
 		} catch (error) {
 			problem = error instanceof Error ? error.message : String(error);
 		}
@@ -205,7 +197,7 @@
 			{recording ? 'Discard' : 'Cancel'}
 		</button>
 		{#if recording}
-			<button type="button" class="button primary" onclick={recording.stop}>
+			<button type="button" class="button primary" onclick={() => recording?.stop()}>
 				<Square size={14} fill="currentColor" /> Stop and add
 			</button>
 		{:else if mode === 'photo'}

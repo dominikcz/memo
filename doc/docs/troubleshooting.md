@@ -15,6 +15,14 @@ First check that they are not just out of sight:
 
 If the data of the site was cleared, the notes cannot be recovered from Memo. If you have a [backup](/guide/import-export#making-a-backup), import it.
 
+## A new version does not show up
+
+Memo tells you when a new version is ready: press **Reload** in the message. If there is no message and the version at the end of the settings is still the old one, close every tab and window of Memo, then open it again. Reloading the page is not enough, and clearing the cache does not help.
+
+::: danger Do not clear the data of the site
+That deletes your notes.
+:::
+
 ## Notes from my computer are not on my phone
 
 Memo does not synchronize. You can [copy them over](/guide/import-export#moving-to-another-device) with an export.

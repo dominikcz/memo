@@ -1,15 +1,12 @@
 /** Recording sound and video and taking photos with the devices of the browser. */
 import { formatDoneAt } from '../domain/reminder.ts';
 
-export type CaptureMode = 'audio' | 'video' | 'photo';
+import type { Capture, CaptureMode, Facing, Recording } from './types.ts';
 
-/** Which camera of a phone: the one facing away from the user, or towards them. */
-export type Facing = 'environment' | 'user';
-
-export const captureSupported = () =>
+const captureSupported = () =>
 	!!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined';
 
-export function openStream(mode: CaptureMode, facing: Facing): Promise<MediaStream> {
+function openStream(mode: CaptureMode, facing: Facing): Promise<MediaStream> {
 	const video = { facingMode: facing, width: { ideal: mode === 'photo' ? 1920 : 1280 } };
 	return navigator.mediaDevices.getUserMedia({
 		audio: mode !== 'photo',
@@ -17,13 +14,12 @@ export function openStream(mode: CaptureMode, facing: Facing): Promise<MediaStre
 	});
 }
 
-export const closeStream = (stream: MediaStream) =>
-	stream.getTracks().forEach((track) => track.stop());
+const closeStream = (stream: MediaStream) => stream.getTracks().forEach((track) => track.stop());
 
-export const cameraCount = async () =>
+const cameraCount = async () =>
 	(await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput').length;
 
-export function captureError(error: unknown, mode: CaptureMode): string {
+function captureError(error: unknown, mode: CaptureMode): string {
 	const device = mode === 'audio' ? 'microphone' : 'camera';
 	const name = error instanceof DOMException ? error.name : '';
 	if (name === 'NotAllowedError') {
@@ -34,8 +30,7 @@ export function captureError(error: unknown, mode: CaptureMode): string {
 	return `Cannot use the ${device}: ${error instanceof Error ? error.message : String(error)}`;
 }
 
-/** Reports the loudness of the microphone, from 0 to 1, until the returned function is called. */
-export function watchLevel(stream: MediaStream, onlevel: (level: number) => void): () => void {
+function watchLevel(stream: MediaStream, onlevel: (level: number) => void): () => void {
 	const context = new AudioContext();
 	const analyser = context.createAnalyser();
 	analyser.fftSize = 512;
@@ -75,14 +70,9 @@ const fileName = (kind: string, extension: string) =>
 
 let active = 0;
 
-/** While something is being recorded, leaving the screen would lose it. */
-export const isRecording = () => active > 0;
+const isRecording = () => active > 0;
 
-/**
- * Records the stream. `file` resolves once recording ends, by `stop` or because the device
- * was disconnected.
- */
-export function startRecording(stream: MediaStream, mode: 'audio' | 'video') {
+function startRecording(stream: MediaStream, mode: 'audio' | 'video'): Recording {
 	const format = FORMATS[mode].find(([type]) => MediaRecorder.isTypeSupported(type));
 	const recorder = new MediaRecorder(stream, format && { mimeType: format[0] });
 	const chunks: Blob[] = [];
@@ -108,8 +98,7 @@ export function startRecording(stream: MediaStream, mode: 'audio' | 'video') {
 	};
 }
 
-/** The picture the preview shows at this moment. */
-export function takePhoto(video: HTMLVideoElement): Promise<File> {
+function takePhoto(video: HTMLVideoElement): Promise<File> {
 	const canvas = document.createElement('canvas');
 	canvas.width = video.videoWidth;
 	canvas.height = video.videoHeight;
@@ -125,3 +114,15 @@ export function takePhoto(video: HTMLVideoElement): Promise<File> {
 		)
 	);
 }
+
+export const webCapture: Capture = {
+	supported: captureSupported,
+	open: openStream,
+	close: closeStream,
+	cameraCount,
+	describeError: captureError,
+	watchLevel,
+	record: startRecording,
+	takePhoto,
+	isRecording
+};

@@ -6,7 +6,7 @@ import { mount, unmount } from 'svelte';
 import { formatDate } from '../domain/date-format.ts';
 import { parseDateTime } from '../domain/reminder.ts';
 import { attachmentId } from '../markdown/attachments.ts';
-import { mediaResolver } from '../platform/web.ts';
+import { platform } from '../platform/registry.ts';
 import type { MediaState } from '../platform/types.ts';
 import { notices } from '../state/notices.svelte.ts';
 import { dateStyle } from '../state/settings.svelte.ts';
@@ -140,10 +140,12 @@ export const MemoImage = Image.extend({
 					show({ status: 'ready', url: src, mimeType: '', name: alt }, alt);
 					return;
 				}
-				mediaResolver.resolve(id).then(
-					(state) => show(state, alt),
-					(error: unknown) => notices.error('Failed to load the image', error)
-				);
+				platform()
+					.media.resolve(id)
+					.then(
+						(state) => show(state, alt),
+						(error: unknown) => notices.error('Failed to load the image', error)
+					);
 			};
 			render(node.attrs);
 

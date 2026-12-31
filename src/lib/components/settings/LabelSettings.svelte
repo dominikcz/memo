@@ -5,7 +5,7 @@
 	import { allLabels } from '../../domain/list.ts';
 	import { normalizeLabels } from '../../domain/note.ts';
 	import { colorName, type PaletteColor } from '../../domain/palette.ts';
-	import { noteStore } from '../../platform/web.ts';
+	import { platform } from '../../platform/registry.ts';
 	import { dialogs } from '../../state/dialogs.svelte.ts';
 	import { noteList } from '../../state/note-list.svelte.ts';
 	import { settings, updateSettings } from '../../state/settings.svelte.ts';
@@ -91,7 +91,7 @@
 					updateSettings({ labels: normalizeLabels([...kept, from]) });
 				};
 			},
-			run: () => renameLabel(noteStore, from, to)
+			run: () => renameLabel(platform().notes, from, to)
 		});
 	}
 
@@ -122,7 +122,7 @@
 					if (listed) updateSettings({ labels: normalizeLabels([...settings.labels, name]) });
 				};
 			},
-			run: () => removeLabel(noteStore, name)
+			run: () => removeLabel(platform().notes, name)
 		});
 	}
 
@@ -156,7 +156,7 @@
 					updateSettings({ colors: settings.colors.toSpliced(position, 0, color) });
 				};
 			},
-			run: () => removeColor(noteStore, color.id)
+			run: () => removeColor(platform().notes, color.id)
 		});
 	}
 </script>

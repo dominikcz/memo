@@ -1,6 +1,7 @@
 import type { Note } from '../domain/note.ts';
-import { noteStore } from '../platform/web.ts';
+import { platform } from '../platform/registry.ts';
 import { notices } from './notices.svelte.ts';
+import { protectData } from './protect.ts';
 
 /** The last loaded list; thanks to it, returning from the editor does not flash an empty screen. */
 class NoteList {
@@ -29,8 +30,9 @@ class NoteList {
 
 	async refresh() {
 		try {
-			const { notes, errors } = await noteStore.list();
+			const { notes, errors } = await platform().notes.list();
 			this.items = notes;
+			if (notes.length) void protectData();
 			if (errors.length) {
 				notices.error(`Skipped damaged notes (${errors.length}): ${errors[0]}`);
 			}
