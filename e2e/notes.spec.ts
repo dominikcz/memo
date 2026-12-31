@@ -554,5 +554,9 @@ test.describe('Filters, sorting and cards', () => {
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 		await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(19, 19, 22)');
 		await expect(page.getByText('no account, no cloud')).toBeVisible();
+		// The bars of the system follow, whatever the system prefers.
+		for (const meta of await page.locator('meta[name="theme-color"]').all()) {
+			await expect(meta).toHaveAttribute('content', '#131316');
+		}
 	});
 });

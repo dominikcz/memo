@@ -338,7 +338,7 @@ test.describe('Settings', () => {
 		await expect(page.getByText('No settings match the filter.')).toBeVisible();
 		await expect(settings).toHaveCount(0);
 		await filter.fill('');
-		await expect(sections).toHaveCount(7);
+		await expect(sections).toHaveCount(8);
 	});
 
 	test('the documentation opens in a new tab, past the router and the service worker', async ({

@@ -146,6 +146,32 @@ export interface AppUpdates {
 	watch(onready: (apply: () => void) => void): () => void;
 }
 
+/** A note or a task that becomes due. */
+export interface Reminder {
+	/** Tells reminders apart, so that one is not shown twice. */
+	key: string;
+	noteId: string;
+	/** When it is due, in milliseconds. */
+	at: number;
+	title: string;
+	body: string;
+}
+
+/** Notifications of the system about what is due. */
+export interface Notifications {
+	supported(): boolean;
+	permission(): 'default' | 'granted' | 'denied';
+	/**
+	 * Asks for permission, so it has to be called from a click. What becomes due from then on is
+	 * announced.
+	 */
+	enable(): Promise<boolean>;
+	/** Takes all reminders, again and again, and shows those that became due since the last call. */
+	announce(reminders: readonly Reminder[]): Promise<void>;
+	/** Calls `onopen` when the user taps a notification. Returns how to stop watching. */
+	watchOpen(onopen: (noteId: string) => void): () => void;
+}
+
 /** Everything of the platform the app is running on. */
 export interface Platform {
 	notes: NoteStore;
@@ -157,10 +183,5 @@ export interface Platform {
 	capture: Capture;
 	protection: DataProtection;
 	updates: AppUpdates;
-}
-
-/** Local notifications - next stage, only the contract for now. */
-export interface NotificationScheduler {
-	schedule(noteId: string, at: string, title: string): Promise<void>;
-	cancel(noteId: string): Promise<void>;
+	notifications: Notifications;
 }

@@ -17,6 +17,7 @@ import type {
 } from 'mdast';
 import { hasLeadingStar, stripLeadingStars } from '../domain/note.ts';
 import { extractReminder, formatReminderMarker } from '../domain/reminder.ts';
+import { attachmentId } from './attachments.ts';
 import { parseMarkdown, stringifyMarkdown, walk } from './mdast.ts';
 
 type Mark = NonNullable<JSONContent['marks']>[number];
@@ -178,6 +179,17 @@ function inline(nodes: PhrasingContent[], defs: Definitions, marks: Mark[] = [])
 	});
 	const image = (src: string, alt: string | null | undefined, title?: string | null) =>
 		atom({ type: 'image', attrs: { src, alt: alt ?? null, title: title ?? null } });
+	/** `null` for other links, also for one whose text has formatting of its own. */
+	const recording = (
+		url: string,
+		title: string | null | undefined,
+		children: PhrasingContent[]
+	) => {
+		const [only, ...rest] = children;
+		if (attachmentId(url) === null || only?.type !== 'text' || rest.length) return null;
+		const name = only.value.replace(/\r?\n/g, ' ');
+		return atom({ type: 'recording', attrs: { src: url, name, title: title ?? null } });
+	};
 
 	return nodes.flatMap((node): JSONContent[] => {
 		switch (node.type) {
@@ -192,12 +204,17 @@ function inline(nodes: PhrasingContent[], defs: Definitions, marks: Mark[] = [])
 			case 'inlineCode':
 				return text(node.value, [{ type: 'code' }]);
 			case 'link':
-				return nested(node.children, link(node.url, node.title));
+				return (
+					recording(node.url, node.title, node.children) ??
+					nested(node.children, link(node.url, node.title))
+				);
 			case 'linkReference': {
 				const def = defs.get(node.identifier);
-				return def
-					? nested(node.children, link(def.url, def.title))
-					: inline(node.children, defs, marks);
+				if (!def) return inline(node.children, defs, marks);
+				return (
+					recording(def.url, def.title, node.children) ??
+					nested(node.children, link(def.url, def.title))
+				);
 			}
 			case 'image':
 				return image(node.url, node.alt, node.title);
@@ -434,6 +451,15 @@ function leaf(node: JSONContent): PhrasingContent[] {
 					url: attr<string>(node, 'src') ?? '',
 					alt: attr<string>(node, 'alt') ?? '',
 					title: attr<string>(node, 'title') ?? null
+				}
+			];
+		case 'recording':
+			return [
+				{
+					type: 'link',
+					url: attr<string>(node, 'src') ?? '',
+					title: attr<string>(node, 'title') ?? null,
+					children: [{ type: 'text', value: attr<string>(node, 'name') ?? '' }]
 				}
 			];
 		case 'hardBreak':

@@ -17,7 +17,7 @@ These buttons are in every note and list:
 
 You can also paste a picture, or drag it in from another window.
 
-In a note, a picture appears where the cursor is and recordings line up below the text. In a list, everything sits above the tasks. On the main screen you can flip through the media of a note and play a recording without opening it.
+In a note, a picture appears where the cursor is, and a recording is added at the end of the text as a player. In a list, everything sits above the tasks. To remove a recording, press **×** next to its name; **Undo** brings it back. On the main screen you can flip through the media of a note and play a recording without opening it.
 
 ## Recording
 

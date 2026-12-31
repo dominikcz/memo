@@ -1,6 +1,7 @@
 /** The implementation of the platform services for browsers. */
 import { attachmentStore } from '../storage/attachments.ts';
 import { noteStore } from '../storage/notes.ts';
+import { webNotifications } from './notifications.ts';
 import { webCapture } from './recorder.ts';
 import { webSpeech } from './speech.ts';
 import { noteTransfer } from './transfer.ts';
@@ -151,5 +152,6 @@ export const webPlatform: Platform = {
 	speech: webSpeech,
 	capture: webCapture,
 	protection,
-	updates: webUpdates
+	updates: webUpdates,
+	notifications: webNotifications
 };

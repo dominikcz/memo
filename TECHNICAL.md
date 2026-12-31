@@ -39,21 +39,21 @@ npm run test:e2e   # Playwright against a fresh static build
 
 ## Structure
 
-| Directory            | Contents                                                                                            |
-| -------------------- | --------------------------------------------------------------------------------------------------- |
-| `src/routes`         | screens: main screen, note editor, settings                                                         |
-| `src/lib/components` | cards, selection, note form, settings, first-run screen, notices                                    |
-| `src/lib/editor`     | note editor (Tiptap), TODO editor, their toolbars                                                   |
-| `src/lib/domain`     | note model with validation, views, search, TODO operations, dates, sorting                          |
-| `src/lib/markdown`   | Markdown ↔ editor document and TODO list, card previews, export                                     |
-| `src/lib/platform`   | platform interfaces, their registry and the web version: files, sharing, speech, recording, updates |
-| `src/lib/storage`    | IndexedDB repositories and actions on notes (archive, trash, copies, labels), import                |
-| `src/lib/state`      | settings, loaded notes, filters, messages, navigation                                               |
-| `src/service-worker` | offline support                                                                                     |
+| Directory            | Contents                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `src/routes`         | screens: main screen, note editor, settings                                                                        |
+| `src/lib/components` | cards, selection, note form, settings, first-run screen, notices                                                   |
+| `src/lib/editor`     | note editor (Tiptap), TODO editor, their toolbars                                                                  |
+| `src/lib/domain`     | note model with validation, views, search, TODO operations, dates, sorting                                         |
+| `src/lib/markdown`   | Markdown ↔ editor document and TODO list, card previews, export                                                    |
+| `src/lib/platform`   | platform interfaces, their registry and the web version: files, sharing, speech, recording, updates, notifications |
+| `src/lib/storage`    | IndexedDB repositories and actions on notes (archive, trash, copies, labels), import                               |
+| `src/lib/state`      | settings, loaded notes, filters, messages, navigation                                                              |
+| `src/service-worker` | offline support                                                                                                    |
 
 ## Platform services
 
-Everything that differs between a browser, Capacitor and Tauri is described in `platform/types.ts`: stores, file picker, media, sharing, speech, capture, protection of the data and updates. The app asks `platform()` from `platform/registry.ts` for them. The web version is `platform/web.ts`, provided at start by `src/hooks.client.ts`; another platform provides its own there. ESLint forbids importing an implementation anywhere else.
+Everything that differs between a browser, Capacitor and Tauri is described in `platform/types.ts`: stores, file picker, media, sharing, speech, capture, protection of the data, updates and notifications. The app asks `platform()` from `platform/registry.ts` for them. The web version is `platform/web.ts`, provided at start by `src/hooks.client.ts`; another platform provides its own there. ESLint forbids importing an implementation anywhere else.
 
 ## Updates and keeping the data
 
@@ -124,6 +124,18 @@ A backup is such a `.zip` with every note but the deleted ones, plus `memo-setti
 
 `markdown/import.ts` reads Markdown and `storage/import.ts` plans the import of the chosen files, ZIP archives included, and stores it: attachments first, then all notes in one transaction. A note with the same `id` and `updated` is skipped (or taken out of the trash), another version of it is added as a copy. Front matter that is not understood stays in the note as a `yaml` block. Settings from a backup are restored only on request and never remove a color that notes here use; trash settings that would delete notes at once are left as they were.
 
+## Notifications
+
+A web app cannot plan a notification ahead without a push server, and Memo has none. So the running app reads the notes every 15 seconds and when it comes back to the front (`state/reminders.ts`), and the platform shows what became due since the last time (`platform/notifications.ts`), which it remembers in `localStorage`. The notifications are shown through the service worker, because Android requires it; a tap on one opens the note.
+
 ## Dictation and recording
 
 Speech is recognized on the device when the browser reports its model as available, otherwise by the service of the browser. A phrase works like typing: it goes where the cursor is and replaces the selection. Recordings are made with `MediaRecorder`; sound alone is saved as `.weba`, `.ogg` or `.m4a`, depending on what the browser can write.
+
+In the note editor a link to an audio or video attachment with plain text is a node of its own (`recording` in `editor/schema.ts`): a player with the name and a button that removes it. In Markdown it stays the same link.
+
+Firefox on Android refuses a request for camera and microphone together, without asking, when the microphone is already allowed for the site. After such a refusal the recorder asks for the camera and the microphone one by one (`platform/recorder.ts`).
+
+## Phone screens
+
+The viewport has `interactive-widget=resizes-content`, so the on-screen keyboard shrinks the page and what sits at its bottom (dictation panel, messages) stays visible. The system bars take the background color of the app: `meta[name=theme-color]` follows the theme (`state/settings.svelte.ts`), while the manifest, which cannot depend on it, has the dark one. An installed app may need a day or so to pick up a changed manifest.

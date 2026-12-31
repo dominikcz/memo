@@ -52,6 +52,8 @@ export interface Settings {
 	onboarded: boolean;
 	/** The user agreed that dictation may use an online speech service. */
 	speechConsent: boolean;
+	/** Show a system notification when something is due. */
+	notifications: boolean;
 	/** When everything was last backed up, `null` = never. */
 	lastBackup: number | null;
 }
@@ -102,6 +104,7 @@ export function parseSettings(stored: Partial<Settings>, fallback: Settings): Se
 			: fallback.lastTrashDays,
 		onboarded: flag(stored.onboarded, fallback.onboarded),
 		speechConsent: flag(stored.speechConsent, fallback.speechConsent),
+		notifications: flag(stored.notifications, fallback.notifications),
 		lastBackup: typeof stored.lastBackup === 'number' ? stored.lastBackup : fallback.lastBackup
 	};
 }
@@ -130,6 +133,7 @@ function load(): Settings {
 		lastTrashDays: 30,
 		onboarded: false,
 		speechConsent: false,
+		notifications: false,
 		lastBackup: null
 	};
 	if (!browser) return defaults;
@@ -147,7 +151,7 @@ function load(): Settings {
 export const settings = $state<Settings>(load());
 
 /** What belongs to this device and not into a backup. */
-const DEVICE_ONLY = ['onboarded', 'speechConsent', 'lastBackup'];
+const DEVICE_ONLY = ['onboarded', 'speechConsent', 'notifications', 'lastBackup'];
 
 export const backupSettings = () =>
 	JSON.stringify(settings, (key, value: unknown) =>
@@ -157,6 +161,17 @@ export const backupSettings = () =>
 /** The arguments of `formatDate` chosen by the user. */
 export const dateStyle = () => ({ format: settings.dateFormat, pattern: settings.datePattern });
 
+/** The background of the two color schemes, as in `app.css` and `app.html`. */
+const BACKGROUND = { light: '#f5f5f2', dark: '#131316' };
+
+/** The bars of the system take the color of the page, also when the scheme is forced. */
+function colorSystemBars() {
+	for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+		const own = meta.media.includes('dark') ? 'dark' : 'light';
+		meta.content = BACKGROUND[settings.theme === 'system' ? own : settings.theme];
+	}
+}
+
 function applyAppearance() {
 	const root = document.documentElement;
 	root.dataset.theme = settings.theme;
@@ -165,6 +180,7 @@ function applyAppearance() {
 	const tones = accentTones(settings.accent);
 	root.style.setProperty('--accent-on-light', tones.light);
 	root.style.setProperty('--accent-on-dark', tones.dark);
+	colorSystemBars();
 }
 
 if (browser) applyAppearance();

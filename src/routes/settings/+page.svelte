@@ -8,6 +8,7 @@
 	import HomeSettings from '#lib/components/settings/HomeSettings.svelte';
 	import LabelSettings from '#lib/components/settings/LabelSettings.svelte';
 	import NoteSettings from '#lib/components/settings/NoteSettings.svelte';
+	import ReminderSettings from '#lib/components/settings/ReminderSettings.svelte';
 	import { scrollBehavior } from '#lib/components/settings/scroll.ts';
 	import SectionTabs from '#lib/components/settings/SectionTabs.svelte';
 	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
@@ -19,13 +20,14 @@
 	const sections = [
 		{ id: 'main-screen', title: 'Main screen', component: HomeSettings },
 		{ id: 'note-appearance', title: 'Note appearance', component: NoteSettings },
-		{ id: 'labels-colors', title: 'Labels and colors', component: LabelSettings },
+		{ id: 'labels-colors', title: 'Labels and colors', tab: 'Labels', component: LabelSettings },
 		{
 			id: 'done-tasks',
 			title: 'Done tasks in TODO lists',
 			tab: 'Done tasks',
 			component: TodoSettings
 		},
+		{ id: 'reminders', title: 'Reminders', component: ReminderSettings },
 		{ id: 'backup', title: 'Backup', component: BackupSettings },
 		{ id: 'deleting', title: 'Deleting', component: TrashSettings },
 		{ id: 'help', title: 'Help', component: HelpSettings }

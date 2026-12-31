@@ -52,7 +52,13 @@ See [Linked files and copies](/guide/media#linked-files-and-copies) for the reas
 
 ## Recording does not start
 
-Memo tells you what went wrong: no permission, no device, or a device used by another program. Close video calls and other apps that may be using the camera or the microphone, then try again.
+Memo tells you what went wrong: no permission, no device, or a device used by another program. Close video calls and other apps that may be using the camera or the microphone, then press **Try again**.
+
+If access is blocked, tap or click the icon at the start of the address bar, change the permission for the camera or the microphone and press **Try again**. An app on your home screen has no address bar: open Memo in the same browser and do it there. If the browser shows nothing to change, check that the system allows the browser to use the camera and the microphone.
+
+## A blank screen when leaving the app
+
+An app added to the home screen with Firefox on Android may show an empty screen when you leave it with **Back**. Press **Back** once more. This is how the browser behaves; nothing is lost.
 
 ## A file was not imported
 
@@ -60,7 +66,11 @@ Memo reads Markdown, text, pictures, sound, video and ZIP files with those insid
 
 ## Memo did not remind me
 
-It does not send notifications. Due dates are only shown in the app, in the **Reminders** view and on cards.
+- **Are notifications on?** Tick **Notify me when something is due** in the [settings](/guide/settings#reminders). A notification appears right away to show that it works.
+- **No notification appeared then.** Check that your system allows notifications from your browser.
+- **Memo was closed or asleep.** It can notify you only while it is running. A phone may stop it in the background; what you missed is shown when you open it again.
+
+For something you must not miss, set an alarm as well.
 
 ## Something else
 

@@ -18,7 +18,7 @@
 	import { spacing } from './dictation.ts';
 	import EditorToolbar from './EditorToolbar.svelte';
 	import { attach, imageFiles, pickAttachment } from './media.ts';
-	import { createTaskItem, MemoImage } from './node-views.ts';
+	import { createTaskItem, MemoImage, MemoRecording } from './node-views.ts';
 	import ReminderPanel from './ReminderPanel.svelte';
 	import { memoExtensions } from './schema.ts';
 
@@ -49,7 +49,7 @@
 		reminder = null;
 	}
 
-	/** Images go where the cursor is; recordings are linked at the end and get a player below. */
+	/** Images go where the cursor is, recordings to the end. */
 	function insert({ url, name, image }: TodoMedia) {
 		if (!editor) return;
 		if (image) {
@@ -59,12 +59,16 @@
 				.insertContent({ type: 'image', attrs: { src: url, alt: name } })
 				.run();
 		} else {
+			const { doc } = editor.state;
+			const recording = { type: 'recording', attrs: { src: url, name } };
+			// An empty line at the end is the place for it, not something to leave above it.
+			const empty = doc.lastChild?.type.name === 'paragraph' && !doc.lastChild.content.size;
 			editor
 				.chain()
-				.insertContentAt(editor.state.doc.content.size, {
-					type: 'paragraph',
-					content: [{ type: 'text', text: name, marks: [{ type: 'link', attrs: { href: url } }] }]
-				})
+				.insertContentAt(
+					doc.content.size - (empty ? 1 : 0),
+					empty ? recording : { type: 'paragraph', content: [recording] }
+				)
 				.run();
 			changes.flush();
 		}
@@ -149,7 +153,8 @@
 				element,
 				extensions: memoExtensions({
 					taskItem: createTaskItem(openReminder),
-					image: MemoImage
+					image: MemoImage,
+					recording: MemoRecording
 				}),
 				content: markdownToDoc(value),
 				editorProps: {
@@ -282,6 +287,16 @@
 
 		.selectedCell {
 			background: var(--accent-soft);
+		}
+
+		.memo-recording {
+			display: block;
+
+			ul {
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
 		}
 
 		.memo-image img {

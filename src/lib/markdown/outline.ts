@@ -47,6 +47,7 @@ function plainText(nodes: JSONContent[] = []): string {
 			if (node.type === 'image') return (node.attrs?.alt as string | null) || 'Image';
 			if (node.type === 'rawHtmlInline') return stripTags(String(node.attrs?.value ?? ''));
 			if (node.type === 'hardBreak') return '\n';
+			if (node.type === 'recording') return String(node.attrs?.name ?? '');
 			return plainText(node.content);
 		})
 		.join('');
@@ -136,6 +137,7 @@ function linesFrom(nodes: JSONContent[] = []): PreviewLine[] {
 
 /** A link to an attached file other than a picture. */
 const isRecording = (node: JSONContent) =>
+	node.type === 'recording' ||
 	!!node.marks?.some((mark) => mark.type === 'link' && attachmentId(String(mark.attrs?.href)));
 
 /** What a card shows in its carousel is not repeated as text. */

@@ -196,7 +196,9 @@
 		<button type="button" class="button" onclick={onclose}>
 			{recording ? 'Discard' : 'Cancel'}
 		</button>
-		{#if recording}
+		{#if problem && !stream}
+			<button type="button" class="button primary" onclick={prepare}>Try again</button>
+		{:else if recording}
 			<button type="button" class="button primary" onclick={() => recording?.stop()}>
 				<Square size={14} fill="currentColor" /> Stop and add
 			</button>

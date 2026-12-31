@@ -32,6 +32,27 @@ self.addEventListener('message', (event) => {
 	if (event.data === 'skip-waiting') void self.skipWaiting();
 });
 
+// A tapped reminder opens its note, in a window of the app that is open already if there is one.
+self.addEventListener('notificationclick', (event) => {
+	event.notification.close();
+	const noteId = (event.notification.data as { noteId?: string } | null)?.noteId;
+	event.waitUntil(
+		(async () => {
+			const windows = await self.clients.matchAll({ type: 'window' });
+			const app = windows.find((client) => {
+				const { pathname } = new URL(client.url);
+				return pathname !== DOCS && !pathname.startsWith(`${DOCS}/`);
+			});
+			if (app) {
+				await app.focus();
+				if (noteId) app.postMessage({ type: 'open-note', noteId });
+			} else {
+				await self.clients.openWindow(resolve('/note/[[id]]', { id: noteId }));
+			}
+		})()
+	);
+});
+
 self.addEventListener('activate', (event) => {
 	event.waitUntil(
 		(async () => {

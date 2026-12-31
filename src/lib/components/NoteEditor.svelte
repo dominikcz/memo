@@ -27,7 +27,7 @@
 	import { colorName, type PaletteColor } from '../domain/palette.ts';
 	import TodoEditor from '../editor/TodoEditor.svelte';
 	import { deferred } from '../editor/deferred.ts';
-	import { attachmentRefs, attachmentUrl } from '../markdown/attachments.ts';
+	import { attachmentRefs } from '../markdown/attachments.ts';
 	import { docToMarkdown, markdownToDoc } from '../markdown/convert.ts';
 	import { toPlainLists, toTaskLists } from '../markdown/lists.ts';
 	import { parseTodo, serializeTodo } from '../markdown/todo.ts';
@@ -45,7 +45,6 @@
 	import { allLabels } from '../domain/list.ts';
 	import AddColor from './AddColor.svelte';
 	import AddLabel from './AddLabel.svelte';
-	import MediaItem from './MediaItem.svelte';
 	import PageHeader from './PageHeader.svelte';
 
 	/**
@@ -94,9 +93,6 @@
 
 	const labelOptions = $derived(
 		allLabels(noteList.items ?? [], [...settings.labels, ...draft.labels])
-	);
-	const media = $derived(
-		draft.type === 'note' ? attachmentRefs(draft.body).filter((ref) => !ref.image) : []
 	);
 
 	if (browser) void noteList.refresh();
@@ -444,14 +440,6 @@
 			{/await}
 		{/if}
 
-		{#if media.length}
-			<ul class="media" aria-label="Attached recordings">
-				{#each media as ref (ref.id)}
-					<MediaItem url={attachmentUrl(ref.id)} name={ref.name} />
-				{/each}
-			</ul>
-		{/if}
-
 		<button
 			type="button"
 			class="button toggle"
@@ -600,15 +588,6 @@
 		width: 100%;
 		font-size: calc(1.2 * var(--note-font-size));
 		font-weight: 600;
-	}
-
-	.media {
-		display: grid;
-		gap: 12px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		font-size: var(--note-font-size);
 	}
 
 	.toggle {

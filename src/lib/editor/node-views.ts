@@ -2,7 +2,9 @@
 import Bell from '@lucide/svelte/icons/bell';
 import Star from '@lucide/svelte/icons/star';
 import { Image } from '@tiptap/extension-image';
+import { closeHistory } from '@tiptap/pm/history';
 import { mount, unmount } from 'svelte';
+import MediaItem from '../components/MediaItem.svelte';
 import { formatDate } from '../domain/date-format.ts';
 import { parseDateTime } from '../domain/reminder.ts';
 import { attachmentId } from '../markdown/attachments.ts';
@@ -10,7 +12,7 @@ import { platform } from '../platform/registry.ts';
 import type { MediaState } from '../platform/types.ts';
 import { notices } from '../state/notices.svelte.ts';
 import { dateStyle } from '../state/settings.svelte.ts';
-import { MemoTaskItem } from './schema.ts';
+import { MemoTaskItem, Recording } from './schema.ts';
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className = '') {
 	const node = document.createElement(tag);
@@ -96,6 +98,48 @@ export function createTaskItem(onReminder: (position: number) => void) {
 		}
 	});
 }
+
+/** A player with the button that removes the recording, as above a TODO list. */
+export const MemoRecording = Recording.extend({
+	addNodeView() {
+		return ({ node, getPos, editor }) => {
+			const wrapper = element('span', 'memo-recording');
+			wrapper.contentEditable = 'false';
+			const list = element('ul');
+			wrapper.append(list);
+
+			const remove = () => {
+				const position = getPos();
+				if (position === undefined) return;
+				const { state } = editor;
+				const at = state.doc.resolve(position);
+				// A line that holds nothing but the recording goes with it.
+				const alone = at.depth === 1 && at.parent.childCount === 1 && state.doc.childCount > 1;
+				const tr = alone
+					? state.tr.delete(at.before(), at.after())
+					: state.tr.delete(position, position + node.nodeSize);
+				// A step of its own, also right after the recording was added.
+				editor.view.dispatch(closeHistory(tr));
+			};
+			const player = mount(MediaItem, {
+				target: list,
+				props: { url: String(node.attrs.src), name: String(node.attrs.name), onremove: remove }
+			});
+
+			return {
+				dom: wrapper,
+				// Clicks belong to the player, not to the text around it.
+				stopEvent: () => true,
+				ignoreMutation: () => true,
+				update: (updated) =>
+					updated.type.name === this.name &&
+					updated.attrs.src === node.attrs.src &&
+					updated.attrs.name === node.attrs.name,
+				destroy: () => void unmount(player)
+			};
+		};
+	}
+});
 
 /** The `memo://` address stays in the document; `blob:` exists only in the DOM. */
 export const MemoImage = Image.extend({

@@ -62,6 +62,12 @@ Add, rename, merge and delete labels, and edit the colors for notes. See [Tidyin
 
 The preview is a working list. Check something off and see what happens.
 
+## Reminders
+
+**Notify me when something is due** shows a notification of your system when a note or a task becomes due. Your browser asks for permission first. It is off until you tick it, and it applies to this device only.
+
+Memo can do this only while it is running. A phone may put it to sleep in the background; what you missed is shown when you open Memo again. Tap a notification to open its note.
+
 ## Backup
 
 Save everything to one file, or import files. See [Import, export and sharing](./import-export).

@@ -8,10 +8,29 @@ const captureSupported = () =>
 
 function openStream(mode: CaptureMode, facing: Facing): Promise<MediaStream> {
 	const video = { facingMode: facing, width: { ideal: mode === 'photo' ? 1920 : 1280 } };
-	return navigator.mediaDevices.getUserMedia({
-		audio: mode !== 'photo',
-		video: mode === 'audio' ? false : video
-	});
+	if (mode === 'video') return openWithSound(video);
+	return navigator.mediaDevices.getUserMedia(mode === 'audio' ? { audio: true } : { video });
+}
+
+/**
+ * Firefox for Android refuses the camera and the microphone together, without asking, once it
+ * remembers that the microphone is allowed. Asked for the camera alone, it asks.
+ */
+async function openWithSound(video: MediaTrackConstraints): Promise<MediaStream> {
+	const devices = navigator.mediaDevices;
+	try {
+		return await devices.getUserMedia({ audio: true, video });
+	} catch (error) {
+		if (!(error instanceof DOMException) || error.name !== 'NotAllowedError') throw error;
+	}
+	const camera = await devices.getUserMedia({ video });
+	try {
+		const sound = await devices.getUserMedia({ audio: true });
+		return new MediaStream([...camera.getTracks(), ...sound.getTracks()]);
+	} catch (error) {
+		closeStream(camera);
+		throw error;
+	}
 }
 
 const closeStream = (stream: MediaStream) => stream.getTracks().forEach((track) => track.stop());
@@ -23,7 +42,7 @@ function captureError(error: unknown, mode: CaptureMode): string {
 	const device = mode === 'audio' ? 'microphone' : 'camera';
 	const name = error instanceof DOMException ? error.name : '';
 	if (name === 'NotAllowedError') {
-		return `Access to the ${device} was denied. Allow it in the settings of the browser.`;
+		return `Access to the ${device} is blocked. To allow it, tap the icon at the start of the address bar, change the permission for the ${device} and press “Try again”. An installed app has no address bar: do this with Memo open in the browser.`;
 	}
 	if (name === 'NotFoundError' || name === 'OverconstrainedError') return `No ${device} found.`;
 	if (name === 'NotReadableError') return `The ${device} is being used by another application.`;

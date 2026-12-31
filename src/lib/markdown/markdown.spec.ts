@@ -7,6 +7,7 @@ import { cardDeadline, cardPreview } from './card-cache.ts';
 import { docToMarkdown, markdownToDoc } from './convert.ts';
 import { toPlainLists, toTaskLists } from './lists.ts';
 import { buildPreview, extractTasks, nearestDeadline } from './outline.ts';
+import { remindersOf } from './reminders.ts';
 
 const schema = getSchema(memoExtensions());
 
@@ -30,11 +31,23 @@ describe('Markdown ↔ editor round-trip', () => {
 		['a quote, code and rule', '> quote\n\n```js\nconst a = 1;\n```\n\n---\n\nend'],
 		['a hard line break', 'first\\\nsecond'],
 		['an attachment image', '![Photo](memo://attachments/abc-123)'],
+		['a recording', 'Before **[voice.wav](memo://attachments/a)** after'],
+		['a recording with formatted text', '[**my** voice](memo://attachments/a)'],
 		['HTML in the content', '<script>alert(1)</script>\n\ntext <b>x</b> further'],
 		['a task due date', '- [ ] Task [remind:2027-01-15 09:30]'],
 		['an important task with a due date', '- [x] ★ Report [remind:2027-01-15 09:30]']
 	])('preserves %s unchanged', (_name, markdown) => {
 		expect(roundTrip(markdown)).toBe(markdown);
+	});
+
+	it('a link to an attachment is a recording, which a card does not repeat as text', () => {
+		const markdown = 'Text\n\n[voice.wav](memo://attachments/a)';
+		expect(markdownToDoc(markdown).content?.[1].content).toMatchObject([
+			{ type: 'recording', attrs: { name: 'voice.wav', src: 'memo://attachments/a' } }
+		]);
+		expect(buildPreview({ type: 'note', body: markdown })).toMatchObject({
+			lines: [{ text: 'Text' }]
+		});
 	});
 
 	it('preserves a GFM table with its alignment', () => {
@@ -259,6 +272,44 @@ describe('Note ↔ TODO list conversion', () => {
 		const plain = toPlainLists('- [ ] ★ a [remind:2027-01-15 09:30]\n- [x] b');
 		expect(plain).toBe('- ★ a [remind:2027-01-15 09:30]\n- b');
 		expect(toTaskLists(plain)).toBe('- [ ] ★ a [remind:2027-01-15 09:30]\n- [ ] b');
+	});
+});
+
+describe('Reminders', () => {
+	const note = (change: Partial<Note>): Note => ({
+		...emptyDraft(),
+		id: 'a',
+		createdAt: 1,
+		updatedAt: 1,
+		archived: false,
+		deletedAt: null,
+		...change
+	});
+	const reminders = (change: Partial<Note>) =>
+		remindersOf([note(change)], () => 'then').map(({ title, body }) => [title, body]);
+
+	it('covers the note and its unfinished tasks at any depth', () => {
+		expect(
+			reminders({
+				title: 'Plan',
+				remindAt: '2027-01-15 09:30',
+				body: '- [x] a [remind:2027-01-15 10:00]\n  - [ ] b [remind:2027-01-15 11:00]\n- [ ] c'
+			})
+		).toEqual([
+			['Plan', 'then'],
+			['b', 'then · Plan']
+		]);
+	});
+
+	it('names an untitled note by its first line', () => {
+		expect(reminders({ remindAt: '2027-01-15 09:30', body: 'Call Ann\n\nabout it' })).toEqual([
+			['Call Ann', 'then']
+		]);
+	});
+
+	it('leaves out archived and deleted notes', () => {
+		expect(reminders({ remindAt: '2027-01-15 09:30', archived: true })).toEqual([]);
+		expect(reminders({ remindAt: '2027-01-15 09:30', deletedAt: 1 })).toEqual([]);
 	});
 });
 

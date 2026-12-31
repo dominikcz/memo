@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { afterNavigate, beforeNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import favicon from '#lib/assets/favicon.svg';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import Notices from '#lib/components/Notices.svelte';
@@ -8,6 +9,7 @@
 	import { dialogs } from '#lib/state/dialogs.svelte.ts';
 	import { markReturnable } from '#lib/state/navigation.ts';
 	import { notices } from '#lib/state/notices.svelte.ts';
+	import { announceDue, REMINDER_INTERVAL } from '#lib/state/reminders.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
 	import { purgeExpired } from '#lib/state/trash.ts';
 	import '#lib/app.css';
@@ -27,6 +29,17 @@
 
 	$effect(() => platform().updates.watch((apply) => notices.update(apply)));
 
+	$effect(() =>
+		platform().notifications.watchOpen((id) => void goto(resolve('/note/[[id]]', { id })))
+	);
+
+	$effect(() => {
+		if (!settings.notifications) return;
+		void announceDue();
+		const timer = setInterval(() => void announceDue(), REMINDER_INTERVAL);
+		return () => clearInterval(timer);
+	});
+
 	// Emptying the trash runs in the background: on start, hourly and after a settings change.
 	$effect(() => {
 		void purgeExpired();
@@ -40,7 +53,11 @@
 </svelte:head>
 
 <svelte:document
-	onvisibilitychange={() => document.visibilityState === 'visible' && void purgeExpired()}
+	onvisibilitychange={() => {
+		if (document.visibilityState !== 'visible') return;
+		void purgeExpired();
+		void announceDue();
+	}}
 />
 
 {#if settings.onboarded}

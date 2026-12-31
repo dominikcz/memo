@@ -35,7 +35,12 @@ test.describe('Recording', () => {
 		await button(page, 'Stop and add').click();
 
 		await expect(dialog(page)).toHaveCount(0);
-		const player = page.getByRole('list', { name: 'Attached recordings' }).locator('audio');
+		// A player inside the text, which its button removes; undo brings it back.
+		const player = editor(page).locator('audio');
+		await expect(player).toBeVisible();
+		await button(page, 'Remove ' + (await editor(page).locator('.name').innerText())).click();
+		await expect(player).toHaveCount(0);
+		await button(page, 'Undo').click();
 		await expect(player).toBeVisible();
 		await save(page);
 		expect((await storedNotes(page))[0].body).toMatch(/^\[Recording [\d .-]+\.weba\]\(memo:/);
@@ -72,7 +77,7 @@ test.describe('Recording', () => {
 		await expect(messages(page)).toContainText('Stop or discard the recording first');
 		await expect(dialog(page)).toContainText('Recording');
 		await button(page, 'Stop and add').click();
-		await expect(page.getByRole('list', { name: 'Attached recordings' })).toBeVisible();
+		await expect(editor(page).locator('audio')).toBeVisible();
 		await save(page);
 	});
 
@@ -89,17 +94,45 @@ test.describe('Recording', () => {
 		expect(await storedAttachments(page)).toHaveLength(0);
 	});
 
-	test('explains a denied microphone', async ({ page }) => {
+	test('asks for the camera alone when the browser refuses it with the microphone', async ({
+		page
+	}) => {
+		// What Firefox for Android does once the microphone is remembered as allowed.
 		await page.addInitScript(() => {
-			navigator.mediaDevices.getUserMedia = () =>
-				Promise.reject(new DOMException('no', 'NotAllowedError'));
+			const devices = navigator.mediaDevices;
+			const ask = devices.getUserMedia.bind(devices);
+			devices.getUserMedia = (wanted) =>
+				wanted?.audio && wanted.video
+					? Promise.reject(new DOMException('no', 'NotAllowedError'))
+					: ask(wanted);
+		});
+		await startNote(page);
+		await button(page, 'Record').click();
+		await dialog(page).getByRole('button', { name: 'Video' }).click();
+
+		await button(page, 'Start recording').click();
+		await expect(dialog(page)).toContainText('Recording 0:01');
+		await button(page, 'Stop and add').click();
+		await expect(editor(page).locator('video')).toBeVisible();
+	});
+
+	test('explains a denied microphone, and tries again', async ({ page }) => {
+		await page.addInitScript(() => {
+			const devices = navigator.mediaDevices;
+			const ask = devices.getUserMedia.bind(devices);
+			let allowed = false;
+			Object.assign(window, { allow: () => (allowed = true) });
+			devices.getUserMedia = (wanted) =>
+				allowed ? ask(wanted) : Promise.reject(new DOMException('no', 'NotAllowedError'));
 		});
 		await startNote(page);
 		await button(page, 'Record').click();
 
 		await expect(dialog(page).getByRole('alert')).toContainText(
-			'Access to the microphone was denied'
+			'Access to the microphone is blocked'
 		);
-		await expect(button(page, 'Start recording')).toBeDisabled();
+		await page.evaluate(() => (window as unknown as { allow: () => void }).allow());
+		await button(page, 'Try again').click();
+		await expect(button(page, 'Start recording')).toBeEnabled();
 	});
 });

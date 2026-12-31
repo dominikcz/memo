@@ -38,6 +38,36 @@ export const MemoTaskItem = TaskItem.extend({
 	}
 });
 
+/** A link to an attached recording; the editor shows it as a player. */
+export const Recording = Node.create({
+	name: 'recording',
+	group: 'inline',
+	inline: true,
+	atom: true,
+	addAttributes() {
+		return {
+			src: {
+				default: '',
+				rendered: false,
+				parseHTML: (element) => element.getAttribute('href')
+			},
+			name: {
+				default: '',
+				rendered: false,
+				parseHTML: (element) => element.textContent
+			},
+			title: { default: null, rendered: false }
+		};
+	},
+	// Before the link mark, which would take any `a[href]`.
+	parseHTML: () => [{ tag: 'a[data-recording]', priority: 60 }],
+	renderHTML: ({ node }) => [
+		'a',
+		{ 'data-recording': '', href: String(node.attrs.src) },
+		String(node.attrs.name)
+	]
+});
+
 /** Raw HTML from Markdown is shown as text; it is never interpreted. */
 const rawHtmlNode = (name: 'rawHtml' | 'rawHtmlInline', tag: 'div' | 'span') =>
 	Node.create({
@@ -70,8 +100,13 @@ const singleParagraphCells = [
 
 export function memoExtensions({
 	taskItem = MemoTaskItem,
-	image = Image
-}: { taskItem?: typeof MemoTaskItem; image?: typeof Image } = {}): Extensions {
+	image = Image,
+	recording = Recording
+}: {
+	taskItem?: typeof MemoTaskItem;
+	image?: typeof Image;
+	recording?: typeof Recording;
+} = {}): Extensions {
 	return [
 		StarterKit.configure({
 			code: false,
@@ -89,6 +124,7 @@ export function memoExtensions({
 		TableKit.configure({ tableCell: false, tableHeader: false, table: { resizable: false } }),
 		...singleParagraphCells,
 		image.configure({ inline: true }),
+		recording,
 		rawHtmlNode('rawHtml', 'div'),
 		rawHtmlNode('rawHtmlInline', 'span')
 	];
