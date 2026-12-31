@@ -7,6 +7,7 @@
 	import type { TodoMedia } from '../markdown/todo.ts';
 	import type { MediaKind, PickedFile } from '../platform/types.ts';
 	import { notices } from '../state/notices.svelte.ts';
+	import { offerNotifications } from '../state/reminders.ts';
 	import {
 		indent,
 		outdent,
@@ -47,6 +48,7 @@
 	function saveReminder(remindAt: string | null) {
 		if (editor && reminder) setTaskAttribute(editor, 'remindAt', remindAt, reminder.position);
 		reminder = null;
+		offerNotifications(remindAt);
 	}
 
 	/** Images go where the cursor is, recordings to the end. */

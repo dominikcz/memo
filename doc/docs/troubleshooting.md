@@ -58,7 +58,13 @@ If access is blocked, tap or click the icon at the start of the address bar, cha
 
 ## A blank screen when leaving the app
 
-An app added to the home screen with Firefox on Android may show an empty screen when you leave it with **Back**. Press **Back** once more. This is how the browser behaves; nothing is lost.
+An app added with **Add app to Home screen** in Firefox on Android may show an empty screen when you leave it with **Back**. Press **Back** once more. This is [a fault of Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=2079243){target="_blank" rel="noopener"}, fixed in version 164; nothing is lost.
+
+Until you have it, you can use **Add to Home screen** instead, which opens Memo in the browser, with its address bar. Both use the same notes.
+
+## The Firefox icon shows other notes
+
+With Memo also installed from Chrome, Firefox may ask whether to open it in the app. Saying yes opens the Chrome app, which keeps its own notes. Choose to stay in Firefox, or turn **Open links in apps** off in the Firefox settings.
 
 ## A file was not imported
 

@@ -36,6 +36,7 @@
 	import { dialogs } from '../state/dialogs.svelte.ts';
 	import { noteList } from '../state/note-list.svelte.ts';
 	import { notices } from '../state/notices.svelte.ts';
+	import { offerNotifications } from '../state/reminders.ts';
 	import { settings } from '../state/settings.svelte.ts';
 	import { exportToFiles, share } from '../state/transfer.ts';
 	import { offerUndo } from '../state/undo.ts';
@@ -506,7 +507,10 @@
 						type="datetime-local"
 						bind:value={
 							() => toInputValue(draft.remindAt),
-							(value) => (draft.remindAt = fromInputValue(value))
+							(value) => {
+								draft.remindAt = fromInputValue(value);
+								offerNotifications(draft.remindAt);
+							}
 						}
 					/>
 				</label>

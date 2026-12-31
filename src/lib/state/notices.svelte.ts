@@ -22,6 +22,11 @@ class Notices {
 		toast.info(message, { id: message, duration: 5000 });
 	}
 
+	/** A question or a hint that waits until answered or dismissed, without getting in the way. */
+	offer(id: string, message: string, action?: { label: string; onClick: () => void }) {
+		toast.info(message, { id, duration: Infinity, action });
+	}
+
 	/** A new version of the app is ready to take over. */
 	update(apply: () => void) {
 		toast.info('A new version of Memo is ready', {

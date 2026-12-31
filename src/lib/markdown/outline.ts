@@ -21,6 +21,8 @@ export interface PreviewLine {
 	checked?: boolean;
 	important?: boolean;
 	number?: number;
+	/** Due date of an unfinished task. */
+	remindAt?: string;
 }
 
 export type Preview =
@@ -84,7 +86,8 @@ const taskLine = (task: Task): PreviewLine => ({
 	kind: 'task',
 	text: task.text,
 	checked: task.checked,
-	important: task.important
+	important: task.important,
+	remindAt: task.checked ? undefined : (task.remindAt ?? undefined)
 });
 
 function textLine(kind: PreviewLine['kind'], raw: string): PreviewLine[] {

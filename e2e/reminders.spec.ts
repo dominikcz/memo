@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { question, seed, useSettings } from './helpers.ts';
+import { button, card, messages, question, seed, useSettings } from './helpers.ts';
 
 const settingsToggle = (page: Page) =>
 	page.getByRole('checkbox', { name: 'Notify me when something is due' });
@@ -60,6 +60,46 @@ test.describe('Reminders', () => {
 		});
 		await page.clock.fastForward('05:00');
 		expect(await shown(page)).toEqual([]);
+	});
+
+	test('setting a due date while notifications are off offers to turn them on', async ({
+		page,
+		context
+	}) => {
+		await context.grantPermissions(['notifications']);
+		await page.goto('note');
+		await button(page, 'Advanced').click();
+		await page.getByLabel('Reminder').fill('2099-01-15T09:30');
+
+		await messages(page).getByRole('button', { name: 'Turn on' }).click();
+		await expect
+			.poll(async () => (await shown(page)).map((n) => n.title))
+			.toEqual(['Notifications are on']);
+		await page.goto('settings');
+		await expect(settingsToggle(page)).toBeChecked();
+	});
+
+	test('a card shows the date at its task, and below the date of the note', async ({ page }) => {
+		await seed(page, [
+			{
+				title: 'Trip',
+				type: 'todo',
+				remindAt: '2099-03-01 08:00',
+				body: '- [ ] Book [remind:2099-01-15 09:30]\n- [ ] Pack'
+			},
+			{ title: 'Bills', type: 'todo', body: '- [ ] Rent [remind:2099-02-01 10:00]' }
+		]);
+		const dates = (name: string) => card(page, name).getByRole('img', { name: /^due / });
+
+		await expect(
+			card(page, 'Trip').getByRole('listitem').filter({ hasText: 'Book' }).getByRole('img', {
+				name: 'due 15 Jan 2099, 09:30'
+			})
+		).toBeVisible();
+		await expect(dates('Trip')).toHaveCount(1);
+		await expect(card(page, 'Trip').getByLabel('due 1 Mar 2099, 08:00')).toBeVisible();
+		// The only date of this card is at its task, so it is not repeated below.
+		await expect(card(page, 'Bills').getByLabel(/^due /)).toHaveCount(1);
 	});
 
 	test('a refused permission leaves them off and says what to do', async ({ page }) => {

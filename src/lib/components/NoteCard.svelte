@@ -51,14 +51,21 @@
 	);
 	const showImages = $derived(note.type === 'todo' ? settings.todoImages : settings.noteImages);
 	const media = $derived(cardMedia(note).filter((item) => showImages || !item.image));
-	const deadline = $derived(cardDeadline(note));
+	const lines = $derived(
+		preview.kind === 'lines' ? preview.lines : [...preview.open, ...preview.done]
+	);
+	// Below goes the date of the note; that of a task only when the card does not show the task.
+	const deadline = $derived.by(() => {
+		if (note.remindAt) return note.remindAt;
+		const nearest = cardDeadline(note);
+		return lines.some((item) => item.remindAt === nearest) ? null : nearest;
+	});
 	const labels = $derived(cardLabels(note.labels, settings.maxLabels));
 	const title = $derived(stripLeadingStars(note.title));
 	const color = $derived(findColor(settings.colors, note.color));
 	const date = $derived(formatDate(new Date(note.deletedAt ?? note.updatedAt), dateStyle()));
-	const due = $derived(
-		deadline && formatDate(parseDateTime(deadline), dateStyle(), { withTime: true })
-	);
+	const formatDue = (value: string) =>
+		formatDate(parseDateTime(value), dateStyle(), { withTime: true });
 
 	let card: HTMLDivElement;
 	// The same function for the life of the card, so that a hold in progress is not forgotten.
@@ -91,6 +98,13 @@
 			</span>
 		{/if}
 		<span class="text">{item.text}</span>
+		{#if item.remindAt}
+			{const due = $derived(formatDue(item.remindAt))}
+			<span class="task-due" role="img" aria-label="due {due}" title="Due {due}">
+				<Bell size="1em" />
+				<span>{due}</span>
+			</span>
+		{/if}
 	</li>
 {/snippet}
 
@@ -165,7 +179,8 @@
 
 			<footer>
 				<span>{note.deletedAt === null ? '' : 'Deleted '}{date}</span>
-				{#if due}
+				{#if deadline}
+					{const due = $derived(formatDue(deadline))}
 					<span class="deadline" aria-label="due {due}">
 						<Bell size="1em" />
 						{due}
@@ -309,6 +324,30 @@
 		align-items: center;
 		gap: 6px;
 		line-height: 1.5;
+	}
+
+	/*
+	 * Takes the room the text leaves. A date that does not fit wraps to a line that is cut off,
+	 * so the bell stays alone and the task readable.
+	 */
+	.task-due {
+		display: flex;
+		flex: 1 1 0;
+		flex-wrap: wrap;
+		align-content: flex-start;
+		justify-content: flex-end;
+		column-gap: 3px;
+		min-width: 1em;
+		height: 2em;
+		overflow: hidden;
+		color: var(--muted);
+		font-size: 0.75em;
+		line-height: 2em;
+		white-space: nowrap;
+	}
+
+	.task-due :global(svg) {
+		margin-block: 0.5em;
 	}
 
 	.marker {

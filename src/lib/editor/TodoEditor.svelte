@@ -29,6 +29,7 @@
 	import type { MediaKind, PickedFile } from '../platform/types.ts';
 	import { dialogs } from '../state/dialogs.svelte.ts';
 	import { notices } from '../state/notices.svelte.ts';
+	import { offerNotifications } from '../state/reminders.ts';
 	import { dateStyle, settings } from '../state/settings.svelte.ts';
 	import { deferred } from './deferred.ts';
 	import { spacing } from './dictation.ts';
@@ -470,6 +471,7 @@
 				onsave={(remindAt: string | null) => {
 					change(reminderRow.id, { remindAt });
 					reminderId = null;
+					offerNotifications(remindAt);
 				}}
 			/>
 		{/key}
