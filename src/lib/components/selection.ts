@@ -7,4 +7,12 @@ export interface Selection {
 }
 
 export type SelectionAction =
-	'delete' | 'archive' | 'unarchive' | 'restore' | 'label' | 'share' | 'export' | 'duplicate';
+	| 'delete'
+	| 'archive'
+	| 'unarchive'
+	| 'restore'
+	| 'label'
+	| 'share'
+	| 'copy'
+	| 'export'
+	| 'duplicate';

@@ -23,13 +23,14 @@
 		sortNotes,
 		type NoteView
 	} from '#lib/domain/list.ts';
+	import type { NoteStatus } from '#lib/domain/note.ts';
 	import { platform } from '#lib/platform/registry.ts';
 	import { dialogs } from '#lib/state/dialogs.svelte.ts';
 	import { listView, selectedLabels } from '#lib/state/list-view.svelte.ts';
 	import { noteList } from '#lib/state/note-list.svelte.ts';
 	import { notices } from '#lib/state/notices.svelte.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
-	import { exportToFiles, share } from '#lib/state/transfer.ts';
+	import { copyFormatted, exportToFiles, share } from '#lib/state/transfer.ts';
 	import { perform } from '#lib/state/undo.ts';
 	import { addLabels, deleteForever, duplicate, setStatus } from '#lib/storage/note-actions.ts';
 
@@ -104,6 +105,19 @@
 		await noteList.refresh();
 	}
 
+	/** Changes the status of the chosen notes at once, with an offer to undo it. */
+	async function move(message: string, failure: string, status: Partial<NoteStatus>) {
+		const ids = chosen.map((note) => note.id);
+		stopSelecting();
+		await perform({
+			message,
+			failure,
+			noteIds: ids,
+			preview: () => noteList.preview(ids, (note) => ({ ...note, ...status })),
+			run: () => setStatus(platform().notes, ids, status)
+		});
+	}
+
 	async function onaction(action: SelectionAction) {
 		const notes = chosen;
 		const ids = notes.map((note) => note.id);
@@ -116,20 +130,26 @@
 				await share(notes);
 				stopSelecting();
 				break;
+			case 'copy':
+				await copyFormatted(notes);
+				stopSelecting();
+				break;
 			case 'export':
 				await exportToFiles(notes);
 				stopSelecting();
 				break;
 			case 'archive':
+				await move(`Archived ${counted}`, 'Failed to archive the notes', { archived: true });
+				break;
 			case 'unarchive':
-				await change('Failed to archive the notes', () =>
-					setStatus(platform().notes, ids, { archived: action === 'archive' })
-				);
+				await move(`Restored ${counted} from the archive`, 'Failed to restore the notes', {
+					archived: false
+				});
 				break;
 			case 'restore':
-				await change('Failed to restore the notes', () =>
-					setStatus(platform().notes, ids, { deletedAt: null })
-				);
+				await move(`Restored ${counted} from the trash`, 'Failed to restore the notes', {
+					deletedAt: null
+				});
 				break;
 			case 'duplicate':
 				await change('Failed to duplicate the notes', () => duplicate(platform().notes, ids));
@@ -142,14 +162,8 @@
 						danger: true
 					});
 					if (!agreed) return;
-					stopSelecting();
-					const trashed = { deletedAt: Date.now() };
-					await perform({
-						message: `Moved ${counted} to the trash`,
-						failure: 'Failed to delete the notes',
-						noteIds: ids,
-						preview: () => noteList.preview(ids, (note) => ({ ...note, ...trashed })),
-						run: () => setStatus(platform().notes, ids, trashed)
+					await move(`Moved ${counted} to the trash`, 'Failed to delete the notes', {
+						deletedAt: Date.now()
 					});
 				} else {
 					const agreed = await dialogs.ask({

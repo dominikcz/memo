@@ -8,17 +8,39 @@ function reportMissing(missing: string[]) {
 	if (missing.length) notices.error(`Left out unreadable attachments: ${missing.join(', ')}`);
 }
 
+/** What stayed behind is offered as files, to be attached by hand. */
+function offerFiles(done: string, files: File[]) {
+	const one = files.length === 1;
+	notices.offer(
+		'share',
+		`${done}. Attach the ${one ? 'file' : `${files.length} files`} to your message yourself.`,
+		{
+			label: one ? 'Download file' : 'Download files',
+			onClick: () => platform().transfer.saveFiles(files)
+		}
+	);
+}
+
 export async function share(notes: readonly Note[]) {
 	try {
 		const { result, missing, unsent } = await platform().transfer.share(notes);
 		if (result === 'cancelled') return;
-		if (result === 'copied') notices.info('Copied to the clipboard as Markdown');
-		if (unsent) {
-			notices.error(`Only the text was passed on, without attachments (${unsent}). Use Export.`);
-		}
+		if (unsent.length) offerFiles(result === 'copied' ? 'Text copied' : 'Text shared', unsent);
+		else if (result === 'copied') notices.info('Copied to the clipboard as Markdown');
 		reportMissing(missing);
 	} catch (error) {
 		notices.error('Failed to share', error);
+	}
+}
+
+export async function copyFormatted(notes: readonly Note[]) {
+	try {
+		const { missing, unsent } = await platform().transfer.copyFormatted(notes);
+		if (unsent.length) offerFiles('Formatted text copied', unsent);
+		else notices.info('Copied as formatted text');
+		reportMissing(missing);
+	} catch (error) {
+		notices.error('Failed to copy', error);
 	}
 }
 

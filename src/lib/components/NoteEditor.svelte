@@ -3,8 +3,10 @@
 	import ArchiveRestore from '@lucide/svelte/icons/archive-restore';
 	import Bell from '@lucide/svelte/icons/bell';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import ClipboardType from '@lucide/svelte/icons/clipboard-type';
 	import Copy from '@lucide/svelte/icons/copy';
 	import Download from '@lucide/svelte/icons/download';
+	import EllipsisVertical from '@lucide/svelte/icons/ellipsis-vertical';
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import Share2 from '@lucide/svelte/icons/share-2';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
@@ -39,7 +41,7 @@
 	import { notices } from '../state/notices.svelte.ts';
 	import { offerNotifications } from '../state/reminders.ts';
 	import { settings } from '../state/settings.svelte.ts';
-	import { exportToFiles, share } from '../state/transfer.ts';
+	import { copyFormatted, exportToFiles, share } from '../state/transfer.ts';
 	import { offerUndo } from '../state/undo.ts';
 	import { deleteUnreferenced } from '../storage/cleanup.ts';
 	import { deleteForever, duplicate, setStatus as setNoteStatus } from '../storage/note-actions.ts';
@@ -47,6 +49,8 @@
 	import { allLabels } from '../domain/list.ts';
 	import AddColor from './AddColor.svelte';
 	import AddLabel from './AddLabel.svelte';
+	import DropdownMenu from './DropdownMenu.svelte';
+	import type { MenuItem } from './menu.ts';
 	import PageHeader from './PageHeader.svelte';
 
 	/**
@@ -250,6 +254,11 @@
 		if (current) await share([current]);
 	}
 
+	async function copyNote() {
+		const current = await written();
+		if (current) await copyFormatted([current]);
+	}
+
 	async function exportNote() {
 		const current = await written();
 		if (current) await exportToFiles([current]);
@@ -280,14 +289,27 @@
 		return true;
 	}
 
-	/** An archived note leaves the list it was opened from. */
+	/** An archived note leaves the list it was opened from, so it can be taken back from there. */
 	async function toggleArchived() {
 		const archived = !kept.archived;
-		const done = await setStatus({ archived }, 'Failed to archive the note');
-		if (done && archived) await closeView();
+		if (!(await setStatus({ archived }, 'Failed to archive the note'))) return;
+		// Here the button that takes it back stays at hand.
+		if (!archived) return void notices.info('Restored from the archive');
+		const id = writer.note!.id;
+		noteList.preview([id], (note) => ({ ...note, archived }));
+		await closeView();
+		offerUndo(
+			'Archived the note',
+			() => setNoteStatus(platform().notes, [id], { archived: false }),
+			[id]
+		);
 	}
 
-	const restore = () => setStatus({ deletedAt: null }, 'Failed to restore the note');
+	async function restore() {
+		if (await setStatus({ deletedAt: null }, 'Failed to restore the note')) {
+			notices.info('Restored from the trash');
+		}
+	}
 
 	async function remove() {
 		if (settings.useTrash && kept.deletedAt === null) {
@@ -333,6 +355,39 @@
 		await closeView();
 		offerUndo('Deleted the note permanently', undo, [id]);
 	}
+
+	type Action = 'share' | 'copy' | 'export' | 'duplicate' | 'restore' | 'archive' | 'delete';
+
+	/** The menu of the header; what can be done depends on where the note is. */
+	const noteActions = $derived<MenuItem<Action>[]>([
+		{ value: 'share', label: 'Share', icon: Share2 },
+		{ value: 'copy', label: 'Copy formatted', icon: ClipboardType },
+		{ value: 'export', label: 'Export', icon: Download },
+		{ value: 'duplicate', label: 'Duplicate', icon: Copy },
+		kept.deletedAt !== null
+			? { value: 'restore', label: 'Restore from trash', icon: RotateCcw }
+			: kept.archived
+				? { value: 'archive', label: 'Restore from archive', icon: ArchiveRestore }
+				: { value: 'archive', label: 'Archive', icon: Archive },
+		{
+			value: 'delete',
+			label: kept.deletedAt === null ? 'Delete' : 'Delete permanently',
+			icon: Trash2,
+			danger: true
+		}
+	]);
+
+	const handlers: Record<Action, () => Promise<void>> = {
+		share: shareNote,
+		copy: copyNote,
+		export: exportNote,
+		duplicate: duplicateNote,
+		restore,
+		archive: toggleArchived,
+		delete: remove
+	};
+
+	const onaction = (action: Action) => void handlers[action]();
 
 	beforeNavigate((navigation) => {
 		// Receiving an address is not leaving; a “Back” pressed meanwhile still is.
@@ -393,6 +448,16 @@
 			<span class="save-status muted" role="status">
 				{#if status === 'saving'}Saving…{:else if status === 'saved'}Saved{:else if status}Not saved{/if}
 			</span>
+			<DropdownMenu
+				label="More actions"
+				menuLabel="More actions"
+				buttonClass="icon-button"
+				items={noteActions}
+				disabled={!stored}
+				onchoose={onaction}
+			>
+				<EllipsisVertical size={22} />
+			</DropdownMenu>
 		{/snippet}
 	</PageHeader>
 
@@ -405,7 +470,7 @@
 		{:else if kept.archived}
 			<div class="banner">
 				<span>This note is archived.</span>
-				<button type="button" class="button" onclick={toggleArchived}>Unarchive</button>
+				<button type="button" class="button" onclick={toggleArchived}>Restore from archive</button>
 			</div>
 		{/if}
 
@@ -542,38 +607,6 @@
 						</button>
 					</div>
 				{/if}
-
-				<fieldset>
-					<legend>Actions</legend>
-					<div class="row">
-						<button type="button" class="button" disabled={!stored} onclick={shareNote}>
-							<Share2 size={16} /> Share
-						</button>
-						<button type="button" class="button" disabled={!stored} onclick={exportNote}>
-							<Download size={16} /> Export
-						</button>
-						<button type="button" class="button" disabled={!stored} onclick={duplicateNote}>
-							<Copy size={16} /> Duplicate
-						</button>
-						{#if kept.deletedAt !== null}
-							<button type="button" class="button" onclick={restore}>
-								<RotateCcw size={16} /> Restore from trash
-							</button>
-						{:else}
-							<button type="button" class="button" disabled={!stored} onclick={toggleArchived}>
-								{#if kept.archived}
-									<ArchiveRestore size={16} /> Remove from archive
-								{:else}
-									<Archive size={16} /> Archive
-								{/if}
-							</button>
-						{/if}
-						<button type="button" class="button danger" disabled={!stored} onclick={remove}>
-							<Trash2 size={16} />
-							{kept.deletedAt === null ? 'Delete' : 'Delete permanently'}
-						</button>
-					</div>
-				</fieldset>
 			</div>
 		{/if}
 	</div>
@@ -669,9 +702,5 @@
 		border: 1px solid var(--accent);
 		border-radius: var(--radius);
 		background: var(--accent-soft);
-	}
-
-	.danger {
-		color: var(--danger);
 	}
 </style>

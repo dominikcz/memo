@@ -2,6 +2,7 @@
 <script lang="ts">
 	import Archive from '@lucide/svelte/icons/archive';
 	import ArchiveRestore from '@lucide/svelte/icons/archive-restore';
+	import ClipboardType from '@lucide/svelte/icons/clipboard-type';
 	import Copy from '@lucide/svelte/icons/copy';
 	import Download from '@lucide/svelte/icons/download';
 	import EllipsisVertical from '@lucide/svelte/icons/ellipsis-vertical';
@@ -37,7 +38,7 @@
 				] as const)
 			: ([
 					view === 'archived'
-						? (['unarchive', 'Unarchive', ArchiveRestore] as const)
+						? (['unarchive', 'Restore from archive', ArchiveRestore] as const)
 						: (['archive', 'Archive', Archive] as const),
 					['delete', 'Delete', Trash2]
 				] as const)
@@ -45,6 +46,7 @@
 	const more: MenuItem<SelectionAction>[] = [
 		{ value: 'label', label: 'Add labels', icon: Tag },
 		{ value: 'share', label: 'Share', icon: Share2 },
+		{ value: 'copy', label: 'Copy formatted', icon: ClipboardType },
 		{ value: 'export', label: 'Export', icon: Download },
 		{ value: 'duplicate', label: 'Duplicate', icon: Copy }
 	];

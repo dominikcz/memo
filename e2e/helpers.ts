@@ -121,6 +121,12 @@ export async function advanced(page: Page) {
 	if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
 }
 
+/** Picks an action of the open note in the menu of its header. */
+export async function noteAction(page: Page, name: string) {
+	await button(page, 'More actions').click();
+	await page.getByRole('menuitem', { name, exact: true }).click();
+}
+
 /** Writes settings before the app starts; applies to every later load. */
 export const useSettings = (page: Page, settings: Record<string, unknown>) =>
 	page.addInitScript(

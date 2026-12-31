@@ -24,7 +24,7 @@
 
 ## Everything in its place
 
-**Notes**, **Important**, **Reminders**, **Archived** and **Deleted** are one menu away. Hold a card to select several, then archive, label, share, export, duplicate or delete them at once.
+**Notes**, **Important**, **Reminders**, **Archived** and **Deleted** are one menu away. Hold a card to select several, then archive, label, share, export, duplicate or delete them at once. Sharing gives Markdown; **Copy formatted** gives text ready to paste into an e-mail or a document.
 
 <p>
   <img src="doc/public/screenshots/guide/phone-light.png" width="260" alt="Memo on a phone" />

@@ -1,5 +1,6 @@
 /** Sending notes out of the app: the share sheet, or files to download. */
 import { strToU8, zipSync, type Zippable } from 'fflate';
+import { formatDate } from '../domain/date-format.ts';
 import type { Note } from '../domain/note.ts';
 import { attachmentRefs } from '../markdown/attachments.ts';
 import {
@@ -10,7 +11,8 @@ import {
 	type ExportedAttachment,
 	type ExportedFile
 } from '../markdown/export.ts';
-import { settings } from '../state/settings.svelte.ts';
+import { shareHtml } from '../markdown/html.ts';
+import { dateStyle, settings } from '../state/settings.svelte.ts';
 import { attachmentStore } from '../storage/attachments.ts';
 import type { NoteTransfer, ShareOutcome } from './types.ts';
 
@@ -51,8 +53,8 @@ async function loadAttachments(notes: readonly Note[]): Promise<Loaded> {
 	return { attachments, missing };
 }
 
-function download(name: string, data: Uint8Array, type: string) {
-	const url = URL.createObjectURL(new Blob([data as Uint8Array<ArrayBuffer>], { type }));
+function download(name: string, blob: Blob) {
+	const url = URL.createObjectURL(blob);
 	const link = document.createElement('a');
 	link.href = url;
 	link.download = name;
@@ -63,12 +65,15 @@ function download(name: string, data: Uint8Array, type: string) {
 	setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
+const downloadData = (name: string, data: Uint8Array, type: string) =>
+	download(name, new Blob([data as Uint8Array<ArrayBuffer>], { type }));
+
 function downloadZip(files: readonly ExportedFile[], name: string) {
 	const tree: Zippable = {};
 	// Recordings and pictures are compressed already.
 	for (const file of files)
 		tree[file.name] = [file.data, { level: /\.(md|json)$/.test(file.name) ? 6 : 0 }];
-	download(name, zipSync(tree), 'application/zip');
+	downloadData(name, zipSync(tree), 'application/zip');
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -78,7 +83,7 @@ async function exportNotes(notes: readonly Note[]): Promise<{ missing: string[] 
 	const { attachments, missing } = await loadAttachments(notes);
 	const files = exportFiles(notes, attachments, settings.colors);
 	if (files.length === 1) {
-		download(files[0].name, files[0].data, 'text/markdown;charset=utf-8');
+		downloadData(files[0].name, files[0].data, 'text/markdown;charset=utf-8');
 	} else {
 		const archive =
 			notes.length === 1
@@ -103,11 +108,8 @@ async function backUpNotes(
 	return { missing };
 }
 
-/**
- * Opens the share sheet with the notes as Markdown and their attachments as files. Where there
- * is no share sheet the text is copied to the clipboard.
- */
-async function shareNotes(notes: readonly Note[]): Promise<ShareOutcome> {
+/** The text of the notes as Markdown, and their attachments as files to send along. */
+async function outgoing(notes: readonly Note[]) {
 	const { attachments, missing } = await loadAttachments(notes);
 	const taken = new Set<string>();
 	const links = new Map<string, string>();
@@ -120,13 +122,22 @@ async function shareNotes(notes: readonly Note[]): Promise<ShareOutcome> {
 		files.push(new File([data as Uint8Array<ArrayBuffer>], unique, { type }));
 	}
 	const text = notes.map((note) => shareMarkdown(note, links)).join('\n\n---\n\n');
+	return { text, files, missing };
+}
+
+/**
+ * Opens the share sheet with the notes as Markdown and their attachments as files. Where there
+ * is no share sheet the text is copied to the clipboard.
+ */
+async function shareNotes(notes: readonly Note[]): Promise<ShareOutcome> {
+	const { text, files, missing } = await outgoing(notes);
 	if (!navigator.share) {
 		await navigator.clipboard.writeText(text);
-		return { result: 'copied', missing, unsent: files.length };
+		return { result: 'copied', missing, unsent: files };
 	}
 	const title = notes.length === 1 ? notes[0].title : `${notes.length} notes`;
 	const withFiles = files.length > 0 && !!navigator.canShare?.({ files });
-	const unsent = withFiles ? 0 : files.length;
+	const unsent = withFiles ? [] : files;
 	try {
 		await navigator.share({ title, text, files: withFiles ? files : undefined });
 	} catch (error) {
@@ -138,8 +149,29 @@ async function shareNotes(notes: readonly Note[]): Promise<ShareOutcome> {
 	return { result: 'shared', missing, unsent };
 }
 
+/** A date for someone who reads it later, when “tomorrow” would mean another day. */
+function formatDue(due: Date) {
+	const style = dateStyle();
+	const format = style.format === 'relative' ? 'system' : style.format;
+	return formatDate(due, { ...style, format }, { withTime: true });
+}
+
+async function copyFormatted(notes: readonly Note[]): Promise<ShareOutcome> {
+	const { text, files, missing } = await outgoing(notes);
+	const part = (type: string, content: string) => [type, new Blob([content], { type })] as const;
+	// Where formatted text cannot be pasted, the Markdown is.
+	await navigator.clipboard.write([
+		new ClipboardItem(
+			Object.fromEntries([part('text/html', shareHtml(notes, formatDue)), part('text/plain', text)])
+		)
+	]);
+	return { result: 'copied', missing, unsent: files };
+}
+
 export const noteTransfer: NoteTransfer = {
 	share: shareNotes,
+	copyFormatted,
+	saveFiles: (files) => files.forEach((file) => download(file.name, file)),
 	export: exportNotes,
 	backUp: backUpNotes
 };

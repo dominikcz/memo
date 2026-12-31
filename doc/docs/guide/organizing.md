@@ -9,11 +9,11 @@ With ten notes you need none of this. With a hundred, you will be glad it is the
 
 ## Labels, color and importance
 
-Open a note and press **Advanced** below the text.
+Open a note and press **Advanced** below the text. Actions such as sharing or deleting are in the <span class="icon i-ellipsis-vertical"></span> menu at the top.
 
 <div class="shots">
 <figure>
-<Image src="/screenshots/guide/advanced-light.png" dark="/screenshots/guide/advanced-dark.png" alt="The Advanced section with labels, colors, reminder and actions" />
+<Image src="/screenshots/guide/advanced-light.png" dark="/screenshots/guide/advanced-dark.png" alt="The Advanced section with labels, colors and reminder" />
 <figcaption>Everything about the note, below its text</figcaption>
 </figure>
 <figure>
@@ -64,7 +64,7 @@ Once notes have labels, a row of them appears under the search. Press one to see
 
 Hold a card for half a second, or press <kbd>Space</kbd> when it has the focus. Then tap the others you want.
 
-The bar at the top lets you archive or delete them. The <span class="icon i-ellipsis-vertical"></span> **More actions** menu adds labels, shares, exports or duplicates them. <span class="icon i-list-checks"></span> **Select all** takes everything on the screen, and <span class="icon i-x"></span> or <kbd>Esc</kbd> ends the selection.
+The bar at the top lets you archive or delete them. The <span class="icon i-ellipsis-vertical"></span> **More actions** menu adds labels, shares, copies as formatted text, exports or duplicates them. <span class="icon i-list-checks"></span> **Select all** takes everything on the screen, and <span class="icon i-x"></span> or <kbd>Esc</kbd> ends the selection.
 
 ## Tidying up labels and colors
 

@@ -9,9 +9,9 @@ There are two ways to get a note out of sight. The archive is for things you wan
 
 ## Archiving
 
-Open the note, press **Advanced** and then **Archive**. Or [select several](./organizing#several-notes-at-once) and press <span class="icon i-archive"></span> **Archive** at the top.
+Open the note and choose **Archive** in the <span class="icon i-ellipsis-vertical"></span> menu at the top. Or [select several](./organizing#several-notes-at-once) and press <span class="icon i-archive"></span> **Archive** at the top.
 
-Nothing about an archived note changes, it just moves to the **Archived** view. To bring it back, open it and press **Unarchive** at the top.
+Nothing about an archived note changes, it just moves to the **Archived** view. Changed your mind? Press **Undo** in the message that appears. Later, open the note and press **Restore from archive** at the top.
 
 ## Deleting
 

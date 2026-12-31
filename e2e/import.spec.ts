@@ -6,6 +6,7 @@ import {
 	button,
 	card,
 	messages,
+	noteAction,
 	open,
 	question,
 	seed,
@@ -74,12 +75,11 @@ test.describe('Import', () => {
 	test('an exported note comes back as it was', async ({ page }) => {
 		await seed(page, [{ title: 'Trip', body: 'Pack **light**', labels: ['Home'], color: 'green' }]);
 		await open(page, 'Trip');
-		await advanced(page);
 		const download = page.waitForEvent('download');
-		await button(page, 'Export').click();
+		await noteAction(page, 'Export');
 		const exported = await readFile(await (await download).path());
 
-		await button(page, 'Delete').click();
+		await noteAction(page, 'Delete');
 		await answer(page, 'Move to trash');
 		await page.waitForURL('./');
 		await importInput(page).setInputFiles({

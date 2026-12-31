@@ -1,6 +1,6 @@
 {
 	"name": "memo",
-	"version": "0.9.12",
+	"version": "0.9.14",
 	"private": true,
 	"type": "module",
 	"imports": {
@@ -59,6 +59,7 @@
 		"mdast-util-gfm-table": "^2.0.1",
 		"mdast-util-gfm-task-list-item": "^2.0.1",
 		"mdast-util-to-markdown": "^2.2.6",
+		"micromark": "^4.0.3",
 		"micromark-extension-gfm-autolink-literal": "^2.1.0",
 		"micromark-extension-gfm-strikethrough": "^2.1.0",
 		"micromark-extension-gfm-table": "^2.1.2",

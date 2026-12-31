@@ -91,9 +91,10 @@
 	</button>
 	{#if open}
 		<div class="menu" role="menu" aria-label={menuLabel}>
-			{#each items as { value, label, icon: Icon, checked } (value)}
+			{#each items as { value, label, icon: Icon, checked, danger } (value)}
 				<button
 					type="button"
+					class={{ danger }}
 					role={checked === undefined ? 'menuitem' : 'menuitemradio'}
 					aria-checked={checked}
 					onclick={() => choose(value)}
@@ -152,5 +153,9 @@
 
 	.menu button[aria-checked='true'] {
 		color: var(--accent);
+	}
+
+	.menu button.danger {
+		color: var(--danger);
 	}
 </style>

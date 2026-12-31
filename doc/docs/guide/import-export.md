@@ -25,7 +25,7 @@ The backup has your notes with their labels, colors, dates and attachments, the 
 
 ## Exporting notes
 
-To take out one note, open it, press **Advanced**, then **Export**. A note without attachments becomes a single `.md` file. With attachments you get a ZIP with the files next to it. To export several, [select them](./organizing#several-notes-at-once) and choose **Export** in the <span class="icon i-ellipsis-vertical"></span> **More actions** menu.
+To take out one note, open it and choose **Export** in the <span class="icon i-ellipsis-vertical"></span> menu at the top. A note without attachments becomes a single `.md` file. With attachments you get a ZIP with the files next to it. To export several, [select them](./organizing#several-notes-at-once) and choose **Export** in the <span class="icon i-ellipsis-vertical"></span> **More actions** menu.
 
 ## Importing
 
@@ -62,6 +62,8 @@ Make a backup on the old device, send the ZIP to the new one and import it there
 
 ## Sharing
 
-**Share** is next to **Export**. On a phone it opens the usual sharing menu, so you can send the note by message or e-mail. Where there is no such menu, Memo copies the text to the clipboard.
+**Share** is in the <span class="icon i-ellipsis-vertical"></span> menu of an open note, and in **More actions** for selected ones. On a phone it opens the usual sharing menu, so you can send the note by message or e-mail. Where there is no such menu, Memo copies the text to the clipboard. The text is Markdown, which many apps understand.
 
-Attachments are included when the system can take them. If it cannot, Memo says so, and you can export instead.
+Attachments are included when the system can take them. If it cannot, Memo offers them with **Download files**, so you can attach them to your message yourself.
+
+**Copy formatted** puts the note on the clipboard as formatted text, to paste into an e-mail or a document: headings, lists, tables and boxes for tasks. Photos and recordings are only named; **Download files** gets them.

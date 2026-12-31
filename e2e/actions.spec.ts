@@ -2,11 +2,12 @@ import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import packageInfo from '../package.json' with { type: 'json' };
 import {
-	advanced,
 	answer,
 	button,
 	card,
 	errorMessages,
+	messages,
+	noteAction,
 	open,
 	question,
 	seed,
@@ -79,10 +80,11 @@ test.describe('Selecting several notes', () => {
 		await button(page, 'Archive').click();
 
 		await expect(cards(page)).toHaveText(['Gamma']);
+		await expect(undoNotice(page)).toContainText('Archived 2 notes');
 		await showView(page, 'Archived');
 		await expect(cards(page)).toHaveText(['Alfa', 'Beta']);
 		await hold(page, 'Beta');
-		await button(page, 'Unarchive').click();
+		await button(page, 'Restore from archive').click();
 		await expect(cards(page)).toHaveText(['Alfa']);
 		await showView(page, 'Notes');
 		await expect(cards(page)).toHaveText(['Beta', 'Gamma']);
@@ -212,6 +214,7 @@ test.describe('Selecting several notes', () => {
 		await expect(page.getByRole('menuitem')).toHaveText([
 			'Add labels',
 			'Share',
+			'Copy formatted',
 			'Export',
 			'Duplicate'
 		]);
@@ -221,12 +224,12 @@ test.describe('Selecting several notes', () => {
 		await expect(button(page, 'More actions')).toBeFocused();
 	});
 
-	test('sharing says when attachments stay behind', async ({ page }) => {
+	test('sharing without a share sheet offers the attachments as files', async ({ page }) => {
 		await page.addInitScript(() => {
 			delete window.showOpenFilePicker;
-			navigator.share = () => Promise.resolve();
-			navigator.canShare = () => false;
+			Object.defineProperty(navigator, 'share', { value: undefined });
 		});
+		await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 		await startNote(page);
 		await title(page).fill('Picture');
 		const chooser = page.waitForEvent('filechooser');
@@ -235,10 +238,26 @@ test.describe('Selecting several notes', () => {
 			await chooser
 		).setFiles({ name: 'dot.png', mimeType: 'image/png', buffer: Buffer.from('png') });
 		await expect.poll(async () => (await storedNotes(page))[0]?.body).toContain('dot');
-		await advanced(page);
-		await button(page, 'Share').click();
 
-		await expect(errorMessages(page)).toContainText('without attachments (1)');
+		await noteAction(page, 'Share');
+		await expect(messages(page)).toContainText(
+			'Text copied. Attach the file to your message yourself.'
+		);
+		const download = page.waitForEvent('download');
+		await messages(page).getByRole('button', { name: 'Download file' }).click();
+		expect((await download).suggestedFilename()).toBe('dot.png');
+		await expect(errorMessages(page)).toHaveCount(0);
+
+		await noteAction(page, 'Copy formatted');
+		await expect(messages(page)).toContainText('Formatted text copied.');
+		const copied = await page.evaluate(async () => {
+			const [item] = await navigator.clipboard.read();
+			const read = async (type: string) => (await item.getType(type)).text();
+			return { html: await read('text/html'), text: await read('text/plain') };
+		});
+		expect(copied.html).toContain('<h1>Picture</h1>');
+		expect(copied.html).toContain('📎 dot');
+		expect(copied.text).toContain('# Picture');
 	});
 });
 
@@ -246,14 +265,20 @@ test.describe('Actions in the editor', () => {
 	test('a note is duplicated and archived', async ({ page }) => {
 		await seed(page, [{ title: 'Plan' }]);
 		await open(page, 'Plan');
-		await advanced(page);
-		await button(page, 'Duplicate').click();
+		await noteAction(page, 'Duplicate');
 
 		await expect(title(page)).toHaveValue('Plan (copy)');
-		await advanced(page);
-		await button(page, 'Archive').click();
+		await noteAction(page, 'Archive');
 		await expect(page).toHaveURL('./');
 		await expect(cards(page)).toHaveText(['Plan']);
+		await undoNotice(page)
+			.filter({ hasText: 'Archived the note' })
+			.getByRole('button', { name: 'Undo' })
+			.click();
+		await expect(cards(page)).toHaveText(['Plan (copy)', 'Plan']);
+
+		await open(page, 'Plan (copy)');
+		await noteAction(page, 'Archive');
 		await showView(page, 'Archived');
 		await expect(cards(page)).toHaveText(['Plan (copy)']);
 	});

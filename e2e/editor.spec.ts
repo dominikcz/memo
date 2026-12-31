@@ -1,6 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
-	advanced,
 	answer,
 	button,
 	card,
@@ -8,6 +7,7 @@ import {
 	editor,
 	errorMessages,
 	messages,
+	noteAction,
 	open,
 	question,
 	save,
@@ -477,8 +477,7 @@ test.describe('Attachments', () => {
 		await open(page, 'Recording');
 
 		await expect(page.locator('audio')).toHaveAttribute('src', /^blob:/);
-		await advanced(page);
-		await button(page, 'Delete').click();
+		await noteAction(page, 'Delete');
 		await answer(page, 'Move to trash');
 		await page.waitForURL('./');
 		// A note in the trash keeps its attachments.

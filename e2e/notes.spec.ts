@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { BASE_PATH } from '../base-path.js';
 import {
-	advanced,
 	answer,
 	button,
 	card,
@@ -10,6 +9,7 @@ import {
 	errorMessages,
 	fab,
 	messages,
+	noteAction,
 	open,
 	save,
 	saveStatus,
@@ -144,15 +144,14 @@ test.describe('Saving and navigation', () => {
 
 	test('a note is saved while it is written, without moving the cursor', async ({ page }) => {
 		await startNote(page);
-		await advanced(page);
-		await expect(button(page, 'Delete')).toBeDisabled();
+		await expect(button(page, 'More actions')).toBeDisabled();
 		await clickIn(editor(page));
 		await page.keyboard.type('first part');
 
 		// The new note receives its own address as soon as it is stored.
 		await expect(page).toHaveURL(/\/note\/.+/);
 		await expect(saveStatus(page)).toHaveText('Saved');
-		await expect(button(page, 'Delete')).toBeEnabled();
+		await expect(button(page, 'More actions')).toBeEnabled();
 		await page.keyboard.type(' and second');
 		await expect.poll(async () => (await storedNotes(page))[0].body).toBe('first part and second');
 		expect(await storedNotes(page)).toHaveLength(1);
@@ -249,8 +248,7 @@ test.describe('Saving and navigation', () => {
 	test('user deletes a note after confirming and finds it in the trash', async ({ page }) => {
 		await seed(page, [{ title: 'Trash me' }]);
 		await open(page, 'Trash me');
-		await advanced(page);
-		await button(page, 'Delete').click();
+		await noteAction(page, 'Delete');
 		await answer(page, 'Move to trash');
 
 		await expect(page).toHaveURL('./');
@@ -272,8 +270,7 @@ test.describe('Saving and navigation', () => {
 		await useSettings(page, { useTrash: false });
 		await seed(page, [{ title: 'Trash me' }]);
 		await open(page, 'Trash me');
-		await advanced(page);
-		await button(page, 'Delete permanently').or(button(page, 'Delete')).click();
+		await noteAction(page, 'Delete');
 		await answer(page, 'Delete');
 
 		await expect(page).toHaveURL('./');

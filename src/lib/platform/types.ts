@@ -63,13 +63,17 @@ export interface ShareOutcome {
 	result: 'shared' | 'copied' | 'cancelled';
 	/** Attachments that could not be read. */
 	missing: string[];
-	/** Number of attachments that had to stay behind, because only text could be passed on. */
-	unsent: number;
+	/** Attachments that had to stay behind, because only text could be passed on. */
+	unsent: File[];
 }
 
 /** Sending notes out of the app as Markdown. */
 export interface NoteTransfer {
 	share(notes: readonly Note[]): Promise<ShareOutcome>;
+	/** Copies the notes as formatted text, which only names the attachments. */
+	copyFormatted(notes: readonly Note[]): Promise<ShareOutcome>;
+	/** Saves files to the device, such as the attachments a message could not take. */
+	saveFiles(files: readonly File[]): void;
 	/** Saves the notes as files; reports the attachments that could not be read. */
 	export(notes: readonly Note[]): Promise<{ missing: string[] }>;
 	/** Saves one file with all of the notes and the settings; reports the same. */
