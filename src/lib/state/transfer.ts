@@ -26,7 +26,8 @@ export async function share(notes: readonly Note[]) {
 		const { result, missing, unsent } = await platform().transfer.share(notes);
 		if (result === 'cancelled') return;
 		if (unsent.length) offerFiles(result === 'copied' ? 'Text copied' : 'Text shared', unsent);
-		else if (result === 'copied') notices.info('Copied to the clipboard as Markdown');
+		else if (result === 'copied')
+			notices.info('The text has been copied to the clipboard as Markdown');
 		reportMissing(missing);
 	} catch (error) {
 		notices.error('Failed to share', error);
@@ -37,7 +38,7 @@ export async function copyFormatted(notes: readonly Note[]) {
 	try {
 		const { missing, unsent } = await platform().transfer.copyFormatted(notes);
 		if (unsent.length) offerFiles('Formatted text copied', unsent);
-		else notices.info('Copied as formatted text');
+		else notices.info('The formatted text has been copied to the clipboard');
 		reportMissing(missing);
 	} catch (error) {
 		notices.error('Failed to copy', error);

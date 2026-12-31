@@ -18,6 +18,7 @@
 		filterNotes,
 		NO_LABEL,
 		NOTE_VIEWS,
+		notesHaveBeen,
 		notesInView,
 		searchNotes,
 		sortNotes,
@@ -139,17 +140,25 @@
 				stopSelecting();
 				break;
 			case 'archive':
-				await move(`Archived ${counted}`, 'Failed to archive the notes', { archived: true });
+				await move(
+					`${notesHaveBeen(ids.length)} moved to the archive`,
+					'Failed to archive the notes',
+					{ archived: true }
+				);
 				break;
 			case 'unarchive':
-				await move(`Restored ${counted} from the archive`, 'Failed to restore the notes', {
-					archived: false
-				});
+				await move(
+					`${notesHaveBeen(ids.length)} restored from the archive`,
+					'Failed to restore the notes',
+					{ archived: false }
+				);
 				break;
 			case 'restore':
-				await move(`Restored ${counted} from the trash`, 'Failed to restore the notes', {
-					deletedAt: null
-				});
+				await move(
+					`${notesHaveBeen(ids.length)} restored from the trash`,
+					'Failed to restore the notes',
+					{ deletedAt: null }
+				);
 				break;
 			case 'duplicate':
 				await change('Failed to duplicate the notes', () => duplicate(platform().notes, ids));
@@ -162,9 +171,13 @@
 						danger: true
 					});
 					if (!agreed) return;
-					await move(`Moved ${counted} to the trash`, 'Failed to delete the notes', {
-						deletedAt: Date.now()
-					});
+					await move(
+						`${notesHaveBeen(ids.length)} moved to the trash`,
+						'Failed to delete the notes',
+						{
+							deletedAt: Date.now()
+						}
+					);
 				} else {
 					const agreed = await dialogs.ask({
 						title: `Delete ${counted} permanently?`,
@@ -175,7 +188,7 @@
 					if (!agreed) return;
 					stopSelecting();
 					await perform({
-						message: `Deleted ${counted} permanently`,
+						message: `${notesHaveBeen(ids.length)} permanently deleted`,
 						failure: 'Failed to delete the notes',
 						noteIds: ids,
 						preview: () => noteList.preview(ids, () => null),

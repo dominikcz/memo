@@ -75,7 +75,7 @@
 		const targetListed = settings.labels.includes(to);
 		savedLabel = to;
 		await perform({
-			message: `${merging ? 'Merged' : 'Renamed'} the label “${from}” ${merging ? 'into' : 'to'} “${to}”${inNotes(ids.length)}`,
+			message: `The label “${from}” has been ${merging ? 'merged into' : 'renamed to'} “${to}”${inNotes(ids.length)}`,
 			failure: 'Failed to rename the label',
 			noteIds: ids,
 			preview: () => {
@@ -108,7 +108,7 @@
 		if (!agreed) return;
 		const listed = settings.labels.includes(name);
 		await perform({
-			message: `Deleted the label “${name}”${ids.length ? ` from ${counted(ids.length)}` : ''}`,
+			message: `The label “${name}” has been deleted${ids.length ? ` and removed from ${counted(ids.length)}` : ''}`,
 			failure: 'Failed to delete the label',
 			noteIds: ids,
 			preview: () => {
@@ -144,7 +144,7 @@
 		if (!agreed) return;
 		const position = settings.colors.findIndex((other) => other.id === color.id);
 		await perform({
-			message: `Deleted the color ${name}`,
+			message: `The color ${name} has been deleted`,
 			failure: 'Failed to delete the color',
 			noteIds: ids,
 			preview: () => {

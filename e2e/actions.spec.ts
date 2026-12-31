@@ -80,7 +80,7 @@ test.describe('Selecting several notes', () => {
 		await button(page, 'Archive').click();
 
 		await expect(cards(page)).toHaveText(['Gamma']);
-		await expect(undoNotice(page)).toContainText('Archived 2 notes');
+		await expect(undoNotice(page)).toContainText('2 notes have been moved to the archive');
 		await showView(page, 'Archived');
 		await expect(cards(page)).toHaveText(['Alfa', 'Beta']);
 		await hold(page, 'Beta');
@@ -272,7 +272,7 @@ test.describe('Actions in the editor', () => {
 		await expect(page).toHaveURL('./');
 		await expect(cards(page)).toHaveText(['Plan']);
 		await undoNotice(page)
-			.filter({ hasText: 'Archived the note' })
+			.filter({ hasText: 'The note has been moved to the archive' })
 			.getByRole('button', { name: 'Undo' })
 			.click();
 		await expect(cards(page)).toHaveText(['Plan (copy)', 'Plan']);

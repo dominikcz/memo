@@ -27,6 +27,10 @@ export function notesInView(notes: readonly Note[], view: NoteView): Note[] {
 	return active;
 }
 
+/** The start of a sentence about what was done to notes: “2 notes have been …”. */
+export const notesHaveBeen = (count: number) =>
+	count === 1 ? '1 note has been' : `${count} notes have been`;
+
 /** Ignores case and accents, so that “zolw” finds “Żółw”. */
 export const fold = (text: string) =>
 	text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('en').replaceAll('ł', 'l');

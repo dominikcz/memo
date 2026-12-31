@@ -490,7 +490,7 @@ test.describe('Attachments', () => {
 
 		// Undoing brings back the note with its recording, which can still be played.
 		await undoNotice(page)
-			.filter({ hasText: 'Emptied the trash' })
+			.filter({ hasText: 'The trash has been emptied' })
 			.getByRole('button', { name: 'Undo' })
 			.click();
 		await expect.poll(() => storedNotes(page)).toHaveLength(1);

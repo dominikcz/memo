@@ -2,7 +2,7 @@
 <script lang="ts">
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import { browser } from '$app/env';
-	import { notesInView } from '../../domain/list.ts';
+	import { notesHaveBeen, notesInView } from '../../domain/list.ts';
 	import { platform } from '../../platform/registry.ts';
 	import { dialogs } from '../../state/dialogs.svelte.ts';
 	import { noteList } from '../../state/note-list.svelte.ts';
@@ -60,7 +60,7 @@
 		if (!ids.length) return updateSettings(change);
 		const previous = { useTrash: settings.useTrash, trashDays: settings.trashDays };
 		return perform({
-			message: `Deleted ${counted(ids.length)} permanently`,
+			message: `${notesHaveBeen(ids.length)} permanently deleted`,
 			failure: 'Failed to empty the trash',
 			noteIds: ids,
 			preview: () => {
@@ -129,7 +129,7 @@
 		if (!agreed) return;
 		const ids = trashed;
 		await perform({
-			message: `Emptied the trash (${counted(ids.length)})`,
+			message: `The trash has been emptied (${counted(ids.length)})`,
 			failure: 'Failed to empty the trash',
 			noteIds: ids,
 			preview: () => noteList.preview(ids, () => null),

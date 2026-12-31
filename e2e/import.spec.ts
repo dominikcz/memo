@@ -191,10 +191,12 @@ test.describe('Labels and colors', () => {
 		await answer(page, 'Merge');
 		await expect(labelName(page, 'House')).toHaveCount(0);
 		await expect(page.getByText('Saved', { exact: true })).toBeVisible();
-		await expect(undoNotice(page)).toContainText('Merged the label “House” into “Home” in 1 note');
+		await expect(undoNotice(page)).toContainText(
+			'The label “House” has been merged into “Home” in 1 note'
+		);
 		await expect.poll(() => labelsOf(page)).toEqual([['Home'], ['Home', 'Work']]);
 
-		await undo(page, 'Merged');
+		await undo(page, 'merged into');
 		await expect(labelName(page, 'House')).toBeVisible();
 		await expect.poll(() => labelsOf(page)).toEqual([['Home'], ['House', 'Work']]);
 		await expect(undoNotice(page)).toHaveCount(0);
@@ -217,14 +219,14 @@ test.describe('Labels and colors', () => {
 		await answer(page, 'Delete');
 		await expect(button(page, 'Delete label Home')).toHaveCount(0);
 		await expect.poll(() => labelsOf(page)).toEqual([[]]);
-		await undo(page, 'Deleted the label “Home” from 1 note');
+		await undo(page, 'The label “Home” has been deleted and removed from 1 note');
 		await expect(button(page, 'Delete label Home')).toBeVisible();
 		await expect.poll(() => labelsOf(page)).toEqual([['Home']]);
 
 		await button(page, 'Delete label Ideas').click();
 		await answer(page, 'Delete');
 		await expect(button(page, 'Delete label Ideas')).toHaveCount(0);
-		await undo(page, 'Deleted the label “Ideas”');
+		await undo(page, 'The label “Ideas” has been deleted');
 		await expect(button(page, 'Delete label Ideas')).toBeVisible();
 
 		await page.reload();
@@ -260,7 +262,7 @@ test.describe('Labels and colors', () => {
 		await expect(button(page, 'Color teal')).toHaveCount(0);
 		await expect.poll(async () => (await storedNotes(page))[0].color).toBeNull();
 
-		await undo(page, 'Deleted the color teal');
+		await undo(page, 'The color teal has been deleted');
 		await expect(button(page, 'Color teal')).toBeVisible();
 		await button(page, 'Back').click();
 		await expect(card(page, 'Boat').getByRole('img', { name: 'color teal' })).toBeVisible();

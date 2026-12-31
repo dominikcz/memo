@@ -271,7 +271,7 @@
 		try {
 			const [copy] = await duplicate(platform().notes, [current.id]);
 			await replaceAddress(resolve('/note/[[id]]', { id: copy.id }));
-			notices.info('Duplicated - you are now editing the copy');
+			notices.info('The note has been duplicated. You are now editing the copy');
 		} catch (error) {
 			notices.error('Failed to duplicate the note', error);
 		}
@@ -294,12 +294,12 @@
 		const archived = !kept.archived;
 		if (!(await setStatus({ archived }, 'Failed to archive the note'))) return;
 		// Here the button that takes it back stays at hand.
-		if (!archived) return void notices.info('Restored from the archive');
+		if (!archived) return void notices.info('The note has been restored from the archive');
 		const id = writer.note!.id;
 		noteList.preview([id], (note) => ({ ...note, archived }));
 		await closeView();
 		offerUndo(
-			'Archived the note',
+			'The note has been moved to the archive',
 			() => setNoteStatus(platform().notes, [id], { archived: false }),
 			[id]
 		);
@@ -307,7 +307,7 @@
 
 	async function restore() {
 		if (await setStatus({ deletedAt: null }, 'Failed to restore the note')) {
-			notices.info('Restored from the trash');
+			notices.info('The note has been restored from the trash');
 		}
 	}
 
@@ -324,7 +324,7 @@
 				noteList.preview([id], () => null);
 				await closeView();
 				offerUndo(
-					'Moved the note to the trash',
+					'The note has been moved to the trash',
 					() => setNoteStatus(platform().notes, [id], { deletedAt: null }),
 					[id]
 				);
@@ -353,7 +353,7 @@
 		}
 		noteList.preview([id], () => null);
 		await closeView();
-		offerUndo('Deleted the note permanently', undo, [id]);
+		offerUndo('The note has been permanently deleted', undo, [id]);
 	}
 
 	type Action = 'share' | 'copy' | 'export' | 'duplicate' | 'restore' | 'archive' | 'delete';
