@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emptyDraft, type Note } from '../domain/note.ts';
-import { shareHtml } from './html.ts';
+import { shareHtml, shareText } from './html.ts';
 
 const note = (fields: Partial<Note>): Note => ({
 	...emptyDraft(),
@@ -44,5 +44,21 @@ describe('Formatted text', () => {
 		expect(result).toContain('&lt;img');
 		expect(result).toContain('<hr />');
 		expect(result).toContain('<table border="1"');
+	});
+
+	it('gives plain text without Markdown to places that take no formatting', () => {
+		const text = shareText(
+			[
+				note({
+					title: 'Shop',
+					body: '## Today\n\n- [ ] **milk** [remind:2027-01-15 09:30]\n  - [x] oat\n\n1. one\n2. two\n\n| a | b |\n| - | - |\n| c | d |\n\n[the shop](https://example.com) and https://example.org\n\n![map](memo://attachments/1)'
+				})
+			],
+			() => 'then'
+		);
+
+		expect(text).toBe(
+			'Shop\n\nToday\n\n☐ milk (due then)\n  ☑ oat\n\n1. one\n2. two\n\na · b\nc · d\n\nthe shop (https://example.com) and https://example.org\n\n📎 map'
+		);
 	});
 });

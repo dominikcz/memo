@@ -99,7 +99,7 @@ Raw HTML from Markdown is shown as text and never executed.
 
 Export gives one `.md` file for a single note without attachments, otherwise a `.zip` with a `.md` file per note and the attachments in `media/`. Sharing uses the share sheet of the system, or copies the Markdown to the clipboard where there is none. What cannot go along is offered as files to download.
 
-**Copy formatted** puts HTML on the clipboard with the Markdown as the plain text (`markdown/html.ts`). Tasks become `☐`/`☑`, attachments are named only, and HTML written in a note stays text.
+**Copy formatted** puts HTML on the clipboard, with tidy plain text without Markdown beside it for places that take no formatting (`markdown/html.ts`). Tasks become `☐`/`☑`, attachments are named only, and HTML written in a note stays text.
 
 Every exported note carries its metadata in front matter, so that importing it restores the note:
 

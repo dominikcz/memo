@@ -11,7 +11,7 @@ import {
 	type ExportedAttachment,
 	type ExportedFile
 } from '../markdown/export.ts';
-import { shareHtml } from '../markdown/html.ts';
+import { shareHtml, shareText } from '../markdown/html.ts';
 import { dateStyle, settings } from '../state/settings.svelte.ts';
 import { attachmentStore } from '../storage/attachments.ts';
 import type { NoteTransfer, ShareOutcome } from './types.ts';
@@ -157,12 +157,15 @@ function formatDue(due: Date) {
 }
 
 async function copyFormatted(notes: readonly Note[]): Promise<ShareOutcome> {
-	const { text, files, missing } = await outgoing(notes);
+	const { files, missing } = await outgoing(notes);
 	const part = (type: string, content: string) => [type, new Blob([content], { type })] as const;
-	// Where formatted text cannot be pasted, the Markdown is.
+	// Where formatted text cannot be pasted, tidy plain text is.
 	await navigator.clipboard.write([
 		new ClipboardItem(
-			Object.fromEntries([part('text/html', shareHtml(notes, formatDue)), part('text/plain', text)])
+			Object.fromEntries([
+				part('text/html', shareHtml(notes, formatDue)),
+				part('text/plain', shareText(notes, formatDue))
+			])
 		)
 	]);
 	return { result: 'copied', missing, unsent: files };

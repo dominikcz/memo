@@ -66,4 +66,4 @@ Make a backup on the old device, send the ZIP to the new one and import it there
 
 Attachments are included when the system can take them. If it cannot, Memo offers them with **Download files**, so you can attach them to your message yourself.
 
-**Copy formatted** puts the note on the clipboard as formatted text, to paste into an e-mail or a document: headings, lists, tables and boxes for tasks. Photos and recordings are only named; **Download files** gets them.
+**Copy formatted** puts the note on the clipboard as formatted text, to paste into an e-mail or a document: headings, lists, tables and boxes for tasks. Where formatting is not accepted, as in messengers or Notepad, you get tidy plain text without Markdown marks. Photos and recordings are only named; **Download files** gets them.

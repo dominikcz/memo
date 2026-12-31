@@ -257,7 +257,8 @@ test.describe('Selecting several notes', () => {
 		});
 		expect(copied.html).toContain('<h1>Picture</h1>');
 		expect(copied.html).toContain('📎 dot');
-		expect(copied.text).toContain('# Picture');
+		expect(copied.text).toContain('Picture');
+		expect(copied.text).not.toContain('#');
 	});
 });
 
