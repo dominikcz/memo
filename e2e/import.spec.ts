@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type FileChooser, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import {
 	advanced,
@@ -22,12 +22,17 @@ const textFile = (name: string, content: string) => ({
 	buffer: Buffer.from(content)
 });
 
-const importInput = (page: Page) => page.getByLabel('Files to import');
+/** Chooses files on the main screen while it is empty, or in the settings. */
+async function importFiles(page: Page, files: Parameters<FileChooser['setFiles']>[0]) {
+	const chooser = page.waitForEvent('filechooser');
+	await button(page, 'Or import a backup').or(button(page, 'Import files')).click();
+	await (await chooser).setFiles(files);
+}
 
 test.describe('Import', () => {
 	test('asks what to make of plain text, and only of that', async ({ page }) => {
 		await page.goto('./');
-		await importInput(page).setInputFiles([
+		await importFiles(page, [
 			textFile('shop.md', '# Shop\n\n- [ ] Milk'),
 			textFile('errands.txt', 'Post office\nBank')
 		]);
@@ -47,7 +52,7 @@ test.describe('Import', () => {
 
 	test('cancelling the question imports nothing', async ({ page }) => {
 		await page.goto('./');
-		await importInput(page).setInputFiles([textFile('a.txt', 'Text')]);
+		await importFiles(page, [textFile('a.txt', 'Text')]);
 		await page.getByRole('dialog').waitFor();
 		await page.keyboard.press('Escape');
 
@@ -58,7 +63,7 @@ test.describe('Import', () => {
 
 	test('a picture becomes a note with the attachment', async ({ page }) => {
 		await page.goto('./');
-		await importInput(page).setInputFiles({
+		await importFiles(page, {
 			name: 'dot.png',
 			mimeType: 'image/png',
 			buffer: Buffer.from(
@@ -82,7 +87,7 @@ test.describe('Import', () => {
 		await noteAction(page, 'Delete');
 		await answer(page, 'Move to trash');
 		await page.waitForURL('./');
-		await importInput(page).setInputFiles({
+		await importFiles(page, {
 			name: 'Trip.md',
 			mimeType: 'text/markdown',
 			buffer: exported
@@ -135,7 +140,7 @@ test.describe('Import', () => {
 		await seed(other, [
 			{ id: 'here', title: 'Old', deletedAt: Date.now() - 30 * 24 * 60 * 60 * 1000 }
 		]);
-		await importInput(other).setInputFiles({
+		await importFiles(other, {
 			name: backup.suggestedFilename(),
 			mimeType: 'application/zip',
 			buffer: await readFile(await backup.path())
@@ -170,6 +175,24 @@ test.describe('Labels and colors', () => {
 		page.getByRole('textbox', { name: `Name of label ${name}`, exact: true });
 	const undo = (page: Page, message: string) =>
 		undoNotice(page).filter({ hasText: message }).getByRole('button', { name: 'Undo' }).click();
+
+	test('a change of the settings in another tab is not taken back', async ({ page, context }) => {
+		await page.goto('./settings');
+		const other = await context.newPage();
+		await other.goto('./settings');
+		await other.getByRole('heading', { name: 'Settings' }).waitFor();
+		await page.getByRole('textbox', { name: 'New label' }).fill('Work');
+		await page.keyboard.press('Enter');
+		await expect(labelName(other, 'Work')).toBeVisible();
+
+		await other
+			.getByRole('radiogroup', { name: 'Color scheme' })
+			.getByText('Dark', { exact: true })
+			.click();
+		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+		await page.reload();
+		await expect(labelName(page, 'Work')).toBeVisible();
+	});
 
 	test('a label is renamed after confirming, and the renaming can be undone', async ({ page }) => {
 		await seed(page, [

@@ -6,13 +6,8 @@ import { notices } from '../state/notices.svelte.ts';
 import { saveAttachment } from '../storage/save-attachment.ts';
 
 /** Stores the file and describes how to reference it from Markdown. */
-export async function attach(
-	kind: MediaKind,
-	picked: PickedFile,
-	onattach: (id: string) => void
-): Promise<TodoMedia> {
+export async function attach(kind: MediaKind, picked: PickedFile): Promise<TodoMedia> {
 	const record = await saveAttachment(picked, platform().attachments);
-	onattach(record.id);
 	const image = kind === 'image';
 	return {
 		url: attachmentUrl(record.id),
@@ -22,13 +17,10 @@ export async function attach(
 }
 
 /** `null` when nothing was chosen or storing failed; failures are reported to the user. */
-export async function pickAttachment(
-	kind: MediaKind,
-	onattach: (id: string) => void
-): Promise<TodoMedia | null> {
+export async function pickAttachment(kind: MediaKind): Promise<TodoMedia | null> {
 	try {
 		const picked = await platform().files.pick(kind);
-		return picked ? await attach(kind, picked, onattach) : null;
+		return picked ? await attach(kind, picked) : null;
 	} catch (error) {
 		notices.error('Failed to attach the file', error);
 		return null;
@@ -37,3 +29,13 @@ export async function pickAttachment(
 
 export const imageFiles = (files: FileList | undefined) =>
 	[...(files ?? [])].filter((file) => file.type.startsWith('image/'));
+
+/**
+ * The pictures to attach from the clipboard. Spreadsheets and word processors put a picture of
+ * the copied text beside it, and then the text is what is pasted.
+ */
+export function pastedImages(clipboard: DataTransfer | null): File[] {
+	const html = clipboard?.getData('text/html');
+	const { body } = new DOMParser().parseFromString(html ?? '', 'text/html');
+	return body.textContent.trim() ? [] : imageFiles(clipboard?.files);
+}

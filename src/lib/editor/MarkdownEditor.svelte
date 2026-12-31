@@ -18,7 +18,7 @@
 	import { deferred } from './deferred.ts';
 	import { spacing } from './dictation.ts';
 	import EditorToolbar from './EditorToolbar.svelte';
-	import { attach, imageFiles, pickAttachment } from './media.ts';
+	import { attach, imageFiles, pastedImages, pickAttachment } from './media.ts';
 	import { createTaskItem, MemoImage, MemoRecording } from './node-views.ts';
 	import ReminderPanel from './ReminderPanel.svelte';
 	import { memoExtensions } from './schema.ts';
@@ -27,10 +27,9 @@
 		/** Initial content; later changes are reported by `onchange`. */
 		value: string;
 		onchange: (markdown: string) => void;
-		onattach: (id: string) => void;
 	}
 
-	let { value, onchange, onattach }: Props = $props();
+	let { value, onchange }: Props = $props();
 
 	let editor = $state.raw<Editor | null>(null);
 	let toolbar = $state.raw<ToolbarState | null>(null);
@@ -77,13 +76,13 @@
 	}
 
 	async function addMedia(kind: MediaKind) {
-		const added = await pickAttachment(kind, onattach);
+		const added = await pickAttachment(kind);
 		if (added) insert(added);
 	}
 
 	async function addRecording(kind: MediaKind, picked: PickedFile) {
 		try {
-			insert(await attach(kind, picked, onattach));
+			insert(await attach(kind, picked));
 		} catch (error) {
 			notices.error('Failed to attach the recording', error);
 		}
@@ -107,13 +106,12 @@
 	}
 
 	/** Pasted and dropped images become attachments, not base64. */
-	function takeImages(files: FileList | undefined): boolean {
-		const images = imageFiles(files);
+	function takeImages(images: File[]): boolean {
 		if (!images.length) return false;
 		void (async () => {
 			try {
 				for (const file of images) {
-					insert(await attach('image', { file, handle: null }, onattach));
+					insert(await attach('image', { file, handle: null }));
 				}
 			} catch (error) {
 				notices.error('Failed to attach the image', error);
@@ -162,8 +160,9 @@
 				editorProps: {
 					attributes: { 'aria-label': 'Content', role: 'textbox', 'aria-multiline': 'true' },
 					handlePaste: (_view: EditorView, event: ClipboardEvent) =>
-						takeImages(event.clipboardData?.files),
-					handleDrop: (_view: EditorView, event: DragEvent) => takeImages(event.dataTransfer?.files)
+						takeImages(pastedImages(event.clipboardData)),
+					handleDrop: (_view: EditorView, event: DragEvent) =>
+						takeImages(imageFiles(event.dataTransfer?.files))
 				},
 				onTransaction: ({ editor: current }) => {
 					toolbar = readToolbarState(current);

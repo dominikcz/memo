@@ -1,5 +1,5 @@
 import type { AttachmentRecord, AttachmentStore } from '../platform/types.ts';
-import { openMemoDB } from './db.ts';
+import { withDatabase } from './db.ts';
 
 function parseAttachment(value: unknown): AttachmentRecord {
 	const record = value as Partial<Record<string, unknown>> | null;
@@ -17,13 +17,14 @@ function parseAttachment(value: unknown): AttachmentRecord {
 
 export const attachmentStore: AttachmentStore = {
 	async put(record) {
-		await (await openMemoDB()).put('attachments', record);
+		await withDatabase((db) => db.put('attachments', record));
 	},
 	async get(id) {
-		const record = await (await openMemoDB()).get('attachments', id);
+		const record = await withDatabase((db) => db.get('attachments', id));
 		return record === undefined ? null : parseAttachment(record);
 	},
 	async delete(id) {
-		await (await openMemoDB()).delete('attachments', id);
-	}
+		await withDatabase((db) => db.delete('attachments', id));
+	},
+	ids: () => withDatabase((db) => db.getAllKeys('attachments'))
 };

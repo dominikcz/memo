@@ -34,6 +34,7 @@ export interface AttachmentStore {
 	put(record: AttachmentRecord): Promise<void>;
 	get(id: string): Promise<AttachmentRecord | null>;
 	delete(id: string): Promise<void>;
+	ids(): Promise<string[]>;
 }
 
 export type MediaKind = 'image' | 'audio' | 'video';
@@ -47,6 +48,8 @@ export interface PickedFile {
 export interface FilePicker {
 	/** `null` when the user closed the file dialog. */
 	pick(kind: MediaKind): Promise<PickedFile | null>;
+	/** Any number of files of any kind, to be read once; none when the dialog was closed. */
+	pickAny(): Promise<File[]>;
 }
 
 export type MediaState =
@@ -56,28 +59,31 @@ export type MediaState =
 
 export interface MediaResolver {
 	resolve(id: string): Promise<MediaState>;
+	/** The file itself; may ask for access to it and fails when it cannot be read. */
+	read(id: string): Promise<File>;
 	release(id: string): void;
 }
 
+export interface SharedContent {
+	title: string;
+	text: string;
+	files: File[];
+}
+
 export interface ShareOutcome {
+	/** `copied` where there is no share sheet: the text is on the clipboard instead. */
 	result: 'shared' | 'copied' | 'cancelled';
-	/** Attachments that could not be read. */
-	missing: string[];
-	/** Attachments that had to stay behind, because only text could be passed on. */
+	/** Files that had to stay behind, because only text could be passed on. */
 	unsent: File[];
 }
 
-/** Sending notes out of the app as Markdown. */
-export interface NoteTransfer {
-	share(notes: readonly Note[]): Promise<ShareOutcome>;
-	/** Copies the notes as formatted text, which only names the attachments. */
-	copyFormatted(notes: readonly Note[]): Promise<ShareOutcome>;
-	/** Saves files to the device, such as the attachments a message could not take. */
-	saveFiles(files: readonly File[]): void;
-	/** Saves the notes as files; reports the attachments that could not be read. */
-	export(notes: readonly Note[]): Promise<{ missing: string[] }>;
-	/** Saves one file with all of the notes and the settings; reports the same. */
-	backUp(notes: readonly Note[], settingsJson: string): Promise<{ missing: string[] }>;
+/** Passing content out of the app; what goes into it is decided in `storage/outgoing.ts`. */
+export interface Transfer {
+	share(content: SharedContent): Promise<ShareOutcome>;
+	/** Puts formatted text on the clipboard, with plain text for places that take no other. */
+	copy(content: { html: string; text: string }): Promise<void>;
+	/** Saves files to the device. */
+	save(files: readonly File[]): Promise<void>;
 }
 
 /** `starting` until the microphone is open, `hearing` while someone speaks. */
@@ -176,16 +182,34 @@ export interface Notifications {
 	watchOpen(onopen: (noteId: string) => void): () => void;
 }
 
+/** Where the settings are kept. What is read back still has to be checked. */
+export interface SettingsStore {
+	/** `null` when nothing was stored yet. */
+	load(): Promise<unknown>;
+	save(settings: object): Promise<void>;
+	/** Calls `onchange` with the settings another window of the app has stored. */
+	watch(onchange: (settings: unknown) => void): void;
+}
+
+export interface AppWindows {
+	/** Runs `task` unless the app is open in another window too. To be called once, at start. */
+	whenAlone(task: () => Promise<void>): Promise<void>;
+}
+
 /** Everything of the platform the app is running on. */
 export interface Platform {
 	notes: NoteStore;
 	attachments: AttachmentStore;
 	files: FilePicker;
 	media: MediaResolver;
-	transfer: NoteTransfer;
+	settings: SettingsStore;
+	transfer: Transfer;
 	speech: Speech;
 	capture: Capture;
 	protection: DataProtection;
 	updates: AppUpdates;
 	notifications: Notifications;
+	windows: AppWindows;
+	/** The address of the documentation. */
+	documentation: string;
 }

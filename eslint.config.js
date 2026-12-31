@@ -49,10 +49,29 @@ export default defineConfig(
 					patterns: [
 						{
 							group: [
-								'**/platform/{web,transfer,speech,recorder,updates}*',
-								'**/storage/{notes,attachments}.ts'
+								'**/platform/*',
+								'!**/platform/registry.ts',
+								'!**/platform/types.ts',
+								'**/storage/{db,notes,attachments}.ts'
 							],
 							message: 'Use platform() from platform/registry.ts.'
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		// Another platform replaces these files, so nothing of how the app works may depend on them.
+		files: ['src/lib/platform/**'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					patterns: [
+						{
+							group: ['**/state/**', '**/components/**', '**/editor/**'],
+							message: 'The platform is used by the app, not the other way round.'
 						}
 					]
 				}

@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { emptyDraft, InvalidNoteError, type Note } from '../domain/note.ts';
 import { noteStore } from './notes.ts';
 
@@ -40,6 +40,19 @@ describe('Note store', () => {
 
 		await expect(change).rejects.toThrow(InvalidNoteError);
 		expect(await titles()).toEqual(['a', 'b']);
+	});
+
+	it('opens the database again after the browser has dropped the connection', async () => {
+		vi.spyOn(IDBDatabase.prototype, 'transaction').mockImplementationOnce(function (
+			this: IDBDatabase,
+			...args
+		) {
+			this.close();
+			return this.transaction(...args);
+		});
+
+		await noteStore.saveAll([note('c')]);
+		expect(await titles()).toEqual(['a', 'b', 'c']);
 	});
 
 	it('saves none of the notes when one of them fails', async () => {

@@ -7,6 +7,7 @@
 	import Welcome from '#lib/components/Welcome.svelte';
 	import { platform } from '#lib/platform/registry.ts';
 	import { dialogs } from '#lib/state/dialogs.svelte.ts';
+	import { deleteLeftovers } from '#lib/state/leftovers.ts';
 	import { markReturnable } from '#lib/state/navigation.ts';
 	import { notices } from '#lib/state/notices.svelte.ts';
 	import { announceDue, REMINDER_INTERVAL } from '#lib/state/reminders.ts';
@@ -39,6 +40,8 @@
 		const timer = setInterval(() => void announceDue(), REMINDER_INTERVAL);
 		return () => clearInterval(timer);
 	});
+
+	$effect(() => void deleteLeftovers());
 
 	// Emptying the trash runs in the background: on start, hourly and after a settings change.
 	$effect(() => {

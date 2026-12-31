@@ -5,6 +5,7 @@ import { NOTE_VIEWS, SORT_MODES, type NoteView, type SortMode } from '../domain/
 import { normalizeLabels } from '../domain/note.ts';
 import { DEFAULT_COLORS, parsePalette, type PaletteColor } from '../domain/palette.ts';
 import { DONE_ORDERS, type DoneOrder } from '../domain/todo.ts';
+import { platform } from '../platform/registry.ts';
 import { notices } from './notices.svelte.ts';
 
 export const THEMES = { system: 'System', light: 'Light', dark: 'Dark' } as const;
@@ -58,10 +59,6 @@ export interface Settings {
 	lastBackup: number | null;
 }
 
-/** The script in `app.html` reads the same key so the theme applies before the app starts. */
-// Prefixed like the database: other apps on the same origin may keep their own `memo:settings`.
-const KEY = 'dominikcz/memo:settings';
-
 const oneOf = <T extends string>(options: object, value: unknown, fallback: T): T =>
 	typeof value === 'string' && value in options ? (value as T) : fallback;
 
@@ -109,8 +106,8 @@ export function parseSettings(stored: Partial<Settings>, fallback: Settings): Se
 	};
 }
 
-function load(): Settings {
-	const defaults: Settings = {
+function defaults(): Settings {
+	return {
 		theme: 'system',
 		font: 'sans',
 		size: FONT_SIZE.default,
@@ -136,19 +133,10 @@ function load(): Settings {
 		notifications: false,
 		lastBackup: null
 	};
-	if (!browser) return defaults;
-	try {
-		return parseSettings(
-			JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>,
-			defaults
-		);
-	} catch (error) {
-		notices.error('Failed to read the settings, defaults are used', error);
-		return defaults;
-	}
 }
 
-export const settings = $state<Settings>(load());
+/** The defaults until `loadSettings`, which runs before anything is shown. */
+export const settings = $state<Settings>(defaults());
 
 /** What belongs to this device and not into a backup. */
 const DEVICE_ONLY = ['onboarded', 'speechConsent', 'notifications', 'lastBackup'];
@@ -183,14 +171,29 @@ function applyAppearance() {
 	colorSystemBars();
 }
 
-if (browser) applyAppearance();
+/**
+ * Reads the settings, and from then on follows the changes made in other windows. Saving writes
+ * all of the settings, so a window that missed a change would take it back.
+ */
+export async function loadSettings() {
+	const store = platform().settings;
+	const show = (stored: unknown) => {
+		Object.assign(settings, parseSettings(stored ?? {}, defaults()));
+		applyAppearance();
+	};
+	try {
+		show(await store.load());
+	} catch (error) {
+		notices.error('Failed to read the settings, defaults are used', error);
+		show(null);
+	}
+	store.watch(show);
+}
 
 export function updateSettings(change: Partial<Settings>) {
 	Object.assign(settings, change);
 	applyAppearance();
-	try {
-		localStorage.setItem(KEY, JSON.stringify(settings));
-	} catch (error) {
-		notices.error('Failed to save the settings', error);
-	}
+	platform()
+		.settings.save($state.snapshot(settings))
+		.catch((error: unknown) => notices.error('Failed to save the settings', error));
 }

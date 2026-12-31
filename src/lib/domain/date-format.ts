@@ -23,6 +23,9 @@ const LOCALE = 'en-GB';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const clock = (date: Date) => `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+/** The local day, also for names of files: `toISOString` would give the day in Greenwich. */
+export const isoDay = (date: Date) =>
+	`${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 const name = (date: Date, options: Intl.DateTimeFormatOptions) =>
 	date.toLocaleDateString(LOCALE, options);
 
@@ -105,10 +108,8 @@ export function formatDate(
 			);
 		case 'relative':
 			return relative(date, now) + time;
-		case 'iso': {
-			const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-			return withTime ? `${day} ${clock(date)}` : day;
-		}
+		case 'iso':
+			return withTime ? `${isoDay(date)} ${clock(date)}` : isoDay(date);
 		case 'custom': {
 			const text = fromPattern(date, pattern.trim() || DEFAULT_PATTERN);
 			// A due date needs its hour even when the pattern has none.

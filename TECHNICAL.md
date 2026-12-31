@@ -39,21 +39,21 @@ npm run test:e2e   # Playwright against a fresh static build
 
 ## Structure
 
-| Directory            | Contents                                                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `src/routes`         | screens: main screen, note editor, settings                                                                        |
-| `src/lib/components` | cards, selection, note form, settings, first-run screen, notices                                                   |
-| `src/lib/editor`     | note editor (Tiptap), TODO editor, their toolbars                                                                  |
-| `src/lib/domain`     | note model with validation, views, search, TODO operations, dates, sorting                                         |
-| `src/lib/markdown`   | Markdown ↔ editor document and TODO list, card previews, export                                                    |
-| `src/lib/platform`   | platform interfaces, their registry and the web version: files, sharing, speech, recording, updates, notifications |
-| `src/lib/storage`    | IndexedDB repositories and actions on notes (archive, trash, copies, labels), import                               |
-| `src/lib/state`      | settings, loaded notes, filters, messages, navigation                                                              |
-| `src/service-worker` | offline support                                                                                                    |
+| Directory            | Contents                                                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `src/routes`         | screens: main screen, note editor, settings                                                                                  |
+| `src/lib/components` | cards, selection, note form, settings, first-run screen, notices                                                             |
+| `src/lib/editor`     | note editor (Tiptap), TODO editor, their toolbars                                                                            |
+| `src/lib/domain`     | note model with validation, views, search, TODO operations, dates, sorting                                                   |
+| `src/lib/markdown`   | Markdown ↔ editor document and TODO list, card previews, export                                                              |
+| `src/lib/platform`   | platform interfaces, their registry and the web version: files, settings, sharing, speech, recording, updates, notifications |
+| `src/lib/storage`    | IndexedDB repositories and actions on notes (archive, trash, copies, labels), import, putting exports and backups together   |
+| `src/lib/state`      | settings, loaded notes, filters, messages, navigation                                                                        |
+| `src/service-worker` | offline support                                                                                                              |
 
 ## Platform services
 
-Everything that differs between a browser, Capacitor and Tauri is described in `platform/types.ts`: stores, file picker, media, sharing, speech, capture, protection of the data, updates and notifications. The app asks `platform()` from `platform/registry.ts` for them. The web version is `platform/web.ts`, provided at start by `src/hooks.client.ts`; another platform provides its own there. ESLint forbids importing an implementation anywhere else.
+Everything that differs between a browser, Capacitor and Tauri is described in `platform/types.ts`: stores, settings, file picker, media, sharing, speech, capture, protection of the data, updates, notifications, other open windows and the address of the documentation. The app asks `platform()` from `platform/registry.ts` for them. The web version is `platform/web.ts`, provided at start by `src/hooks.client.ts`, which then loads the settings; another platform provides its own there. ESLint forbids importing an implementation anywhere else, and forbids the platform to import `state`, `components` or `editor`: what is shared or saved is put together in `storage/outgoing.ts`, and the platform only passes it on.
 
 ## Updates and keeping the data
 
@@ -65,9 +65,11 @@ Once there are notes, the app asks the browser to keep its data (`navigator.stor
 
 Notes and attachments are kept in the IndexedDB database `dominikcz/memo`, settings in `localStorage` under `dominikcz/memo:settings`. An attachment is a reference to the original file where the File System Access API allows it, and a copy elsewhere. Files are never embedded in the text of a note.
 
+A browser may drop the connection to the database, as phones do to an app in the background. `withDatabase()` in `storage/db.ts` then opens it again and repeats the operation, which is always a single transaction. Settings changed in one tab are taken over by the others through the `storage` event, because every save writes all of them; notes are not synchronized between tabs.
+
 ## Saving
 
-A note is written shortly after each change and again when the editor is left or the tab is hidden. A new note is created once something is written in it. Attachments removed from a note are deleted when the editor is closed, so that undo can bring them back. Notes in the trash keep their attachments. An action on several notes changes all of them or none.
+A note is written shortly after each change and again when the editor is left or the tab is hidden. A new note is created once something is written in it. Attachments no note refers to are deleted when the app is started the next time, unless it is open in another tab (`state/leftovers.ts`): until then undo, or pasting a photo cut from one note into another, can bring them back. Deleting a note for good deletes its attachments at once. Notes in the trash keep their attachments. An action on several notes changes all of them or none.
 
 ## Undo and questions
 

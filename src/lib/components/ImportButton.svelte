@@ -4,6 +4,7 @@
 	import type { Snippet } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import { NOTE_TYPE_LABELS, NOTE_TYPES, type NoteType } from '../domain/note.ts';
+	import { platform } from '../platform/registry.ts';
 	import { importFiles, type Question } from '../state/import.ts';
 
 	/** Text of the button, “Import files” with an icon by default. */
@@ -15,7 +16,6 @@
 	} | null>(null);
 	let types = $state<NoteType[]>([]);
 	let busy = $state(false);
-	let input: HTMLInputElement;
 
 	function ask(questions: Question[]) {
 		types = questions.map(() => 'note');
@@ -27,10 +27,8 @@
 		asking = null;
 	}
 
-	async function onchange() {
-		const files = [...(input.files ?? [])];
-		// Choosing the same files again has to count as a change.
-		input.value = '';
+	async function pick() {
+		const files = await platform().files.pickAny();
 		if (!files.length) return;
 		busy = true;
 		await importFiles(files, ask);
@@ -43,8 +41,7 @@
 	};
 </script>
 
-<input bind:this={input} type="file" multiple hidden aria-label="Files to import" {onchange} />
-<button type="button" class={buttonClass} disabled={busy} onclick={() => input.click()}>
+<button type="button" class={buttonClass} disabled={busy} onclick={pick}>
 	{#if children}
 		{@render children()}
 	{:else}

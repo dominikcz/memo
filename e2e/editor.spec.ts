@@ -55,6 +55,16 @@ test.describe('Editor', () => {
 		expect(await bodyOf(page)).toBe('**_strong_**');
 	});
 
+	test('a wide table does not widen the page of a phone', async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 740 });
+		const row = '| one | two | three | four | five | six |';
+		await seed(page, [{ title: 'Wide', body: `${row}\n${'| --- '.repeat(6)}|\n${row}` }]);
+		await open(page, 'Wide');
+
+		await expect(editor(page).getByRole('table')).toBeVisible();
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+	});
+
 	test('a table is saved as Markdown, not HTML', async ({ page }) => {
 		await startNote(page);
 		await title(page).fill('Table');
@@ -457,6 +467,53 @@ test.describe('Attachments', () => {
 		});
 	});
 
+	test('a photo cut from one note can be pasted into another', async ({ page }) => {
+		await page.addInitScript(() => delete window.showOpenFilePicker);
+		await seed(page, [{ title: 'Target' }]);
+		await startNote(page);
+		await title(page).fill('Source');
+		await chooseImage(page);
+		await clickIn(editor(page));
+		await page.keyboard.press('ControlOrMeta+a');
+		await page.keyboard.press('ControlOrMeta+x');
+		await save(page);
+
+		await open(page, 'Target');
+		await clickIn(editor(page));
+		await page.keyboard.press('ControlOrMeta+v');
+		await expectImage(page);
+		await save(page);
+		await page.reload();
+		await open(page, 'Target');
+		await expectImage(page);
+	});
+
+	test('cells copied from a spreadsheet are pasted as a table, not as their picture', async ({
+		page
+	}) => {
+		await seed(page, [{ title: 'Shopping' }]);
+		await open(page, 'Shopping');
+		await clickIn(editor(page));
+		await editor(page).evaluate(
+			(element, bytes) => {
+				const clipboardData = new DataTransfer();
+				clipboardData.setData('text/html', '<table><tr><td>Milk</td><td>2</td></tr></table>');
+				clipboardData.setData('text/plain', 'Milk\t2');
+				clipboardData.items.add(
+					new File([new Uint8Array(bytes)], 'image.png', { type: 'image/png' })
+				);
+				element.dispatchEvent(
+					new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true })
+				);
+			},
+			[...PNG]
+		);
+
+		await expect(editor(page).getByRole('cell', { name: 'Milk' })).toBeVisible();
+		await save(page);
+		expect(await storedAttachments(page)).toEqual([]);
+	});
+
 	test('an audio recording has a player and leaves storage when the trash is emptied', async ({
 		page
 	}) => {
@@ -568,6 +625,9 @@ test.describe('TODO media', () => {
 		await expect(media.getByRole('listitem')).toHaveCount(2);
 		await save(page);
 		expect(await bodyOf(page)).not.toContain('voice');
+		// The recording could still be brought back, so it stays until the app starts again.
+		expect(await storedAttachments(page)).toHaveLength(3);
+		await page.reload();
 		await expect.poll(() => storedAttachments(page)).toHaveLength(2);
 	});
 

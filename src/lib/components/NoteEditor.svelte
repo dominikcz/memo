@@ -30,7 +30,6 @@
 	import { colorName, type PaletteColor } from '../domain/palette.ts';
 	import TodoEditor from '../editor/TodoEditor.svelte';
 	import { deferred } from '../editor/deferred.ts';
-	import { attachmentRefs } from '../markdown/attachments.ts';
 	import { docToMarkdown, markdownToDoc } from '../markdown/convert.ts';
 	import { toPlainLists, toTaskLists } from '../markdown/lists.ts';
 	import { parseTodo, serializeTodo } from '../markdown/todo.ts';
@@ -43,7 +42,6 @@
 	import { settings } from '../state/settings.svelte.ts';
 	import { copyFormatted, exportToFiles, share } from '../state/transfer.ts';
 	import { offerUndo } from '../state/undo.ts';
-	import { deleteUnreferenced } from '../storage/cleanup.ts';
 	import { deleteForever, duplicate, setStatus as setNoteStatus } from '../storage/note-actions.ts';
 	import { noteWriter } from '../storage/note-writer.ts';
 	import { allLabels } from '../domain/list.ts';
@@ -101,7 +99,6 @@
 	});
 	let editorRef = $state.raw<{ flush: () => void }>();
 	let conversion: { before: string; after: string } | null = null;
-	const addedAttachments: string[] = [];
 
 	const writer = noteWriter(platform().notes, original);
 	/** The draft as last written; anything else still has to be saved. */
@@ -419,17 +416,7 @@
 		});
 	});
 
-	onDestroy(() => {
-		autosave.cancel();
-		// Attachments are kept while editing, because undo may bring them back.
-		const candidates = [...addedAttachments, ...attachmentRefs(initial.body).map((r) => r.id)];
-		void deleteUnreferenced(
-			candidates,
-			platform().notes,
-			platform().attachments,
-			platform().media
-		).catch((error: unknown) => notices.error('Failed to delete unused attachments', error));
-	});
+	onDestroy(autosave.cancel);
 
 	function onkeydown(event: KeyboardEvent) {
 		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
@@ -505,7 +492,6 @@
 				value={untrack(() => draft.body)}
 				startWithItem={original?.type !== 'todo'}
 				onchange={(markdown: string) => (draft.body = markdown)}
-				onattach={(id: string) => addedAttachments.push(id)}
 			/>
 		{:else}
 			{#await loadEditor()}
@@ -515,7 +501,6 @@
 					bind:this={editorRef}
 					value={untrack(() => draft.body)}
 					onchange={(markdown: string) => (draft.body = markdown)}
-					onattach={(id: string) => addedAttachments.push(id)}
 				/>
 			{:catch error}
 				<p role="alert">Failed to load the editor: {String(error)}</p>
@@ -615,6 +600,8 @@
 <style>
 	.form {
 		display: grid;
+		/* A wide table scrolls in its place instead of widening the page. */
+		grid-template-columns: minmax(0, 1fr);
 		gap: 14px;
 		padding-bottom: 48px;
 	}

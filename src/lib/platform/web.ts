@@ -1,11 +1,13 @@
 /** The implementation of the platform services for browsers. */
+import { BASE_PATH, DOCS_DIR } from '../../../base-path.js';
 import { attachmentStore } from '../storage/attachments.ts';
 import { noteStore } from '../storage/notes.ts';
 import { webNotifications } from './notifications.ts';
 import { webCapture } from './recorder.ts';
 import { webSpeech } from './speech.ts';
-import { noteTransfer } from './transfer.ts';
+import { webTransfer } from './transfer.ts';
 import type {
+	AppWindows,
 	AttachmentRecord,
 	DataProtection,
 	FilePicker,
@@ -13,7 +15,8 @@ import type {
 	MediaResolver,
 	MediaState,
 	PickedFile,
-	Platform
+	Platform,
+	SettingsStore
 } from './types.ts';
 import { webUpdates } from './updates.ts';
 
@@ -26,21 +29,25 @@ const ACCEPT: Record<MediaKind, { description: string; extensions: string[] }> =
 	video: { description: 'Video recordings', extensions: ['.mp4', '.webm', '.ogv', '.mov'] }
 };
 
-function pickWithInput(kind: MediaKind): Promise<PickedFile | null> {
+function openFileDialog(options: { accept?: string; multiple?: boolean }): Promise<File[]> {
 	return new Promise((resolve) => {
-		const input = document.createElement('input');
+		const input = Object.assign(document.createElement('input'), options);
 		input.type = 'file';
-		input.accept = `${kind}/*`;
 		input.hidden = true;
-		const finish = (file: File | undefined) => {
+		const finish = () => {
 			input.remove();
-			resolve(file ? { file, handle: null } : null);
+			resolve([...(input.files ?? [])]);
 		};
-		input.addEventListener('change', () => finish(input.files?.[0]));
-		input.addEventListener('cancel', () => finish(undefined));
+		input.addEventListener('change', finish);
+		input.addEventListener('cancel', finish);
 		document.body.append(input);
 		input.click();
 	});
+}
+
+async function pickWithInput(kind: MediaKind): Promise<PickedFile | null> {
+	const [file] = await openFileDialog({ accept: `${kind}/*` });
+	return file ? { file, handle: null } : null;
 }
 
 let handlesBlocked = false;
@@ -53,6 +60,7 @@ const canUseHandles = () =>
 	!!window.showOpenFilePicker && !handlesBlocked && !/\bElectron\//.test(navigator.userAgent);
 
 const filePicker: FilePicker = {
+	pickAny: () => openFileDialog({ multiple: true }),
 	async pick(kind) {
 		if (!canUseHandles()) return pickWithInput(kind);
 		try {
@@ -130,6 +138,16 @@ const mediaResolver: MediaResolver = {
 			? resolveRecord(record)
 			: { status: 'error', message: 'The attachment is not on this device.' };
 	},
+	async read(id) {
+		const record = await attachmentStore.get(id);
+		if (!record) throw new Error('not on this device');
+		const { name, mimeType: type } = record;
+		if (record.source === 'copy') return new File([record.blob], name, { type });
+		const { handle } = record;
+		const access = (await handle.queryPermission?.({ mode: 'read' })) ?? 'granted';
+		if (access !== 'granted') await handle.requestPermission?.({ mode: 'read' });
+		return new File([await handle.getFile()], name, { type });
+	},
 	release(id) {
 		const cached = urls.get(id);
 		if (cached) URL.revokeObjectURL(cached.url);
@@ -143,15 +161,51 @@ const protection: DataProtection = {
 	persist: async () => (await navigator.storage?.persist?.()) ?? false
 };
 
+/** The script in `app.html` reads the same key, so that the theme applies before the app starts. */
+// Prefixed like the database: other apps on the same origin may keep their own `memo:settings`.
+const SETTINGS_KEY = 'dominikcz/memo:settings';
+
+const parseStored = (json: string | null): unknown => (json === null ? null : JSON.parse(json));
+
+/* eslint-disable @typescript-eslint/require-await -- other platforms have to wait for these */
+const settingsStore: SettingsStore = {
+	load: async () => parseStored(localStorage.getItem(SETTINGS_KEY)),
+	save: async (settings) => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)),
+	watch(onchange) {
+		// Only the other windows get this event. Without a value the data of the site was cleared.
+		addEventListener('storage', ({ key, newValue }) => {
+			if (key === SETTINGS_KEY && newValue !== null) onchange(parseStored(newValue));
+		});
+	}
+};
+/* eslint-enable @typescript-eslint/require-await */
+
+const OPEN_LOCK = 'dominikcz/memo:open';
+
+const appWindows: AppWindows = {
+	async whenAlone(task) {
+		if (!navigator.locks) return;
+		const done = navigator.locks.request(OPEN_LOCK, { ifAvailable: true }, async (lock) => {
+			if (lock) await task();
+		});
+		// Every window shares the lock for as long as it is open, so then no other gets it alone.
+		void navigator.locks.request(OPEN_LOCK, { mode: 'shared' }, () => new Promise(() => {}));
+		await done;
+	}
+};
+
 export const webPlatform: Platform = {
 	notes: noteStore,
 	attachments: attachmentStore,
 	files: filePicker,
 	media: mediaResolver,
-	transfer: noteTransfer,
+	settings: settingsStore,
+	transfer: webTransfer,
 	speech: webSpeech,
 	capture: webCapture,
 	protection,
 	updates: webUpdates,
-	notifications: webNotifications
+	notifications: webNotifications,
+	windows: appWindows,
+	documentation: `${BASE_PATH}/${DOCS_DIR}/`
 };

@@ -33,7 +33,7 @@
 	import { dateStyle, settings } from '../state/settings.svelte.ts';
 	import { deferred } from './deferred.ts';
 	import { spacing } from './dictation.ts';
-	import { attach, imageFiles, pickAttachment } from './media.ts';
+	import { attach, imageFiles, pastedImages, pickAttachment } from './media.ts';
 	import MediaButtons from './MediaButtons.svelte';
 	import ReminderPanel from './ReminderPanel.svelte';
 	import ToolbarButton from './ToolbarButton.svelte';
@@ -46,16 +46,9 @@
 		/** A list to try the settings on: tasks can be checked, nothing else changes. */
 		sample?: boolean;
 		onchange?: (markdown: string) => void;
-		onattach?: (id: string) => void;
 	}
 
-	let {
-		value,
-		startWithItem = false,
-		sample = false,
-		onchange = () => {},
-		onattach = () => {}
-	}: Props = $props();
+	let { value, startWithItem = false, sample = false, onchange = () => {} }: Props = $props();
 
 	type Row = TodoItem & {
 		id: number;
@@ -372,13 +365,13 @@
 	});
 
 	async function addMedia(kind: MediaKind) {
-		const added = await pickAttachment(kind, onattach);
+		const added = await pickAttachment(kind);
 		if (added) commit(rows, [...media, added]);
 	}
 
 	async function addRecording(kind: MediaKind, picked: PickedFile) {
 		try {
-			const added = await attach(kind, picked, onattach);
+			const added = await attach(kind, picked);
 			commit(rows, [...media, added]);
 		} catch (error) {
 			notices.error('Failed to attach the recording', error);
@@ -386,14 +379,13 @@
 	}
 
 	/** Pasted and dropped images join the attached media. */
-	function takeImages(event: Event, files: FileList | undefined) {
-		const images = imageFiles(files);
+	function takeImages(event: Event, images: File[]) {
 		if (sample || !images.length) return;
 		event.preventDefault();
 		void (async () => {
 			try {
 				for (const file of images) {
-					const added = await attach('image', { file, handle: null }, onattach);
+					const added = await attach('image', { file, handle: null });
 					commit(rows, [...media, added]);
 				}
 			} catch (error) {
@@ -432,9 +424,9 @@
 	role="group"
 	aria-label={sample ? 'Sample list' : 'TODO editor'}
 	onkeydown={onshortcut}
-	onpaste={(event) => takeImages(event, event.clipboardData?.files)}
+	onpaste={(event) => takeImages(event, pastedImages(event.clipboardData))}
 	ondragover={(event) => event.preventDefault()}
-	ondrop={(event) => takeImages(event, event.dataTransfer?.files)}
+	ondrop={(event) => takeImages(event, imageFiles(event.dataTransfer?.files))}
 >
 	{#if !sample}
 		<div class="toolbar" role="toolbar" aria-label="List tools">

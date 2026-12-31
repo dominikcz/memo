@@ -35,7 +35,8 @@ function memory(...initial: Note[]) {
 	const attachments: AttachmentStore = {
 		put: (record) => Promise.resolve(void files.set(record.id, record)),
 		get: (id) => Promise.resolve(files.get(id) ?? null),
-		delete: (id) => Promise.resolve(void files.delete(id))
+		delete: (id) => Promise.resolve(void files.delete(id)),
+		ids: () => Promise.resolve([...files.keys()])
 	};
 	return { notes, attachments, records, files };
 }

@@ -13,7 +13,7 @@
 		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/icon-maskable-512.png" />
 		<script>
-			// Appearance settings before the first render (same key as in settings.svelte.ts).
+			// Appearance settings before the first render (same key as in platform/web.ts).
 			try {
 				const s = JSON.parse(localStorage.getItem('dominikcz/memo:settings') || '{}');
 				const root = document.documentElement;
