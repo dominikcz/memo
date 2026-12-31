@@ -8,7 +8,10 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** The history entry on top of the main screen while notes are being selected. */
+			selecting?: boolean;
+		}
 		// interface Platform {}
 	}
 

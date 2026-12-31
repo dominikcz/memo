@@ -64,7 +64,7 @@ Once notes have labels, a row of them appears under the search. Press one to see
 
 Hold a card for half a second, or press <kbd>Space</kbd> when it has the focus. Then tap the others you want.
 
-The bar at the top lets you archive or delete them. The <span class="icon i-ellipsis-vertical"></span> **More actions** menu adds labels, shares, copies as formatted text, exports or duplicates them. <span class="icon i-list-checks"></span> **Select all** takes everything on the screen, and <span class="icon i-x"></span> or <kbd>Esc</kbd> ends the selection.
+The bar at the top lets you archive or delete them. The <span class="icon i-ellipsis-vertical"></span> **More actions** menu adds labels, shares, copies as formatted text, exports or duplicates them. <span class="icon i-list-checks"></span> **Select all** takes everything on the screen, and <span class="icon i-x"></span>, <kbd>Esc</kbd> or **Back** ends the selection.
 
 ## Tidying up labels and colors
 

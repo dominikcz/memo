@@ -4,6 +4,7 @@
  */
 import { goto } from '$app/navigation';
 import { resolve } from '$app/paths';
+import { page } from '$app/state';
 
 const key = (pathname: string) => `memo:can-go-back:${pathname}`;
 
@@ -27,4 +28,27 @@ export async function replaceAddress(url: string) {
 	await goto(url, { replace: true, reset: false });
 	// The layout has just marked the new address; keep what was true for the old one.
 	if (!returnable) sessionStorage.removeItem(key(location.pathname));
+}
+
+/** Changes of the history take a moment, so each waits for the one before. */
+let queue: Promise<unknown> = Promise.resolve();
+
+/**
+ * Selecting notes is no view of its own, but gets a history entry, so that “back” ends it. On a
+ * phone “back” would otherwise leave the app.
+ */
+export function enterSelecting() {
+	queue = queue.then(() =>
+		goto(resolve('/'), { state: { selecting: true }, shallow: true, reset: false })
+	);
+}
+
+/** Drops that entry when selecting ends in another way. */
+export function leaveSelecting() {
+	queue = queue.then(() => {
+		if (!page.state.selecting) return;
+		const left = new Promise((done) => addEventListener('popstate', done, { once: true }));
+		history.back();
+		return left;
+	});
 }

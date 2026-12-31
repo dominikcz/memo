@@ -73,6 +73,39 @@ test.describe('Selecting several notes', () => {
 		await expect(selectionBar(page)).toHaveCount(0);
 	});
 
+	test('Back ends selecting and only then leaves the list', async ({ page }) => {
+		await seed(page, notes);
+		await page.getByRole('link', { name: 'Settings' }).click();
+		await button(page, 'Back').click();
+		await hold(page, 'Alfa');
+		await button(page, 'Delete').click();
+		await question(page).waitFor();
+		await page.goBack();
+
+		// Declines the question too.
+		await expect(question(page)).toHaveCount(0);
+		await expect(selectionBar(page)).toHaveCount(0);
+		await expect(cards(page)).toHaveText(['Alfa', 'Beta', 'Gamma']);
+
+		// Selecting that ended in another way leaves nothing behind for Back to go through.
+		const entries = () =>
+			page.evaluate(
+				() =>
+					(window as unknown as { navigation: { currentEntry: { index: number } } }).navigation
+						.currentEntry.index
+			);
+		const before = await entries();
+		await hold(page, 'Beta');
+		await expect.poll(entries).toBe(before + 1);
+		await button(page, 'Cancel selection').click();
+		await expect.poll(entries).toBe(before);
+		await hold(page, 'Beta');
+		await button(page, 'Archive').click();
+		await expect(cards(page)).toHaveText(['Alfa', 'Gamma']);
+		await expect.poll(entries).toBe(before);
+		await expect(page).toHaveURL('./');
+	});
+
 	test('notes are archived together and brought back', async ({ page }) => {
 		await seed(page, notes);
 		await hold(page, 'Alfa');

@@ -28,6 +28,7 @@
 	import { platform } from '#lib/platform/registry.ts';
 	import { dialogs } from '#lib/state/dialogs.svelte.ts';
 	import { listView, selectedLabels } from '#lib/state/list-view.svelte.ts';
+	import { enterSelecting, leaveSelecting } from '#lib/state/navigation.ts';
 	import { noteList } from '#lib/state/note-list.svelte.ts';
 	import { notices } from '#lib/state/notices.svelte.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
@@ -77,6 +78,7 @@
 		start(id) {
 			selecting = true;
 			picked.add(id);
+			enterSelecting();
 		},
 		toggle(id) {
 			if (picked.has(id)) picked.delete(id);
@@ -84,10 +86,23 @@
 		}
 	};
 
-	function stopSelecting() {
+	function clearSelection() {
 		selecting = false;
 		labelling = false;
 		picked.clear();
+	}
+
+	function stopSelecting() {
+		if (!selecting) return;
+		clearSelection();
+		leaveSelecting();
+	}
+
+	/** “Back” has left the entry of the selection already; it also declines an open question. */
+	function onpopstate() {
+		if (!selecting) return;
+		dialogs.current?.answer(false);
+		clearSelection();
 	}
 
 	function toggleAll() {
@@ -211,6 +226,7 @@
 </svelte:head>
 
 <svelte:window
+	{onpopstate}
 	onkeydown={(event: KeyboardEvent) => {
 		// Escape that closed the menu of the selection bar leaves the selection alone.
 		if (
