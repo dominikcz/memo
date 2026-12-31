@@ -46,6 +46,13 @@ export function formatDoneAt(date: Date): string {
 	return `${day} ${time}.${pad(date.getMilliseconds(), 3)}`;
 }
 
+/** The next full hour, offered where no date is set yet: a picker opens with it selected. */
+export const suggestedDue = (now = new Date()) => {
+	const due = new Date(now);
+	due.setHours(due.getHours() + 1, 0, 0, 0);
+	return formatDoneAt(due).slice(0, 16);
+};
+
 export function extractDoneAt(text: string): { text: string; doneAt: string | null } {
 	let doneAt: string | null = null;
 	const rest = text.replace(DONE_MARKER, (_marker, value: string) => {

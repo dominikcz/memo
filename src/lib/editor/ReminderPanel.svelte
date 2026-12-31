@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { fromInputValue, toInputValue } from '../domain/reminder.ts';
+	import { fromInputValue, suggestedDue, toInputValue } from '../domain/reminder.ts';
 
 	interface Props {
 		/** Current due date; the parent recreates the panel for another task. */
@@ -10,7 +10,7 @@
 
 	let { value, onsave }: Props = $props();
 
-	let input = $state(untrack(() => toInputValue(value)));
+	let input = $state(untrack(() => toInputValue(value ?? suggestedDue())));
 </script>
 
 <div class="reminder-panel" role="group" aria-label="Task due date">

@@ -145,6 +145,7 @@ test.describe('Editor', () => {
 		await page.getByRole('textbox', { name: 'New label' }).fill('Work');
 		await page.keyboard.press('Enter');
 		await page.getByRole('checkbox', { name: 'Important note' }).check();
+		await button(page, 'Add reminder').click();
 		await page.getByLabel('Reminder').fill('2027-01-15T09:30');
 		await page.getByRole('radio', { name: 'green' }).check({ force: true });
 		await save(page);

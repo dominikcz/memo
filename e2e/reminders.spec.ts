@@ -50,8 +50,8 @@ test.describe('Reminders', () => {
 		await expect
 			.poll(() => shown(page))
 			.toEqual([
-				{ title: 'Buy milk', body: expect.stringContaining('Shopping') },
-				{ title: 'Call Ann', body: expect.stringContaining('09:30') }
+				{ title: 'Call Ann', body: expect.stringContaining('09:30') },
+				{ title: 'Shopping: Buy milk', body: expect.stringContaining('09:30') }
 			]);
 
 		await page.evaluate(async () => {
@@ -69,6 +69,7 @@ test.describe('Reminders', () => {
 		await context.grantPermissions(['notifications']);
 		await page.goto('note');
 		await button(page, 'Advanced').click();
+		await button(page, 'Add reminder').click();
 		await page.getByLabel('Reminder').fill('2099-01-15T09:30');
 
 		await messages(page).getByRole('button', { name: 'Turn on' }).click();
@@ -77,6 +78,23 @@ test.describe('Reminders', () => {
 			.toEqual(['Notifications are on']);
 		await page.goto('settings');
 		await expect(settingsToggle(page)).toBeChecked();
+	});
+
+	test('a new due date is filled in with the next full hour', async ({ page }) => {
+		await page.clock.install({ time: new Date('2027-01-15T09:10:00') });
+		await page.goto('note');
+		await button(page, 'Advanced').click();
+		await button(page, 'Add reminder').click();
+		await expect(page.getByLabel('Reminder')).toHaveValue('2027-01-15T10:00');
+		await button(page, 'Remove reminder').click();
+		await expect(button(page, 'Add reminder')).toBeVisible();
+
+		await page.getByText('TODO list', { exact: true }).click();
+		await page.getByRole('textbox', { name: 'Task', exact: true }).click();
+		await button(page, 'Task due date').click();
+		await expect(page.getByLabel('Task due date', { exact: true }).last()).toHaveValue(
+			'2027-01-15T10:00'
+		);
 	});
 
 	test('a card shows the date at its task, and below the date of the note', async ({ page }) => {

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Archive from '@lucide/svelte/icons/archive';
 	import ArchiveRestore from '@lucide/svelte/icons/archive-restore';
+	import Bell from '@lucide/svelte/icons/bell';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import Copy from '@lucide/svelte/icons/copy';
 	import Download from '@lucide/svelte/icons/download';
@@ -23,7 +24,7 @@
 		type NoteStatus,
 		type NoteType
 	} from '../domain/note.ts';
-	import { fromInputValue, toInputValue } from '../domain/reminder.ts';
+	import { fromInputValue, suggestedDue, toInputValue } from '../domain/reminder.ts';
 	import { colorName, type PaletteColor } from '../domain/palette.ts';
 	import TodoEditor from '../editor/TodoEditor.svelte';
 	import { deferred } from '../editor/deferred.ts';
@@ -53,6 +54,7 @@
 	 * calls `onstored` once it gets an id, to let the parent keep this instance.
 	 */
 	let { note, onstored }: { note: Note | null; onstored: (id: string) => void } = $props();
+	const uid = $props.id();
 
 	const original = untrack(() => note);
 	const initial: NoteDraft = original ? { ...original } : emptyDraft();
@@ -72,6 +74,20 @@
 		!!(initial.labels.length || initial.color || initial.important || initial.remindAt)
 	);
 	let newLabel = $state('');
+	// Stays while the field is being edited, when its value is incomplete for a moment.
+	let reminderShown = $state(!!initial.remindAt);
+
+	/** With a date filled in already, the picker of the system opens with it selected. */
+	function addReminder() {
+		draft.remindAt = suggestedDue();
+		reminderShown = true;
+		offerNotifications(draft.remindAt);
+	}
+
+	function removeReminder() {
+		draft.remindAt = null;
+		reminderShown = false;
+	}
 	let status = $state<'saving' | 'saved' | 'failed' | null>(null);
 	let stored = $state(!!original);
 	/** Archive and trash state of the stored note. */
@@ -501,19 +517,31 @@
 					Important note
 				</label>
 
-				<label class="field">
-					Reminder
-					<input
-						type="datetime-local"
-						bind:value={
-							() => toInputValue(draft.remindAt),
-							(value) => {
-								draft.remindAt = fromInputValue(value);
-								offerNotifications(draft.remindAt);
-							}
-						}
-					/>
-				</label>
+				{#if reminderShown}
+					<div class="field">
+						<label for="{uid}-reminder">Reminder</label>
+						<div class="row due">
+							<input
+								id="{uid}-reminder"
+								type="datetime-local"
+								bind:value={
+									() => toInputValue(draft.remindAt),
+									(value) => {
+										draft.remindAt = fromInputValue(value);
+										offerNotifications(draft.remindAt);
+									}
+								}
+							/>
+							<button type="button" class="button" onclick={removeReminder}>Remove reminder</button>
+						</div>
+					</div>
+				{:else}
+					<div class="row">
+						<button type="button" class="button" onclick={addReminder}>
+							<Bell size={16} /> Add reminder
+						</button>
+					</div>
+				{/if}
 
 				<fieldset>
 					<legend>Actions</legend>
@@ -618,6 +646,11 @@
 		display: flex;
 		align-items: center;
 		gap: 8px;
+	}
+
+	/* The field and its button are equally tall. */
+	.due {
+		align-items: stretch;
 	}
 
 	.field {

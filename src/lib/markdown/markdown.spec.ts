@@ -296,15 +296,53 @@ describe('Reminders', () => {
 				body: '- [x] a [remind:2027-01-15 10:00]\n  - [ ] b [remind:2027-01-15 11:00]\n- [ ] c'
 			})
 		).toEqual([
-			['Plan', 'then'],
-			['b', 'then · Plan']
+			['Plan', 'then\n• c'],
+			['Plan: b', 'then']
 		]);
 	});
 
-	it('names an untitled note by its first line', () => {
+	it('names an untitled note by its first line and shows what follows', () => {
 		expect(reminders({ remindAt: '2027-01-15 09:30', body: 'Call Ann\n\nabout it' })).toEqual([
-			['Call Ann', 'then']
+			['Call Ann', 'then\nabout it']
 		]);
+	});
+
+	it('does not put one task of an untitled list under another', () => {
+		expect(
+			reminders({
+				type: 'todo',
+				remindAt: '2027-01-15 09:30',
+				body: '- [ ] a [remind:2027-01-15 10:00]\n- [ ] b [remind:2027-01-15 11:00]'
+			})
+		).toEqual([
+			['TODO list', 'then\n• a\n• b'],
+			['a', 'then'],
+			['b', 'then']
+		]);
+	});
+
+	it('stars what is important', () => {
+		expect(
+			reminders({
+				title: 'Shop',
+				type: 'todo',
+				important: true,
+				remindAt: '2027-01-15 09:30',
+				body: '- [ ] ★ milk [remind:2027-01-15 10:00]'
+			})
+		).toEqual([
+			['★ Shop', 'then\n• ★ milk'],
+			['★ Shop: milk', 'then']
+		]);
+	});
+
+	it('shows only the first lines of the content, shortened', () => {
+		const [[, body]] = reminders({
+			title: 'Long',
+			remindAt: '2027-01-15 09:30',
+			body: `${'x'.repeat(200)}\n\nb\n\nc\n\nd`
+		});
+		expect(body.split('\n')).toEqual(['then', `${'x'.repeat(79)}…`, 'b', 'c']);
 	});
 
 	it('leaves out archived and deleted notes', () => {
