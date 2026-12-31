@@ -32,7 +32,11 @@ See [Linked files and copies](/guide/media#linked-files-and-copies) for the reas
 
 ## Dictation does not work
 
-- **There is no Dictate button.** The browser has no speech recognition.
+- **"This browser cannot recognize speech."** The browser does not have this feature at all; Firefox on Android is one of them. You can still dictate with your device:
+  - on a phone or tablet, tap in the note and then the microphone on the keyboard
+  - on Windows, click in the note and press <kbd>Windows</kbd>+<kbd>H</kbd>
+
+  Another browser, such as Chrome, may work too, but it does not have the notes you keep in this one. To take them there, see [Moving to another device](/guide/import-export#moving-to-another-device).
 - **"The speech service of your browser cannot be reached."** Check your connection. If you use Microsoft Edge, the problem is most likely on its side: in some versions the speech service refuses to connect. Use Chrome or Firefox for dictating.
 - **Memo offers to download a language model.** Accept, and speech will be recognized on your device from then on.
 - **Access to the microphone was denied.** Allow it in the browser, usually with the icon next to the address, and check the privacy settings of your system.

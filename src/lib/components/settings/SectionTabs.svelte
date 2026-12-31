@@ -8,7 +8,14 @@
 	import { collapsedSections } from '../../state/settings-view.svelte.ts';
 	import { scrollBehavior } from './scroll.ts';
 
-	let { sections }: { sections: readonly { id: string; title: string }[] } = $props();
+	interface Section {
+		id: string;
+		title: string;
+		/** A shorter title, for all of the tabs to fit in one row on a wide screen. */
+		tab?: string;
+	}
+
+	let { sections }: { sections: readonly Section[] } = $props();
 
 	let active = $state('');
 	/** The tab picked last, until the user scrolls by themselves. */
@@ -63,7 +70,7 @@
 <svelte:window onscroll={track} onwheel={forget} ontouchstart={forget} onkeydown={forget} />
 
 <nav aria-label="On this page" {@attach follow}>
-	{#each sections as { id, title } (id)}
+	{#each sections as { id, title, tab } (id)}
 		<a
 			class="chip"
 			href="#{id}"
@@ -71,7 +78,7 @@
 			onclick={(event) => show(event, id)}
 			{@attach active === id && reveal}
 		>
-			{title}
+			{tab ?? title}
 		</a>
 	{/each}
 </nav>

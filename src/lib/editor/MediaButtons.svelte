@@ -32,6 +32,8 @@
 	let { onpick, onrecord, ondictate }: Props = $props();
 
 	const ERRORS: Record<string, string> = {
+		unsupported:
+			'This browser cannot recognize speech. On a phone, use the microphone on the keyboard instead. Another browser, such as Chrome, may work, but it has its own, separate notes.',
 		network:
 			'The speech service of your browser cannot be reached. Some versions of Microsoft Edge have this problem; check the connection or try Chrome or Firefox.',
 		'not-allowed': 'Access to the microphone was denied.',
@@ -64,6 +66,7 @@
 	async function toggleDictation() {
 		if (stop) return stop();
 		if (starting) return;
+		if (!speechSupported()) return notices.error(ERRORS.unsupported);
 		starting = true;
 		offer = false;
 		const model = await localModel();
@@ -146,9 +149,8 @@
 		}}
 	/>
 {/if}
-{#if speechSupported()}
-	<ToolbarButton label="Dictate" icon={Mic} pressed={!!dictation} onclick={toggleDictation} />
-{/if}
+<!-- Shown even where it cannot work: there it says what to use instead. -->
+<ToolbarButton label="Dictate" icon={Mic} pressed={!!dictation} onclick={toggleDictation} />
 
 {#if dictation}
 	<DictationPanel {...dictation} onstop={() => stop?.()} />

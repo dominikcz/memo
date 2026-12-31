@@ -57,7 +57,7 @@ Speak the language your browser is set to.
 That depends on the browser. If it can recognize speech on the device, nothing leaves it. Otherwise the sound goes to the speech service of the browser, and Memo asks for your permission before the first time.
 :::
 
-If there is no **Dictate** button, your browser does not support it. If you get an error, see [Dictation does not work](/troubleshooting#dictation-does-not-work).
+Not every browser can recognize speech. Where it cannot, **Dictate** tells you so; on a phone, use the microphone on the keyboard instead. If you get another error, see [Dictation does not work](/troubleshooting#dictation-does-not-work).
 
 ## Linked files and copies
 

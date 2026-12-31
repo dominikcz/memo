@@ -338,7 +338,23 @@ test.describe('Settings', () => {
 		await expect(page.getByText('No settings match the filter.')).toBeVisible();
 		await expect(settings).toHaveCount(0);
 		await filter.fill('');
-		await expect(sections).toHaveCount(6);
+		await expect(sections).toHaveCount(7);
+	});
+
+	test('the documentation opens in a new tab, past the router and the service worker', async ({
+		page,
+		context
+	}) => {
+		// The build for the tests does not contain the documentation.
+		await context.route('**/memo/doc/', (route) =>
+			route.fulfill({ contentType: 'text/html', body: '<h1>The documentation</h1>' })
+		);
+		await openSettings(page);
+		const opened = context.waitForEvent('page');
+		await page.getByRole('link', { name: 'Open the documentation' }).click();
+
+		await expect((await opened).getByRole('heading', { name: 'The documentation' })).toBeVisible();
+		await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
 	});
 
 	test('parameters that share an example sit in one tile and are filtered one by one', async ({
@@ -361,6 +377,8 @@ test.describe('Settings', () => {
 		const toTop = page.getByRole('button', { name: 'Back to top' });
 		const heading = page.getByRole('heading', { name: 'Deleting' });
 		await expect(toTop).toHaveCount(0);
+		// Without a touch screen the row is hard to scroll, so all of it has to be visible.
+		await expect(contents.getByRole('link', { name: 'Help' })).toBeInViewport({ ratio: 1 });
 
 		await contents.getByRole('link', { name: 'Deleting' }).click();
 		await expect(heading).toBeInViewport();
@@ -411,19 +429,19 @@ test.describe('Settings', () => {
 		const current = page
 			.getByRole('navigation', { name: 'On this page' })
 			.locator('[aria-current]');
-		const link = page.getByRole('link', { name: 'Done tasks in TODO lists' });
+		const link = page.getByRole('link', { name: 'Deleting' });
 		const atEnd = () =>
 			page.evaluate(() => innerHeight + scrollY >= document.documentElement.scrollHeight - 2);
 
 		await link.click();
 		await expect.poll(atEnd).toBe(true);
-		await expect(current).toHaveText('Done tasks in TODO lists');
+		await expect(current).toHaveText('Deleting');
 		// Once the user scrolls, the end of the page belongs to the last section.
 		await page.mouse.wheel(0, -100);
 		await expect.poll(atEnd).toBe(false);
 		await page.mouse.wheel(0, 200);
 		await expect.poll(atEnd).toBe(true);
-		await expect(current).toHaveText('Deleting');
+		await expect(current).toHaveText('Help');
 	});
 
 	test('the version and the commit of the build are shown at the end', async ({ page }) => {

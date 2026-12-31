@@ -24,7 +24,7 @@ On a host, the contents of `build/` must be available under `/memo/`. The app is
 - Apache: `.htaccess`, needs `mod_rewrite` and `AllowOverride` with `FileInfo` and `Indexes` (or `All`),
 - IIS: `web.config`, needs the [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) module.
 
-Other servers need the same rules by hand, for the app and again for the documentation in `doc/`. The service worker (offline support) works only in the build, over HTTPS or on `localhost`; it leaves the documentation to the server, so the documentation is not available offline.
+Other servers need the same rules by hand, for the app and again for the documentation in `doc/`. The service worker (offline support) works only in the build, over HTTPS or on `localhost`; it leaves the documentation to the server, so the documentation is not available offline. **Help** in the settings links to it; the link works only where both are deployed, not in `npm run dev` or `npm run preview`.
 
 The end of the settings shows the version from `package.json`, in a build followed by the commit it was made from (`v0.9.3@1a2b3c4`).
 

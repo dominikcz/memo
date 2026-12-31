@@ -321,14 +321,21 @@ test.describe('Dictation', () => {
 		await expect(page.getByRole('region', { name: 'Dictation' })).toContainText('on this device');
 	});
 
-	test('is not offered without speech recognition', async ({ page }) => {
+	test('without speech recognition says what to use instead, and keeps the cursor', async ({
+		page
+	}) => {
 		await page.addInitScript(() => {
 			Object.assign(window, { SpeechRecognition: undefined, webkitSpeechRecognition: undefined });
 		});
 		await startNote(page);
 
-		await expect(button(page, 'Add photo')).toBeVisible();
-		await expect(button(page, 'Dictate')).toHaveCount(0);
+		await clickIn(editor(page));
+		await button(page, 'Dictate').click();
+		await expect(errorMessages(page)).toContainText('This browser cannot recognize speech.');
+		await expect(page.getByRole('region', { name: 'Dictation' })).toHaveCount(0);
+		// The microphone of an on-screen keyboard types where the cursor is.
+		await page.keyboard.type('typed at once');
+		await expect(editor(page)).toHaveText('typed at once');
 	});
 });
 

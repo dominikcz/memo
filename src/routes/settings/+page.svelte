@@ -4,6 +4,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import BackupSettings from '#lib/components/settings/BackupSettings.svelte';
 	import { setFilter } from '#lib/components/settings/filter.ts';
+	import HelpSettings from '#lib/components/settings/HelpSettings.svelte';
 	import HomeSettings from '#lib/components/settings/HomeSettings.svelte';
 	import LabelSettings from '#lib/components/settings/LabelSettings.svelte';
 	import NoteSettings from '#lib/components/settings/NoteSettings.svelte';
@@ -19,9 +20,15 @@
 		{ id: 'main-screen', title: 'Main screen', component: HomeSettings },
 		{ id: 'note-appearance', title: 'Note appearance', component: NoteSettings },
 		{ id: 'labels-colors', title: 'Labels and colors', component: LabelSettings },
-		{ id: 'done-tasks', title: 'Done tasks in TODO lists', component: TodoSettings },
+		{
+			id: 'done-tasks',
+			title: 'Done tasks in TODO lists',
+			tab: 'Done tasks',
+			component: TodoSettings
+		},
 		{ id: 'backup', title: 'Backup', component: BackupSettings },
-		{ id: 'deleting', title: 'Deleting', component: TrashSettings }
+		{ id: 'deleting', title: 'Deleting', component: TrashSettings },
+		{ id: 'help', title: 'Help', component: HelpSettings }
 	];
 
 	let query = $state('');
