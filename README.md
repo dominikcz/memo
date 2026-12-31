@@ -2,7 +2,7 @@
 
 **Notes and TODO lists that stay yours.** No account, no cloud, no tracking: what you write is kept on your device, as plain Markdown.
 
-![The main screen of Memo with notes, TODO lists and pictures](doc/public/screenshots/home.png)
+![The main screen of Memo with notes, TODO lists and pictures](doc/public/screenshots/guide/home-light.png)
 
 ## Write it down, find it later
 
@@ -27,9 +27,9 @@
 **Notes**, **Important**, **Reminders**, **Archived** and **Deleted** are one menu away. Hold a card to select several, then archive, label, share, export, duplicate or delete them at once.
 
 <p>
-  <img src="doc/public/screenshots/phone.png" width="260" alt="Memo on a phone" />
-  <img src="doc/public/screenshots/views.png" width="260" alt="The menu of views on a phone" />
-  <img src="doc/public/screenshots/selection.png" width="260" alt="Actions on two selected notes" />
+  <img src="doc/public/screenshots/guide/phone-light.png" width="260" alt="Memo on a phone" />
+  <img src="doc/public/screenshots/guide/views-light.png" width="260" alt="The menu of views on a phone" />
+  <img src="doc/public/screenshots/guide/selection-light.png" width="260" alt="Actions on two selected notes" />
 </p>
 
 Deleted something by mistake? Press **Undo**. Deleted notes also wait in the trash, which you empty yourself or let Memo empty after as many days as you choose.
@@ -40,7 +40,7 @@ Light or dark, your accent color, a list or a grid, the font and its size, the w
 
 ![Choosing the accent color in the settings](doc/public/screenshots/appearance.png)
 
-![Memo in the dark color scheme](doc/public/screenshots/dark.png)
+![Memo in the dark color scheme](doc/public/screenshots/guide/home-dark.png)
 
 ## Private by design
 

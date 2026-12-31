@@ -51,10 +51,10 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			// The fallback serves routes with ids that cannot be generated at build time.
-			adapter: withServerRules(adapter({ pages: 'build', fallback: '200.html' }), {
+			adapter: withServerRules(adapter({ pages: 'build', fallback: '200.html' }), 'build', {
 				base: BASE_PATH,
-				out: 'build',
-				fallback: '200.html'
+				fallback: '200.html',
+				files: '_app'
 			}),
 			paths: { base: BASE_PATH }
 		})

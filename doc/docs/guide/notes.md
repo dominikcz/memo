@@ -9,8 +9,7 @@ A note is free-form: a thought, a recipe, minutes of a meeting. What you see whi
 
 <div class="shots wide">
 <figure>
-<img class="light" src="/screenshots/guide/note-light.png" alt="A recipe with a table, a numbered list and two tasks" loading="lazy" />
-<img class="dark" src="/screenshots/guide/note-dark.png" alt="A recipe with a table, a numbered list and two tasks" loading="lazy" />
+<Image src="/screenshots/guide/note-light.png" dark="/screenshots/guide/note-dark.png" alt="A recipe with a table, a numbered list and two tasks" />
 </figure>
 </div>
 

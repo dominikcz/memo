@@ -13,13 +13,11 @@ Open a note and press **Advanced** below the text.
 
 <div class="shots">
 <figure>
-<img class="light" src="/screenshots/guide/advanced-light.png" alt="The Advanced section with labels, colors, reminder and actions" loading="lazy" />
-<img class="dark" src="/screenshots/guide/advanced-dark.png" alt="The Advanced section with labels, colors, reminder and actions" loading="lazy" />
+<Image src="/screenshots/guide/advanced-light.png" dark="/screenshots/guide/advanced-dark.png" alt="The Advanced section with labels, colors, reminder and actions" />
 <figcaption>Everything about the note, below its text</figcaption>
 </figure>
 <figure>
-<img class="light" src="/screenshots/guide/views-light.png" alt="The menu of views" loading="lazy" />
-<img class="dark" src="/screenshots/guide/views-dark.png" alt="The menu of views" loading="lazy" />
+<Image src="/screenshots/guide/views-light.png" dark="/screenshots/guide/views-dark.png" alt="The menu of views" />
 <figcaption>Five views, one menu</figcaption>
 </figure>
 </div>
@@ -59,8 +57,7 @@ Once notes have labels, a row of them appears under the search. Press one to see
 
 <div class="shots">
 <figure>
-<img class="light" src="/screenshots/guide/selection-light.png" alt="Two selected notes and the menu of actions" loading="lazy" />
-<img class="dark" src="/screenshots/guide/selection-dark.png" alt="Two selected notes and the menu of actions" loading="lazy" />
+<Image src="/screenshots/guide/selection-light.png" dark="/screenshots/guide/selection-dark.png" alt="Two selected notes and the menu of actions" />
 <figcaption>Hold a card to start selecting</figcaption>
 </figure>
 </div>
@@ -75,8 +72,7 @@ Go to **Settings** and find **Labels and colors**.
 
 <div class="shots wide">
 <figure>
-<img class="light" src="/screenshots/guide/labels-colors-light.png" alt="Renaming labels and editing colors in the settings" loading="lazy" />
-<img class="dark" src="/screenshots/guide/labels-colors-dark.png" alt="Renaming labels and editing colors in the settings" loading="lazy" />
+<Image src="/screenshots/guide/labels-colors-light.png" dark="/screenshots/guide/labels-colors-dark.png" alt="Renaming labels and editing colors in the settings" />
 </figure>
 </div>
 

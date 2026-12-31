@@ -1,6 +1,6 @@
 {
 	"name": "memo",
-	"version": "0.9.6",
+	"version": "0.9.7",
 	"private": true,
 	"type": "module",
 	"imports": {
@@ -9,7 +9,7 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build",
+		"build": "vite build && node build-docs.js",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

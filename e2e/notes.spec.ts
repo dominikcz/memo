@@ -356,6 +356,21 @@ test.describe('Saving and navigation', () => {
 		await expect(editor(page)).toHaveText('no network');
 	});
 
+	test('the service worker leaves the documentation to the server', async ({ page }) => {
+		await page.goto('./');
+		await page.evaluate(async () => {
+			await navigator.serviceWorker.ready;
+		});
+		await page.reload();
+
+		for (const address of ['doc', 'doc/guide/notes']) {
+			const response = await page.goto(address);
+			expect(response!.fromServiceWorker()).toBe(false);
+		}
+		const response = await page.goto('settings');
+		expect(response!.fromServiceWorker()).toBe(true);
+	});
+
 	test('views, links and assets stay inside the subdirectory', async ({ page, request }) => {
 		const failed: string[] = [];
 		page.on('response', (response) => {

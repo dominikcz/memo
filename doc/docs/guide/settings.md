@@ -9,8 +9,7 @@ Press <span class="icon i-settings"></span> **Settings** in the top right corner
 
 <div class="shots wide">
 <figure>
-<img class="light" src="/screenshots/guide/settings-light.png" alt="The settings with previews of the color scheme and accent color" loading="lazy" />
-<img class="dark" src="/screenshots/guide/settings-dark.png" alt="The settings with previews of the color scheme and accent color" loading="lazy" />
+<Image src="/screenshots/guide/settings-light.png" dark="/screenshots/guide/settings-dark.png" alt="The settings with previews of the color scheme and accent color" />
 </figure>
 </div>
 

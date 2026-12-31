@@ -8,6 +8,8 @@
 		"src",
 		"e2e",
 		"base-path.js",
+		"build-docs.js",
+		"server-rules.ts",
 		"vite.config.ts",
 		"prettier.config.js",
 		"eslint.config.js",

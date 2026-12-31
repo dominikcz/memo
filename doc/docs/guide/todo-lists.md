@@ -7,13 +7,11 @@ order: 3
 
 <div class="shots">
 <figure>
-<img class="light" src="/screenshots/guide/todo-light.png" alt="A shopping list with subtasks and a Done section" loading="lazy" />
-<img class="dark" src="/screenshots/guide/todo-dark.png" alt="A shopping list with subtasks and a Done section" loading="lazy" />
+<Image src="/screenshots/guide/todo-light.png" dark="/screenshots/guide/todo-dark.png" alt="A shopping list with subtasks and a Done section" />
 <figcaption>Subtasks, a star and a Done section</figcaption>
 </figure>
 <figure>
-<img class="light" src="/screenshots/guide/due-date-light.png" alt="Setting the due date of a task" loading="lazy" />
-<img class="dark" src="/screenshots/guide/due-date-dark.png" alt="Setting the due date of a task" loading="lazy" />
+<Image src="/screenshots/guide/due-date-light.png" dark="/screenshots/guide/due-date-dark.png" alt="Setting the due date of a task" />
 <figcaption>Giving a task a due date</figcaption>
 </figure>
 </div>

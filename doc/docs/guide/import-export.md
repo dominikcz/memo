@@ -41,8 +41,7 @@ With a backup, Memo asks whether to restore the settings too. Colors and labels 
 
 <div class="shots">
 <figure>
-<img class="light" src="/screenshots/guide/import-light.png" alt="Memo asking whether each file should become a note or a list" loading="lazy" />
-<img class="dark" src="/screenshots/guide/import-dark.png" alt="Memo asking whether each file should become a note or a list" loading="lazy" />
+<Image src="/screenshots/guide/import-light.png" dark="/screenshots/guide/import-dark.png" alt="Memo asking whether each file should become a note or a list" />
 <figcaption>You decide, for each file or for all of them</figcaption>
 </figure>
 </div>

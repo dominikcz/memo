@@ -23,13 +23,11 @@ In a note, a picture appears where the cursor is and recordings line up below th
 
 <div class="shots">
 <figure>
-<img class="light" src="/screenshots/guide/recording-light.png" alt="Recording sound, with the time and a level meter" loading="lazy" />
-<img class="dark" src="/screenshots/guide/recording-dark.png" alt="Recording sound, with the time and a level meter" loading="lazy" />
+<Image src="/screenshots/guide/recording-light.png" dark="/screenshots/guide/recording-dark.png" alt="Recording sound, with the time and a level meter" />
 <figcaption>Recording: the bar moves with your voice</figcaption>
 </figure>
 <figure>
-<img class="light" src="/screenshots/guide/dictation-light.png" alt="Dictation showing the words it hears" loading="lazy" />
-<img class="dark" src="/screenshots/guide/dictation-dark.png" alt="Dictation showing the words it hears" loading="lazy" />
+<Image src="/screenshots/guide/dictation-light.png" dark="/screenshots/guide/dictation-dark.png" alt="Dictation showing the words it hears" />
 <figcaption>Dictation: the panel shows what Memo hears</figcaption>
 </figure>
 </div>

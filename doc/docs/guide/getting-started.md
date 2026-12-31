@@ -13,13 +13,11 @@ Memo asks two questions and then gets out of the way.
 
 <div class="shots">
 <figure>
-<img class="light" src="/screenshots/guide/welcome-light.png" alt="The welcome screen with accent colors and two layouts" loading="lazy" />
-<img class="dark" src="/screenshots/guide/welcome-dark.png" alt="The welcome screen with accent colors and two layouts" loading="lazy" />
+<Image src="/screenshots/guide/welcome-light.png" dark="/screenshots/guide/welcome-dark.png" alt="The welcome screen with accent colors and two layouts" />
 <figcaption>Pick a color and a layout, then press Get started</figcaption>
 </figure>
 <figure>
-<img class="light" src="/screenshots/guide/phone-light.png" alt="The main screen on a phone" loading="lazy" />
-<img class="dark" src="/screenshots/guide/phone-dark.png" alt="The main screen on a phone" loading="lazy" />
+<Image src="/screenshots/guide/phone-light.png" dark="/screenshots/guide/phone-dark.png" alt="The main screen on a phone" />
 <figcaption>The main screen, once there is something in it</figcaption>
 </figure>
 </div>

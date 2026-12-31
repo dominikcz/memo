@@ -11,18 +11,20 @@ Requires Node.js with npm. The app runs in the `/memo/` subdirectory (set in [ba
 ```sh
 npm install
 npm run dev            # http://localhost:5173/memo/
-npm run build          # static build in build/
+npm run build          # app and documentation in build/
 npm run preview        # after a build: http://localhost:4173/memo/
 ```
 
 ## Build and hosting
+
+`npm run build` puts the app into `build/` and the documentation from [doc](doc) into `build/doc/` ([build-docs.js](build-docs.js)), so both are deployed at once; the documentation is then at `/memo/doc/`. It installs the packages of the documentation by itself. For writing, `npm run dev` in `doc/` serves it alone.
 
 On a host, the contents of `build/` must be available under `/memo/`. The app is not prerendered: the build has a single page, `200.html`, and no `index.html`. The server has to use `200.html` as the default document and answer with it every address that is no file. The build writes these rules for both common servers ([server-rules.ts](server-rules.ts)):
 
 - Apache: `.htaccess`, needs `mod_rewrite` and `AllowOverride` with `FileInfo` and `Indexes` (or `All`),
 - IIS: `web.config`, needs the [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) module.
 
-Other servers need the same two rules by hand. The service worker (offline support) works only in the build, over HTTPS or on `localhost`.
+Other servers need the same rules by hand, for the app and again for the documentation in `doc/`. The service worker (offline support) works only in the build, over HTTPS or on `localhost`; it leaves the documentation to the server, so the documentation is not available offline.
 
 The end of the settings shows the version from `package.json`, in a build followed by the commit it was made from (`v0.9.3@1a2b3c4`).
 

@@ -11,8 +11,7 @@ New here? [Getting started](./getting-started) takes about five minutes.
 
 <div class="shots wide">
 <figure>
-<img class="light" src="/screenshots/guide/home-light.png" alt="The main screen of Memo with notes, lists and a photo" loading="lazy" />
-<img class="dark" src="/screenshots/guide/home-dark.png" alt="The main screen of Memo with notes, lists and a photo" loading="lazy" />
+<Image src="/screenshots/guide/home-light.png" dark="/screenshots/guide/home-dark.png" alt="The main screen of Memo with notes, lists and a photo" />
 </figure>
 </div>
 

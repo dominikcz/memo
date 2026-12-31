@@ -219,7 +219,7 @@ body {
     }
 }
 
-/* ---------- Screenshots: a light and a dark one, and the theme shows one of them ---------- */
+/* ---------- Screenshots: the theme picks the light or the dark one ---------- */
 
 .shots {
     display: flex;
@@ -241,7 +241,7 @@ body {
 }
 
 #app .shots img {
-    display: block;
+    vertical-align: top;
     width: 100%;
     height: auto;
     border: 1px solid var(--greg-border-color);
@@ -254,87 +254,4 @@ body {
     font-size: 0.875rem;
     line-height: 1.4;
     text-align: center;
-}
-
-#app .greg[data-theme='light'] .shots .dark,
-#app .greg[data-theme='dark'] .shots .light {
-    display: none;
-}
-
-/* ---------- Narrow screens: Greg keeps all of its columns, which leaves no room to read ---------- */
-
-.menu-button {
-    display: none;
-}
-
-@media (max-width: 1100px) {
-    #app .greg-aside-outline {
-        display: none;
-    }
-}
-
-@media (max-width: 760px) {
-    #app .greg {
-        height: 100dvh;
-    }
-
-    #app main {
-        padding: 1.25rem 1rem 5rem;
-    }
-
-    #app main.layout-home {
-        padding-inline: 0;
-    }
-
-    #app .header-nav,
-    #app .header-social-links,
-    #app .search-trigger kbd,
-    #app .splitter {
-        display: none;
-    }
-
-    #app .greg-body > aside:not(.greg-aside-outline) {
-        position: fixed;
-        z-index: 20;
-        top: var(--greg-header-height);
-        bottom: 0;
-        left: 0;
-        width: min(300px, 85vw) !important;
-        padding-bottom: 5rem;
-        visibility: hidden;
-        translate: -100% 0;
-        transition: translate 0.2s, visibility 0.2s;
-    }
-
-    #app .menu-open .greg-body > aside:not(.greg-aside-outline) {
-        visibility: visible;
-        translate: 0;
-        box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.45);
-    }
-
-    #app:has(.greg-body > aside:not(.greg-aside-outline)) .menu-button {
-        position: fixed;
-        z-index: 21;
-        bottom: max(16px, env(safe-area-inset-bottom));
-        left: 16px;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 16px;
-        border: 0;
-        border-radius: 14px;
-        background: var(--greg-accent);
-        color: var(--greg-menu-active-color);
-        box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
-        font: inherit;
-        font-weight: 600;
-        line-height: 1.4;
-        cursor: pointer;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #app .greg-body > aside {
-        transition: none;
-    }
 }

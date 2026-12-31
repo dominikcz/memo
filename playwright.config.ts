@@ -11,7 +11,8 @@ export default defineConfig({
 	reporter: 'list',
 	// Tests run against the production build, so the service worker is active.
 	webServer: {
-		command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+		// The app alone: the tests do not need the documentation, which `build` adds.
+		command: `npx vite build && npm run preview -- --port ${PORT} --strictPort`,
 		port: PORT,
 		timeout: 180_000
 	},

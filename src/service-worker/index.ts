@@ -2,12 +2,15 @@ import { dev, version } from '$app/env';
 import { assets, immutable } from '$app/manifest';
 import { resolve } from '$app/paths';
 import { self } from '$app/service-worker';
+import { DOCS_DIR } from '../../base-path.js';
 
 // Other apps may share the origin. The colon keeps names like `dominikcz/memo-other` out.
 const CACHE_PREFIX = 'dominikcz/memo:';
 const CACHE = `${CACHE_PREFIX}${version}`;
 /** The one page of the app, for every address. */
 const FALLBACK = new URL('200.html', self.location.href).pathname;
+/** The documentation is a site of its own, although it lies inside the app. */
+const DOCS = new URL(DOCS_DIR, self.location.href).pathname;
 
 // In development there are no build files, so the service worker caches nothing.
 const PRECACHE = dev
@@ -37,6 +40,7 @@ self.addEventListener('fetch', (event) => {
 	const { request } = event;
 	const url = new URL(request.url);
 	if (dev || request.method !== 'GET' || url.origin !== self.location.origin) return;
+	if (url.pathname === DOCS || url.pathname.startsWith(`${DOCS}/`)) return;
 
 	event.respondWith(
 		(async () => {
