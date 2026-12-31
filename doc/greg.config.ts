@@ -6,7 +6,7 @@ export default {
     outDir: 'dist',
     srcDir: 'docs',
     docsBase: '',
-    mainTitle: 'Memo Documentation',
+    mainTitle: 'Memo',
     useDynamicPageTitle: true,
     sidebar: 'auto',
     outline: [2, 3],
@@ -15,7 +15,7 @@ export default {
         '/': {
             lang: 'en-US',
             label: 'English',
-            title: 'Memo Documentation',
+            title: 'Memo',
             themeConfig: {
                 nav: [
                     { text: 'Guide', link: '/guide' },
@@ -27,7 +27,7 @@ export default {
         '/pl/': {
             lang: 'pl-PL',
             label: 'Polski',
-            title: 'Dokumentacja Memo',
+            title: 'Memo',
             themeConfig: {
                 outline: { level: [2, 3], label: 'Na tej stronie' },
                 nav: [
