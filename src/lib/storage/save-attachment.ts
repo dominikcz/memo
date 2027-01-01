@@ -1,4 +1,5 @@
 import type { AttachmentRecord, AttachmentStore, PickedFile } from '../platform/types.ts';
+import { repaired } from './recordings.ts';
 
 /** Saves a reference to the file, or a local copy when that is not possible. */
 export async function saveAttachment(
@@ -12,9 +13,11 @@ export async function saveAttachment(
 		size: file.size,
 		createdAt: Date.now()
 	};
-	const record: AttachmentRecord = handle
-		? { ...meta, source: 'handle', handle }
-		: { ...meta, source: 'copy', blob: file };
+	const better = await repaired(file);
+	const record: AttachmentRecord =
+		handle && !better
+			? { ...meta, source: 'handle', handle }
+			: { ...meta, source: 'copy', blob: better ?? file };
 	await store.put(record);
 	return record;
 }

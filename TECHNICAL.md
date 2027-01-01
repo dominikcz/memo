@@ -56,7 +56,7 @@ The storage of a web view is not used for notes, because the system may delete i
 
 Android does not know the type of `.weba`, the sound recordings of Memo, and grays such files out in its file dialog when asked for sounds. So files of an unknown type are allowed too, and the name decides (`platform/file-input.ts`).
 
-A web view shows a sign of its own instead of the first frame of a video, unless it is asked for a moment in it (`#t=0.001`). Chromium cannot jump to any moment in a video recorded with Firefox, where no piece of sound is marked as a place to start from. After such an error `MediaItem.svelte` has the video read through from the start: it plays, but without the first frame.
+A web view shows a sign of its own instead of the first frame of a video, unless it is asked for a moment in it (`#t=0.001`). Recordings of Firefox need a repair, see [Dictation and recording](#dictation-and-recording).
 
 Due dates are planned ahead as exact alarms, so the notification comes while the app is closed and after the phone is restarted. They are planned again whenever a note is saved (`announceSoon` in `state/reminders.ts`): what is planned is compared with what should be, and only the difference is changed. After a start everything is planned once more, because Android drops the alarms of an app stopped by force. At most the nearest 200 are planned.
 
@@ -192,10 +192,14 @@ Speech is recognized on the device when the browser reports its model as availab
 
 In the note editor a link to an audio or video attachment with plain text is a node of its own (`recording` in `editor/schema.ts`): a player with the name and a button that removes it. In Markdown it stays the same link.
 
+Firefox does not mark the pieces of sound in a WebM file as places to start from, though all of them are. Chromium, and so the Android app, then cannot jump in such a recording, nor play it after having been idle. The marks are added when a recording is made, attached or imported (`storage/recordings.ts`); nothing else in the file changes. One stored earlier is repaired when it fails to play. A linked file is not touched: a repaired copy takes its place.
+
 Firefox on Android refuses a request for camera and microphone together, without asking, when the microphone is already allowed for the site. After such a refusal the recorder asks for the camera and the microphone one by one (`platform/recorder.ts`).
 
 ## Phone screens
 
 The viewport has `interactive-widget=resizes-content`, so the on-screen keyboard shrinks the page and what sits at its bottom (dictation panel, messages) stays visible. The system bars take the background color of the app: `meta[name=theme-color]` follows the theme (`state/settings.svelte.ts`), while the manifest, which cannot depend on it, has the dark one. An installed app may need a day or so to pick up a changed manifest.
 
-Chrome on Android shows a maskable icon on the splash screen of an installed web app, cut to a circle. It takes the smallest icon that is large enough, so the manifest has two: `icon-maskable-332.png`, blue to the edges, is enough for the launcher but too small for the splash screen of most phones, and the larger `icon-splash-1024.png` has the logo on the background of the splash screen, where the circle cannot be seen.
+Chrome on Android shows a maskable icon on the splash screen of an installed web app, cut to a circle. It takes the smallest one that is large enough, and a smaller one for the launcher. Firefox takes the largest one for the launcher. So the manifest has three: `icon-maskable-332.png` and `icon-maskable-1016x1024.png`, blue to the edges, are for the launcher in Chrome and in Firefox, and `icon-splash-512.png`, between them, has the logo on the background of the splash screen, where the circle cannot be seen. An icon of a launcher always fills a shape chosen by the phone, so it cannot be transparent around the logo.
+
+The icon for Firefox is not square on purpose. Until it is restarted, Firefox adds an app to the home screen with its icon only once, and without any after that, because it destroys the copy it keeps in memory ([bug 2106885](https://bugzilla.mozilla.org/show_bug.cgi?id=2106885)). An icon it has to make square first is copied, and so escapes this. Once the bug is fixed, a square one will do.

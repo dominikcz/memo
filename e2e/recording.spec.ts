@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import {
 	button,
 	editor,
 	messages,
+	seed,
+	seedAttachment,
 	startNote,
 	storedAttachments,
 	storedNotes,
@@ -134,5 +137,36 @@ test.describe('Recording', () => {
 		await page.evaluate(() => (window as unknown as { allow: () => void }).allow());
 		await button(page, 'Try again').click();
 		await expect(button(page, 'Start recording')).toBeEnabled();
+	});
+
+	test('a video of Firefox that was stored before is repaired when it fails', async ({ page }) => {
+		const id = '3f0c9a52-8a53-4c1e-9d0e-0a6b1f3c7d21';
+		const body = `[clip.webm](memo://attachments/${id})`;
+		await seed(page, [{ title: 'Trip', body }]);
+		const recording = readFileSync('e2e/fixtures/firefox.webm');
+		await seedAttachment(page, id, 'clip.webm', 'video/webm', recording);
+		await page.reload();
+		const video = page.locator('.card video');
+		const source = await video.getAttribute('src');
+
+		// Without the repair, jumping ends with an error.
+		await video.evaluate((element: HTMLVideoElement) => {
+			element.muted = true;
+			element.currentTime = 3;
+		});
+		await expect(video).not.toHaveAttribute('src', source!);
+		const jump = () =>
+			video.evaluate(async (element: HTMLVideoElement) => {
+				element.currentTime = 3;
+				await new Promise((done) => element.addEventListener('seeked', done, { once: true }));
+				await element.play();
+				return element.error === null && element.currentTime >= 3;
+			});
+		expect(await jump()).toBe(true);
+
+		// It stays repaired.
+		await page.reload();
+		await expect(video).toHaveAttribute('src', /^blob:/);
+		expect(await jump()).toBe(true);
 	});
 });

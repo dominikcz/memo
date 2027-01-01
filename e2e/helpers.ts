@@ -49,6 +49,26 @@ export const storedNotes = (page: Page) => run<StoredNote>(page, 'notes', null);
 
 export const storedAttachments = (page: Page) => run<{ source: string }>(page, 'attachments', null);
 
+/** Writes a file straight into IndexedDB, as it was stored at some time in the past. */
+export const seedAttachment = (page: Page, id: string, name: string, type: string, data: Buffer) =>
+	page.evaluate(
+		([database, id, name, type, base64]) =>
+			new Promise<void>((resolve, reject) => {
+				const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+				const blob = new Blob([bytes], { type });
+				const request = indexedDB.open(database);
+				request.onerror = () => reject(new Error('Cannot open the database'));
+				request.onsuccess = () => {
+					const transaction = request.result.transaction('attachments', 'readwrite');
+					const meta = { id, name, mimeType: type, size: blob.size, createdAt: 1 };
+					transaction.objectStore('attachments').put({ ...meta, source: 'copy', blob });
+					transaction.oncomplete = () => resolve(request.result.close());
+					transaction.onerror = () => reject(new Error('Transaction failed'));
+				};
+			}),
+		[DB_NAME, id, name, type, data.toString('base64')]
+	);
+
 /** Writes notes straight into IndexedDB; the first one in the list is the newest. */
 export async function seed(page: Page, notes: SeedNote[]) {
 	await page.goto('./');

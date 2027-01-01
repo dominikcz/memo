@@ -59,6 +59,12 @@ textarea {
 	caret-color: var(--accent);
 }
 
+/* The color of the system may be hard to see here, above all in the dark. */
+::selection {
+	background: var(--accent);
+	color: var(--accent-text);
+}
+
 input[type='checkbox'],
 input[type='radio'] {
 	accent-color: var(--accent);

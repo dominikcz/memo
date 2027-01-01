@@ -23,11 +23,8 @@ export function openFileDialog(options: { accept?: string; multiple?: boolean })
  * Android knows some sounds only as files of an unknown type, also `.weba`, the recordings of Memo,
  * and lets the user choose nothing but what was asked for.
  */
-const ACCEPT: Record<MediaKind, string> = {
-	image: 'image/*',
-	audio: 'audio/*,application/ogg,application/octet-stream',
-	video: 'video/*'
-};
+export const asksForUnknown = (kind: MediaKind) =>
+	kind === 'audio' && /Android/.test(navigator.userAgent);
 
 /** The file with the type its name tells where the system gave one of another kind. */
 export function withTypeOf(kind: MediaKind, file: File): File {
@@ -36,10 +33,15 @@ export function withTypeOf(kind: MediaKind, file: File): File {
 	return new File([file], file.name, { type, lastModified: file.lastModified });
 }
 
-export async function pickWithInput(kind: MediaKind): Promise<PickedFile | null> {
-	const [chosen] = await openFileDialog({ accept: ACCEPT[kind] });
-	if (!chosen) return null;
+/** The chosen file, unless it is something else than was asked for. */
+export function checkChosen(kind: MediaKind, chosen: File): File {
 	const file = withTypeOf(kind, chosen);
 	if (kind === 'audio' && !file.type.startsWith('audio/')) throw new Error(m['media.not_audio']());
-	return { file, handle: null };
+	return file;
+}
+
+export async function pickWithInput(kind: MediaKind): Promise<PickedFile | null> {
+	const more = asksForUnknown(kind) ? ',application/ogg,application/octet-stream' : '';
+	const [chosen] = await openFileDialog({ accept: `${kind}/*${more}` });
+	return chosen ? { file: checkChosen(kind, chosen), handle: null } : null;
 }

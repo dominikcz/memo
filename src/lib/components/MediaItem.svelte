@@ -4,6 +4,7 @@
 	import { m } from '../paraglide/messages.js';
 	import { platform } from '../platform/registry.ts';
 	import type { MediaState } from '../platform/types.ts';
+	import { repairStored } from '../storage/recordings.ts';
 
 	interface Props {
 		url: string;
@@ -19,15 +20,20 @@
 	const loaded = $derived(id === null ? null : platform().media.resolve(id));
 	let granted = $state.raw<MediaState | null>(null);
 
-	/**
-	 * Chromium cannot jump to a place in a video recorded with Firefox, not even to the start, and
-	 * gives up. It can read such a video through, so that is tried once.
-	 */
-	function readThrough({ currentTarget }: { currentTarget: EventTarget | null }) {
-		const video = currentTarget as HTMLVideoElement;
-		if (video.preload === 'auto') return;
-		video.preload = 'auto';
-		video.src = video.src.split('#')[0];
+	let played = $state(false);
+	let failed = false;
+
+	/** A recording of Firefox stored before such were repaired; once it is, it goes on playing. */
+	async function repair() {
+		if (failed || id === null) return;
+		failed = true;
+		try {
+			const { attachments, media } = platform();
+			const state = await repairStored(id, attachments, media);
+			if (state) granted = state;
+		} catch (error) {
+			console.warn('Cannot repair a recording', error);
+		}
 	}
 </script>
 
@@ -61,10 +67,24 @@
 			{:else if media.mimeType.startsWith('image/')}
 				{@render picture(media.url)}
 			{:else if media.mimeType.startsWith('audio/')}
-				<audio controls src={media.url} aria-label={name}></audio>
+				<audio
+					controls
+					src={media.url}
+					aria-label={name}
+					autoplay={played}
+					onplay={() => (played = true)}
+					onerror={repair}
+				></audio>
 			{:else if media.mimeType.startsWith('video/')}
 				<!-- svelte-ignore a11y_media_has_caption -->
-				<video controls src={media.url} aria-label={name} onerror={readThrough}></video>
+				<video
+					controls
+					src={media.url}
+					aria-label={name}
+					autoplay={played}
+					onplay={() => (played = true)}
+					onerror={repair}
+				></video>
 			{:else}
 				<!-- A `blob:` address is a file to download, not an app route. -->
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->

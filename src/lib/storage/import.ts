@@ -21,6 +21,7 @@ import {
 import { serializeTodo } from '../markdown/todo.ts';
 import { m } from '../paraglide/messages.js';
 import type { AttachmentRecord, AttachmentStore, NoteStore } from '../platform/types.ts';
+import { repaired } from './recordings.ts';
 
 export interface ImportFile {
 	name: string;
@@ -209,6 +210,7 @@ export async function applyImport(
 		if (url) return url;
 		const file = plan.media.get(path)!;
 		const type = mimeType ?? file.mimeType;
+		const blob = new Blob([file.data], { type });
 		const record: AttachmentRecord = {
 			id: crypto.randomUUID(),
 			name: file.name,
@@ -216,7 +218,7 @@ export async function applyImport(
 			size: file.data.length,
 			createdAt: now,
 			source: 'copy',
-			blob: new Blob([file.data], { type })
+			blob: (await repaired(blob)) ?? blob
 		};
 		await attachments.put(record);
 		stored.push(record);

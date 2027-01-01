@@ -3,7 +3,7 @@ import { BASE_PATH, DOCS_DIR } from '../../../base-path.js';
 import { m } from '../paraglide/messages.js';
 import { attachmentStore } from '../storage/attachments.ts';
 import { noteStore } from '../storage/notes.ts';
-import { openFileDialog, pickWithInput } from './file-input.ts';
+import { asksForUnknown, checkChosen, openFileDialog, pickWithInput } from './file-input.ts';
 import { webNotifications } from './notifications.ts';
 import { webCapture } from './recorder.ts';
 import { webSpeech } from './speech.ts';
@@ -27,7 +27,10 @@ const ACCEPT: Record<MediaKind, { description: () => string; extensions: string[
 		description: m['media.images'],
 		extensions: ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.svg']
 	},
-	audio: { description: m['media.audio'], extensions: ['.mp3', '.wav', '.ogg', '.m4a', '.webm'] },
+	audio: {
+		description: m['media.audio'],
+		extensions: ['.mp3', '.wav', '.ogg', '.m4a', '.weba', '.webm']
+	},
 	video: { description: m['media.video'], extensions: ['.mp4', '.webm', '.ogv', '.mov'] }
 };
 
@@ -49,11 +52,14 @@ const filePicker: FilePicker = {
 				types: [
 					{
 						description: ACCEPT[kind].description(),
-						accept: { [`${kind}/*`]: ACCEPT[kind].extensions }
+						accept: {
+							[`${kind}/*`]: ACCEPT[kind].extensions,
+							...(asksForUnknown(kind) ? { 'application/octet-stream': ['.weba'] } : {})
+						}
 					}
 				]
 			});
-			return { file: await handle.getFile(), handle };
+			return { file: checkChosen(kind, await handle.getFile()), handle };
 		} catch (error) {
 			if (!(error instanceof DOMException)) throw error;
 			if (error.name === 'AbortError') return null;
