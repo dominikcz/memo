@@ -200,6 +200,16 @@ test.describe('Reminders', () => {
 		await button(page, 'Task due date').click();
 		await expect(page.getByRole('group', { name: 'Task due date' })).toBeVisible();
 		await expect(messages(page)).toHaveCount(0);
+
+		// The settings show the choice and take it back.
+		await page.goto('settings');
+		const offer = page.getByRole('checkbox', { name: 'tell me that notifications are off' });
+		await expect(offer).not.toBeChecked();
+		await offer.check();
+		await page.goto('note');
+		await button(page, 'Advanced').click();
+		await button(page, 'Add reminder').click();
+		await expect(question).toBeVisible();
 	});
 
 	test('a year can be typed into the reminder of a note', async ({ page }) => {

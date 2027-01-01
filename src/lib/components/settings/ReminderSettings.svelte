@@ -37,6 +37,16 @@
 		{#if permission === 'denied'}
 			<p class="muted">{texts.notificationsBlocked()}</p>
 		{/if}
+		{#if !on}
+			<label class="option">
+				<input
+					type="checkbox"
+					checked={settings.offerNotifications}
+					onchange={(event) => updateSettings({ offerNotifications: event.currentTarget.checked })}
+				/>
+				<span>{m['settings.notifications.offer']()}</span>
+			</label>
+		{/if}
 	{:else}
 		<p class="muted">{m['settings.notifications.unsupported']()}</p>
 	{/if}

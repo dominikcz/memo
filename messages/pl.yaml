@@ -580,6 +580,7 @@ settings:
     text: Zaznacz tę opcję, aby otrzymywać powiadomienia systemowe, gdy nadejdzie termin notatki lub zadania, a Memo jest otwarte. Telefon może uśpić aplikację w tle; wtedy to, co Cię ominęło, zobaczysz po powrocie do Memo
     keywords: przypomnienia terminy alerty
     option: Przypominaj mi o terminach
+    offer: Gdy ustawiam termin, informuj mnie, że powiadomienia są wyłączone
     blocked: 'Powiadomienia są zablokowane. Aby je odblokować, dotknij ikony na początku paska adresu, zmień uprawnienie dla powiadomień i zaznacz to pole ponownie. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
     unsupported: Ta przeglądarka nie potrafi pokazywać powiadomień
   backup:

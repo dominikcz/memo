@@ -80,6 +80,8 @@ The preview is a working list. Check something off and see what happens.
 
 The Android app does this also when it is closed. The web version can do it only while it is running, and a phone may put it to sleep in the background; what you missed is shown when you open Memo again. Tap a notification to open its note.
 
+While notifications are off, **When I set a due date, tell me that notifications are off** decides whether Memo mentions it. **Don't ask again** in that message unticks this box; tick it to be told again.
+
 ## Backup
 
 Save everything to one file, or import files. See [Import, export and sharing](./import-export).

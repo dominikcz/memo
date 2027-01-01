@@ -553,6 +553,7 @@ settings:
     text: Une notification du système à l’échéance d’une note ou d’une tâche, tant que Memo est ouvert. Un téléphone peut mettre en veille une application en arrière-plan ; ce que vous avez manqué s’affiche à votre retour dans Memo.
     keywords: rappels échéances alertes
     option: Me prévenir à chaque échéance
+    offer: Quand je fixe une échéance, me signaler que les notifications sont désactivées
     blocked: 'Les notifications sont bloquées. Pour les autoriser, touchez l’icône au début de la barre d’adresse, modifiez l’autorisation des notifications et cochez à nouveau la case. Une application installée n’a pas de barre d’adresse : faites-le dans Memo ouvert dans le navigateur.'
     unsupported: Ce navigateur ne peut pas afficher de notifications.
   backup:

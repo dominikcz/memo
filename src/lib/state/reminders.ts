@@ -15,7 +15,7 @@ function explainBlocked() {
 	});
 }
 
-/** The settings remain the place to turn notifications on. */
+/** Both can be changed back in the settings. */
 const stopOffering = () => updateSettings({ notifications: false, offerNotifications: false });
 
 async function turnOn() {

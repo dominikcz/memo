@@ -562,6 +562,7 @@ settings:
     text: Select this option to get system notifications when a note or a task becomes due while Memo is open. A phone may put the app to sleep in the background; you will then see what you missed when you come back to Memo
     keywords: reminders due dates alerts
     option: Remind me about due dates
+    offer: When I set a due date, tell me that notifications are off
     blocked: 'Notifications are blocked. To allow them, tap the icon at the start of the address bar, change the permission for notifications and tick the box again. An installed app has no address bar: do this with Memo open in the browser'
     unsupported: This browser cannot show notifications
   backup:

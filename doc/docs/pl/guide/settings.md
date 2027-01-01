@@ -80,6 +80,8 @@ Podgląd to działająca lista. Odhacz coś i zobacz, co się stanie.
 
 Aplikacja na Androida robi to także wtedy, gdy jest zamknięta. Wersja web tylko wtedy, gdy działa, a telefon może uśpić ją w tle; to, co Cię ominęło, zobaczysz po ponownym otwarciu Memo. Dotknij powiadomienia, aby otworzyć notatkę.
 
+Dopóki powiadomienia są wyłączone, pole **Gdy ustawiam termin, informuj mnie, że powiadomienia są wyłączone** decyduje, czy Memo o tym wspomina. **Nie pytaj więcej** w tym komunikacie odznacza pole; zaznacz je, aby komunikat wrócił.
+
 ## Kopia zapasowa {#backup}
 
 Zapisz wszystko w jednym pliku albo zaimportuj pliki. Zobacz [Import, eksport i udostępnianie](./import-export).

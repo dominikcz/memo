@@ -553,6 +553,7 @@ settings:
     text: Eine Systembenachrichtigung, wenn eine Notiz oder Aufgabe fällig wird, solange Memo geöffnet ist. Ein Smartphone kann eine App im Hintergrund schlafen legen; Verpasstes wird angezeigt, wenn du zu Memo zurückkehrst.
     keywords: Erinnerungen Termine Hinweise
     option: Benachrichtige mich, wenn etwas fällig ist
+    offer: Beim Festlegen eines Termins darauf hinweisen, dass Benachrichtigungen ausgeschaltet sind
     blocked: 'Benachrichtigungen sind blockiert. Um sie zu erlauben, tippe auf das Symbol am Anfang der Adressleiste, ändere die Berechtigung für Benachrichtigungen und setze das Häkchen erneut. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
     unsupported: Dieser Browser kann keine Benachrichtigungen anzeigen.
   backup:

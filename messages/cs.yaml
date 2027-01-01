@@ -580,6 +580,7 @@ settings:
     text: Systémové oznámení, když nastane termín poznámky nebo úkolu a Memo je otevřené. Telefon může aplikaci na pozadí uspat; co jste zmeškali, uvidíte po návratu do Memo.
     keywords: připomínky termíny upozornění
     option: Upozornit mě, když nastane termín
+    offer: Když nastavím termín, upozornit mě, že jsou oznámení vypnutá
     blocked: 'Oznámení jsou zablokovaná. Chcete-li je povolit, klepněte na ikonu na začátku adresního řádku, změňte oprávnění pro oznámení a políčko znovu zaškrtněte. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
     unsupported: Tento prohlížeč neumí zobrazovat oznámení.
   backup:
