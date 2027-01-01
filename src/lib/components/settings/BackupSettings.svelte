@@ -41,7 +41,7 @@
 	{#await persisted then kept}
 		{#if kept !== null}
 			<p class="muted">
-				{kept ? m['settings.backup.persisted']() : m['settings.backup.not_persisted']()}
+				{kept ? platform().texts.dataProtected() : m['settings.backup.not_persisted']()}
 			</p>
 		{/if}
 	{/await}

@@ -3,6 +3,7 @@ import { BASE_PATH, DOCS_DIR } from '../../../base-path.js';
 import { m } from '../paraglide/messages.js';
 import { attachmentStore } from '../storage/attachments.ts';
 import { noteStore } from '../storage/notes.ts';
+import { openFileDialog, pickWithInput } from './file-input.ts';
 import { webNotifications } from './notifications.ts';
 import { webCapture } from './recorder.ts';
 import { webSpeech } from './speech.ts';
@@ -10,12 +11,12 @@ import { webTransfer } from './transfer.ts';
 import type {
 	AppWindows,
 	AttachmentRecord,
+	ColorScheme,
 	DataProtection,
 	FilePicker,
 	MediaKind,
 	MediaResolver,
 	MediaState,
-	PickedFile,
 	Platform,
 	SettingsStore
 } from './types.ts';
@@ -29,27 +30,6 @@ const ACCEPT: Record<MediaKind, { description: () => string; extensions: string[
 	audio: { description: m['media.audio'], extensions: ['.mp3', '.wav', '.ogg', '.m4a', '.webm'] },
 	video: { description: m['media.video'], extensions: ['.mp4', '.webm', '.ogv', '.mov'] }
 };
-
-function openFileDialog(options: { accept?: string; multiple?: boolean }): Promise<File[]> {
-	return new Promise((resolve) => {
-		const input = Object.assign(document.createElement('input'), options);
-		input.type = 'file';
-		input.hidden = true;
-		const finish = () => {
-			input.remove();
-			resolve([...(input.files ?? [])]);
-		};
-		input.addEventListener('change', finish);
-		input.addEventListener('cancel', finish);
-		document.body.append(input);
-		input.click();
-	});
-}
-
-async function pickWithInput(kind: MediaKind): Promise<PickedFile | null> {
-	const [file] = await openFileDialog({ accept: `${kind}/*` });
-	return file ? { file, handle: null } : null;
-}
 
 let handlesBlocked = false;
 
@@ -190,6 +170,17 @@ const appWindows: AppWindows = {
 	}
 };
 
+/** The background of the two color schemes, as in `app.css` and `app.html`. */
+const BACKGROUND = { light: '#f5f5f2', dark: '#131316' };
+
+/** The bars of the system take the color of the page, also when the scheme is forced. */
+function colorSystemBars(scheme: ColorScheme) {
+	for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+		const own = meta.media.includes('dark') ? 'dark' : 'light';
+		meta.content = BACKGROUND[scheme === 'system' ? own : scheme];
+	}
+}
+
 export const webPlatform: Platform = {
 	notes: noteStore,
 	attachments: attachmentStore,
@@ -203,5 +194,18 @@ export const webPlatform: Platform = {
 	updates: webUpdates,
 	notifications: webNotifications,
 	windows: appWindows,
+	texts: {
+		privacy: m['settings.privacy'],
+		dictationConsent: m['dictation.ask_text'],
+		dictationUnsupported: m['dictation.unsupported'],
+		dictationUnreachable: m['dictation.network'],
+		aboutNotifications: m['settings.notifications.text'],
+		notificationsBlocked: m['settings.notifications.blocked'],
+		remindersBlocked: m['reminders.blocked'],
+		dataProtected: m['settings.backup.persisted'],
+		filesSaved: null
+	},
+	colorSystemBars,
+	shown() {},
 	documentation: `${BASE_PATH}/${DOCS_DIR}/`
 };

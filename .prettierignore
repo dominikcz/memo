@@ -8,6 +8,8 @@ bun.lockb
 # Miscellaneous
 /static/
 /src/lib/paraglide/
+# The Android project, in the style of its templates.
+/android/
 # A package of its own, with its own style.
 /doc/
 # Specification documents - not formatted automatically.

@@ -248,6 +248,7 @@ dictation:
   failed: Diktat fehlgeschlagen
   failed_code: Diktat fehlgeschlagen ({code})
   download_failed: Das Sprachmodell konnte nicht heruntergeladen werden
+  model_not_ready: Das Sprachmodell wird gerade heruntergeladen. Versuche das Diktat später noch einmal.
   unsupported: Dieser Browser kann keine Sprache erkennen. Nutze auf dem Smartphone stattdessen das Mikrofon der Tastatur. Ein anderer Browser wie Chrome kann es vielleicht, hat aber eigene, getrennte Notizen.
   network: Der Sprachdienst deines Browsers ist nicht erreichbar. Einige Versionen von Microsoft Edge haben dieses Problem; prüfe die Verbindung oder versuche es mit Chrome oder Firefox.
   not_allowed: Der Zugriff auf das Mikrofon wurde verweigert.
@@ -339,6 +340,20 @@ import:
   damaged_archive: beschädigtes Archiv
   damaged_settings: beschädigte Einstellungen
   unknown_file: weder Text noch Bild, Audio oder Video
+
+# The app for phones, where the texts for browsers would be wrong.
+phone:
+  privacy: 'Memo arbeitet lokal und privat. Notizen bleiben auf diesem Gerät - kein Konto, keine Cloud und kein Tracking. Das Diktat ist die Ausnahme: Der Sprachdienst deines Smartphones kann die Aufnahme an seinen Anbieter senden.'
+  dictation_consent: Das Diktat nutzt den Sprachdienst deines Smartphones, der die Aufnahme an seinen Anbieter senden kann.
+  dictation_unsupported: Dieses Smartphone hat keinen Sprachdienst, den Apps nutzen können. Nutze stattdessen das Mikrofon der Tastatur oder installiere eine App, die Sprache erkennt.
+  dictation_unreachable: Der Sprachdienst deines Smartphones ist nicht erreichbar. Prüfe die Verbindung und versuche es erneut.
+  microphone_blocked: Der Zugriff auf das Mikrofon ist blockiert. Um ihn zu erlauben, öffne die Einstellungen deines Smartphones, suche Memo unter den Apps, ändere die Berechtigung für das Mikrofon und drücke „Erneut versuchen“.
+  camera_blocked: Der Zugriff auf die Kamera ist blockiert. Um ihn zu erlauben, öffne die Einstellungen deines Smartphones, suche Memo unter den Apps, ändere die Berechtigung für die Kamera und drücke „Erneut versuchen“.
+  about_notifications: Eine Systembenachrichtigung, wenn eine Notiz oder Aufgabe fällig wird, auch wenn Memo geschlossen ist.
+  notifications_blocked: Benachrichtigungen sind blockiert. Um sie zu erlauben, öffne die Einstellungen deines Smartphones, suche Memo unter den Apps, schalte die Benachrichtigungen ein und setze das Häkchen erneut.
+  reminders_blocked: Benachrichtigungen sind blockiert, deshalb wird Memo dich nicht erinnern. Erlaube sie für Memo in den Einstellungen deines Smartphones und schalte sie dann in den Einstellungen unter Termine ein.
+  data_protected: Deine Notizen bleiben erhalten, bis du sie löschst, die Daten von Memo in den Einstellungen deines Smartphones entfernst oder die App deinstallierst.
+  files_saved: Die Datei liegt im Ordner „Downloads“ deines Smartphones.
 
 welcome:
   page_title: Willkommen

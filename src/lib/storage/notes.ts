@@ -1,8 +1,8 @@
 import type { IDBPTransaction } from 'idb';
-import { InvalidNoteError, parseNote, type Note } from '../domain/note.ts';
-import { m } from '../paraglide/messages.js';
+import { parseNote, type Note } from '../domain/note.ts';
 import type { NoteStore } from '../platform/types.ts';
 import { withDatabase, type MemoDB } from './db.ts';
+import { readNote, readNotes } from './records.ts';
 
 /** Runs `work` in one transaction, which is rolled back when anything in it fails. */
 const atomically = <T>(work: (notes: NotesInTransaction) => Promise<T>): Promise<T> =>
@@ -26,32 +26,11 @@ const atomically = <T>(work: (notes: NotesInTransaction) => Promise<T>): Promise
 
 type NotesInTransaction = IDBPTransaction<MemoDB, ['notes'], 'readwrite'>['store'];
 
-const describe = (error: InvalidNoteError) => m['errors.invalid_field']({ field: error.field });
-
 export const noteStore: NoteStore = {
-	async list() {
-		const records = await withDatabase((db) => db.getAll('notes'));
-		const notes: Note[] = [];
-		const errors: string[] = [];
-		for (const record of records) {
-			try {
-				notes.push(parseNote(record));
-			} catch (error) {
-				if (!(error instanceof InvalidNoteError)) throw error;
-				errors.push(describe(error));
-			}
-		}
-		return { notes, errors };
-	},
+	list: async () => readNotes(await withDatabase((db) => db.getAll('notes'))),
 	async get(id) {
 		const record = await withDatabase((db) => db.get('notes', id));
-		if (record === undefined) return null;
-		try {
-			return parseNote(record);
-		} catch (error) {
-			if (!(error instanceof InvalidNoteError)) throw error;
-			throw new Error(describe(error), { cause: error });
-		}
+		return record === undefined ? null : readNote(record);
 	},
 	async save(note) {
 		const record = parseNote(note);

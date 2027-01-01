@@ -5,7 +5,7 @@ import type { Plugin } from 'vite';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { BASE_PATH } from './base-path.js';
+import { APP_BUILD, BASE_PATH } from './base-path.js';
 import packageInfo from './package.json' with { type: 'json' };
 import { withServerRules } from './server-rules.ts';
 
@@ -41,7 +41,24 @@ const appVersion: Plugin = {
 	}
 };
 
-export default defineConfig({
+/** The site, with the rules for its server. */
+const site = {
+	// The fallback serves routes with ids that cannot be generated at build time.
+	adapter: withServerRules(adapter({ pages: 'build', fallback: '200.html' }), 'build', {
+		base: BASE_PATH,
+		fallback: '200.html',
+		files: '_app'
+	}),
+	paths: { base: BASE_PATH } as const
+};
+
+/** `vite build --mode app`: the same for the phone app, where the files are at hand anyway. */
+const phoneApp = {
+	adapter: adapter({ pages: APP_BUILD, fallback: 'index.html' }),
+	serviceWorker: { register: false }
+};
+
+export default defineConfig(({ mode }) => ({
 	plugins: [
 		paraglideVitePlugin({ project: './project.inlang' }),
 		appVersion,
@@ -52,13 +69,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			// The fallback serves routes with ids that cannot be generated at build time.
-			adapter: withServerRules(adapter({ pages: 'build', fallback: '200.html' }), 'build', {
-				base: BASE_PATH,
-				fallback: '200.html',
-				files: '_app'
-			}),
-			paths: { base: BASE_PATH }
+			...(mode === 'app' ? phoneApp : site)
 		})
 	],
 	// The editor is loaded lazily; without this, dev would reload the page on the first visit.
@@ -79,4 +90,4 @@ export default defineConfig({
 			}
 		]
 	}
-});
+}));

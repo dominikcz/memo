@@ -6,7 +6,7 @@
 	import { settings, updateSettings } from '../../state/settings.svelte.ts';
 	import Setting from './Setting.svelte';
 
-	const { notifications } = platform();
+	const { notifications, texts } = platform();
 	const supported = notifications.supported();
 	let permission = $state(notifications.permission());
 	const on = $derived(settings.notifications && permission === 'granted');
@@ -26,7 +26,7 @@
 
 <Setting
 	title={m['settings.notifications.title']()}
-	description={m['settings.notifications.text']()}
+	description={texts.aboutNotifications()}
 	keywords={m['settings.notifications.keywords']()}
 >
 	{#if supported}
@@ -35,7 +35,7 @@
 			<span>{m['settings.notifications.option']()}</span>
 		</label>
 		{#if permission === 'denied'}
-			<p class="muted">{m['settings.notifications.blocked']()}</p>
+			<p class="muted">{texts.notificationsBlocked()}</p>
 		{/if}
 	{:else}
 		<p class="muted">{m['settings.notifications.unsupported']()}</p>

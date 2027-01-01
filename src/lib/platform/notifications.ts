@@ -18,6 +18,7 @@ async function show(title: string, options: NotificationOptions) {
 const supported = () => 'Notification' in window && 'serviceWorker' in navigator;
 
 export const webNotifications: Notifications = {
+	ahead: false,
 	supported,
 	permission: () => (supported() ? Notification.permission : 'denied'),
 	async enable() {

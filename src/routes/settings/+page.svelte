@@ -16,6 +16,7 @@
 	import TrashSettings from '#lib/components/settings/TrashSettings.svelte';
 	import { searchWords } from '#lib/domain/list.ts';
 	import { m } from '#lib/paraglide/messages.js';
+	import { platform } from '#lib/platform/registry.ts';
 	import { closeView } from '#lib/state/navigation.ts';
 
 	const sections = $derived([
@@ -86,7 +87,7 @@
 	{#if !query.trim()}
 		<p class="privacy">
 			<ShieldCheck size={24} />
-			<span>{m['settings.privacy']()}</span>
+			<span>{platform().texts.privacy()}</span>
 		</p>
 	{/if}
 

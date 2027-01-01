@@ -2,7 +2,7 @@
 
 What the app does is described in the [README](README.md).
 
-Memo is a static PWA without a backend: Svelte 5 (runes), SvelteKit 3, TypeScript and Vite. The note editor is built on Tiptap, Markdown is processed with `mdast` and `micromark`, data is stored in IndexedDB (`idb`), ZIP files are made with `fflate`, texts are compiled by Paraglide JS and the icons come from Lucide.
+Memo is a static PWA without a backend, also packed as an Android app with Capacitor: Svelte 5 (runes), SvelteKit 3, TypeScript and Vite. The note editor is built on Tiptap, Markdown is processed with `mdast` and `micromark`, data is stored in IndexedDB (`idb`), ZIP files are made with `fflate`, texts are compiled by Paraglide JS and the icons come from Lucide.
 
 ## Getting started
 
@@ -27,6 +27,38 @@ On a host, the contents of `build/` must be available under `/memo/`. The app is
 Other servers need the same rules by hand, for the app and again for the documentation in `doc/`. The service worker (offline support) works only in the build, over HTTPS or on `localhost`; it leaves the documentation to the server, so the documentation is not available offline. **Help** in the settings links to it; the link works only where both are deployed, not in `npm run dev` or `npm run preview`.
 
 The end of the settings shows the version from `package.json`, in a build followed by the commit it was made from (`v0.9.3@1a2b3c4`).
+
+## Android app
+
+The app in [android](android) is the same code in a web view, made with [Capacitor](https://capacitorjs.com). It needs JDK 21 and the Android SDK (platform 37 and its build tools), with `JAVA_HOME` and `ANDROID_HOME` set; Android Studio is not needed.
+
+```sh
+npm run build:app                     # web part into build-app/, copied into android/
+npm run run:android                   # the same, then installs and starts it on a phone
+cd android
+./gradlew assembleDebug               # android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+`build:app` is `vite build --mode app`: no subdirectory, no service worker, no documentation, and `src/hooks.client.ts` takes the services from `src/lib/platform/capacitor`. Neither build has the code of the other. The number of the version comes from `package.json`.
+
+There is no native code of ours: `android/` is the project Capacitor generates, with our icons, colors, permissions and backup rules. The app talks to the phone from TypeScript, through ready-made plugins, in `src/lib/platform/capacitor`:
+
+| File               | What it does                                                                                                                                                | Plugin                                             |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `database.ts`      | SQLite database with the notes and settings, as JSON the app makes and checks, and the list of attachments. The encryption of the plugin is not used.       | `@capacitor-community/sqlite`                      |
+| `files.ts`         | attachments, and temporary copies for other apps; written in pieces of 768 KB, because plugins accept only text                                             | `@capacitor/filesystem`                            |
+| `transfer.ts`      | the share sheet, saving to the Downloads folder, formatted text on the clipboard                                                                            | `@capacitor/share`, `@capgo/capacitor-file-sharer` |
+| `speech.ts`        | dictation with the speech service of the phone, on the device where it can; a service ends after each phrase, so it is started again until it hears nothing | `@capgo/capacitor-speech-recognition`              |
+| `notifications.ts` | due dates planned ahead                                                                                                                                     | `@capacitor/local-notifications`                   |
+| `index.ts`         | “Back”, the bars of the system, the splash screen                                                                                                           | `@capacitor/app`, `@capacitor/splash-screen`       |
+
+The storage of a web view is not used for notes, because the system may delete it when space runs out. Clearing the data of a browser has no effect on the app either way. Settings are copied to `localStorage` only for the script in `app.html`.
+
+Due dates are planned ahead as exact alarms, so the notification comes while the app is closed and after the phone is restarted. They are planned again whenever a note is saved (`announceSoon` in `state/reminders.ts`): what is planned is compared with what should be, and only the difference is changed. After a start everything is planned once more, because Android drops the alarms of an app stopped by force. At most the nearest 200 are planned.
+
+Copies of the app data in the cloud of Google are turned off; only moving to a new phone (Android 12 and newer) takes the notes along.
+
+The app is meant for [F-Droid](https://f-droid.org), so everything in it has to be free software built from source: no Google Play services, no Firebase. An app signed with another key cannot replace an installed one, so notes have to be moved with a backup when changing from a debug build to a published one.
 
 ## Quality
 
@@ -53,7 +85,7 @@ npm run test:e2e   # Playwright against a fresh static build
 
 ## Platform services
 
-Everything that differs between a browser, Capacitor and Tauri is described in `platform/types.ts`: stores, settings, file picker, media, sharing, speech, capture, protection of the data, updates, notifications, other open windows and the address of the documentation. The app asks `platform()` from `platform/registry.ts` for them. The web version is `platform/web.ts`, provided at start by `src/hooks.client.ts`, which then loads the settings; another platform provides its own there. ESLint forbids importing an implementation anywhere else, and forbids the platform to import `state`, `components` or `editor`: what is shared or saved is put together in `storage/outgoing.ts`, and the platform only passes it on.
+Everything that differs between a browser, Capacitor and Tauri is described in `platform/types.ts`: stores, settings, file picker, media, sharing, speech, capture, protection of the data, updates, notifications, other open windows and the address of the documentation. The app asks `platform()` from `platform/registry.ts` for them. The web version is `platform/web.ts` and the Android one `platform/capacitor/index.ts`; `src/hooks.client.ts` provides one of them at start and then loads the settings. Texts that would be wrong elsewhere, such as where to allow notifications, are part of the platform too (`texts`). ESLint forbids importing an implementation anywhere else, and forbids the platform to import `state`, `components` or `editor`: what is shared or saved is put together in `storage/outgoing.ts`, and the platform only passes it on.
 
 ## Languages
 
@@ -81,7 +113,7 @@ Once there are notes, the app asks the browser to keep its data (`navigator.stor
 
 ## Data
 
-Notes and attachments are kept in the IndexedDB database `dominikcz/memo`, settings in `localStorage` under `dominikcz/memo:settings`. An attachment is a reference to the original file where the File System Access API allows it, and a copy elsewhere. Files are never embedded in the text of a note.
+In a browser, notes and attachments are kept in the IndexedDB database `dominikcz/memo`, settings in `localStorage` under `dominikcz/memo:settings`. An attachment is a reference to the original file where the File System Access API allows it, and a copy elsewhere. Files are never embedded in the text of a note.
 
 A browser may drop the connection to the database, as phones do to an app in the background. `withDatabase()` in `storage/db.ts` then opens it again and repeats the operation, which is always a single transaction. Settings changed in one tab are taken over by the others through the `storage` event, because every save writes all of them; notes are not synchronized between tabs.
 
@@ -148,7 +180,7 @@ A backup is such a `.zip` with every note but the deleted ones, plus `memo-setti
 
 ## Notifications
 
-A web app cannot plan a notification ahead without a push server, and Memo has none. So the running app reads the notes every 15 seconds and when it comes back to the front (`state/reminders.ts`), and the platform shows what became due since the last time (`platform/notifications.ts`), which it remembers in `localStorage`. The notifications are shown through the service worker, because Android requires it; a tap on one opens the note.
+The Android app plans them ahead, see [Android app](#android-app). A web app cannot plan a notification ahead without a push server, and Memo has none. So the running app reads the notes every 15 seconds and when it comes back to the front (`state/reminders.ts`), and the platform shows what became due since the last time (`platform/notifications.ts`), which it remembers in `localStorage`. The notifications are shown through the service worker, because Android requires it; a tap on one opens the note.
 
 ## Dictation and recording
 
@@ -161,3 +193,5 @@ Firefox on Android refuses a request for camera and microphone together, without
 ## Phone screens
 
 The viewport has `interactive-widget=resizes-content`, so the on-screen keyboard shrinks the page and what sits at its bottom (dictation panel, messages) stays visible. The system bars take the background color of the app: `meta[name=theme-color]` follows the theme (`state/settings.svelte.ts`), while the manifest, which cannot depend on it, has the dark one. An installed app may need a day or so to pick up a changed manifest.
+
+Chrome on Android shows a maskable icon on the splash screen of an installed web app, cut to a circle. It takes the smallest icon that is large enough, so the manifest has two: `icon-maskable-332.png`, blue to the edges, is enough for the launcher but too small for the splash screen of most phones, and the larger `icon-splash-1024.png` has the logo on the background of the splash screen, where the circle cannot be seen.

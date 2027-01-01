@@ -20,6 +20,8 @@
 	/* Every screen, its floating button and notices end at the same width. */
 	--page-gutter: 16px;
 	--page-width: calc(80rem + 2 * var(--page-gutter));
+	/* What the bars of the system cover where the page reaches below them. */
+	--safe-top: env(safe-area-inset-top, 0px);
 }
 
 :root[data-theme='light'] {
@@ -92,7 +94,8 @@ option {
 .page {
 	max-width: var(--page-width);
 	margin-inline: auto;
-	padding-inline: var(--page-gutter);
+	padding-inline: max(var(--page-gutter), env(safe-area-inset-left))
+		max(var(--page-gutter), env(safe-area-inset-right));
 }
 
 .muted {

@@ -40,7 +40,7 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: 8px;
 		margin-bottom: 20px;
-		padding-block: 10px;
+		padding-block: calc(10px + var(--safe-top)) 10px;
 		background: var(--bg);
 	}
 

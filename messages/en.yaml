@@ -253,6 +253,7 @@ dictation:
   failed: Dictation failed
   failed_code: Dictation failed ({code})
   download_failed: Failed to download the speech model
+  model_not_ready: The language model is being downloaded. Try dictating again in a while
   unsupported: This browser cannot recognize speech. On a phone, use the microphone on the keyboard instead. Another browser, such as Chrome, may work, but you would have to move your notes there yourself
   network: The speech service of your browser cannot be reached. Some versions of Microsoft Edge have this problem; check the connection or try Chrome or Firefox
   not_allowed: Access to the microphone was denied
@@ -347,6 +348,20 @@ import:
   damaged_archive: damaged archive
   damaged_settings: damaged settings
   unknown_file: not a text, picture, audio or video file
+
+# The app for phones, where the texts for browsers would be wrong.
+phone:
+  privacy: 'Memo works locally and privately. Notes stay on this device - no account, no cloud and no tracking. Dictation is the exception: the speech service of your phone may send the recording to its provider'
+  dictation_consent: Dictation uses the speech service of your phone, which may send the recording to its provider
+  dictation_unsupported: This phone has no speech service that apps can use. Use the microphone on the keyboard instead, or install an app that recognizes speech
+  dictation_unreachable: The speech service of your phone cannot be reached. Check the connection and try again
+  microphone_blocked: Access to the microphone is blocked. To allow it, open the settings of your phone, find Memo among the apps, change the permission for the microphone and press “Try again”
+  camera_blocked: Access to the camera is blocked. To allow it, open the settings of your phone, find Memo among the apps, change the permission for the camera and press “Try again”
+  about_notifications: Select this option to get system notifications when a note or a task becomes due, also when Memo is closed
+  notifications_blocked: Notifications are blocked. To allow them, open the settings of your phone, find Memo among the apps, turn on notifications and tick the box again
+  reminders_blocked: Notifications are blocked, so Memo will not remind you. Allow them for Memo in the settings of your phone, then turn them on in Settings, under Reminders
+  data_protected: Your notes are kept until you delete them, clear the data of Memo in the settings of your phone or uninstall the app
+  files_saved: The file is in the Downloads folder of your phone
 
 welcome:
   page_title: Welcome

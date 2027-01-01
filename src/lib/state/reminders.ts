@@ -12,7 +12,7 @@ export const REMINDER_INTERVAL = 15_000;
 let offered = false;
 
 function explainBlocked() {
-	notices.offer('reminders', m['reminders.blocked']());
+	notices.offer('reminders', platform().texts.remindersBlocked());
 }
 
 async function turnOn() {
@@ -42,16 +42,35 @@ export function offerNotifications(remindAt: string | null) {
 	});
 }
 
-/** Shows notifications about what became due, if the user asked for them. */
-export async function announceDue() {
-	if (!settings.notifications) return;
+async function announce() {
+	const { notifications, notes } = platform();
 	try {
-		const { notes } = await platform().notes.list();
-		await platform().notifications.announce(
-			remindersOf(notes, (due) => formatDate(due, dateStyle(), { withTime: true }))
-		);
+		if (!settings.notifications) return await notifications.announce([]);
+		// What is planned ahead is read at the time it is due, and “tomorrow” would be wrong then.
+		const formatTime = (due: Date) =>
+			formatDate(due, dateStyle(), { withTime: true, now: notifications.ahead ? due : undefined });
+		await notifications.announce(remindersOf((await notes.list()).notes, formatTime));
 	} catch (error) {
 		// Due dates still show in the app; a message every few seconds would only be in the way.
 		console.warn('Cannot announce what is due', error);
 	}
+}
+
+/** One at a time, or what an earlier call read from the notes could be planned after a later one. */
+let queue = Promise.resolve();
+
+/** Notifies about what is due, or takes back what was planned when the user does not want it. */
+export const announceDue = () => (queue = queue.then(announce));
+
+let soon: ReturnType<typeof setTimeout> | undefined;
+
+/**
+ * For platforms that plan ahead, when notes have changed: the app may be closed before it looks
+ * again by itself. Changes come in bursts, and only the last one counts.
+ */
+export function announceSoon() {
+	clearTimeout(soon);
+	// On the way to the background there may be no later.
+	if (document.visibilityState === 'hidden') void announceDue();
+	else soon = setTimeout(() => void announceDue(), 500);
 }

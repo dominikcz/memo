@@ -1,6 +1,6 @@
 /**
- * Platform interfaces. Web implements them now; Capacitor and Tauri later. The app gets an
- * implementation from `registry.ts` and never imports one.
+ * Platform interfaces. Browsers and Capacitor (Android) implement them, Tauri will later. The app
+ * gets an implementation from `registry.ts` and never imports one.
  */
 import type { Note } from '../domain/note.ts';
 
@@ -171,6 +171,8 @@ export interface Reminder {
 
 /** Notifications of the system about what is due. */
 export interface Notifications {
+	/** Whether they are planned ahead and come also while the app is not running. */
+	readonly ahead: boolean;
 	supported(): boolean;
 	permission(): 'default' | 'granted' | 'denied';
 	/**
@@ -178,7 +180,10 @@ export interface Notifications {
 	 * announced.
 	 */
 	enable(): Promise<boolean>;
-	/** Takes all reminders, again and again, and shows those that became due since the last call. */
+	/**
+	 * Takes all reminders, again and again, and shows those that became due since the last call, or
+	 * plans those to come. None at all when the user does not want notifications.
+	 */
 	announce(reminders: readonly Reminder[]): Promise<void>;
 	/** Calls `onopen` when the user taps a notification. Returns how to stop watching. */
 	watchOpen(onopen: (noteId: string) => void): () => void;
@@ -198,6 +203,24 @@ export interface AppWindows {
 	whenAlone(task: () => Promise<void>): Promise<void>;
 }
 
+/** Texts about what works differently on each platform, or is set up in another place. */
+export interface PlatformTexts {
+	privacy: () => string;
+	dictationConsent: () => string;
+	dictationUnsupported: () => string;
+	dictationUnreachable: () => string;
+	aboutNotifications: () => string;
+	/** In the settings, next to the box that turns them on. */
+	notificationsBlocked: () => string;
+	/** Elsewhere, after a due date was set. */
+	remindersBlocked: () => string;
+	dataProtected: () => string;
+	/** Where the saved files are; `null` where the system tells it. */
+	filesSaved: (() => string) | null;
+}
+
+export type ColorScheme = 'system' | 'light' | 'dark';
+
 /** Everything of the platform the app is running on. */
 export interface Platform {
 	notes: NoteStore;
@@ -212,6 +235,11 @@ export interface Platform {
 	updates: AppUpdates;
 	notifications: Notifications;
 	windows: AppWindows;
+	texts: PlatformTexts;
+	/** Makes the bars of the system match the page. */
+	colorSystemBars(scheme: ColorScheme): void;
+	/** Called when the first screen is there. */
+	shown(): void;
 	/** The address of the documentation in English; the other languages are in folders below. */
 	documentation: string;
 }

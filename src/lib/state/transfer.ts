@@ -12,9 +12,15 @@ function reportMissing(missing: string[]) {
 	if (missing.length) notices.error(m['share.left_out']({ names: missing.join(', ') }));
 }
 
+async function save(files: File[]) {
+	const { transfer, texts } = platform();
+	await transfer.save(files);
+	if (texts.filesSaved) notices.info(texts.filesSaved());
+}
+
 async function saveFiles(files: File[]) {
 	try {
-		await platform().transfer.save(files);
+		await save(files);
 	} catch (error) {
 		notices.error(m['errors.save_files'](), error);
 	}
@@ -67,7 +73,7 @@ export async function copyFormatted(notes: readonly Note[]) {
 export async function exportToFiles(notes: readonly Note[]) {
 	try {
 		const { file, missing } = await packExport(notes, platform().media, settings.colors);
-		await platform().transfer.save([file]);
+		await save([file]);
 		reportMissing(missing);
 	} catch (error) {
 		notices.error(m['errors.export'](), error);
@@ -84,7 +90,7 @@ export async function backUp() {
 			settings.colors,
 			backupSettings()
 		);
-		await platform().transfer.save([file]);
+		await save([file]);
 		if (errors.length) notices.error(m['share.damaged_left_out']({ count: errors.length }));
 		reportMissing(missing);
 		updateSettings({ lastBackup: Date.now() });

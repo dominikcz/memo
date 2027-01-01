@@ -261,6 +261,7 @@ dictation:
   failed: Diktování se nezdařilo
   failed_code: Diktování se nezdařilo ({code})
   download_failed: Model řeči se nepodařilo stáhnout
+  model_not_ready: Jazykový model se právě stahuje. Zkuste diktovat znovu za chvíli.
   unsupported: Tento prohlížeč neumí rozpoznávat řeč. V telefonu použijte mikrofon na klávesnici. Jiný prohlížeč, například Chrome, to možná umí, ale má vlastní, oddělené poznámky.
   network: Služba řeči vašeho prohlížeče není dostupná. Tento problém mají některé verze Microsoft Edge; zkontrolujte připojení nebo zkuste Chrome či Firefox.
   not_allowed: Přístup k mikrofonu byl odepřen.
@@ -359,6 +360,20 @@ import:
   damaged_archive: poškozený archiv
   damaged_settings: poškozené nastavení
   unknown_file: není to text, obrázek, zvuk ani video
+
+# The app for phones, where the texts for browsers would be wrong.
+phone:
+  privacy: 'Memo funguje místně a soukromě. Poznámky zůstávají v tomto zařízení - bez účtu, bez cloudu a bez sledování. Výjimkou je diktování: služba řeči v telefonu může nahrávku odeslat svému poskytovateli.'
+  dictation_consent: Diktování využívá službu řeči v telefonu, která může nahrávku odeslat svému poskytovateli.
+  dictation_unsupported: Tento telefon nemá službu řeči, kterou by mohly aplikace používat. Použijte mikrofon na klávesnici nebo nainstalujte aplikaci, která rozpoznává řeč.
+  dictation_unreachable: Služba řeči v telefonu není dostupná. Zkontrolujte připojení a zkuste to znovu.
+  microphone_blocked: Přístup k mikrofonu je zablokován. Chcete-li ho povolit, otevřete nastavení telefonu, najděte Memo mezi aplikacemi, změňte oprávnění pro mikrofon a stiskněte „Zkusit znovu“.
+  camera_blocked: Přístup ke kameře je zablokován. Chcete-li ho povolit, otevřete nastavení telefonu, najděte Memo mezi aplikacemi, změňte oprávnění pro kameru a stiskněte „Zkusit znovu“.
+  about_notifications: Systémové oznámení, když nastane termín poznámky nebo úkolu, i když je Memo zavřené.
+  notifications_blocked: Oznámení jsou zablokovaná. Chcete-li je povolit, otevřete nastavení telefonu, najděte Memo mezi aplikacemi, zapněte oznámení a políčko znovu zaškrtněte.
+  reminders_blocked: Oznámení jsou zablokovaná, takže vás Memo neupozorní. Povolte je pro Memo v nastavení telefonu a pak je zapněte v Nastavení, v části Termíny.
+  data_protected: Poznámky zůstanou zachovány, dokud je nesmažete, nevymažete data Memo v nastavení telefonu nebo aplikaci neodinstalujete.
+  files_saved: Soubor je ve složce Stažené v telefonu.
 
 welcome:
   page_title: Vítejte

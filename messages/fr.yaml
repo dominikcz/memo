@@ -248,6 +248,7 @@ dictation:
   failed: Échec de la dictée
   failed_code: Échec de la dictée ({code})
   download_failed: Échec du téléchargement du modèle vocal
+  model_not_ready: Le modèle de langue est en cours de téléchargement. Réessayez la dictée dans un moment.
   unsupported: Ce navigateur ne reconnaît pas la parole. Sur un téléphone, utilisez plutôt le micro du clavier. Un autre navigateur, comme Chrome, peut convenir, mais il a ses propres notes, séparées.
   network: Le service vocal de votre navigateur est injoignable. Certaines versions de Microsoft Edge ont ce problème ; vérifiez la connexion ou essayez Chrome ou Firefox.
   not_allowed: L’accès au micro a été refusé.
@@ -339,6 +340,20 @@ import:
   damaged_archive: archive endommagée
   damaged_settings: paramètres endommagés
   unknown_file: ni texte, ni image, ni son, ni vidéo
+
+# The app for phones, where the texts for browsers would be wrong.
+phone:
+  privacy: 'Memo fonctionne localement et en privé. Les notes restent sur cet appareil - sans compte, sans cloud et sans pistage. La dictée est l’exception : le service vocal de votre téléphone peut envoyer l’enregistrement à son fournisseur.'
+  dictation_consent: La dictée utilise le service vocal de votre téléphone, qui peut envoyer l’enregistrement à son fournisseur.
+  dictation_unsupported: Ce téléphone n’a pas de service vocal utilisable par les applications. Utilisez plutôt le micro du clavier ou installez une application de reconnaissance vocale.
+  dictation_unreachable: Le service vocal de votre téléphone est injoignable. Vérifiez la connexion et réessayez.
+  microphone_blocked: L’accès au micro est bloqué. Pour l’autoriser, ouvrez les paramètres du téléphone, cherchez Memo parmi les applications, modifiez l’autorisation du micro et appuyez sur « Réessayer ».
+  camera_blocked: L’accès à la caméra est bloqué. Pour l’autoriser, ouvrez les paramètres du téléphone, cherchez Memo parmi les applications, modifiez l’autorisation de la caméra et appuyez sur « Réessayer ».
+  about_notifications: Une notification du système à l’échéance d’une note ou d’une tâche, même quand Memo est fermé.
+  notifications_blocked: Les notifications sont bloquées. Pour les autoriser, ouvrez les paramètres du téléphone, cherchez Memo parmi les applications, activez les notifications et cochez à nouveau la case.
+  reminders_blocked: Les notifications sont bloquées, Memo ne vous préviendra donc pas. Autorisez-les pour Memo dans les paramètres du téléphone, puis activez-les dans les Paramètres, sous Échéances.
+  data_protected: Vos notes sont gardées jusqu’à ce que vous les supprimiez, effaciez les données de Memo dans les paramètres du téléphone ou désinstalliez l’application.
+  files_saved: Le fichier est dans le dossier « Téléchargements » du téléphone.
 
 welcome:
   page_title: Bienvenue

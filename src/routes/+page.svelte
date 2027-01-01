@@ -359,8 +359,8 @@
 		display: flex;
 		align-items: center;
 		gap: 8px;
-		min-height: 56px;
-		padding-block: 10px;
+		min-height: calc(56px + var(--safe-top));
+		padding-block: calc(10px + var(--safe-top)) 10px;
 		background: var(--bg);
 	}
 

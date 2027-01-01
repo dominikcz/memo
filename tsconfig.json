@@ -12,6 +12,7 @@
 		"build-docs.js",
 		"server-rules.ts",
 		"vite.config.ts",
+		"capacitor.config.ts",
 		"prettier.config.js",
 		"eslint.config.js",
 		"playwright.config.ts"

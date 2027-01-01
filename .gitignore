@@ -8,6 +8,8 @@ node_modules
 .cloudflare
 /.svelte-kit
 /build
+/build-app
+/android/.kotlin
 /src/lib/paraglide
 /project.inlang/cache
 

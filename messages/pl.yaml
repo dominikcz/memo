@@ -261,6 +261,7 @@ dictation:
   failed: Dyktowanie nie powiodło się
   failed_code: Dyktowanie nie powiodło się ({code})
   download_failed: Nie udało się pobrać modelu mowy
+  model_not_ready: Model języka jest właśnie pobierany. Spróbuj dyktować ponownie za jakiś czas
   unsupported: Ta przeglądarka nie rozpoznaje mowy. Na telefonie użyj mikrofonu na klawiaturze. Inna przeglądarka, na przykład Chrome, może to potrafić, ale zmieniając przeglądarkę, musisz przenieść ręcznie notatki
   network: Usługa mowy Twojej przeglądarki jest nieosiągalna. Niektóre wersje Microsoft Edge mają ten problem; sprawdź połączenie albo spróbuj w Chrome lub Firefoksie
   not_allowed: Odmówiono dostępu do mikrofonu
@@ -359,6 +360,20 @@ import:
   damaged_archive: uszkodzone archiwum
   damaged_settings: uszkodzone ustawienia
   unknown_file: to nie jest tekst, obraz, audio ani wideo
+
+# The app for phones, where the texts for browsers would be wrong.
+phone:
+  privacy: 'Memo działa lokalnie i prywatnie. Notatki zostają na tym urządzeniu - bez konta, bez chmury i bez śledzenia. Wyjątkiem jest dyktowanie: usługa mowy w telefonie może wysłać nagranie do swojego dostawcy'
+  dictation_consent: Dyktowanie korzysta z usługi mowy w telefonie, która może wysłać nagranie do swojego dostawcy
+  dictation_unsupported: Ten telefon nie ma usługi mowy, z której mogą korzystać aplikacje. Użyj mikrofonu na klawiaturze albo zainstaluj aplikację, która rozpoznaje mowę
+  dictation_unreachable: Usługa mowy w telefonie jest nieosiągalna. Sprawdź połączenie i spróbuj ponownie
+  microphone_blocked: Dostęp do mikrofonu jest zablokowany. Aby go odblokować, otwórz ustawienia telefonu, znajdź Memo na liście aplikacji, zmień uprawnienie dla mikrofonu i naciśnij „Spróbuj ponownie”
+  camera_blocked: Dostęp do kamery jest zablokowany. Aby go odblokować, otwórz ustawienia telefonu, znajdź Memo na liście aplikacji, zmień uprawnienie dla kamery i naciśnij „Spróbuj ponownie”
+  about_notifications: Zaznacz tę opcję, aby otrzymywać powiadomienia systemowe, gdy nadejdzie termin notatki lub zadania, także przy zamkniętym Memo
+  notifications_blocked: Powiadomienia są zablokowane. Aby je odblokować, otwórz ustawienia telefonu, znajdź Memo na liście aplikacji, włącz powiadomienia i zaznacz to pole ponownie
+  reminders_blocked: Powiadomienia są zablokowane, więc Memo nie przypomni o terminie. Zezwól na nie dla Memo w ustawieniach telefonu, a potem włącz je w Ustawieniach, w sekcji Przypomnienia
+  data_protected: Notatki zostaną w telefonie, dopóki ich nie usuniesz, nie wyczyścisz danych Memo w ustawieniach telefonu albo nie odinstalujesz aplikacji
+  files_saved: Plik jest w folderze „Pobrane” w telefonie
 
 welcome:
   page_title: Witaj

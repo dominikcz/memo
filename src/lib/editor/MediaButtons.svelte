@@ -25,15 +25,16 @@
 
 	let { onpick, onrecord, ondictate }: Props = $props();
 
-	const { speech, capture } = platform();
+	const { speech, capture, texts } = platform();
 	const language = $derived(speechLocale(settings.dictationLanguage, navigator.languages));
 
 	/** What the codes of the browser mean. */
 	const ERRORS: Record<string, () => string> = {
-		network: m['dictation.network'],
+		network: texts.dictationUnreachable,
 		'not-allowed': m['dictation.not_allowed'],
 		'service-not-allowed': m['dictation.service_not_allowed'],
 		'audio-capture': m['dictation.no_microphone'],
+		'model-not-ready': m['dictation.model_not_ready'],
 		'language-not-supported': () => m['dictation.language_not_supported']({ language })
 	};
 
@@ -50,7 +51,7 @@
 		if (settings.speechConsent) return true;
 		const agreed = await dialogs.ask({
 			title: m['dictation.ask_title'](),
-			message: m['dictation.ask_text'](),
+			message: texts.dictationConsent(),
 			confirm: m['dictation.ask_confirm']()
 		});
 		if (agreed) updateSettings({ speechConsent: true });
@@ -60,7 +61,7 @@
 	async function toggleDictation() {
 		if (stop) return stop();
 		if (starting) return;
-		if (!speech.supported()) return notices.error(m['dictation.unsupported']());
+		if (!speech.supported()) return notices.error(texts.dictationUnsupported());
 		starting = true;
 		offer = false;
 		const model = await speech.localModel(language);
@@ -115,7 +116,7 @@
 		downloading = true;
 		try {
 			const installed = await speech.installLocalModel(language);
-			if (!installed) notices.error(m['dictation.network']());
+			if (!installed) notices.error(texts.dictationUnreachable());
 			else if (!destroyed) listen('ready');
 		} catch (error) {
 			notices.error(m['dictation.download_failed'](), error);

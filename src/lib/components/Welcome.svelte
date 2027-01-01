@@ -38,7 +38,7 @@
 		display: grid;
 		gap: 24px;
 		max-width: 30rem;
-		padding-block: 40px;
+		padding-block: calc(40px + var(--safe-top)) 40px;
 	}
 
 	.intro {

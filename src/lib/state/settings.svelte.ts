@@ -168,17 +168,6 @@ export const dateStyle = () => ({
 	locale: formatLocale()
 });
 
-/** The background of the two color schemes, as in `app.css` and `app.html`. */
-const BACKGROUND = { light: '#f5f5f2', dark: '#131316' };
-
-/** The bars of the system take the color of the page, also when the scheme is forced. */
-function colorSystemBars() {
-	for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-		const own = meta.media.includes('dark') ? 'dark' : 'light';
-		meta.content = BACKGROUND[settings.theme === 'system' ? own : settings.theme];
-	}
-}
-
 function applyAppearance() {
 	const root = document.documentElement;
 	root.lang = settings.language;
@@ -188,7 +177,7 @@ function applyAppearance() {
 	const tones = accentTones(settings.accent);
 	root.style.setProperty('--accent-on-light', tones.light);
 	root.style.setProperty('--accent-on-dark', tones.dark);
-	colorSystemBars();
+	platform().colorSystemBars(settings.theme);
 }
 
 /**

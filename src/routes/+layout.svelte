@@ -28,6 +28,8 @@
 		if (to && (type === 'link' || type === 'goto')) markReturnable(to.url.pathname);
 	});
 
+	$effect(() => platform().shown());
+
 	$effect(() => platform().updates.watch((apply) => notices.update(apply)));
 
 	$effect(() =>
@@ -35,8 +37,8 @@
 	);
 
 	$effect(() => {
-		if (!settings.notifications) return;
 		void announceDue();
+		if (!settings.notifications) return;
 		const timer = setInterval(() => void announceDue(), REMINDER_INTERVAL);
 		return () => clearInterval(timer);
 	});
