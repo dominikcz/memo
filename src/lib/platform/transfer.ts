@@ -38,9 +38,35 @@ async function copy({ html, text }: { html: string; text: string }) {
 	]);
 }
 
+/**
+ * Chromium shares only files of the kinds on its list, which it admits no sooner than when asked
+ * to share one. It is also the only one with `userAgentData`.
+ */
+const sharesAnyFile = () =>
+	!('userAgentData' in navigator) &&
+	!!navigator.canShare?.({ files: [new File(['-'], 'backup.memo')] });
+
+/** Prints the picture alone: `app.css` leaves out the rest of the page while it is there. */
+async function print(picture: File) {
+	document.querySelector('.print-sheet')?.remove();
+	const url = URL.createObjectURL(picture);
+	const sheet = Object.assign(new Image(), { src: url, className: 'print-sheet' });
+	await sheet.decode();
+	document.body.append(sheet);
+	const remove = () => {
+		sheet.remove();
+		URL.revokeObjectURL(url);
+	};
+	// Some browsers say that they are done while they are still preparing the page.
+	addEventListener('afterprint', () => setTimeout(remove, 60_000), { once: true });
+	window.print();
+}
+
 export const webTransfer: Transfer = {
 	share,
+	sharesAnyFile,
 	copy,
+	print,
 	// eslint-disable-next-line @typescript-eslint/require-await
 	save: async (files) => files.forEach(download)
 };

@@ -6,7 +6,9 @@
 	import { NOTE_TYPES, type NoteType } from '../domain/note.ts';
 	import { m } from '../paraglide/messages.js';
 	import { platform } from '../platform/registry.ts';
-	import { importFiles, type Question } from '../state/import.ts';
+	import { cardNumber } from '../storage/encryption.ts';
+	import { importFiles, type LockedFile, type Question } from '../state/import.ts';
+	import KeyCardReader from './KeyCardReader.svelte';
 
 	/** Text of the button, “Import files” with an icon by default. */
 	let { children, buttonClass = 'button' }: { children?: Snippet; buttonClass?: string } = $props();
@@ -16,6 +18,10 @@
 		answer: (types: NoteType[] | null) => void;
 	} | null>(null);
 	let types = $state<NoteType[]>([]);
+	let unlocking = $state.raw<{
+		locked: LockedFile;
+		answer: (code: string | null) => void;
+	} | null>(null);
 	let busy = $state(false);
 
 	function ask(questions: Question[]) {
@@ -28,11 +34,27 @@
 		asking = null;
 	}
 
+	const askKey = (locked: LockedFile) =>
+		new Promise<string | null>((resolve) => {
+			const answer = (code: string | null) => {
+				unlocking = null;
+				resolve(code);
+			};
+			unlocking = { locked, answer };
+		});
+
+	/** What is wrong with a card that was shown, if anything. */
+	async function check({ card, opens }: LockedFile, code: string): Promise<string | null> {
+		const number = await cardNumber(code);
+		if (number !== card) return m['key_card.wrong_card']({ number, needed: card });
+		return (await opens(code)) ? null : m['key_card.not_fitting']({ number });
+	}
+
 	async function pick() {
 		const files = await platform().files.pickAny();
 		if (!files.length) return;
 		busy = true;
-		await importFiles(files, ask);
+		await importFiles(files, { types: ask, key: askKey });
 		busy = false;
 	}
 
@@ -49,6 +71,16 @@
 		<FileUp size={16} /> {m['import.button']()}
 	{/if}
 </button>
+
+{#each unlocking ? [unlocking] : [] as asked (asked)}
+	<KeyCardReader
+		title={m['key_card.needed']()}
+		text={m['key_card.needed_text']({ file: asked.locked.name, number: asked.locked.card })}
+		check={(code: string) => check(asked.locked, code)}
+		onread={asked.answer}
+		onclose={() => asked.answer(null)}
+	/>
+{/each}
 
 {#if asking}
 	<dialog aria-labelledby="import-title" {@attach openModal} oncancel={() => answer(null)}>

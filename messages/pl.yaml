@@ -340,6 +340,7 @@ share:
     other: Pobierz pliki
   left_out: 'Pominięto nieczytelne załączniki: {names}'
   damaged_left_out: 'Uszkodzone notatki pominięte w kopii: {count}'
+  backup_ready: Zaszyfrowana kopia jest gotowa
   attachment: załącznik
   due: termin {date}
 
@@ -370,7 +371,51 @@ import:
   problems: 'Nie zaimportowano: {files}'
   damaged_archive: uszkodzone archiwum
   damaged_settings: uszkodzone ustawienia
+  damaged_backup: uszkodzona albo niekompletna
+  newer_backup: pochodzi z nowszej wersji Memo; zaktualizuj tę
   unknown_file: to nie jest tekst, obraz, audio ani wideo
+
+# The picture with a QR code that opens encrypted backups, and the dialogs about it.
+key_card:
+  title: Karta-klucz
+  name: Karta-klucz {number}
+  new_title: Twoja nowa karta-klucz
+  explain: 'Ta karta otwiera Twoje zaszyfrowane kopie. Bez niej nie otworzy ich nikt, nawet Ty. Najlepiej ją wydrukuj i trzymaj z ważnymi dokumentami: papier nie zepsuje się razem z urządzeniem i nikt nie wykradnie go przez internet'
+  picture: Karta-klucz z kodem QR
+  on_card: Ta karta otwiera zaszyfrowane kopie z Memo. Trzymaj ją w bezpiecznym miejscu, z dala od urządzenia z notatkami i od samych kopii. Kto ma i kartę, i kopię, przeczyta Twoje notatki. Zgubionej karty nie da się odtworzyć.
+  save: Zapisz jako obrazek
+  saved: Zapisano jako {file}
+  copy: Kopiuj kod
+  copied: Kod skopiowano do schowka
+  keep: Mam ją w bezpiecznym miejscu
+  replace: Zrób nową kartę
+  use_text: 'Jedna karta wystarczy na wszystkie urządzenia: otworzy też kopie zrobione na tym'
+  needed: Ta kopia jest zaszyfrowana
+  needed_text: Plik „{file}” otwiera karta-klucz {number}. Pokaż ją Memo w jeden z tych sposobów
+  scan: Zeskanuj aparatem
+  hold_still: Ustaw kod QR z karty przed aparatem
+  use_code: Użyj kodu
+  wrong_code: To nie jest kod karty-klucza. Sprawdź, czy nie ma w nim pomyłki
+  wrong_card: To jest karta-klucz {number}, a potrzebna jest {needed}
+  print: Wydrukuj kartę
+  save_text: Zapisz jako tekst
+  choose_file: Wybierz plik z kartą
+  file_hint: Obrazek lub zdjęcie karty albo plik tekstowy z jej kodem. Na komputerze możesz też upuścić tu plik albo go wkleić
+  type_by_hand: Mogę tylko wpisać kod
+  type_hint: Wielkość liter nie ma znaczenia. Kolejne pole wybiera się samo
+  group: Grupa {number} z {count}
+  not_in_file: W pliku „{file}” nie widać karty-klucza. Spróbuj z ostrzejszym obrazkiem, z całym kodem QR
+  not_pasted: We wklejonej treści nie ma karty-klucza
+  not_fitting: Karta-klucz {number} ma właściwy numer, ale nie otwiera tej kopii. To może być inna karta o tym samym numerze albo plik jest uszkodzony
+  in_use: Ta karta, {number}, jest już używana
+  replace_title: Możesz stracić dostęp do starych kopii
+  replace_warning: Nowa karta NIE otworzy kopii zrobionych do tej pory
+  replace_text: Otwiera je tylko karta-klucz {number}. Jeśli stracisz to urządzenie, a nie masz wydruku tej karty, tamte kopie przepadną na zawsze. Nikt ich nie odzyska
+  replace_kept: Dopóki to urządzenie działa, starą kartę znajdziesz tutaj, wśród poprzednich
+  replace_next: Od teraz używana będzie karta-klucz {number}
+  replace_type: 'Aby potwierdzić, przepisz numer obecnej karty: {number}'
+  print_old: Wydrukuj starą kartę
+  change: Zmień kartę
 
 # The app for phones, where the texts for browsers would be wrong.
 phone:
@@ -598,6 +643,19 @@ settings:
     never: 'Ostatnia kopia: nigdy'
     persisted: Przeglądarka zachowa notatki, dopóki ich nie usuniesz albo nie wyczyścisz danych tej strony
     not_persisted: Przeglądarka może usunąć notatki, gdy na urządzeniu zabraknie miejsca. Pomaga zainstalowanie Memo jako aplikacji
+  encrypted:
+    title: Zaszyfrowana kopia
+    text: Ta sama kopia, zamknięta kartą-kluczem, którą masz tylko Ty. Nikt inny jej nie odczyta, więc możesz ją trzymać w dowolnej chmurze albo wysłać e-mailem
+    keywords: karta klucz szyfrowanie hasło bezpieczna prywatna chmura e-mail utwórz udostępnij
+    create: Utwórz kartę-klucz
+    use: Użyj karty, którą mam
+    save: Zapisz zaszyfrowaną kopię
+    share: Udostępnij
+    show: Pokaż kartę-klucz
+    opens: Te kopie otwiera karta-klucz {number}
+    use_other: Użyj innej karty
+    previous: Poprzednie karty
+    previous_hint: Każda nadal otwiera kopie, które nią zamknięto. Miej ich wydruki tak długo, jak trzymasz te kopie
   trash:
     title: Sposób usuwania
     text: Określ, co ma się dziać z usuniętymi notatkami i listami
@@ -736,5 +794,6 @@ errors:
   copy: Nie udało się skopiować
   export: Nie udało się wyeksportować
   save_files: Nie udało się zapisać plików
+  print: Nie udało się otworzyć okna drukowania
   back_up: Nie udało się zapisać kopii
   import: Nie udało się zaimportować

@@ -1,10 +1,11 @@
 /** Passing content out of the app: the share sheet, the clipboard and the Downloads folder. */
 import { FileSharer } from '@capgo/capacitor-file-sharer';
+import { Printer } from '@capgo/capacitor-printer';
 import { Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { webTransfer } from '../transfer.ts';
 import type { SharedContent, ShareOutcome, Transfer } from '../types.ts';
-import { writeOutgoing } from './files.ts';
+import { base64, writeOutgoing } from './files.ts';
 
 async function share({ title, text, files }: SharedContent): Promise<ShareOutcome> {
 	const uris: string[] = [];
@@ -37,12 +38,18 @@ function copyByCommand({ html, text }: { html: string; text: string }) {
 
 export const nativeTransfer: Transfer = {
 	share,
+	sharesAnyFile: () => true,
 	async copy(content) {
 		try {
 			await webTransfer.copy(content);
 		} catch (error) {
 			if (!copyByCommand(content)) throw error;
 		}
+	},
+	// A web view ignores `window.print`, and the share sheet offers printing only to some apps.
+	async print(picture) {
+		const data = await base64(picture);
+		await Printer.printBase64({ name: picture.name, data, mimeType: picture.type });
 	},
 	async save(files) {
 		for (const file of files) {

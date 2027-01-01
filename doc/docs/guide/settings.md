@@ -86,7 +86,7 @@ While notifications are off, **When I set a due date, tell me that notifications
 
 ## Backup
 
-Save everything to one file, or import files. See [Import, export and sharing](./import-export).
+Save everything to one file, encrypted if you like, or import files. See [Import, export and sharing](./import-export).
 
 ## Deleting
 

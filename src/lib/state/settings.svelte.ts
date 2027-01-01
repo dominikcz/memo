@@ -2,6 +2,7 @@ import { browser } from '$app/env';
 import { accentTones, DEFAULT_ACCENT, isHexColor } from '../domain/color.ts';
 import { DATE_FORMATS, DEFAULT_PATTERN, type DateFormat } from '../domain/date-format.ts';
 import { NOTE_VIEWS, SORT_MODES, type NoteView, type SortMode } from '../domain/list.ts';
+import { readCode } from '../domain/key-code.ts';
 import { normalizeLabels } from '../domain/note.ts';
 import { DEFAULT_COLORS, parsePalette, type PaletteColor } from '../domain/palette.ts';
 import { DONE_ORDERS, type DoneOrder } from '../domain/todo.ts';
@@ -20,6 +21,12 @@ export const COLOR_STYLES = ['marker', 'fill', 'tint'] as const;
 export const FONT_SIZE = { min: 12, max: 40, default: 16 };
 export const MAX_LABELS = { min: 0, max: 10, default: 2 };
 export const MAX_TRASH_DAYS = 3650;
+
+export interface KeyCard {
+	code: string;
+	/** Backups may exist that only this card opens. */
+	used: boolean;
+}
 
 export interface Settings {
 	language: Locale;
@@ -63,6 +70,8 @@ export interface Settings {
 	offerNotifications: boolean;
 	/** When everything was last backed up, `null` = never. */
 	lastBackup: number | null;
+	/** The first one locks encrypted backups; the others did so before. */
+	keyCards: KeyCard[];
 }
 
 const oneOf = <T extends string>(options: readonly T[], value: unknown, fallback: T): T =>
@@ -72,6 +81,15 @@ const flag = (value: unknown, fallback: boolean) => (typeof value === 'boolean' 
 
 const integerIn = (value: unknown, min: number, max: number): value is number =>
 	Number.isInteger(value) && (value as number) >= min && (value as number) <= max;
+
+function parseKeyCards(value: unknown): KeyCard[] | null {
+	if (!Array.isArray(value)) return null;
+	return value.flatMap((entry: Partial<Record<keyof KeyCard, unknown>> | null) => {
+		const code = typeof entry?.code === 'string' ? readCode(entry.code) : null;
+		// Better one warning too many than a card lost without any.
+		return code ? [{ code, used: entry?.used !== false }] : [];
+	});
+}
 
 /** Checks settings field by field; what is missing or invalid comes from `fallback`. */
 export function parseSettings(stored: Partial<Settings>, fallback: Settings): Settings {
@@ -115,7 +133,8 @@ export function parseSettings(stored: Partial<Settings>, fallback: Settings): Se
 		speechConsent: flag(stored.speechConsent, fallback.speechConsent),
 		notifications: flag(stored.notifications, fallback.notifications),
 		offerNotifications: flag(stored.offerNotifications, fallback.offerNotifications),
-		lastBackup: typeof stored.lastBackup === 'number' ? stored.lastBackup : fallback.lastBackup
+		lastBackup: typeof stored.lastBackup === 'number' ? stored.lastBackup : fallback.lastBackup,
+		keyCards: parseKeyCards(stored.keyCards) ?? fallback.keyCards
 	};
 }
 
@@ -147,7 +166,8 @@ function defaults(): Settings {
 		speechConsent: false,
 		notifications: false,
 		offerNotifications: true,
-		lastBackup: null
+		lastBackup: null,
+		keyCards: []
 	};
 }
 
@@ -163,7 +183,8 @@ const DEVICE_ONLY = [
 	'speechConsent',
 	'notifications',
 	'offerNotifications',
-	'lastBackup'
+	'lastBackup',
+	'keyCards'
 ];
 
 export const backupSettings = () =>

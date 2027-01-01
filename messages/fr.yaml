@@ -322,6 +322,7 @@ share:
     other: Télécharger les fichiers
   left_out: 'Pièces jointes illisibles laissées de côté : {names}'
   damaged_left_out: 'Notes endommagées absentes de la sauvegarde : {count}'
+  backup_ready: La sauvegarde chiffrée est prête
   attachment: pièce jointe
   due: échéance {date}
 
@@ -349,7 +350,51 @@ import:
   problems: 'Non importés : {files}'
   damaged_archive: archive endommagée
   damaged_settings: paramètres endommagés
+  damaged_backup: endommagée ou incomplète
+  newer_backup: créée par une version plus récente de Memo ; mettez celle-ci à jour
   unknown_file: ni texte, ni image, ni son, ni vidéo
+
+# The picture with a QR code that opens encrypted backups, and the dialogs about it.
+key_card:
+  title: Carte-clé
+  name: Carte-clé {number}
+  new_title: Votre nouvelle carte-clé
+  explain: 'Cette carte ouvre vos sauvegardes chiffrées. Sans elle, personne ne le peut, pas même vous. Le mieux est de l’imprimer et de la garder avec vos documents importants : le papier ne tombe pas en panne avec l’appareil et personne ne peut le voler par Internet.'
+  picture: La carte-clé avec un code QR
+  on_card: Cette carte ouvre les sauvegardes chiffrées de Memo. Gardez-la en lieu sûr, loin de l’appareil où sont vos notes et des sauvegardes elles-mêmes. Quiconque a la carte et une sauvegarde peut lire vos notes. Une carte perdue ne peut pas être récupérée.
+  save: Enregistrer comme image
+  saved: Enregistrée sous {file}
+  copy: Copier le code
+  copied: Le code a été copié dans le presse-papiers
+  keep: Je l’ai mise en lieu sûr
+  replace: Créer une nouvelle carte
+  use_text: 'Une seule carte suffit pour tous vos appareils : elle ouvrira aussi les sauvegardes de celui-ci.'
+  needed: Cette sauvegarde est chiffrée
+  needed_text: La carte-clé {number} ouvre « {file} ». Montrez-la à Memo de l’une de ces façons.
+  scan: Scanner avec l’appareil photo
+  hold_still: Placez le code QR de la carte devant l’appareil photo
+  use_code: Utiliser le code
+  wrong_code: Ce n’est pas le code d’une carte-clé. Vérifiez qu’il n’y a pas d’erreur.
+  wrong_card: C’est la carte-clé {number}, et il faut la carte {needed}.
+  print: Imprimer la carte
+  save_text: Enregistrer comme texte
+  choose_file: Choisir un fichier avec la carte
+  file_hint: Une image ou une photo de la carte, ou un fichier texte avec son code. Sur un ordinateur, vous pouvez aussi déposer le fichier ici ou le coller.
+  type_by_hand: Je peux seulement saisir le code
+  type_hint: Majuscules ou minuscules, peu importe. La case suivante se sélectionne toute seule.
+  group: Groupe {number} sur {count}
+  not_in_file: Aucune carte-clé n’est visible dans « {file} ». Essayez une image plus nette avec le code QR entier.
+  not_pasted: Il n’y a pas de carte-clé dans ce qui a été collé.
+  not_fitting: La carte-clé {number} a le bon numéro, mais elle n’ouvre pas cette sauvegarde. C’est peut-être une autre carte avec le même numéro, ou le fichier est endommagé.
+  in_use: Cette carte, {number}, est déjà utilisée.
+  replace_title: Vous risquez de perdre l’accès à vos anciennes sauvegardes
+  replace_warning: La nouvelle carte n’ouvrira PAS les sauvegardes déjà faites
+  replace_text: Seule la carte-clé {number} les ouvre. Si vous perdez cet appareil sans avoir imprimé cette carte, ces sauvegardes sont perdues pour toujours. Personne ne pourra les récupérer.
+  replace_kept: Tant que cet appareil fonctionne, vous trouverez l’ancienne carte ici, parmi les précédentes.
+  replace_next: La carte-clé {number} sera utilisée à partir de maintenant.
+  replace_type: 'Pour confirmer, saisissez le numéro de la carte actuelle : {number}'
+  print_old: Imprimer l’ancienne carte
+  change: Changer de carte
 
 # The app for phones, where the texts for browsers would be wrong.
 phone:
@@ -570,6 +615,19 @@ settings:
     never: 'Dernière sauvegarde : jamais'
     persisted: Le navigateur garde vos notes jusqu’à ce que vous les supprimiez ou effaciez les données de ce site.
     not_persisted: Le navigateur peut supprimer vos notes si l’appareil manque de place. Installer Memo comme application aide à l’éviter.
+  encrypted:
+    title: Sauvegarde chiffrée
+    text: 'La même sauvegarde, verrouillée avec une carte-clé que vous êtes seul à avoir. Personne d’autre ne peut la lire : vous pouvez la garder dans n’importe quel cloud ou l’envoyer par e-mail.'
+    keywords: carte clé chiffrement mot de passe sécurisé privé cloud e-mail créer partager
+    create: Créer une carte-clé
+    use: Utiliser une carte que j’ai
+    save: Enregistrer une sauvegarde chiffrée
+    share: Partager
+    show: Afficher la carte-clé
+    opens: La carte-clé {number} ouvre ces sauvegardes
+    use_other: Utiliser une autre carte
+    previous: Cartes précédentes
+    previous_hint: Chacune ouvre toujours les sauvegardes faites avec elle. Gardez-les imprimées aussi longtemps que ces sauvegardes.
   trash:
     title: Corbeille
     text: Ce que deviennent les notes et les listes supprimées.
@@ -703,5 +761,6 @@ errors:
   copy: Échec de la copie
   export: Échec de l’exportation
   save_files: Impossible d’enregistrer les fichiers
+  print: Impossible d’ouvrir la fenêtre d’impression
   back_up: Échec de la sauvegarde
   import: Échec de l’importation

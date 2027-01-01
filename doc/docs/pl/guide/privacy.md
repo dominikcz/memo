@@ -13,7 +13,7 @@ Na Twoim urządzeniu: w pamięci przeglądarki albo aplikacji na Androida. Memo 
 
 Tylko w tych przypadkach:
 
-- **Udostępniasz lub eksportujesz notatkę.** Właśnie o to wtedy chodzi.
+- **Udostępniasz lub eksportujesz notatkę.** Właśnie o to wtedy chodzi. [Zaszyfrowaną kopię](./import-export#encrypted-backup) odczyta tylko ktoś, kto ma Twoją kartę-klucz.
 - **Dyktujesz,** a przeglądarka lub telefon korzysta z usługi mowy online. Memo pyta przed pierwszym razem. Zobacz [Dyktowanie](./media#dictation).
 - **Notatka zawiera obraz z internetu,** na przykład w zaimportowanym tekście. Pokazanie go oznacza pobranie, a tamta strona widzi to żądanie.
 
@@ -47,7 +47,7 @@ Czyszczenie danych przeglądarki nie ma wpływu na aplikację, a system nie usuw
 
 ## Kto jeszcze może je zobaczyć {#who-else-can-see-them}
 
-Każdy, kto może użyć Twojej przeglądarki lub odblokowanego telefonu, może otworzyć Memo. Aplikacja nie ma własnego hasła, więc na wspólnym komputerze używajcie osobnych kont.
+Każdy, kto może użyć Twojej przeglądarki lub odblokowanego telefonu, może otworzyć Memo. Aplikacja nie ma własnego hasła, więc na wspólnym komputerze używajcie osobnych kont. W ustawieniach widać też Twoją kartę-klucz.
 
 ## Dwie karty, jedna notatka {#two-tabs-one-note}
 

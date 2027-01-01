@@ -322,6 +322,7 @@ share:
     other: Dateien herunterladen
   left_out: 'Nicht lesbare Anhänge ausgelassen: {names}'
   damaged_left_out: 'Beschädigte Notizen, die in der Sicherung fehlen: {count}'
+  backup_ready: Die verschlüsselte Sicherung ist fertig
   attachment: Anhang
   due: fällig {date}
 
@@ -349,7 +350,51 @@ import:
   problems: 'Nicht importiert: {files}'
   damaged_archive: beschädigtes Archiv
   damaged_settings: beschädigte Einstellungen
+  damaged_backup: beschädigt oder unvollständig
+  newer_backup: stammt aus einer neueren Version von Memo; aktualisiere diese
   unknown_file: weder Text noch Bild, Audio oder Video
+
+# The picture with a QR code that opens encrypted backups, and the dialogs about it.
+key_card:
+  title: Schlüsselkarte
+  name: Schlüsselkarte {number}
+  new_title: Deine neue Schlüsselkarte
+  explain: 'Diese Karte öffnet deine verschlüsselten Sicherungen. Ohne sie kann das niemand, auch du nicht. Am besten druckst du sie aus und bewahrst sie bei deinen wichtigen Unterlagen auf: Papier geht nicht zusammen mit dem Gerät kaputt, und niemand kann es über das Internet stehlen.'
+  picture: Die Schlüsselkarte mit einem QR-Code
+  on_card: Diese Karte öffnet verschlüsselte Sicherungen von Memo. Bewahre sie sicher auf, getrennt vom Gerät mit deinen Notizen und von den Sicherungen selbst. Wer die Karte und eine Sicherung hat, kann deine Notizen lesen. Eine verlorene Karte lässt sich nicht wiederherstellen.
+  save: Als Bild speichern
+  saved: Gespeichert als {file}
+  copy: Code kopieren
+  copied: Der Code wurde in die Zwischenablage kopiert
+  keep: Ich habe sie sicher verwahrt
+  replace: Neue Karte erstellen
+  use_text: 'Eine Karte genügt für alle deine Geräte: Sie öffnet dann auch die Sicherungen von diesem.'
+  needed: Diese Sicherung ist verschlüsselt
+  needed_text: Die Schlüsselkarte {number} öffnet „{file}“. Zeige sie Memo auf einem dieser Wege.
+  scan: Mit der Kamera scannen
+  hold_still: Halte den QR-Code der Karte vor die Kamera
+  use_code: Code verwenden
+  wrong_code: Das ist kein Code einer Schlüsselkarte. Prüfe ihn auf Tippfehler.
+  wrong_card: Das ist die Schlüsselkarte {number}, gebraucht wird {needed}.
+  print: Karte drucken
+  save_text: Als Text speichern
+  choose_file: Datei mit der Karte auswählen
+  file_hint: Ein Bild oder Foto der Karte oder eine Textdatei mit dem Code. Am Computer kannst du die Datei auch hier ablegen oder einfügen.
+  type_by_hand: Ich kann den Code nur eintippen
+  type_hint: Groß- und Kleinschreibung ist egal. Das nächste Feld wird von selbst ausgewählt.
+  group: Gruppe {number} von {count}
+  not_in_file: In „{file}“ ist keine Schlüsselkarte zu erkennen. Versuche es mit einem schärferen Bild mit dem ganzen QR-Code.
+  not_pasted: Im eingefügten Inhalt ist keine Schlüsselkarte.
+  not_fitting: Die Schlüsselkarte {number} hat die richtige Nummer, öffnet diese Sicherung aber nicht. Vielleicht ist es eine andere Karte mit derselben Nummer, oder die Datei ist beschädigt.
+  in_use: Diese Karte, {number}, wird schon verwendet.
+  replace_title: Du könntest den Zugriff auf alte Sicherungen verlieren
+  replace_warning: Die neue Karte öffnet die bisherigen Sicherungen NICHT
+  replace_text: Nur die Schlüsselkarte {number} öffnet sie. Wenn du dieses Gerät verlierst und die Karte nicht ausgedruckt hast, sind diese Sicherungen für immer verloren. Niemand kann sie wiederherstellen.
+  replace_kept: Solange dieses Gerät funktioniert, findest du die alte Karte hier unter den früheren.
+  replace_next: Ab jetzt wird die Schlüsselkarte {number} verwendet.
+  replace_type: 'Gib zur Bestätigung die Nummer der jetzigen Karte ein: {number}'
+  print_old: Alte Karte drucken
+  change: Karte wechseln
 
 # The app for phones, where the texts for browsers would be wrong.
 phone:
@@ -570,6 +615,19 @@ settings:
     never: 'Letzte Sicherung: nie'
     persisted: Der Browser behält deine Notizen, bis du sie löschst oder die Daten dieser Website entfernst.
     not_persisted: Der Browser kann deine Notizen löschen, wenn auf dem Gerät der Speicherplatz knapp wird. Es hilft, Memo als App zu installieren.
+  encrypted:
+    title: Verschlüsselte Sicherung
+    text: Dieselbe Sicherung, verschlossen mit einer Schlüsselkarte, die nur du hast. Niemand sonst kann sie lesen, also kannst du sie in jeder Cloud aufbewahren oder per E-Mail verschicken.
+    keywords: Schlüsselkarte Verschlüsselung Passwort sicher privat Cloud E-Mail erstellen teilen
+    create: Schlüsselkarte erstellen
+    use: Vorhandene Karte verwenden
+    save: Verschlüsselt sichern
+    share: Teilen
+    show: Schlüsselkarte anzeigen
+    opens: Die Schlüsselkarte {number} öffnet diese Sicherungen
+    use_other: Andere Karte verwenden
+    previous: Frühere Karten
+    previous_hint: Jede öffnet weiterhin die Sicherungen, die mit ihr gemacht wurden. Bewahre ihren Ausdruck so lange auf wie diese Sicherungen.
   trash:
     title: Papierkorb
     text: Was mit gelöschten Notizen und Listen geschieht.
@@ -703,5 +761,6 @@ errors:
   copy: Kopieren fehlgeschlagen
   export: Exportieren fehlgeschlagen
   save_files: Die Dateien konnten nicht gespeichert werden
+  print: Der Druckdialog lässt sich nicht öffnen
   back_up: Sichern fehlgeschlagen
   import: Importieren fehlgeschlagen

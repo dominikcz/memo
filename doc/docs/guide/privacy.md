@@ -13,7 +13,7 @@ On your device: in the storage of your browser, or in that of the Android app. M
 
 Only in these cases:
 
-- **You share or export a note.** That is the point of it.
+- **You share or export a note.** That is the point of it. An [encrypted backup](./import-export#encrypted-backup) can be read only by someone who has your key card.
 - **You dictate** and your browser or phone uses an online speech service. Memo asks before the first time. See [Dictation](./media#dictation).
 - **A note contains a picture from the internet,** for example in text you imported. Showing it means downloading it, and that website can see the request.
 
@@ -47,7 +47,7 @@ Clearing the data of a browser does not affect the app, and the system does not 
 
 ## Who else can see them
 
-Anyone who can use your browser or your unlocked phone can open Memo. It has no password of its own, so on a shared computer use separate accounts.
+Anyone who can use your browser or your unlocked phone can open Memo. It has no password of its own, so on a shared computer use separate accounts. They can also see your key card in the settings.
 
 ## Two tabs, one note
 

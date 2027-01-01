@@ -4,7 +4,8 @@ import type { Note } from '../domain/note.ts';
 import { shareHtml, shareText } from '../markdown/html.ts';
 import { m } from '../paraglide/messages.js';
 import { platform } from '../platform/registry.ts';
-import { packBackup, packExport, shareContent } from '../storage/outgoing.ts';
+import { lockBackup, packBackup, packExport, shareContent } from '../storage/outgoing.ts';
+import { markKeyCardUsed } from './key-cards.ts';
 import { notices } from './notices.svelte.ts';
 import { backupSettings, dateStyle, settings, updateSettings } from './settings.svelte.ts';
 
@@ -82,8 +83,11 @@ export async function exportToFiles(notes: readonly Note[]) {
 	}
 }
 
-/** Saves everything but the trash in one file, the archive included. */
-export async function backUp() {
+/**
+ * Puts everything but the trash in one file, the archive included, and hands it to `pass`, which
+ * tells whether the file got out.
+ */
+async function makeBackup(pass: (backup: File) => Promise<boolean>) {
 	try {
 		const { notes, errors } = await platform().notes.list();
 		const { file, missing } = await packBackup(
@@ -92,11 +96,51 @@ export async function backUp() {
 			settings.colors,
 			backupSettings()
 		);
-		await save([file]);
+		const passed = await pass(file);
 		if (errors.length) notices.error(m['share.damaged_left_out']({ count: errors.length }));
 		reportMissing(missing);
-		updateSettings({ lastBackup: Date.now() });
+		if (passed) updateSettings({ lastBackup: Date.now() });
 	} catch (error) {
 		notices.error(m['errors.back_up'](), error);
 	}
 }
+
+export const backUp = () =>
+	makeBackup(async (file) => {
+		await save([file]);
+		return true;
+	});
+
+/** Shares a backup that is ready; tells whether it got out. */
+async function shareBackup(file: File, code: string): Promise<boolean> {
+	try {
+		const content = { title: file.name, text: '', files: [file] };
+		const { result } = await platform().transfer.share(content);
+		if (result === 'shared') markKeyCardUsed(code);
+		return result === 'shared';
+	} catch (error) {
+		if (!(error instanceof DOMException) || error.name !== 'NotAllowedError') throw error;
+	}
+	// Making a large backup took longer than a browser remembers the click, so it wants another.
+	const again = async () => {
+		try {
+			if (await shareBackup(file, code)) updateSettings({ lastBackup: Date.now() });
+		} catch (error) {
+			notices.error(m['errors.share'](), error);
+		}
+	};
+	notices.offer('share-backup', m['share.backup_ready'](), {
+		accept: { label: m['settings.encrypted.share'](), onClick: () => void again() }
+	});
+	return false;
+}
+
+/** The same backup, which only the key card with this code opens. */
+export const backUpEncrypted = (code: string, way: 'save' | 'share') =>
+	makeBackup(async (backup) => {
+		const file = await lockBackup(backup, code);
+		if (way === 'share') return shareBackup(file, code);
+		await save([file]);
+		markKeyCardUsed(code);
+		return true;
+	});

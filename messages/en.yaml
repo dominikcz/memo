@@ -328,6 +328,7 @@ share:
     other: Download files
   left_out: 'Left out unreadable attachments: {names}'
   damaged_left_out: 'Damaged notes left out of the backup: {count}'
+  backup_ready: The encrypted backup is ready
   # In a text that was copied: a file that did not come along, and the date of a task.
   attachment: attachment
   due: due {date}
@@ -357,7 +358,51 @@ import:
   # Added in parentheses to the name of a file.
   damaged_archive: damaged archive
   damaged_settings: damaged settings
+  damaged_backup: damaged, or not complete
+  newer_backup: made by a newer version of Memo; update this one
   unknown_file: not a text, picture, audio or video file
+
+# The picture with a QR code that opens encrypted backups, and the dialogs about it.
+key_card:
+  title: Key card
+  name: Key card {number}
+  new_title: Your new key card
+  explain: 'This card opens your encrypted backups. Without it nobody can, not even you. It is best to print it and keep it with your important documents: paper does not break together with your device, and nobody can steal it over the internet'
+  picture: The key card, with a QR code
+  on_card: This card opens encrypted backups of Memo. Keep it safe, away from the device with your notes and from the backups themselves. Anyone who has both the card and a backup can read your notes. A lost card cannot be recovered.
+  save: Save as a picture
+  saved: Saved as {file}
+  copy: Copy the code
+  copied: The code has been copied to the clipboard
+  keep: I have put it away
+  replace: Make a new card
+  use_text: 'One card is enough for all your devices: it will open the backups made on this one too'
+  needed: This backup is encrypted
+  needed_text: Key card {number} opens “{file}”. Show it to Memo in one of these ways
+  scan: Scan with the camera
+  hold_still: Hold the QR code of the card in front of the camera
+  use_code: Use the code
+  wrong_code: This is not the code of a key card. Check it for mistakes
+  wrong_card: This is key card {number}, and card {needed} is needed
+  print: Print the card
+  save_text: Save as text
+  choose_file: Choose a file with the card
+  file_hint: A picture or a photo of the card, or a text file with its code. On a computer you can also drop the file here or paste it
+  type_by_hand: I can only type the code
+  type_hint: Letter case does not matter. The next box is selected by itself
+  group: Group {number} of {count}
+  not_in_file: There is no key card to be found in “{file}”. Try a sharper picture with the whole QR code
+  not_pasted: There is no key card in what was pasted
+  not_fitting: Key card {number} has the right number, but it does not open this backup. It may be another card with the same number, or the file is damaged
+  in_use: This card, {number}, is in use already
+  replace_title: You may lose access to your old backups
+  replace_warning: The new card will NOT open the backups made so far
+  replace_text: They open only with key card {number}. If you lose this device and do not have that card printed, those backups are gone forever. Nobody can recover them
+  replace_kept: While this device works, you will find the old card here, among the previous ones
+  replace_next: Key card {number} will be used from now on
+  replace_type: 'To confirm, type the number of the current card: {number}'
+  print_old: Print the old card
+  change: Change the card
 
 # The app for phones, where the texts for browsers would be wrong.
 phone:
@@ -579,6 +624,19 @@ settings:
     never: 'Last backup: never'
     persisted: The browser keeps your notes until you delete them or clear the data of this site
     not_persisted: The browser may delete your notes when the device runs short of space. Installing Memo as an app helps
+  encrypted:
+    title: Encrypted backup
+    text: The same backup, locked with a key card that only you have. Nobody else can read it, so you can keep it in any cloud or send it by e-mail
+    keywords: key card encryption password secure private cloud e-mail create share
+    create: Create a key card
+    use: Use a card I have
+    save: Save an encrypted backup
+    share: Share
+    show: Show the key card
+    opens: Key card {number} opens these backups
+    use_other: Use a different card
+    previous: Previous cards
+    previous_hint: Each one still opens the backups made with it. Keep them printed for as long as you keep those backups
   trash:
     title: How notes are deleted
     text: Choose what happens to deleted notes and lists
@@ -716,5 +774,6 @@ errors:
   copy: Failed to copy
   export: Failed to export
   save_files: Failed to save the files
+  print: Cannot open the print dialog
   back_up: Failed to back up
   import: Failed to import

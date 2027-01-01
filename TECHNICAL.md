@@ -43,14 +43,14 @@ cd android
 
 There is no native code of ours: `android/` is the project Capacitor generates, with our icons, colors, permissions and backup rules. The app talks to the phone from TypeScript, through ready-made plugins, in `src/lib/platform/capacitor`:
 
-| File               | What it does                                                                                                                                                | Plugin                                             |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `database.ts`      | SQLite database with the notes and settings, as JSON the app makes and checks, and the list of attachments. The encryption of the plugin is not used.       | `@capacitor-community/sqlite`                      |
-| `files.ts`         | attachments, and temporary copies for other apps; written in pieces of 768 KB, because plugins accept only text                                             | `@capacitor/filesystem`                            |
-| `transfer.ts`      | the share sheet, saving to the Downloads folder, formatted text on the clipboard                                                                            | `@capacitor/share`, `@capgo/capacitor-file-sharer` |
-| `speech.ts`        | dictation with the speech service of the phone, on the device where it can; a service ends after each phrase, so it is started again until it hears nothing | `@capgo/capacitor-speech-recognition`              |
-| `notifications.ts` | due dates planned ahead                                                                                                                                     | `@capacitor/local-notifications`                   |
-| `index.ts`         | “Back”, the bars of the system, the splash screen                                                                                                           | `@capacitor/app`, `@capacitor/splash-screen`       |
+| File               | What it does                                                                                                                                                | Plugin                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `database.ts`      | SQLite database with the notes and settings, as JSON the app makes and checks, and the list of attachments. The encryption of the plugin is not used.       | `@capacitor-community/sqlite`                                                  |
+| `files.ts`         | attachments, and temporary copies for other apps; written in pieces of 768 KB, because plugins accept only text                                             | `@capacitor/filesystem`                                                        |
+| `transfer.ts`      | the share sheet, saving to the Downloads folder, formatted text on the clipboard, printing                                                                  | `@capacitor/share`, `@capgo/capacitor-file-sharer`, `@capgo/capacitor-printer` |
+| `speech.ts`        | dictation with the speech service of the phone, on the device where it can; a service ends after each phrase, so it is started again until it hears nothing | `@capgo/capacitor-speech-recognition`                                          |
+| `notifications.ts` | due dates planned ahead                                                                                                                                     | `@capacitor/local-notifications`                                               |
+| `index.ts`         | “Back”, the bars of the system, the splash screen                                                                                                           | `@capacitor/app`, `@capacitor/splash-screen`                                   |
 
 The storage of a web view is not used for notes, because the system may delete it when space runs out. Clearing the data of a browser has no effect on the app either way. Settings are copied to `localStorage` only for the script in `app.html`.
 
@@ -186,7 +186,38 @@ media: { 'media/clip.webm': 'audio/webm' }
 
 `media` lists only the types that file names do not tell.
 
-A backup is such a `.zip` with every note but the deleted ones, plus `memo-settings.json`. The file holds the settings without what belongs to the device (first-run screen, dictation consent, time of the last backup).
+A backup is such a `.zip` with every note but the deleted ones, plus `memo-settings.json`. The file holds the settings without what belongs to the device (first-run screen, dictation consent, time of the last backup, key card).
+
+## Encrypted backup
+
+An encrypted backup (`.memo`) is the same `.zip`, locked with a key card (`storage/encryption.ts`). Everything is done by Web Crypto. Files of version 1 have to open in every later version; a sample in `encryption.spec.ts` watches over it.
+
+**The key card** is a picture drawn by the app (`components/key-card.ts`) with a random key of 256 bits. Its code (`domain/key-code.ts`) is the number `key × 2^24 + key mod (2^24 − 3)`, written with 56 characters of the [Crockford alphabet](https://www.crockford.com/base32.html), so a mistake in copying is noticed. The QR code says `IO.GITHUB.DOMINIKCZ.MEMO:KEY:1:` and the code; capital letters keep it small. It is read from what the picture shows, so a card survives being scaled, compressed or photographed. [qr](https://github.com/paulmillr/qr) makes and reads the QR codes.
+
+**The file**, with numbers in big-endian order:
+
+| Bytes    | Contents                                                                          |
+| -------- | --------------------------------------------------------------------------------- |
+| 31       | `io.github.dominikcz.memo:backup`; import goes by it, not by the name of the file |
+| 1        | version, `1`                                                                      |
+| 4        | length of the header                                                              |
+| header   | JSON: `{"keys":[{"kind":"card","number":"7YT8-8JH1","iv":"…","key":"…"}]}`        |
+| the rest | pieces of 1 MiB (the last one may be shorter), each with a 16-byte tag            |
+
+- Every file has a random AES-256-GCM key. `key` is that key encrypted with AES-256-GCM, nonce `iv` and the key of the card, both in Base64. The key of the card is HKDF-SHA-256 of the 32 bytes with no salt and `io.github.dominikcz.memo:card-lock:1` as the info.
+- The nonce of a piece is 7 zero bytes, its index in 4 bytes, and `1` for the last piece or `0`. Everything before the first piece is its additional data. So nothing can be changed, moved or cut off unnoticed.
+- `number` only tells the user which card is needed. It is 40 bits of HKDF with `io.github.dominikcz.memo:card-number:1`, as 8 characters. Two cards may have the same number, so Memo goes by whether a card decrypts `key` (`opensBackup`).
+- `keys` is a list so that another way of opening a backup, such as a password, can be added. Kinds that are not known are skipped.
+
+There is no public-key cryptography in it, which is what quantum computers are expected to break; for AES and HKDF, 256 bits leave a wide margin.
+
+Whoever keeps the file can see its size and when it was made, and nothing of the notes.
+
+The codes of the cards are kept with the settings of the device (`keyCards`), next to notes that are not encrypted there either. They are never put into a backup. The first card locks new backups. The others did so before, and still open theirs; a card that never locked any (`used`) is dropped when replaced, and replaced without a warning. One that comes from elsewhere counts as used. A device that has no card takes over the one that opened a backup when the settings are restored from it.
+
+A card is printed by `transfer.print`. In a browser, `app.css` leaves out the page while a `.print-sheet` is there. The web view of Android ignores `window.print`, and its share sheet has no printing for other apps, so the app uses a plugin.
+
+**Share** is offered where any file can be shared: in the Android app and in Safari. Chromium shares only files of the kinds it knows (`sharesAnyFile` in `platform/transfer.ts`).
 
 ## Import
 

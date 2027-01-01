@@ -7,6 +7,7 @@
 	import { dateStyle, settings } from '../../state/settings.svelte.ts';
 	import { backUp } from '../../state/transfer.ts';
 	import ImportButton from '../ImportButton.svelte';
+	import EncryptedBackup from './EncryptedBackup.svelte';
 	import Setting from './Setting.svelte';
 
 	let busy = $state(false);
@@ -46,6 +47,8 @@
 		{/if}
 	{/await}
 </Setting>
+
+<EncryptedBackup />
 
 <style>
 	.actions {

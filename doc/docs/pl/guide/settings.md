@@ -86,7 +86,7 @@ Dopóki powiadomienia są wyłączone, pole **Gdy ustawiam termin, informuj mnie
 
 ## Kopia zapasowa {#backup}
 
-Zapisz wszystko w jednym pliku albo zaimportuj pliki. Zobacz [Import, eksport i udostępnianie](./import-export).
+Zapisz wszystko w jednym pliku, także zaszyfrowanym, albo zaimportuj pliki. Zobacz [Import, eksport i udostępnianie](./import-export).
 
 ## Usuwanie {#deleting}
 

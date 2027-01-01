@@ -108,6 +108,27 @@ option {
 	color: var(--muted);
 }
 
+/* A picture to be printed in place of the page, see `platform/transfer.ts`. */
+.print-sheet {
+	display: none;
+}
+
+@media print {
+	body:has(> .print-sheet) {
+		background: #ffffff;
+	}
+
+	body:has(> .print-sheet) > :not(.print-sheet) {
+		display: none !important;
+	}
+
+	body > .print-sheet {
+		display: block;
+		width: 12cm;
+		margin: 1cm auto;
+	}
+}
+
 .visually-hidden {
 	position: absolute;
 	width: 1px;

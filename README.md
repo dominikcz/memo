@@ -58,6 +58,8 @@ The Android app is not in any store yet, so for now you have to [build it yourse
 
 Whichever you choose, **your notes exist only where you wrote them**. There is no synchronization, not even between the browser and the app on one phone, and nobody can recover notes that are gone. A lost or broken device takes them along. So use **Make a full backup** in the settings now and then, and keep the file somewhere else. It holds your notes, the archive and your settings, without deleted notes; **Import files** brings it back, in any of the versions.
 
+A backup is also safe with others: **Save an encrypted backup** makes one that opens only with your **key card**, a card with a QR code that Memo makes for you to print. Keep the file in any cloud or send it by e-mail, and the card with your important documents: without it nobody can open the backup, not even you.
+
 **In the browser**
 
 - Clearing the data of the site, or all browsing data, deletes your notes. Cleaning programs can do it too.

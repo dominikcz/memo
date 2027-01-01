@@ -7,7 +7,7 @@ import { Directory, Filesystem } from '@capacitor/filesystem';
 /** Divisible by three, so that the Base64 of a piece needs no padding. */
 const PIECE = 3 * 256 * 1024;
 
-const base64 = (blob: Blob) =>
+export const base64 = (blob: Blob) =>
 	new Promise<string>((resolve, reject) => {
 		const reader = new FileReader();
 		reader.onload = () => {

@@ -80,10 +80,14 @@ export interface ShareOutcome {
 /** Passing content out of the app; what goes into it is decided in `storage/outgoing.ts`. */
 export interface Transfer {
 	share(content: SharedContent): Promise<ShareOutcome>;
+	/** Whether `share` takes files of every kind, not only pictures, text and the like. */
+	sharesAnyFile(): boolean;
 	/** Puts formatted text on the clipboard, with plain text for places that take no other. */
 	copy(content: { html: string; text: string }): Promise<void>;
 	/** Saves files to the device. */
 	save(files: readonly File[]): Promise<void>;
+	/** Opens the print dialog of the system; nobody tells what became of it. */
+	print(picture: File): Promise<void>;
 }
 
 /** `starting` until the microphone is open, `hearing` while someone speaks. */

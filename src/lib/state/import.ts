@@ -3,6 +3,13 @@ import { normalizeLabels, type Note, type NoteType } from '../domain/note.ts';
 import { mergePalettes } from '../domain/palette.ts';
 import { m } from '../paraglide/messages.js';
 import { platform } from '../platform/registry.ts';
+import {
+	decryptBackup,
+	EncryptedBackupError,
+	isEncrypted,
+	neededCard,
+	opensBackup
+} from '../storage/encryption.ts';
 import { applyImport, readImport, type ImportFile } from '../storage/import.ts';
 import { expiredNotes } from '../storage/note-actions.ts';
 import { dialogs } from './dialogs.svelte.ts';
@@ -19,9 +26,13 @@ export interface Question {
 /**
  * What the settings become when those of a backup are restored. Nothing here gets lost: labels
  * and the colors of notes stay, and so do the trash settings when the restored ones would delete
- * notes at once.
+ * notes at once. A device without a key card takes over the one that opened the backup.
  */
-function restoredSettings(stored: Partial<Settings>, notes: readonly Note[]) {
+function restoredSettings(
+	stored: Partial<Settings>,
+	notes: readonly Note[],
+	usedKey: string | null
+) {
 	const restored = parseSettings(stored, settings);
 	const keptTrash =
 		restored.useTrash &&
@@ -40,16 +51,68 @@ function restoredSettings(stored: Partial<Settings>, notes: readonly Note[]) {
 		// These belong to the device, whatever the file says.
 		onboarded: settings.onboarded,
 		speechConsent: settings.speechConsent,
-		lastBackup: settings.lastBackup
+		lastBackup: settings.lastBackup,
+		keyCards:
+			settings.keyCards.length || !usedKey ? settings.keyCards : [{ code: usedKey, used: true }]
 	};
 	return { change, keptTrash };
 }
 
-/** `ask` returns a kind for every question, or `null` to import nothing. */
-export async function importFiles(
-	files: readonly File[],
-	ask: (questions: Question[]) => Promise<NoteType[] | null>
-) {
+/** What only the user can tell; `null` for an answer means to import nothing. */
+export interface Asking {
+	/** A kind for every question. */
+	types: (questions: Question[]) => Promise<NoteType[] | null>;
+	/** The code of the key card that opens the file. */
+	key: (locked: LockedFile) => Promise<string | null>;
+}
+
+export interface LockedFile {
+	name: string;
+	/** The number of the card it needs. */
+	card: string;
+	opens: (code: string) => Promise<boolean>;
+}
+
+interface Opened {
+	files: ImportFile[];
+	problems: string[];
+	/** The code of the key card that opened a backup. */
+	key: string | null;
+}
+
+/** Encrypted backups are replaced with what is in them; `null` when the user has no key card. */
+async function openEncrypted(
+	files: readonly ImportFile[],
+	askKey: Asking['key']
+): Promise<Opened | null> {
+	const opened: Opened = { files: [], problems: [], key: null };
+	const codes = settings.keyCards.map(({ code }) => code);
+	for (const file of files) {
+		if (!isEncrypted(file.data)) {
+			opened.files.push(file);
+			continue;
+		}
+		try {
+			const card = neededCard(file.data);
+			const opens = (code: string) => opensBackup(file.data, code);
+			let key: string | null = null;
+			for (const code of codes) if (!key && (await opens(code))) key = code;
+			key ??= await askKey({ name: file.name, card, opens });
+			if (!key) return null;
+			codes.push(key);
+			const data = await decryptBackup(file.data, key);
+			opened.files.push({ name: `${file.name}.zip`, type: 'application/zip', data });
+			opened.key = key;
+		} catch (error) {
+			if (!(error instanceof EncryptedBackupError)) throw error;
+			console.error('Failed to open an encrypted backup', error);
+			opened.problems.push(`${file.name} (${m[`import.${error.reason}_backup`]()})`);
+		}
+	}
+	return opened;
+}
+
+export async function importFiles(files: readonly File[], ask: Asking) {
 	try {
 		const read: ImportFile[] = await Promise.all(
 			files.map(async (file) => ({
@@ -58,9 +121,12 @@ export async function importFiles(
 				data: new Uint8Array(await file.arrayBuffer())
 			}))
 		);
-		const plan = readImport(read);
+		const opened = await openEncrypted(read, ask.key);
+		if (!opened) return;
+		const plan = readImport(opened.files);
+		plan.problems.unshift(...opened.problems);
 		const questions = plan.notes.filter((note) => note.type === null);
-		const types = questions.length ? await ask(questions) : [];
+		const types = questions.length ? await ask.types(questions) : [];
 		if (!types) return;
 		const wanted =
 			!!plan.settings &&
@@ -72,7 +138,7 @@ export async function importFiles(
 			}));
 		// Worked out before the notes are stored, so that they get the colors of the backup.
 		const restoring = wanted
-			? restoredSettings(plan.settings!, (await platform().notes.list()).notes)
+			? restoredSettings(plan.settings!, (await platform().notes.list()).notes, opened.key)
 			: null;
 		const colors = restoring?.change.colors ?? settings.colors;
 		const { added, skipped, restored, palette } = await applyImport(

@@ -141,6 +141,14 @@
     --icon: url('./icons/download.svg');
 }
 
+.i-printer {
+    --icon: url('./icons/printer.svg');
+}
+
+.i-key-round {
+    --icon: url('./icons/key-round.svg');
+}
+
 .i-copy {
     --icon: url('./icons/copy.svg');
 }

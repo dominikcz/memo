@@ -14,6 +14,7 @@ import {
 } from '../markdown/export.ts';
 import { m } from '../paraglide/messages.js';
 import type { MediaResolver, SharedContent } from '../platform/types.ts';
+import { encryptBackup } from './encryption.ts';
 
 type Media = Pick<MediaResolver, 'read'>;
 
@@ -87,6 +88,13 @@ export async function packBackup(
 		{ name: SETTINGS_FILE, data: strToU8(settingsJson) }
 	];
 	return { file: zip(files, `memo-backup-${isoDay(new Date())}.zip`), missing };
+}
+
+/** The backup locked with a key card; only Memo opens it, hence the extension. */
+export async function lockBackup(backup: File, code: string): Promise<File> {
+	const parts = await encryptBackup(new Uint8Array(await backup.arrayBuffer()), code);
+	const name = backup.name.replace(/\.zip$/, '.memo');
+	return new File(parts, name, { type: 'application/octet-stream' });
 }
 
 /** The text of the notes as Markdown, and their attachments as files to send along. */

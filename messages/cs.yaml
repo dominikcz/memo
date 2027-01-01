@@ -340,6 +340,7 @@ share:
     other: Stáhnout soubory
   left_out: 'Vynechány nečitelné přílohy: {names}'
   damaged_left_out: 'Poškozené poznámky vynechané ze zálohy: {count}'
+  backup_ready: Šifrovaná záloha je připravena
   attachment: příloha
   due: termín {date}
 
@@ -370,7 +371,51 @@ import:
   problems: 'Neimportováno: {files}'
   damaged_archive: poškozený archiv
   damaged_settings: poškozené nastavení
+  damaged_backup: poškozená nebo neúplná
+  newer_backup: pochází z novější verze Memo; aktualizujte tuto
   unknown_file: není to text, obrázek, zvuk ani video
+
+# The picture with a QR code that opens encrypted backups, and the dialogs about it.
+key_card:
+  title: Karta s klíčem
+  name: Karta s klíčem {number}
+  new_title: Vaše nová karta s klíčem
+  explain: 'Tato karta otevírá vaše šifrované zálohy. Bez ní je neotevře nikdo, ani vy. Nejlépe ji vytiskněte a uschovejte u důležitých dokladů: papír se nepokazí spolu se zařízením a nikdo ho neukradne přes internet.'
+  picture: Karta s klíčem a QR kódem
+  on_card: Tato karta otevírá šifrované zálohy z Memo. Uschovejte ji na bezpečném místě, mimo zařízení s poznámkami i mimo samotné zálohy. Kdo má kartu i zálohu, může vaše poznámky číst. Ztracenou kartu nelze obnovit.
+  save: Uložit jako obrázek
+  saved: Uloženo jako {file}
+  copy: Kopírovat kód
+  copied: Kód byl zkopírován do schránky
+  keep: Mám ji na bezpečném místě
+  replace: Vytvořit novou kartu
+  use_text: 'Jedna karta stačí pro všechna vaše zařízení: otevře i zálohy z tohoto.'
+  needed: Tato záloha je šifrovaná
+  needed_text: Soubor „{file}“ otevírá karta s klíčem {number}. Ukažte ji Memo jedním z těchto způsobů.
+  scan: Naskenovat fotoaparátem
+  hold_still: Podržte QR kód z karty před fotoaparátem
+  use_code: Použít kód
+  wrong_code: Toto není kód karty s klíčem. Zkontrolujte, zda v něm není chyba.
+  wrong_card: Toto je karta s klíčem {number}, ale potřebná je {needed}.
+  print: Vytisknout kartu
+  save_text: Uložit jako text
+  choose_file: Vybrat soubor s kartou
+  file_hint: Obrázek nebo fotka karty, případně textový soubor s jejím kódem. Na počítači sem můžete soubor také přetáhnout nebo vložit.
+  type_by_hand: Kód mohu jen opsat
+  type_hint: Na velikosti písmen nezáleží. Další pole se vybere samo.
+  group: Skupina {number} z {count}
+  not_in_file: V souboru „{file}“ není karta s klíčem vidět. Zkuste ostřejší obrázek s celým QR kódem.
+  not_pasted: Ve vloženém obsahu není karta s klíčem.
+  not_fitting: Karta s klíčem {number} má správné číslo, ale tuto zálohu neotevírá. Může to být jiná karta se stejným číslem, nebo je soubor poškozený.
+  in_use: Tato karta, {number}, se už používá.
+  replace_title: Můžete ztratit přístup ke starým zálohám
+  replace_warning: Nová karta NEOTEVŘE dosavadní zálohy
+  replace_text: Otevírá je jen karta s klíčem {number}. Pokud přijdete o toto zařízení a nebudete ji mít vytištěnou, budou tyto zálohy navždy ztracené. Nikdo je neobnoví.
+  replace_kept: Dokud toto zařízení funguje, najdete starou kartu zde mezi předchozími.
+  replace_next: Od této chvíle se bude používat karta s klíčem {number}.
+  replace_type: 'Pro potvrzení opište číslo současné karty: {number}'
+  print_old: Vytisknout starou kartu
+  change: Změnit kartu
 
 # The app for phones, where the texts for browsers would be wrong.
 phone:
@@ -598,6 +643,19 @@ settings:
     never: 'Poslední záloha: nikdy'
     persisted: Prohlížeč vaše poznámky uchová, dokud je nesmažete nebo nevymažete data tohoto webu.
     not_persisted: Prohlížeč může vaše poznámky smazat, když v zařízení dojde místo. Pomůže nainstalovat Memo jako aplikaci.
+  encrypted:
+    title: Šifrovaná záloha
+    text: Stejná záloha, zamčená kartou s klíčem, kterou máte jen vy. Nikdo jiný ji nepřečte, takže ji můžete mít v jakémkoli cloudu nebo ji poslat e-mailem.
+    keywords: karta klíč šifrování heslo bezpečná soukromá cloud e-mail vytvořit sdílet
+    create: Vytvořit kartu s klíčem
+    use: Použít kartu, kterou mám
+    save: Uložit šifrovanou zálohu
+    share: Sdílet
+    show: Zobrazit kartu s klíčem
+    opens: Tyto zálohy otevírá karta s klíčem {number}
+    use_other: Použít jinou kartu
+    previous: Předchozí karty
+    previous_hint: Každá stále otevírá zálohy, které s ní vznikly. Mějte je vytištěné tak dlouho, dokud máte tyto zálohy.
   trash:
     title: Koš
     text: Co se stane se smazanými poznámkami a seznamy.
@@ -736,5 +794,6 @@ errors:
   copy: Kopírování se nezdařilo
   export: Export se nezdařil
   save_files: Soubory se nepodařilo uložit
+  print: Okno tisku se nepodařilo otevřít
   back_up: Zálohování se nezdařilo
   import: Import se nezdařil
