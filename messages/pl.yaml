@@ -137,7 +137,10 @@ card:
   due_title: Termin {date}
   color: kolor {color}
   deleted: Usunięto {date}
-  done_header: Wykonane
+  more_tasks:
+    one: '+{count} zadanie'
+    few: '+{count} zadania'
+    other: '+{count} zadań'
   done_count:
     one: '{count} wykonane'
     few: '{count} wykonane'
@@ -168,6 +171,9 @@ editor:
   new_title: Nowa notatka
   edit_title: Edycja notatki
   note_type: Rodzaj notatki
+  undo_type: Cofnij zmianę
+  ask_undo_type: Wrócić do treści sprzed zmiany?
+  ask_undo_type_hint: To, co zostało napisane później, przepadnie
   title: Tytuł
   content: Treść
   saving: Zapisywanie…

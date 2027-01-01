@@ -22,7 +22,7 @@ function format({ kind, text, number, important }: PreviewLine) {
 
 /** The title of a reminder of a whole note, and what of its content goes below. */
 function describe(note: Note): [string, PreviewLine[]] {
-	const preview = buildPreview(note, { limit: CONTENT_LINES + 1, groupDone: true });
+	const preview = buildPreview(note, { limit: CONTENT_LINES + 1 });
 	const lines = (preview.kind === 'todo' ? preview.open : preview.lines).filter(
 		(line) => !line.checked
 	);

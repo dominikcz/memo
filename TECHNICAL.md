@@ -75,7 +75,7 @@ npm run test:e2e:ff    # the same tests in Firefox, slower
 npm run test:e2e:full  # both, for CI
 ```
 
-While working, run `test:e2e`, and once it passes, `test:e2e:ff`. What the tests need from each browser, such as a fake camera, is set in `playwright.config.ts`.
+While working, run `test:e2e`; `test:e2e:ff` is for changes that depend on the browser and before a release. What the tests need from each browser, such as a fake camera, is set in `playwright.config.ts`.
 
 ## Structure
 

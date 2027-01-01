@@ -30,7 +30,7 @@ Podzadanie należy do zadania nad nim. Aby je zrobić:
 - **na klawiaturze** naciśnij <kbd>Tab</kbd>, a <kbd>Shift</kbd> + <kbd>Tab</kbd>, żeby cofnąć wcięcie
 - **myszą** przeciągnij zadanie w bok za uchwyt
 
-Podzadania mogą mieć własne podzadania. Karty na ekranie głównym pokazują tylko najwyższy poziom.
+Podzadania mogą mieć własne podzadania. Karty na ekranie głównym mówią o tym, co zostało do zrobienia. Pokazują niewykonane zadania z najwyższego poziomu, najwyżej pięć, a pod nimi liczbę pozostałych, na przykład **+4 zadania**, razem z podzadaniami. Wykonane są tylko policzone, na przykład **2 wykonane**.
 
 ## Zmiana kolejności {#changing-the-order}
 

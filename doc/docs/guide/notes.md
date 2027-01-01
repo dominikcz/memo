@@ -63,5 +63,5 @@ Choose **TODO list** above the title. Every paragraph, heading, list item, table
 Choose **Note** to go the other way: tasks become ordinary bullet points.
 
 ::: tip It is safe to try
-Switch back without changing anything and the note returns exactly as it was, formatting included. This works until you leave the editor.
+**Undo change**, next to the two types, brings back the note exactly as it was, formatting included, even if you have already changed something in the list. Memo asks first when that would lose what you have written since. Switching back without changing anything does the same. This works until you leave the editor.
 :::

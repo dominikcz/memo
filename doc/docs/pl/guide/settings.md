@@ -72,6 +72,8 @@ Dodawanie, zmiana nazw, scalanie i usuwanie etykiet oraz edycja kolorów notatek
 - **Kolejność wykonanych zadań:** zostają na miejscu, idą na koniec w kolejności listy albo na koniec w kolejności wykonania.
 - **Grupowanie wykonanych zadań:** chowa je do zwiniętej listy na końcu, którą otwierasz, gdy chcesz spojrzeć wstecz.
 
+Dotyczy to edytora; karty na ekranie głównym podają tylko liczbę wykonanych.
+
 Podgląd to działająca lista. Odhacz coś i zobacz, co się stanie.
 
 ## Przypomnienia {#reminders}

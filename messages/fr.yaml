@@ -125,7 +125,9 @@ card:
   due_title: Échéance {date}
   color: couleur {color}
   deleted: Supprimée {date}
-  done_header: Terminées
+  more_tasks:
+    one: '+{count} tâche'
+    other: '+{count} tâches'
   done_count:
     one: '{count} terminée'
     other: '{count} terminées'
@@ -155,6 +157,9 @@ editor:
   new_title: Nouvelle note
   edit_title: Modifier la note
   note_type: Type de note
+  undo_type: Annuler le changement
+  ask_undo_type: Revenir au contenu d’avant le changement ?
+  ask_undo_type_hint: Ce que vous avez écrit depuis sera perdu.
   title: Titre
   content: Contenu
   saving: Enregistrement…

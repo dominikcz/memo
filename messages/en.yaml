@@ -129,7 +129,9 @@ card:
   due_title: Due {date}
   color: color {color}
   deleted: Deleted {date}
-  done_header: Done
+  more_tasks:
+    one: '+{count} task'
+    other: '+{count} tasks'
   done_count:
     one: '{count} done'
     other: '{count} done'
@@ -160,6 +162,9 @@ editor:
   new_title: New note
   edit_title: Edit note
   note_type: Note type
+  undo_type: Undo change
+  ask_undo_type: Go back to what it was before the change?
+  ask_undo_type_hint: What you have written since will be lost
   title: Title
   content: Content
   saving: Saving…

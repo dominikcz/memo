@@ -63,5 +63,5 @@ Wybierz **Lista zadań** nad tytułem. Każdy akapit, nagłówek, punkt listy, w
 Wybierz **Notatka**, aby zrobić to samo w drugą stronę: zadania staną się zwykłymi punktami.
 
 ::: tip Można śmiało próbować
-Przełącz się z powrotem, niczego nie zmieniając, a notatka wróci dokładnie taka, jaka była, razem z formatowaniem. Działa to do wyjścia z edytora.
+**Cofnij zmianę**, obok wyboru rodzaju, przywraca notatkę dokładnie taką, jaka była, razem z formatowaniem, nawet jeśli coś już na liście zmieniono. Gdyby przez to przepadło coś napisanego później, Memo najpierw zapyta. Przełączenie z powrotem bez żadnych zmian działa tak samo. Można to zrobić do wyjścia z edytora.
 :::

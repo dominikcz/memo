@@ -263,7 +263,7 @@ test.describe('TODO editor', () => {
 		await save(page);
 		// The time of completion is recorded whatever the order of done tasks.
 		expect(await bodyOf(page)).toMatch(/^- \[x\] first \[done:[\d :.-]+\]\n- \[ \] second$/);
-		await expect(card(page, 'List')).toContainText('Done');
+		await expect(card(page, 'List')).toContainText('1 done');
 		await expect(card(page, 'List')).not.toContainText('done:');
 	});
 
@@ -306,6 +306,54 @@ test.describe('TODO editor', () => {
 			type: 'todo',
 			body: '- [ ] Title\n- [ ] Some bold text\n- [ ] one'
 		});
+	});
+
+	test('changing the type can be undone, also after an edit and another change', async ({
+		page
+	}) => {
+		const body = 'Some **bold** text';
+		await seed(page, [{ title: 'Plan', body }]);
+		await open(page, 'Plan');
+		const undo = button(page, 'Undo change');
+		const choose = (type: string) => page.getByText(type, { exact: true }).click();
+		await expect(undo).toHaveCount(0);
+
+		await choose('TODO list');
+		await undo.click();
+		await expect(editor(page).locator('strong')).toHaveText('bold');
+		await expect(undo).toHaveCount(0);
+
+		await choose('TODO list');
+		await choose('Note');
+		await expect(editor(page).locator('strong')).toHaveText('bold');
+		await expect(undo).toHaveCount(0);
+
+		await choose('TODO list');
+		await field(page, 0).fill('Some other text');
+		await choose('Note');
+		await expect(editor(page)).toHaveText('Some other text');
+		await undo.click();
+		await expect(question(page)).toContainText('What you have written since will be lost');
+		await answer(page, 'Cancel');
+		await expect(editor(page)).toHaveText('Some other text');
+		await undo.click();
+		await answer(page, 'Undo change');
+		await expect(editor(page).locator('strong')).toHaveText('bold');
+		await expect(undo).toHaveCount(0);
+		await save(page);
+		expect((await storedNotes(page))[0]).toMatchObject({ type: 'note', body });
+	});
+
+	test('there is no change of the type to undo in a note without content', async ({ page }) => {
+		await startNote(page);
+		await page.getByText('TODO list', { exact: true }).click();
+		await expect(field(page, 0)).toBeVisible();
+		await expect(button(page, 'Undo change')).toHaveCount(0);
+		// What is written there counts, though.
+		await field(page, 0).fill('milk');
+		await page.getByText('Note', { exact: true }).click();
+		await button(page, 'Undo change').click();
+		await expect(field(page, 0)).toHaveValue('milk');
 	});
 
 	test('the “Important” view shows notes and tasks with a star, but nothing done', async ({
@@ -370,5 +418,10 @@ test.describe('TODO editor', () => {
 		expect(await taskTexts(page)).toEqual(['a', 'b']);
 		await expect(taskRows(page).first()).toHaveClass(/checked/);
 		await expect(page.getByRole('listitem').filter({ hasText: /^Done$/ })).toHaveCount(0);
+
+		// Not on the card, which is about what is left to do.
+		await save(page);
+		await expect(card(page, 'List').getByRole('listitem')).toHaveText(['b']);
+		await expect(card(page, 'List')).toContainText('1 done');
 	});
 });

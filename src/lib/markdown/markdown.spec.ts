@@ -190,13 +190,17 @@ describe('Card cache', () => {
 });
 
 describe('Card preview', () => {
-	it('for a TODO shows only first-level tasks and the done section', () => {
+	it('for a TODO shows unfinished first-level tasks, and only counts those done', () => {
 		const preview = buildPreview({
 			type: 'todo',
-			body: '- [ ] A\n  - [ ] nested\n- [x] B'
+			body: '- [x] B\n- [ ] A\n  - [ ] nested\n  - [x] nested too'
 		});
-		expect(preview).toMatchObject({ kind: 'todo', open: [{ text: 'A' }], done: [{ text: 'B' }] });
-		expect(JSON.stringify(preview)).not.toContain('nested');
+		expect(preview).toEqual({
+			kind: 'todo',
+			open: [{ kind: 'task', text: 'A', checked: false, important: false }],
+			done: 2,
+			more: 1
+		});
 	});
 
 	it('leaves every picture and recording to the carousel', () => {
@@ -209,28 +213,21 @@ describe('Card preview', () => {
 		});
 	});
 
-	it.each([
-		['original', ['b'], ['a', 'c']],
-		['completion', ['b'], ['c', 'a']],
-		['inline', ['a', 'b', 'c'], []]
-	] as const)('lists done tasks in the “%s” order', (doneOrder, open, done) => {
-		const body =
-			'- [x] a [done:2027-01-02 10:00:00.000]\n- [ ] b\n- [x] c [done:2027-01-01 10:00:00.000]';
-		const preview = buildPreview({ type: 'todo', body }, { doneOrder });
-		expect(preview).toMatchObject({
-			open: open.map((text) => ({ text })),
-			done: done.map((text) => ({ text }))
-		});
-	});
-
-	it('only counts done tasks when they are grouped', () => {
-		const body = '- [ ] a\n  - [x] a1\n- [x] b';
-		expect(buildPreview({ type: 'todo', body }, { groupDone: true })).toEqual({
-			kind: 'todo',
-			open: [{ kind: 'task', text: 'a', checked: false, important: false }],
-			done: [],
-			hiddenDone: 2
-		});
+	it('counts the unfinished tasks of a list that the card leaves out', () => {
+		const list = (count: number) =>
+			Array.from({ length: count }, (_, i) => `- [ ] ${i}`).join('\n');
+		const more = (body: string, options = {}, type: 'todo' | 'note' = 'todo') => {
+			const preview = buildPreview({ type, body }, options);
+			return preview.kind === 'todo' ? preview.more : null;
+		};
+		expect(more(list(5))).toBeUndefined();
+		expect(more(list(6))).toBe(1);
+		expect(more('- [ ] a\n  - [ ] hidden')).toBe(1);
+		const done = '- [x] x\n- [x] y\n- [x] z';
+		expect(more(`${list(4)}\n${done}`)).toBeUndefined();
+		expect(more(`${done}\n${list(17)}`)).toBe(12);
+		expect(more('- [ ] ★ a\n- [ ] b', { focusImportant: true })).toBe(1);
+		expect(more('- [ ] ★ a\n- [ ] b', { focusImportant: true }, 'note')).toBeUndefined();
 	});
 
 	it('shows only unfinished tasks in the important view, the starred ones first', () => {
@@ -244,9 +241,9 @@ describe('Card preview', () => {
 	});
 
 	it('limits the number of items to five', () => {
-		const body = Array.from({ length: 4 }, (_, i) => `- [ ] o${i}\n- [x] d${i}`).join('\n');
+		const body = Array.from({ length: 6 }, (_, i) => `- [x] d${i}\n- [ ] o${i}`).join('\n');
 		const preview = buildPreview({ type: 'todo', body });
-		expect(preview.kind === 'todo' && preview.open.length + preview.done.length).toBe(5);
+		expect(preview.kind === 'todo' && preview.open.length).toBe(5);
 	});
 
 	it('removes technical markers and shows text instead of syntax', () => {

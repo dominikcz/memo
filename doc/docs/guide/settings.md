@@ -72,6 +72,8 @@ Add, rename, merge and delete labels, and edit the colors for notes. See [Tidyin
 - **Order of done tasks:** leave them in place, move them to the end in the order of the list, or move them to the end in the order you finished them.
 - **Group done tasks:** fold them into a closed list at the end, which you open when you want to look back.
 
+These are about the editor; cards on the main screen only count done tasks.
+
 The preview is a working list. Check something off and see what happens.
 
 ## Reminders

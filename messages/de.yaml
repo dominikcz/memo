@@ -125,7 +125,9 @@ card:
   due_title: Fällig {date}
   color: Farbe {color}
   deleted: Gelöscht {date}
-  done_header: Erledigt
+  more_tasks:
+    one: '+{count} Aufgabe'
+    other: '+{count} Aufgaben'
   done_count:
     one: '{count} erledigt'
     other: '{count} erledigt'
@@ -155,6 +157,9 @@ editor:
   new_title: Neue Notiz
   edit_title: Notiz bearbeiten
   note_type: Art der Notiz
+  undo_type: Wechsel rückgängig machen
+  ask_undo_type: Zum Stand vor dem Wechsel zurückkehren?
+  ask_undo_type_hint: Was du seitdem geschrieben hast, geht verloren.
   title: Titel
   content: Inhalt
   saving: Wird gespeichert…

@@ -180,6 +180,10 @@ test.describe('Recording', () => {
 		// It stays repaired: now the first try succeeds.
 		await page.reload();
 		await expect(video).toHaveAttribute('src', /^blob:/);
+		// The first frame is asked for in the address, and that would take back an earlier jump.
+		await expect
+			.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState >= 2 && !v.seeking))
+			.toBe(true);
 		expect(await jump()).toBe(true);
 	});
 });

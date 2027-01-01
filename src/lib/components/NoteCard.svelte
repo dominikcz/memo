@@ -44,18 +44,10 @@
 	}: Props = $props();
 
 	const href = $derived(resolve('/note/[[id]]', { id: note.id }));
-	const preview = $derived(
-		cardPreview(note, {
-			doneOrder: settings.doneOrder,
-			groupDone: settings.groupDone,
-			focusImportant
-		})
-	);
+	const preview = $derived(cardPreview(note, { focusImportant }));
 	const showMedia = $derived(note.type === 'todo' ? settings.todoImages : settings.noteImages);
 	const media = $derived(showMedia ? cardMedia(note) : []);
-	const lines = $derived(
-		preview.kind === 'lines' ? preview.lines : [...preview.open, ...preview.done]
-	);
+	const lines = $derived(preview.kind === 'lines' ? preview.lines : preview.open);
 	// Below goes the date of the note; that of a task only when the card does not show the task.
 	const deadline = $derived.by(() => {
 		if (note.remindAt) return note.remindAt;
@@ -179,16 +171,15 @@
 						{@render line(item)}
 					{/each}
 				</ul>
-				{#if preview.done.length}
-					<p class="done-header">{m['card.done_header']()}</p>
-					<ul class="preview">
-						{#each preview.done as item, index (index)}
-							{@render line(item)}
-						{/each}
-					</ul>
-				{/if}
-				{#if preview.hiddenDone}
-					<p class="done-header">{m['card.done_count']({ count: preview.hiddenDone })}</p>
+				{#if preview.more || preview.done}
+					<p class="counts">
+						{#if preview.more}
+							<span>{m['card.more_tasks']({ count: preview.more })}</span>
+						{/if}
+						{#if preview.done}
+							<span class="done">{m['card.done_count']({ count: preview.done })}</span>
+						{/if}
+					</p>
 				{/if}
 			{/if}
 
@@ -387,8 +378,16 @@
 		text-decoration: line-through;
 	}
 
-	.done-header {
+	.counts {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 12px;
 		margin: 0;
+		line-height: 1.5;
+	}
+
+	.done {
 		color: var(--muted);
 		font-size: 0.75em;
 		font-weight: 600;

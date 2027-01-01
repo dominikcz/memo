@@ -30,7 +30,7 @@ A subtask belongs to the task above it. To make one:
 - **on a keyboard,** press <kbd>Tab</kbd>, and <kbd>Shift</kbd> + <kbd>Tab</kbd> to move it back out
 - **with a mouse,** drag the task sideways by its handle
 
-Subtasks can have subtasks of their own. Cards on the main screen show only the top level.
+Subtasks can have subtasks of their own. Cards on the main screen are about what is left to do. They show unfinished tasks of the top level, five at most, and below them how many more there are, for example **+4 tasks**, subtasks included. Done tasks are only counted, for example **2 done**.
 
 ## Changing the order
 

@@ -10,11 +10,12 @@
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import Share2 from '@lucide/svelte/icons/share-2';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
+	import Undo2 from '@lucide/svelte/icons/undo-2';
 	import { beforeNavigate, goto } from '$app/navigation';
 	import type { BeforeNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { browser } from '$app/env';
-	import { onDestroy, untrack } from 'svelte';
+	import { onDestroy, tick, untrack } from 'svelte';
 	import {
 		emptyDraft,
 		isBlankDraft,
@@ -103,6 +104,13 @@
 	});
 	let editorRef = $state.raw<{ flush: () => void }>();
 	let conversion: { before: string; after: string } | null = null;
+	/** What was there before the type was changed, kept even when it is edited or changed again. */
+	let replaced = $state.raw<{ type: NoteType; body: string } | null>(null);
+	/** Something has been written since. */
+	let rewritten = false;
+	/** Editors read the content once, so each return to an earlier one needs a new editor. */
+	let returns = $state(0);
+	let typeField = $state.raw<HTMLFieldSetElement>();
 
 	const writer = noteWriter(platform().notes, original);
 	/** The draft as last written; anything else still has to be saved. */
@@ -127,16 +135,48 @@
 		if (type === draft.type) return;
 		editorRef?.flush();
 		const before = draft.body;
+		const untouched = conversion?.after === before;
 		// Switching back without content changes restores the original, formatting included.
 		const after =
-			conversion?.after === before
+			conversion && untouched
 				? conversion.before
 				: type === 'todo'
 					? toTaskLists(before)
 					: toPlainLists(before);
+		// An edit in the original type makes that the content to return to.
+		if (before.trim() && (!replaced || (!untouched && draft.type === replaced.type))) {
+			replaced = { type: draft.type, body: before };
+			rewritten = false;
+		} else if (!untouched) {
+			rewritten = true;
+		}
+		if (replaced?.type === type && replaced.body === after) replaced = null;
 		conversion = { before, after };
 		draft.body = after;
 		draft.type = type;
+	}
+
+	async function undoType() {
+		editorRef?.flush();
+		if (
+			(rewritten || conversion?.after !== draft.body) &&
+			!(await dialogs.ask({
+				title: m['editor.ask_undo_type'](),
+				message: m['editor.ask_undo_type_hint'](),
+				confirm: m['editor.undo_type'](),
+				danger: true
+			}))
+		) {
+			return;
+		}
+		if (!replaced) return;
+		({ type: draft.type, body: draft.body } = replaced);
+		replaced = null;
+		conversion = null;
+		returns++;
+		// The button that had the focus is gone.
+		await tick();
+		typeField?.querySelector<HTMLElement>(':checked')?.focus();
 	}
 
 	function addLabel() {
@@ -472,7 +512,7 @@
 			</div>
 		{/if}
 
-		<fieldset class="types">
+		<fieldset class="types" bind:this={typeField}>
 			<legend class="visually-hidden">{m['editor.note_type']()}</legend>
 			{#each NOTE_TYPES as type (type)}
 				<label class="chip">
@@ -487,6 +527,12 @@
 					{m[`notes.type.${type}`]()}
 				</label>
 			{/each}
+			{#if replaced}
+				<button type="button" class="button undo" onclick={undoType}>
+					<Undo2 size={16} />
+					{m['editor.undo_type']()}
+				</button>
+			{/if}
 		</fieldset>
 
 		<input
@@ -497,26 +543,28 @@
 			bind:value={draft.title}
 		/>
 
-		{#if draft.type === 'todo'}
-			<TodoEditor
-				bind:this={editorRef}
-				value={untrack(() => draft.body)}
-				startWithItem={original?.type !== 'todo'}
-				onchange={(markdown: string) => (draft.body = markdown)}
-			/>
-		{:else}
-			{#await loadEditor()}
-				<p class="muted">{m['editor.loading']()}</p>
-			{:then { default: MarkdownEditor }}
-				<MarkdownEditor
+		{#key returns}
+			{#if draft.type === 'todo'}
+				<TodoEditor
 					bind:this={editorRef}
 					value={untrack(() => draft.body)}
+					startWithItem={original?.type !== 'todo'}
 					onchange={(markdown: string) => (draft.body = markdown)}
 				/>
-			{:catch error}
-				<p role="alert">{m['errors.load_editor']({ reason: String(error) })}</p>
-			{/await}
-		{/if}
+			{:else}
+				{#await loadEditor()}
+					<p class="muted">{m['editor.loading']()}</p>
+				{:then { default: MarkdownEditor }}
+					<MarkdownEditor
+						bind:this={editorRef}
+						value={untrack(() => draft.body)}
+						onchange={(markdown: string) => (draft.body = markdown)}
+					/>
+				{:catch error}
+					<p role="alert">{m['errors.load_editor']({ reason: String(error) })}</p>
+				{/await}
+			{/if}
+		{/key}
 
 		<button
 			type="button"
@@ -642,6 +690,12 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 6px;
+	}
+
+	/* As tall as the types beside it. */
+	.undo {
+		padding: 4px 10px;
+		font-size: 0.875rem;
 	}
 
 	.adding {

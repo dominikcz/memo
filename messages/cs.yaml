@@ -137,7 +137,10 @@ card:
   due_title: Termín {date}
   color: barva {color}
   deleted: Smazáno {date}
-  done_header: Hotové
+  more_tasks:
+    one: '+{count} úkol'
+    few: '+{count} úkoly'
+    other: '+{count} úkolů'
   done_count:
     one: '{count} hotový'
     few: '{count} hotové'
@@ -168,6 +171,9 @@ editor:
   new_title: Nová poznámka
   edit_title: Úprava poznámky
   note_type: Druh poznámky
+  undo_type: Vrátit změnu
+  ask_undo_type: Vrátit se k obsahu před změnou?
+  ask_undo_type_hint: Co jste od té doby napsali, se ztratí.
   title: Název
   content: Obsah
   saving: Ukládání…

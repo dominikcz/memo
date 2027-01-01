@@ -137,7 +137,10 @@ card:
   due_title: Термін {date}
   color: 'колір: {color}'
   deleted: Видалено {date}
-  done_header: Виконані
+  more_tasks:
+    one: '+{count} завдання'
+    few: '+{count} завдання'
+    other: '+{count} завдань'
   done_count:
     one: '{count} виконане'
     few: '{count} виконані'
@@ -168,6 +171,9 @@ editor:
   new_title: Нова нотатка
   edit_title: Редагування нотатки
   note_type: Тип нотатки
+  undo_type: Скасувати зміну
+  ask_undo_type: Повернутися до вмісту, який був до зміни?
+  ask_undo_type_hint: Написане після неї буде втрачено.
   title: Назва
   content: Вміст
   saving: Збереження…

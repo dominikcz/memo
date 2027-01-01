@@ -2,7 +2,6 @@
 import type { JSONContent } from '@tiptap/core';
 import { hasLeadingStar, stripLeadingStars, type Note } from '../domain/note.ts';
 import { extractDoneAt, REMINDER_PREFIX, stripMarkers } from '../domain/reminder.ts';
-import type { DoneOrder } from '../domain/todo.ts';
 import { attachmentId } from './attachments.ts';
 import { markdownToDoc } from './convert.ts';
 
@@ -27,13 +26,17 @@ export interface PreviewLine {
 
 export type Preview =
 	| { kind: 'lines'; lines: PreviewLine[] }
-	| { kind: 'todo'; open: PreviewLine[]; done: PreviewLine[]; hiddenDone: number };
+	| {
+			kind: 'todo';
+			open: PreviewLine[];
+			/** How many tasks are done, subtasks too; they are never shown. */
+			done: number;
+			/** Unfinished tasks of a list, subtasks too, that are not shown. */
+			more?: number;
+	  };
 
 export interface PreviewOptions {
 	limit?: number;
-	doneOrder?: DoneOrder;
-	/** Done tasks are only counted. */
-	groupDone?: boolean;
 	/** For the important view: nothing done, important tasks first. */
 	focusImportant?: boolean;
 }
@@ -150,30 +153,15 @@ function dropMedia(node: JSONContent) {
 	node.content.forEach(dropMedia);
 }
 
-/** Done tasks of a card, listed the way the TODO settings ask for. */
-function todoPreview(
-	tasks: Task[],
-	{ limit = PREVIEW_LIMIT, doneOrder = 'original', groupDone = false }: PreviewOptions
-): Preview {
-	const open = tasks.filter((task) => !task.checked);
-	const preview = (first: Task[], done: Task[] = [], hiddenDone = 0): Preview => {
-		const shown = first.slice(0, limit);
-		return {
-			kind: 'todo',
-			open: shown.map(taskLine),
-			done: done.slice(0, limit - shown.length).map(taskLine),
-			hiddenDone
-		};
+function todoPreview(tasks: Task[], limit: number): Preview {
+	return {
+		kind: 'todo',
+		open: tasks
+			.filter((task) => !task.checked)
+			.slice(0, limit)
+			.map(taskLine),
+		done: flattenTasks(tasks).filter((task) => task.checked).length
 	};
-	if (groupDone) {
-		return preview(open, [], flattenTasks(tasks).filter((task) => task.checked).length);
-	}
-	if (doneOrder === 'inline') return preview(tasks);
-	const done = tasks.filter((task) => task.checked);
-	if (doneOrder === 'completion') {
-		done.sort((a, b) => (a.doneAt ?? '').localeCompare(b.doneAt ?? ''));
-	}
-	return preview(open, done);
 }
 
 /** The important view: unfinished tasks only, and the starred ones at any depth. */
@@ -187,8 +175,7 @@ function focusPreview(
 	const todo = (lines: Task[]): Preview => ({
 		kind: 'todo',
 		open: lines.slice(0, limit).map(taskLine),
-		done: [],
-		hiddenDone: 0
+		done: 0
 	});
 	// A note starred as a whole also keeps the rest of its content.
 	if (!note.important) return todo(starred);
@@ -199,6 +186,14 @@ function focusPreview(
 	return { kind: 'lines', lines: lines.slice(0, limit) };
 }
 
+/** So that a card with the first few tasks of a list does not look like the whole of it. */
+function withMore(preview: Preview, doc: JSONContent): Preview {
+	if (preview.kind !== 'todo') return preview;
+	const unfinished = flattenTasks(tasksIn(doc.content)).filter((task) => !task.checked);
+	const more = unfinished.length - preview.open.length;
+	return more > 0 ? { ...preview, more } : preview;
+}
+
 export function buildPreview(
 	note: Pick<Note, 'type' | 'body'> & { important?: boolean },
 	options: PreviewOptions = {}
@@ -206,10 +201,13 @@ export function buildPreview(
 	const { limit = PREVIEW_LIMIT } = options;
 	const doc = markdownToDoc(note.body);
 	dropMedia(doc);
-	if (options.focusImportant) return focusPreview(note, doc, limit);
+	if (options.focusImportant) {
+		const preview = focusPreview(note, doc, limit);
+		return note.type === 'todo' ? withMore(preview, doc) : preview;
+	}
 	if (note.type === 'todo') {
 		const tasks = tasksIn(doc.content);
-		if (tasks.length) return todoPreview(tasks, options);
+		if (tasks.length) return withMore(todoPreview(tasks, limit), doc);
 	}
 	return { kind: 'lines', lines: linesFrom(doc.content).slice(0, limit) };
 }
