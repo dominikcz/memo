@@ -48,7 +48,7 @@ See [Linked files and copies](/guide/media#linked-files-and-copies) for the reas
 - **"The speech service of your browser cannot be reached".** Check your connection. If you use Microsoft Edge, the problem is most likely on its side: in some versions the speech service refuses to connect. Use Chrome or Firefox for dictating.
 - **Memo offers to download a language model.** Accept, and speech will be recognized on your device from then on.
 - **Access to the microphone was denied.** Allow it in the browser, usually with the icon next to the address, and check the privacy settings of your system.
-- **It writes nonsense.** Dictation expects the language Memo is set to, and talking in another one confuses it. Pick yours as the **Dictation language** in the [settings](/guide/settings#language).
+- **It writes nonsense.** Dictation expects the language Memo is set to, and talking in another one confuses it. Pick yours in the dictation panel, or as the **Dictation language** in the [settings](/guide/settings#language).
 
 ## Recording does not start
 

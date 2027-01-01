@@ -40,8 +40,13 @@ export function checkChosen(kind: MediaKind, chosen: File): File {
 	return file;
 }
 
+function acceptFor(kind: MediaKind) {
+	if (asksForUnknown(kind)) return 'audio/*,application/ogg,application/octet-stream';
+	// Firefox on Windows does not count `.weba` among sounds, though it records and plays them.
+	return kind === 'audio' ? 'audio/*,.weba' : `${kind}/*`;
+}
+
 export async function pickWithInput(kind: MediaKind): Promise<PickedFile | null> {
-	const more = asksForUnknown(kind) ? ',application/ogg,application/octet-stream' : '';
-	const [chosen] = await openFileDialog({ accept: `${kind}/*${more}` });
+	const [chosen] = await openFileDialog({ accept: acceptFor(kind) });
 	return chosen ? { file: checkChosen(kind, chosen), handle: null } : null;
 }

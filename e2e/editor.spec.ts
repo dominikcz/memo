@@ -243,6 +243,66 @@ test.describe('Dictation', () => {
 		await expect.poll(asked).toEqual(['pl-PL', 'pl-PL', 'it-IT', 'it-IT']);
 	});
 
+	test('the language is shown and can be changed while dictating', async ({ page }) => {
+		await useSettings(page, { speechConsent: true });
+		await page.addInitScript(() => {
+			const fake = class {
+				lang = '';
+				onaudiostart: (() => void) | null = null;
+				onresult: ((event: object) => void) | null = null;
+				onerror: ((event: { error: string }) => void) | null = null;
+				onend: (() => void) | null = null;
+				start() {
+					setTimeout(() => {
+						if (this.lang === 'ca-ES') {
+							this.onerror?.({ error: 'service-not-allowed' });
+							this.onend?.();
+							return;
+						}
+						this.onaudiostart?.();
+						this.onresult?.({ resultIndex: 0, results: [[{ transcript: this.lang }]] });
+					});
+				}
+				stop() {
+					setTimeout(() => this.onend?.());
+				}
+			};
+			Object.assign(window, { SpeechRecognition: fake, webkitSpeechRecognition: fake });
+		});
+		await startNote(page, 'TODO list');
+		const field = page.getByRole('textbox', { name: 'Task', exact: true });
+		await field.fill('Said:');
+		await button(page, 'Dictate').click();
+		const panel = page.getByRole('region', { name: 'Dictation' });
+		const language = panel.getByRole('combobox', { name: 'Dictation language' });
+		await expect(language).toHaveValue('en-US');
+		await expect(field).toHaveValue('Said: en-US');
+
+		await language.selectOption('pl-PL');
+		await expect(field).toHaveValue('Said: en-US pl-PL');
+		await expect(panel).toContainText('Listening…');
+		await expect(language).toHaveValue('pl-PL');
+		await expect(messages(page)).toHaveCount(0);
+
+		// The button in the toolbar ends it for good, also while the language is being switched.
+		await language.selectOption('it-IT');
+		await button(page, 'Dictate').click();
+		await expect(panel).toHaveCount(0);
+		await button(page, 'Dictate').click();
+		await expect(language).toHaveValue('it-IT');
+		await language.selectOption('pl-PL');
+		await expect(field).toHaveValue(/pl-PL$/);
+
+		// One the browser does not know is given up, and the one before comes back.
+		await language.selectOption('ca-ES');
+		await expect(errorMessages(page)).toContainText('does not support the chosen language (ca-ES)');
+		await expect(panel).toHaveCount(0);
+		await button(page, 'Dictate').click();
+		await expect(language).toHaveValue('pl-PL');
+		await button(page, 'Stop').click();
+		await expect(panel).toHaveCount(0);
+	});
+
 	test('adds the phrase to the TODO item being edited', async ({ page }) => {
 		await fakeSpeech(page);
 		await startNote(page, 'TODO list');
@@ -559,6 +619,8 @@ test.describe('Attachments', () => {
 		await title(page).fill('Recording');
 		const chooser = page.waitForEvent('filechooser');
 		await button(page, 'Add audio').click();
+		// Without it, Firefox hides the recordings of Memo until all files are shown.
+		expect(await (await chooser).element().getAttribute('accept')).toContain('.weba');
 		await (
 			await chooser
 		).setFiles({ name: 'voice.wav', mimeType: 'audio/wav', buffer: Buffer.from('RIFF') });

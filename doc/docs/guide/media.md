@@ -51,7 +51,7 @@ Pressing <kbd>Esc</kbd> or going back by accident does not interrupt a recording
 
 Press <span class="icon i-mic"></span> **Dictate** and talk. A panel at the bottom shows that Memo is listening and what it hears; the text goes to where your cursor is, or into the current task. Press **Stop** when you are done. After a longer silence the browser may stop on its own, and Memo tells you when it does.
 
-Speak the language Memo is set to, or pick another **Dictation language** in the [settings](./settings#language).
+Speak the language Memo is set to. The panel shows which one it is, and you can pick another there, also in the middle of dictating. Memo remembers it as the **Dictation language** in the [settings](./settings#language).
 
 ::: info Where does my voice go?
 That depends on the browser. If it can recognize speech on the device, nothing leaves it. Otherwise the sound goes to the speech service of the browser, and Memo asks for your permission before the first time.

@@ -2,6 +2,7 @@
 <script lang="ts">
 	import Mic from '@lucide/svelte/icons/mic';
 	import Square from '@lucide/svelte/icons/square';
+	import { dictationLanguages } from '../i18n.ts';
 	import { m } from '../paraglide/messages.js';
 	import type { SpeechPhase } from '../platform/types.ts';
 
@@ -11,19 +12,41 @@
 		interim: string;
 		/** Recognized on the device rather than by a service. */
 		local: boolean;
+		/** What is being listened for, such as `pl-PL`. */
+		language: string;
+		onlanguage: (language: string) => void;
 		onstop: () => void;
 	}
 
-	let { phase, interim, local, onstop }: Props = $props();
+	let { phase, interim, local, language, onlanguage, onstop }: Props = $props();
+
+	const languages = $derived.by(() => {
+		const known = dictationLanguages();
+		// The browser may prefer a variant that is not among the common ones.
+		if (known.some(({ tag }) => tag === language)) return known;
+		return [{ tag: language, name: language }, ...known];
+	});
 </script>
 
 <section class={['panel', phase]} aria-label={m['dictation.label']()}>
 	<span class="mic" aria-hidden="true"><Mic size={22} /></span>
-	<div class="text" aria-live="polite">
-		<strong>{m[`dictation.${phase}`]()}</strong>
-		<span class="muted">
-			{interim || (local ? m['dictation.speak_local']() : m['dictation.speak_online']())}
-		</span>
+	<div class="middle">
+		<div class="text" aria-live="polite">
+			<strong>{m[`dictation.${phase}`]()}</strong>
+			<span class="muted">
+				{interim || (local ? m['dictation.speak_local']() : m['dictation.speak_online']())}
+			</span>
+		</div>
+		<select
+			aria-label={m['settings.dictation.title']()}
+			title={m['settings.dictation.title']()}
+			value={language}
+			onchange={(event) => onlanguage(event.currentTarget.value)}
+		>
+			{#each languages as { tag, name } (tag)}
+				<option value={tag} lang={tag}>{name}</option>
+			{/each}
+		</select>
 	</div>
 	<button type="button" class="button" onclick={onstop}>
 		<Square size={14} fill="currentColor" />
@@ -91,10 +114,25 @@
 		}
 	}
 
+	.middle {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		flex: 1;
+		gap: 6px;
+		justify-items: start;
+		min-width: 0;
+	}
+
 	.text {
 		display: grid;
-		flex: 1;
+		width: 100%;
 		min-width: 0;
+	}
+
+	select {
+		max-width: 100%;
+		padding: 3px 6px;
+		font-size: 0.85rem;
 	}
 
 	.text span {

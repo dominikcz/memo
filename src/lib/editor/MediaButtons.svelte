@@ -46,6 +46,10 @@
 	let stop: (() => void) | null = null;
 	let starting = false;
 	let destroyed = false;
+	/** The language was changed while dictating, so the session starts again once it has ended. */
+	let switching = false;
+	/** The setting to go back to when the language picked in the panel turns out not to work. */
+	let previous: string | null = null;
 
 	async function consented() {
 		if (settings.speechConsent) return true;
@@ -59,16 +63,61 @@
 	}
 
 	async function toggleDictation() {
-		if (stop) return stop();
+		if (dictation) return halt();
 		if (starting) return;
 		if (!speech.supported()) return notices.error(texts.dictationUnsupported());
+		await begin();
+	}
+
+	async function begin() {
+		// The panel stays while the language is being switched, and closing it cancels that.
+		const open = !!dictation;
 		starting = true;
 		offer = false;
-		const model = await speech.localModel(language);
+		let model: SpeechModel;
+		let asked: string;
+		do {
+			switching = false;
+			asked = language;
+			model = await speech.localModel(asked);
+			// Another one may have been picked in the meantime.
+		} while (asked !== language && !destroyed);
 		// Recognition on the device sends nothing anywhere, so there is nothing to agree to.
 		const allowed = !destroyed && (model === 'ready' || (await consented()));
 		starting = false;
-		if (allowed && !destroyed) listen(model);
+		if (destroyed || (open && !dictation)) return;
+		if (allowed) listen(model);
+		else dictation = null;
+	}
+
+	function halt() {
+		switching = false;
+		if (stop) stop();
+		else dictation = null;
+	}
+
+	function switchLanguage(chosen: string) {
+		previous ??= settings.dictationLanguage;
+		updateSettings({ dictationLanguage: chosen });
+		if (!stop) return;
+		switching = true;
+		stop();
+	}
+
+	function report(reason: string, model: SpeechModel) {
+		if (reason === 'network' && model === 'downloadable') {
+			offer = true;
+			return;
+		}
+		// Firefox says that the service is not allowed when it does not know the language.
+		const unknown = ['language-not-supported', 'service-not-allowed'].includes(reason);
+		if (unknown && previous !== null) {
+			notices.error(m['dictation.language_not_supported']({ language }));
+			updateSettings({ dictationLanguage: previous });
+			previous = null;
+			return;
+		}
+		notices.error(ERRORS[reason]?.() ?? m['dictation.failed_code']({ code: reason }));
 	}
 
 	function listen(model: SpeechModel) {
@@ -81,6 +130,8 @@
 				language,
 				local,
 				ontext: (text) => {
+					// The language works, unless these are the last words in the one before.
+					if (!switching) previous = null;
 					if (dictation?.phase === 'starting') dictation.phase = 'listening';
 					ondictate(text);
 				},
@@ -92,11 +143,18 @@
 				},
 				onerror: (reason) => {
 					failed = true;
-					if (reason === 'network' && model === 'downloadable') offer = true;
-					else notices.error(ERRORS[reason]?.() ?? m['dictation.failed_code']({ code: reason }));
+					report(reason, model);
 				},
 				onend: () => {
 					stop = null;
+					if (switching && !failed && !destroyed) {
+						switching = false;
+						if (dictation) Object.assign(dictation, { phase: 'starting', interim: '' });
+						void begin();
+						return;
+					}
+					switching = false;
+					previous = null;
 					dictation = null;
 					// Browsers end a session after a longer silence, which is easy to miss.
 					if (!stopped && !failed && !destroyed) notices.info(m['dictation.ended']());
@@ -140,7 +198,7 @@
 		icon={CircleDot}
 		onclick={() => {
 			// The recorder needs the microphone for itself.
-			stop?.();
+			halt();
 			recording = true;
 		}}
 	/>
@@ -154,7 +212,7 @@
 />
 
 {#if dictation}
-	<DictationPanel {...dictation} onstop={() => stop?.()} />
+	<DictationPanel {...dictation} {language} onlanguage={switchLanguage} onstop={halt} />
 {/if}
 
 {#if offer}

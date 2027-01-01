@@ -67,6 +67,8 @@
 			{:else if media.mimeType.startsWith('image/')}
 				{@render picture(media.url)}
 			{:else if media.mimeType.startsWith('audio/')}
+				<!-- By itself only after a repair, when the user has already pressed “play”. -->
+				<!-- svelte-ignore a11y_autoplay -->
 				<audio
 					controls
 					src={media.url}
@@ -76,7 +78,7 @@
 					onerror={repair}
 				></audio>
 			{:else if media.mimeType.startsWith('video/')}
-				<!-- svelte-ignore a11y_media_has_caption -->
+				<!-- svelte-ignore a11y_media_has_caption, a11y_autoplay -->
 				<video
 					controls
 					src={media.url}

@@ -51,7 +51,7 @@ Przypadkowe naciśnięcie <kbd>Esc</kbd> lub powrót nie przerywa nagrywania.
 
 Naciśnij <span class="icon i-mic"></span> **Dyktuj** i mów. Panel na dole pokazuje, że Memo słucha i co słyszy; tekst trafia tam, gdzie jest kursor, albo do bieżącego zadania. Na koniec naciśnij **Zatrzymaj**. Po dłuższej ciszy przeglądarka może zakończyć sama, a Memo da wtedy znać.
 
-Mów w języku, na który ustawione jest Memo, albo wybierz inny **Język dyktowania** w [ustawieniach](./settings#language).
+Mów w języku, na który ustawione jest Memo. Panel pokazuje, jaki to język, i tam możesz wybrać inny, także w trakcie dyktowania. Memo zapamięta go jako **Język dyktowania** w [ustawieniach](./settings#language).
 
 ::: info Dokąd trafia mój głos?
 To zależy od przeglądarki. Jeśli umie rozpoznawać mowę na urządzeniu, nic go nie opuszcza. W przeciwnym razie dźwięk trafia do usługi mowy przeglądarki, a Memo za pierwszym razem pyta o zgodę.

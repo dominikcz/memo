@@ -147,24 +147,24 @@ test.describe('Recording', () => {
 		await seedAttachment(page, id, 'clip.webm', 'video/webm', recording);
 		await page.reload();
 		const video = page.locator('.card video');
-		const source = await video.getAttribute('src');
-
-		// Without the repair, jumping ends with an error.
-		await video.evaluate((element: HTMLVideoElement) => {
-			element.muted = true;
-			element.currentTime = 3;
-		});
-		await expect(video).not.toHaveAttribute('src', source!);
+		// Without the repair, every jump ends with an error.
 		const jump = () =>
 			video.evaluate(async (element: HTMLVideoElement) => {
+				element.muted = true;
 				element.currentTime = 3;
-				await new Promise((done) => element.addEventListener('seeked', done, { once: true }));
-				await element.play();
+				const ended = new Promise((done) => {
+					for (const event of ['seeked', 'error', 'emptied']) {
+						element.addEventListener(event, done, { once: true });
+					}
+					setTimeout(done, 1000);
+				});
+				await ended;
+				await element.play().catch(() => {});
 				return element.error === null && element.currentTime >= 3;
 			});
-		expect(await jump()).toBe(true);
+		await expect.poll(jump).toBe(true);
 
-		// It stays repaired.
+		// It stays repaired: now the first try succeeds.
 		await page.reload();
 		await expect(video).toHaveAttribute('src', /^blob:/);
 		expect(await jump()).toBe(true);

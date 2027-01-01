@@ -48,7 +48,7 @@ Dlaczego tak jest, wyjaśniają [Pliki połączone i kopie](/pl/guide/media#link
 - **„Usługa mowy Twojej przeglądarki jest nieosiągalna”.** Sprawdź połączenie. Jeśli używasz Microsoft Edge, problem leży najpewniej po jego stronie: w niektórych wersjach usługa mowy odmawia połączenia. Do dyktowania użyj Chrome lub Firefoksa.
 - **Memo proponuje pobranie modelu języka.** Zgódź się, a od tej pory mowa będzie rozpoznawana na Twoim urządzeniu.
 - **Odmówiono dostępu do mikrofonu.** Zezwól na niego w przeglądarce, zwykle ikoną obok adresu, i sprawdź ustawienia prywatności systemu.
-- **Zapisuje bzdury.** Dyktowanie spodziewa się języka, na który ustawione jest Memo, a mówienie w innym je myli. Wybierz swój jako **Język dyktowania** w [ustawieniach](/pl/guide/settings#language).
+- **Zapisuje bzdury.** Dyktowanie spodziewa się języka, na który ustawione jest Memo, a mówienie w innym je myli. Wybierz swój w panelu dyktowania albo jako **Język dyktowania** w [ustawieniach](/pl/guide/settings#language).
 
 ## Nagrywanie się nie zaczyna {#recording-does-not-start}
 
