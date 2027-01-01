@@ -4,20 +4,42 @@ import { button, card, messages, question, seed, useSettings } from './helpers.t
 const settingsToggle = (page: Page) =>
 	page.getByRole('checkbox', { name: 'Remind me about due dates' });
 
-/** The notifications shown so far, as the service worker of the app lists them. */
+type Shown = { title: string; body?: string };
+type Recording = typeof globalThis & { shown: Shown[]; failures: number };
+
+/** The notifications the browser has shown since the page was loaded. */
 const shown = (page: Page) =>
-	page.evaluate(async () => {
-		const registration = await navigator.serviceWorker.ready;
-		const notifications = await registration.getNotifications();
-		return notifications
-			.map(({ title, body }) => ({ title, body }))
-			.sort((a, b) => a.title.localeCompare(b.title));
-	});
+	page.evaluate(() =>
+		(globalThis as Recording).shown.toSorted((a, b) => a.title.localeCompare(b.title))
+	);
 
 // The headless shell, which Playwright uses by default, refuses notifications.
 test.use({ channel: 'chromium' });
 
 test.describe('Reminders', () => {
+	// Not read with `getNotifications()`: Chromium drops a notification from that list for good
+	// when asked while it is being shown.
+	test.beforeEach(({ page }) =>
+		page.addInitScript(() => {
+			const recording = globalThis as Recording;
+			recording.shown = [];
+			recording.failures = 0;
+			const original = Object.getOwnPropertyDescriptor(
+				ServiceWorkerRegistration.prototype,
+				'showNotification'
+			)!.value as (
+				this: ServiceWorkerRegistration,
+				title: string,
+				options?: NotificationOptions
+			) => Promise<void>;
+			ServiceWorkerRegistration.prototype.showNotification = async function (title, options) {
+				if (recording.failures-- > 0) throw new TypeError('Cannot show');
+				await original.call(this, title, options);
+				recording.shown.push({ title, body: options?.body });
+			};
+		})
+	);
+
 	test('turning notifications on shows one, and it is kept', async ({ page, context }) => {
 		await context.grantPermissions(['notifications']);
 		await page.goto('settings');
@@ -54,12 +76,26 @@ test.describe('Reminders', () => {
 				{ title: 'Shopping: Buy milk', body: expect.stringMatching(/9:30\sAM/) }
 			]);
 
-		await page.evaluate(async () => {
-			const registration = await navigator.serviceWorker.ready;
-			(await registration.getNotifications()).forEach((notification) => notification.close());
-		});
 		await page.clock.fastForward('05:00');
+		expect(await shown(page)).toHaveLength(2);
+	});
+
+	test('a reminder that could not be shown is shown at the next try', async ({ page, context }) => {
+		await context.grantPermissions(['notifications']);
+		await page.clock.install({ time: new Date('2027-01-15T09:00:00') });
+		await useSettings(page, { notifications: true });
+		await seed(page, [{ title: 'Call Ann', remindAt: '2027-01-15 09:30' }]);
+		await page.evaluate(() => void ((globalThis as Recording).failures = 1));
+
+		const failed = page.waitForEvent('console', (message) =>
+			message.text().includes('Cannot announce what is due')
+		);
+		await page.clock.fastForward('31:00');
+		await failed;
 		expect(await shown(page)).toEqual([]);
+
+		await page.clock.fastForward('01:00');
+		await expect.poll(async () => (await shown(page)).map((n) => n.title)).toEqual(['Call Ann']);
 	});
 
 	test('setting a due date while notifications are off offers to turn them on', async ({

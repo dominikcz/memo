@@ -34,10 +34,11 @@ export const webNotifications: Notifications = {
 		if (!supported() || Notification.permission !== 'granted') return;
 		const now = Date.now();
 		const since = Number(localStorage.getItem(SHOWN_UNTIL) ?? now);
-		localStorage.setItem(SHOWN_UNTIL, String(now));
 		for (const { key, noteId, at, title, body } of reminders) {
 			if (at > since && at <= now) await show(title, { body, tag: key, data: { noteId } });
 		}
+		// Only now, so that what could not be shown is tried again; the tag prevents duplicates.
+		localStorage.setItem(SHOWN_UNTIL, String(now));
 	},
 	watchOpen(onopen) {
 		const container = navigator.serviceWorker;
