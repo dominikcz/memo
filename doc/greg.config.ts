@@ -29,7 +29,6 @@ export default {
             label: 'Polski',
             title: 'Memo',
             themeConfig: {
-                outline: { level: [2, 3], label: 'Na tej stronie' },
                 nav: [
                     { text: 'Przewodnik', link: '/pl/guide' },
                     { text: 'Informacje', link: '/pl/reference' },

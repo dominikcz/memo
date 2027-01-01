@@ -9,7 +9,7 @@
     "preview": "greg preview"
   },
   "devDependencies": {
-    "@dominikcz/greg": "^0.10.8",
+    "@dominikcz/greg": "^0.10.9",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "svelte": "^5.57.3",
     "typescript": "^6.0.3",
