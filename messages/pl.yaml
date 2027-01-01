@@ -641,6 +641,11 @@ settings:
     keywords: pomoc przewodnik instrukcja
     open: Otwórz dokumentację
 
+licenses:
+  title: Licencje
+  own: 'Memo to wolne oprogramowanie: można go używać, poznawać jego budowę, udostępniać je i zmieniać na warunkach Powszechnej Licencji Publicznej GNU (GPL) w wersji 3 lub nowszej. Nie jest objęte żadną gwarancją'
+  libraries: Powstało z użyciem tych bibliotek. Każda ma własną licencję
+
 samples:
   weekend: Plany na weekend
   weekend_text: Zadzwonić do rodziny i zarezerwować stolik.

@@ -508,11 +508,36 @@ test.describe('Settings', () => {
 		await expect(current).toHaveText('Help');
 	});
 
+	test('the licenses of Memo and of its libraries can be read, also offline', async ({
+		page,
+		context
+	}) => {
+		await page.goto('settings');
+		await page.evaluate(() => navigator.serviceWorker.ready);
+		await page.reload();
+		await context.setOffline(true);
+		await page.getByRole('link', { name: 'Licenses' }).click();
+		await expect(page).toHaveURL('licenses/');
+
+		const entry = (name: RegExp) => page.getByRole('group').filter({ hasText: name }).first();
+		await entry(/^\s*Memo GPL-3\.0-or-later/).click();
+		await expect(page.getByText('App store exception')).toBeVisible();
+		await expect(page.getByText('GNU GENERAL PUBLIC LICENSE').first()).toBeVisible();
+		// Svelte is bundled, although only a development dependency; the test runner is not.
+		const svelte = entry(/^\s*svelte \d/);
+		await svelte.locator('summary').click();
+		await expect(svelte).toContainText('Permission is hereby granted, free of charge');
+		await expect(page.getByText(/^@playwright/)).toHaveCount(0);
+
+		await button(page, 'Back').click();
+		await expect(page).toHaveURL('settings/');
+	});
+
 	test('the version and the commit of the build are shown at the end', async ({ page }) => {
 		await openSettings(page);
 
 		await expect(page.locator('footer.version')).toHaveText(
-			new RegExp(`^v${packageInfo.version.replaceAll('.', '\\.')}@[0-9a-f]{7,}$`)
+			new RegExp(`^v${packageInfo.version.replaceAll('.', '\\.')}@[0-9a-f]{7,} · Licenses$`)
 		);
 	});
 

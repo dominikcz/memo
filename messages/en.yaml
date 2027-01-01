@@ -619,6 +619,11 @@ settings:
     keywords: help guide manual
     open: Open the documentation
 
+licenses:
+  title: Licenses
+  own: 'Memo is free software: you can use, study, share and change it under the GNU General Public License, version 3 or later. It comes without any warranty'
+  libraries: It is made with these libraries. Each keeps its own license
+
 # Notes in the previews of the settings.
 samples:
   weekend: Weekend plans

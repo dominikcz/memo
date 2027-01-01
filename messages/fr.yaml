@@ -608,6 +608,11 @@ settings:
     keywords: aide guide manuel
     open: Ouvrir la documentation
 
+licenses:
+  title: Licences
+  own: 'Memo est un logiciel libre : vous pouvez l’utiliser, l’étudier, le partager et le modifier selon les termes de la licence publique générale GNU, version 3 ou ultérieure. Il est fourni sans aucune garantie.'
+  libraries: Il est réalisé avec ces bibliothèques. Chacune conserve sa propre licence.
+
 samples:
   weekend: Projets du week-end
   weekend_text: Appeler la famille et réserver une table.

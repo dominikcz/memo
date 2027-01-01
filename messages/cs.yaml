@@ -641,6 +641,11 @@ settings:
     keywords: nápověda průvodce příručka
     open: Otevřít dokumentaci
 
+licenses:
+  title: Licence
+  own: 'Memo je svobodný software: můžete ho používat, zkoumat, sdílet a měnit podle licence GNU General Public License verze 3 nebo novější. Je bez jakékoli záruky.'
+  libraries: Je vytvořeno s pomocí těchto knihoven. Každá má vlastní licenci.
+
 samples:
   weekend: Plány na víkend
   weekend_text: Zavolat rodině a rezervovat stůl.

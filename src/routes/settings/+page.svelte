@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ArrowUp from '@lucide/svelte/icons/arrow-up';
 	import ShieldCheck from '@lucide/svelte/icons/shield-check';
+	import { resolve } from '$app/paths';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import BackupSettings from '#lib/components/settings/BackupSettings.svelte';
 	import { setFilter } from '#lib/components/settings/filter.ts';
@@ -99,7 +100,9 @@
 
 	<p class="none muted">{m['settings.nothing_found']()}</p>
 
-	<footer class="version muted">{__APP_VERSION__}</footer>
+	<footer class="version muted">
+		{__APP_VERSION__} · <a href={resolve('/licenses')}>{m['licenses.title']()}</a>
+	</footer>
 </main>
 
 {#if scrolled > 400}
@@ -156,6 +159,10 @@
 		margin-top: 32px;
 		font-size: 0.8rem;
 		text-align: center;
+	}
+
+	.version a {
+		color: inherit;
 	}
 
 	.to-top {

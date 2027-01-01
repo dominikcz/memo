@@ -6,6 +6,7 @@ import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { APP_BUILD, BASE_PATH } from './base-path.js';
+import { licenses } from './licenses.ts';
 import packageInfo from './package.json' with { type: 'json' };
 import { withServerRules } from './server-rules.ts';
 
@@ -63,6 +64,7 @@ export default defineConfig(({ mode }) => ({
 		paraglideVitePlugin({ project: './project.inlang' }),
 		appVersion,
 		previewFallback,
+		licenses({ android: mode === 'app' }),
 		sveltekit({
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.

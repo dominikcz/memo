@@ -77,6 +77,12 @@ npm run test:e2e:full  # both, for CI
 
 While working, run `test:e2e`; `test:e2e:ff` is for changes that depend on the browser and before a release. What the tests need from each browser, such as a fake camera, is set in `playwright.config.ts`.
 
+## Licenses
+
+Memo is under the GNU GPL, version 3 or later, with an exception for app stores ([LICENSE](LICENSE), [APP-STORE-EXCEPTION.md](APP-STORE-EXCEPTION.md)). Most licenses of libraries require their text to come with the app, so the settings link to a page with all of them. The plugin in [licenses.ts](licenses.ts) makes the list while building, from the modules that ended up in the files, and puts it into the page, so it also works offline. In development the page shows only Memo.
+
+Libraries that Gradle adds to the Android app cannot be found this way. They are listed by hand in the same file, with their texts in [licenses](licenses). After a change of the plugins, compare the list with `./gradlew :app:dependencies --configuration releaseRuntimeClasspath`.
+
 ## Structure
 
 | Directory            | Contents                                                                                                                     |

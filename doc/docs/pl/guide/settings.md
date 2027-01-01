@@ -100,4 +100,4 @@ Jeśli zmiana od razu usunęłaby notatki, Memo mówi, ile ich jest, i najpierw 
 
 **Otwórz dokumentację** prowadzi do tych stron, w nowej karcie. W odróżnieniu od notatek nie są one dostępne bez internetu.
 
-Numer na samym końcu to wersja Memo. Przydaje się przy zgłaszaniu problemu.
+Numer na samym końcu to wersja Memo. Przydaje się przy zgłaszaniu problemu. **Licencje** obok pokazują, na jakich warunkach można używać Memo, udostępniać je i zmieniać, oraz z jakich bibliotek korzysta.

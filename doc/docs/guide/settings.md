@@ -100,4 +100,4 @@ If a change would delete notes right away, Memo tells you how many and asks firs
 
 **Open the documentation** brings you to these pages, in a new tab. Unlike your notes, they are not available offline.
 
-The number at the very end is the version of Memo. It helps when you report a problem.
+The number at the very end is the version of Memo. It helps when you report a problem. **Licenses**, next to it, shows the terms on which you can use, share and change Memo, and the libraries it is made with.
