@@ -162,6 +162,7 @@ media:
   audio: Nagrania audio
   video: Nagrania wideo
   select_again: przeglądarka nie pozwala odczytać pliku; wybierz go ponownie, a zostanie zapisana kopia
+  not_audio: to nie jest plik dźwiękowy
 
 editor:
   new_title: Nowa notatka

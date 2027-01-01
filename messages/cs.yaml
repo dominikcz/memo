@@ -162,6 +162,7 @@ media:
   audio: Zvukové nahrávky
   video: Videonahrávky
   select_again: prohlížeč nedovoluje soubor přečíst; vyberte ho znovu a uloží se kopie
+  not_audio: toto není zvukový soubor
 
 editor:
   new_title: Nová poznámka

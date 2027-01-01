@@ -1,4 +1,6 @@
 /** Choosing files with the dialog every browser has; it gives their contents, not a reference. */
+import { mimeFromName } from '../domain/files.ts';
+import { m } from '../paraglide/messages.js';
 import type { MediaKind, PickedFile } from './types.ts';
 
 export function openFileDialog(options: { accept?: string; multiple?: boolean }): Promise<File[]> {
@@ -17,7 +19,27 @@ export function openFileDialog(options: { accept?: string; multiple?: boolean })
 	});
 }
 
+/**
+ * Android knows some sounds only as files of an unknown type, also `.weba`, the recordings of Memo,
+ * and lets the user choose nothing but what was asked for.
+ */
+const ACCEPT: Record<MediaKind, string> = {
+	image: 'image/*',
+	audio: 'audio/*,application/ogg,application/octet-stream',
+	video: 'video/*'
+};
+
+/** The file with the type its name tells where the system gave one of another kind. */
+export function withTypeOf(kind: MediaKind, file: File): File {
+	const type = mimeFromName(file.name);
+	if (file.type.startsWith(`${kind}/`) || !type.startsWith(`${kind}/`)) return file;
+	return new File([file], file.name, { type, lastModified: file.lastModified });
+}
+
 export async function pickWithInput(kind: MediaKind): Promise<PickedFile | null> {
-	const [file] = await openFileDialog({ accept: `${kind}/*` });
-	return file ? { file, handle: null } : null;
+	const [chosen] = await openFileDialog({ accept: ACCEPT[kind] });
+	if (!chosen) return null;
+	const file = withTypeOf(kind, chosen);
+	if (kind === 'audio' && !file.type.startsWith('audio/')) throw new Error(m['media.not_audio']());
+	return { file, handle: null };
 }

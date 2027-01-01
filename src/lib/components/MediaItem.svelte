@@ -18,6 +18,17 @@
 	const id = $derived(attachmentId(url));
 	const loaded = $derived(id === null ? null : platform().media.resolve(id));
 	let granted = $state.raw<MediaState | null>(null);
+
+	/**
+	 * Chromium cannot jump to a place in a video recorded with Firefox, not even to the start, and
+	 * gives up. It can read such a video through, so that is tried once.
+	 */
+	function readThrough({ currentTarget }: { currentTarget: EventTarget | null }) {
+		const video = currentTarget as HTMLVideoElement;
+		if (video.preload === 'auto') return;
+		video.preload = 'auto';
+		video.src = video.src.split('#')[0];
+	}
 </script>
 
 {#snippet picture(src: string)}
@@ -53,7 +64,7 @@
 				<audio controls src={media.url} aria-label={name}></audio>
 			{:else if media.mimeType.startsWith('video/')}
 				<!-- svelte-ignore a11y_media_has_caption -->
-				<video controls src={media.url} aria-label={name}></video>
+				<video controls src={media.url} aria-label={name} onerror={readThrough}></video>
 			{:else}
 				<!-- A `blob:` address is a file to download, not an app route. -->
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->

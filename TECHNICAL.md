@@ -54,6 +54,10 @@ There is no native code of ours: `android/` is the project Capacitor generates, 
 
 The storage of a web view is not used for notes, because the system may delete it when space runs out. Clearing the data of a browser has no effect on the app either way. Settings are copied to `localStorage` only for the script in `app.html`.
 
+Android does not know the type of `.weba`, the sound recordings of Memo, and grays such files out in its file dialog when asked for sounds. So files of an unknown type are allowed too, and the name decides (`platform/file-input.ts`).
+
+A web view shows a sign of its own instead of the first frame of a video, unless it is asked for a moment in it (`#t=0.001`). Chromium cannot jump to any moment in a video recorded with Firefox, where no piece of sound is marked as a place to start from. After such an error `MediaItem.svelte` has the video read through from the start: it plays, but without the first frame.
+
 Due dates are planned ahead as exact alarms, so the notification comes while the app is closed and after the phone is restarted. They are planned again whenever a note is saved (`announceSoon` in `state/reminders.ts`): what is planned is compared with what should be, and only the difference is changed. After a start everything is planned once more, because Android drops the alarms of an app stopped by force. At most the nearest 200 are planned.
 
 Copies of the app data in the cloud of Google are turned off; only moving to a new phone (Android 12 and newer) takes the notes along.

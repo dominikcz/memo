@@ -149,6 +149,7 @@ media:
   audio: Audioaufnahmen
   video: Videoaufnahmen
   select_again: der Browser erlaubt das Lesen der Datei nicht; wähle sie noch einmal aus, dann wird eine Kopie gespeichert
+  not_audio: das ist keine Audiodatei
 
 editor:
   new_title: Neue Notiz

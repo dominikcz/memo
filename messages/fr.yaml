@@ -149,6 +149,7 @@ media:
   audio: Enregistrements audio
   video: Enregistrements vidéo
   select_again: le navigateur ne permet pas de lire le fichier ; choisissez-le à nouveau et une copie sera enregistrée
+  not_audio: ce n’est pas un fichier audio
 
 editor:
   new_title: Nouvelle note

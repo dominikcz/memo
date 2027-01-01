@@ -177,13 +177,17 @@ export const nativeAttachments: AttachmentStore = {
 	}
 };
 
+/** Asks for the picture at the start; without it a web view shows a sign of its own instead. */
+const FIRST_FRAME = '#t=0.001';
+
 /** Media are played from the file itself, so a long video does not have to fit in memory. */
 export const nativeMedia: MediaResolver = {
 	async resolve(id) {
 		const stored = await find(id);
 		if (!stored) return { status: 'error', message: m['media.missing']() };
 		const { name, mimeType } = stored;
-		return { status: 'ready', url: await urlOf(stored), mimeType, name };
+		const url = (await urlOf(stored)) + (mimeType.startsWith('video/') ? FIRST_FRAME : '');
+		return { status: 'ready', url, mimeType, name };
 	},
 	async read(id) {
 		const stored = await find(id);

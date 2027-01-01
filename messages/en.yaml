@@ -154,6 +154,7 @@ media:
   audio: Audio recordings
   video: Video recordings
   select_again: the browser does not allow reading the file; select it again and a copy will be saved
+  not_audio: this is not a sound file
 
 editor:
   new_title: New note
