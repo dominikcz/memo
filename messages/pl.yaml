@@ -27,8 +27,7 @@ notes:
   count:
     one: '{count} notatka'
     few: '{count} notatki'
-    many: '{count} notatek'
-    other: '{count} notatki'
+    other: '{count} notatek'
   copy: kopia
   untitled: Notatka bez tytułu
   untitled_task: Zadanie bez treści
@@ -81,8 +80,7 @@ home:
   trash_days:
     one: Notatki są trwale usuwane {count} dzień po przeniesieniu do kosza
     few: Notatki są trwale usuwane {count} dni po przeniesieniu do kosza
-    many: Notatki są trwale usuwane {count} dni po przeniesieniu do kosza
-    other: Notatki są trwale usuwane {count} dnia po przeniesieniu do kosza
+    other: Notatki są trwale usuwane {count} dni po przeniesieniu do kosza
 
 selection:
   toolbar: Zaznaczanie
@@ -90,54 +88,44 @@ selection:
   selected:
     one: zaznaczona
     few: zaznaczone
-    many: zaznaczonych
-    other: zaznaczonej
+    other: zaznaczonych
   select_all: Zaznacz wszystkie
   deselect_all: Odznacz wszystkie
   labels_title:
     one: Dodaj etykiety do {count} notatki
     few: Dodaj etykiety do {count} notatek
-    many: Dodaj etykiety do {count} notatek
-    other: Dodaj etykiety do {count} notatki
+    other: Dodaj etykiety do {count} notatek
   archived:
     one: Przeniesiono {count} notatkę do archiwum
     few: Przeniesiono {count} notatki do archiwum
-    many: Przeniesiono {count} notatek do archiwum
-    other: Przeniesiono {count} notatki do archiwum
+    other: Przeniesiono {count} notatek do archiwum
   unarchived:
     one: Przywrócono {count} notatkę z archiwum
     few: Przywrócono {count} notatki z archiwum
-    many: Przywrócono {count} notatek z archiwum
-    other: Przywrócono {count} notatki z archiwum
+    other: Przywrócono {count} notatek z archiwum
   restored:
     one: Przywrócono {count} notatkę z kosza
     few: Przywrócono {count} notatki z kosza
-    many: Przywrócono {count} notatek z kosza
-    other: Przywrócono {count} notatki z kosza
+    other: Przywrócono {count} notatek z kosza
   trashed:
     one: Przeniesiono {count} notatkę do kosza
     few: Przeniesiono {count} notatki do kosza
-    many: Przeniesiono {count} notatek do kosza
-    other: Przeniesiono {count} notatki do kosza
+    other: Przeniesiono {count} notatek do kosza
   deleted:
     one: Trwale usunięto {count} notatkę
     few: Trwale usunięto {count} notatki
-    many: Trwale usunięto {count} notatek
-    other: Trwale usunięto {count} notatki
+    other: Trwale usunięto {count} notatek
   ask_trash:
     one: Przenieść {count} notatkę do kosza?
     few: Przenieść {count} notatki do kosza?
-    many: Przenieść {count} notatek do kosza?
-    other: Przenieść {count} notatki do kosza?
+    other: Przenieść {count} notatek do kosza?
   ask_delete:
     one: Trwale usunąć {count} notatkę?
     few: Trwale usunąć {count} notatki?
-    many: Trwale usunąć {count} notatek?
-    other: Trwale usunąć {count} notatki?
+    other: Trwale usunąć {count} notatek?
   ask_delete_hint:
     one: Nie trafi do kosza
     few: Nie trafią do kosza
-    many: Nie trafią do kosza
     other: Nie trafią do kosza
 
 card:
@@ -153,8 +141,7 @@ card:
   done_count:
     one: '{count} wykonane'
     few: '{count} wykonane'
-    many: '{count} wykonanych'
-    other: '{count} wykonanego'
+    other: '{count} wykonanych'
   select: Zaznacz „{title}”
   select_untitled: Zaznacz notatkę
   open: Otwórz notatkę
@@ -326,22 +313,18 @@ share:
   text_copied_attach:
     one: Skopiowano tekst. Plik dołącz do wiadomości samodzielnie
     few: Skopiowano tekst. Dołącz {count} pliki do wiadomości samodzielnie
-    many: Skopiowano tekst. Dołącz {count} plików do wiadomości samodzielnie
-    other: Skopiowano tekst. Dołącz {count} pliku do wiadomości samodzielnie
+    other: Skopiowano tekst. Dołącz {count} plików do wiadomości samodzielnie
   text_shared_attach:
     one: Udostępniono tekst. Plik dołącz do wiadomości samodzielnie
     few: Udostępniono tekst. Dołącz {count} pliki do wiadomości samodzielnie
-    many: Udostępniono tekst. Dołącz {count} plików do wiadomości samodzielnie
-    other: Udostępniono tekst. Dołącz {count} pliku do wiadomości samodzielnie
+    other: Udostępniono tekst. Dołącz {count} plików do wiadomości samodzielnie
   formatted_copied_attach:
     one: Skopiowano sformatowany tekst. Plik dołącz do wiadomości samodzielnie
     few: Skopiowano sformatowany tekst. Dołącz {count} pliki do wiadomości samodzielnie
-    many: Skopiowano sformatowany tekst. Dołącz {count} plików do wiadomości samodzielnie
-    other: Skopiowano sformatowany tekst. Dołącz {count} pliku do wiadomości samodzielnie
+    other: Skopiowano sformatowany tekst. Dołącz {count} plików do wiadomości samodzielnie
   download_files:
     one: Pobierz plik
     few: Pobierz pliki
-    many: Pobierz pliki
     other: Pobierz pliki
   left_out: 'Pominięto nieczytelne załączniki: {names}'
   damaged_left_out: 'Uszkodzone notatki pominięte w kopii: {count}'
@@ -360,18 +343,15 @@ import:
   imported:
     one: Zaimportowano {count} notatkę
     few: Zaimportowano {count} notatki
-    many: Zaimportowano {count} notatek
-    other: Zaimportowano {count} notatki
+    other: Zaimportowano {count} notatek
   restored:
     one: Przywrócono {count} notatkę z kosza
     few: Przywrócono {count} notatki z kosza
-    many: Przywrócono {count} notatek z kosza
-    other: Przywrócono {count} notatki z kosza
+    other: Przywrócono {count} notatek z kosza
   skipped:
     one: Pominięto {count} notatkę, która już tu jest
     few: Pominięto {count} notatki, które już tu są
-    many: Pominięto {count} notatek, które już tu są
-    other: Pominięto {count} notatki, które już tu są
+    other: Pominięto {count} notatek, które już tu są
   settings_restored: Przywrócono ustawienia
   trash_settings_kept: 'Ustawienia kosza pozostają bez zmian: te z kopii od razu usunęłyby notatki'
   nothing: Nie było nic do zaimportowania
@@ -515,42 +495,36 @@ settings:
     ask_rename_text:
       one: Zmienić „{from}” na „{to}” w {count} notatce?
       few: Zmienić „{from}” na „{to}” w {count} notatkach?
-      many: Zmienić „{from}” na „{to}” w {count} notatkach?
-      other: Zmienić „{from}” na „{to}” w {count} notatki?
+      other: Zmienić „{from}” na „{to}” w {count} notatkach?
     rename: Zmień nazwę
     ask_merge: Scalić etykiety?
     ask_merge_unused: „{to}” już istnieje. Scalić z nią „{from}”?
     ask_merge_text:
       one: „{to}” już istnieje. Scalić z nią „{from}” w {count} notatce?
       few: „{to}” już istnieje. Scalić z nią „{from}” w {count} notatkach?
-      many: „{to}” już istnieje. Scalić z nią „{from}” w {count} notatkach?
-      other: „{to}” już istnieje. Scalić z nią „{from}” w {count} notatki?
+      other: „{to}” już istnieje. Scalić z nią „{from}” w {count} notatkach?
     merge: Scal
     renamed_unused: Nazwa etykiety „{from}” została zmieniona na „{to}”
     renamed:
       one: Nazwa etykiety „{from}” została zmieniona na „{to}” w {count} notatce
       few: Nazwa etykiety „{from}” została zmieniona na „{to}” w {count} notatkach
-      many: Nazwa etykiety „{from}” została zmieniona na „{to}” w {count} notatkach
-      other: Nazwa etykiety „{from}” została zmieniona na „{to}” w {count} notatki
+      other: Nazwa etykiety „{from}” została zmieniona na „{to}” w {count} notatkach
     merged_unused: Etykieta „{from}” została scalona z „{to}”
     merged:
       one: Etykieta „{from}” została scalona z „{to}” w {count} notatce
       few: Etykieta „{from}” została scalona z „{to}” w {count} notatkach
-      many: Etykieta „{from}” została scalona z „{to}” w {count} notatkach
-      other: Etykieta „{from}” została scalona z „{to}” w {count} notatki
+      other: Etykieta „{from}” została scalona z „{to}” w {count} notatkach
     ask_delete: Usunąć etykietę?
     ask_delete_unused: Usunąć etykietę „{name}”?
     ask_delete_text:
       one: Usunąć etykietę „{name}” z {count} notatki?
       few: Usunąć etykietę „{name}” z {count} notatek?
-      many: Usunąć etykietę „{name}” z {count} notatek?
-      other: Usunąć etykietę „{name}” z {count} notatki?
+      other: Usunąć etykietę „{name}” z {count} notatek?
     deleted_unused: Etykieta „{name}” została usunięta
     deleted:
       one: Etykieta „{name}” została usunięta, także z {count} notatki
       few: Etykieta „{name}” została usunięta, także z {count} notatek
-      many: Etykieta „{name}” została usunięta, także z {count} notatek
-      other: Etykieta „{name}” została usunięta, także z {count} notatki
+      other: Etykieta „{name}” została usunięta, także z {count} notatek
   colors:
     title: Kolory notatek
     text: Kolory, którymi można oznaczać notatki. Naciśnij kolor, aby go zmienić lub usunąć; notatki zmienią się razem z nim
@@ -568,8 +542,7 @@ settings:
     ask_delete_text:
       one: Usunąć kolor {color}? Straci go {count} notatka
       few: Usunąć kolor {color}? Stracą go {count} notatki
-      many: Usunąć kolor {color}? Straci go {count} notatek
-      other: Usunąć kolor {color}? Straci go {count} notatki
+      other: Usunąć kolor {color}? Straci go {count} notatek
     deleted: Kolor {color} został usunięty
   done_group: Wykonane zadania
   done_order:
@@ -613,8 +586,7 @@ settings:
     days:
       one: dniu
       few: dniach
-      many: dniach
-      other: dnia
+      other: dniach
     days_field: Liczba dni w koszu
     invalid_days: 'Podaj całkowitą liczbę dni od 1 do {max}. Nadal obowiązuje: {current}'
     empty: Opróżnij kosz ({count})
@@ -622,24 +594,20 @@ settings:
     ask_purge_text:
       one: '{count} notatka, która jest w koszu od {period} lub dłużej, zostanie teraz trwale usunięta'
       few: '{count} notatki, które są w koszu od {period} lub dłużej, zostaną teraz trwale usunięte'
-      many: '{count} notatek, które są w koszu od {period} lub dłużej, zostanie teraz trwale usuniętych'
-      other: '{count} notatki, które są w koszu od {period} lub dłużej, zostanie teraz trwale usunięte'
+      other: '{count} notatek, które są w koszu od {period} lub dłużej, zostanie teraz trwale usuniętych'
     period:
       one: '{count} dnia'
       few: '{count} dni'
-      many: '{count} dni'
-      other: '{count} dnia'
+      other: '{count} dni'
     ask_empty: Opróżnić kosz?
     ask_empty_text:
       one: Trwale usunąć {count} notatkę z kosza?
       few: Trwale usunąć {count} notatki z kosza?
-      many: Trwale usunąć {count} notatek z kosza?
-      other: Trwale usunąć {count} notatki z kosza?
+      other: Trwale usunąć {count} notatek z kosza?
     emptied:
       one: Kosz został opróżniony ({count} notatka)
       few: Kosz został opróżniony ({count} notatki)
-      many: Kosz został opróżniony ({count} notatek)
-      other: Kosz został opróżniony ({count} notatki)
+      other: Kosz został opróżniony ({count} notatek)
   help:
     title: Dokumentacja
     text: Opisuje, jak działa wszystko w Memo, z obrazkami, skrótami klawiszowymi i rozwiązaniami typowych problemów. Otwiera się w nowej karcie i wymaga połączenia z internetem

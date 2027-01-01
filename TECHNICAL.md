@@ -59,7 +59,7 @@ Everything that differs between a browser, Capacitor and Tauri is described in `
 
 The texts are in `messages/`, one YAML file per language; `en.yaml` (American English) is the base. [Paraglide JS](https://paraglidejs.com) compiles them to typed functions in `src/lib/paraglide` (not in the repository): `m['selection.archived']({ count })`. Vite does it by itself, also while a file is edited; `npm run check` and `npm install` do it with `npm run i18n`. The languages are listed in `project.inlang/settings.json`, and their names in `src/lib/i18n.ts`.
 
-- A text with a number is a group of plural forms, one for each category the language has (`one`, `few`, `many`, `other`), and its parameter is called `count`.
+- A text with a number is a group of plural forms, and its parameter is called `count`. The forms are `one`, `few` (Polish, Czech and Ukrainian) and `other`, which is used for all remaining numbers. There is no `many`: counts are whole numbers, and a separate form would only matter for fractions (or for millions in French).
 - Whole sentences are translated, never put together from pieces, because the order and the forms of words differ.
 - The build does not mind a missing text and shows the English one. `src/lib/messages.spec.ts` does: it compares the keys, parameters and plural forms of every language.
 - The language is a setting, and `getLocale` of Paraglide is told to read it (`state/settings.svelte.ts`). As the settings are reactive, a new language is shown without a reload. A text must therefore be asked for when it is shown, not kept in a constant.

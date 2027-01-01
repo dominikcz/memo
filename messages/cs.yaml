@@ -27,7 +27,6 @@ notes:
   count:
     one: '{count} poznámka'
     few: '{count} poznámky'
-    many: '{count} poznámky'
     other: '{count} poznámek'
   copy: kopie
   untitled: Poznámka bez názvu
@@ -81,7 +80,6 @@ home:
   trash_days:
     one: Poznámky se trvale smažou {count} den po přesunutí do koše.
     few: Poznámky se trvale smažou {count} dny po přesunutí do koše.
-    many: Poznámky se trvale smažou {count} dne po přesunutí do koše.
     other: Poznámky se trvale smažou {count} dní po přesunutí do koše.
 
 selection:
@@ -90,54 +88,44 @@ selection:
   selected:
     one: vybrána
     few: vybrány
-    many: vybráno
     other: vybráno
   select_all: Vybrat vše
   deselect_all: Zrušit výběr všech
   labels_title:
     one: Přidat štítky k {count} poznámce
     few: Přidat štítky ke {count} poznámkám
-    many: Přidat štítky k {count} poznámky
     other: Přidat štítky k {count} poznámkám
   archived:
     one: '{count} poznámka byla přesunuta do archivu'
     few: '{count} poznámky byly přesunuty do archivu'
-    many: '{count} poznámky bylo přesunuto do archivu'
     other: '{count} poznámek bylo přesunuto do archivu'
   unarchived:
     one: '{count} poznámka byla vrácena z archivu'
     few: '{count} poznámky byly vráceny z archivu'
-    many: '{count} poznámky bylo vráceno z archivu'
     other: '{count} poznámek bylo vráceno z archivu'
   restored:
     one: '{count} poznámka byla obnovena z koše'
     few: '{count} poznámky byly obnoveny z koše'
-    many: '{count} poznámky bylo obnoveno z koše'
     other: '{count} poznámek bylo obnoveno z koše'
   trashed:
     one: '{count} poznámka byla přesunuta do koše'
     few: '{count} poznámky byly přesunuty do koše'
-    many: '{count} poznámky bylo přesunuto do koše'
     other: '{count} poznámek bylo přesunuto do koše'
   deleted:
     one: '{count} poznámka byla trvale smazána'
     few: '{count} poznámky byly trvale smazány'
-    many: '{count} poznámky bylo trvale smazáno'
     other: '{count} poznámek bylo trvale smazáno'
   ask_trash:
     one: Přesunout {count} poznámku do koše?
     few: Přesunout {count} poznámky do koše?
-    many: Přesunout {count} poznámky do koše?
     other: Přesunout {count} poznámek do koše?
   ask_delete:
     one: Trvale smazat {count} poznámku?
     few: Trvale smazat {count} poznámky?
-    many: Trvale smazat {count} poznámky?
     other: Trvale smazat {count} poznámek?
   ask_delete_hint:
     one: Nepřesune se do koše.
     few: Nepřesunou se do koše.
-    many: Nepřesunou se do koše.
     other: Nepřesunou se do koše.
 
 card:
@@ -153,7 +141,6 @@ card:
   done_count:
     one: '{count} hotový'
     few: '{count} hotové'
-    many: '{count} hotového'
     other: '{count} hotových'
   select: Vybrat „{title}“
   select_untitled: Vybrat poznámku
@@ -326,22 +313,18 @@ share:
   text_copied_attach:
     one: Text zkopírován. Soubor připojte ke zprávě sami.
     few: Text zkopírován. {count} soubory připojte ke zprávě sami.
-    many: Text zkopírován. {count} souboru připojte ke zprávě sami.
     other: Text zkopírován. {count} souborů připojte ke zprávě sami.
   text_shared_attach:
     one: Text sdílen. Soubor připojte ke zprávě sami.
     few: Text sdílen. {count} soubory připojte ke zprávě sami.
-    many: Text sdílen. {count} souboru připojte ke zprávě sami.
     other: Text sdílen. {count} souborů připojte ke zprávě sami.
   formatted_copied_attach:
     one: Formátovaný text zkopírován. Soubor připojte ke zprávě sami.
     few: Formátovaný text zkopírován. {count} soubory připojte ke zprávě sami.
-    many: Formátovaný text zkopírován. {count} souboru připojte ke zprávě sami.
     other: Formátovaný text zkopírován. {count} souborů připojte ke zprávě sami.
   download_files:
     one: Stáhnout soubor
     few: Stáhnout soubory
-    many: Stáhnout soubory
     other: Stáhnout soubory
   left_out: 'Vynechány nečitelné přílohy: {names}'
   damaged_left_out: 'Poškozené poznámky vynechané ze zálohy: {count}'
@@ -360,17 +343,14 @@ import:
   imported:
     one: Importována {count} poznámka
     few: Importovány {count} poznámky
-    many: Importováno {count} poznámky
     other: Importováno {count} poznámek
   restored:
     one: Obnovena {count} poznámka z koše
     few: Obnoveny {count} poznámky z koše
-    many: Obnoveno {count} poznámky z koše
     other: Obnoveno {count} poznámek z koše
   skipped:
     one: Přeskočena {count} poznámka, která tu už je
     few: Přeskočeny {count} poznámky, které tu už jsou
-    many: Přeskočeno {count} poznámky, které tu už jsou
     other: Přeskočeno {count} poznámek, které tu už jsou
   settings_restored: Nastavení obnoveno
   trash_settings_kept: 'Nastavení koše zůstává beze změny: to ze zálohy by poznámky hned smazalo'
@@ -515,7 +495,6 @@ settings:
     ask_rename_text:
       one: Přejmenovat „{from}“ na „{to}“ v {count} poznámce?
       few: Přejmenovat „{from}“ na „{to}“ ve {count} poznámkách?
-      many: Přejmenovat „{from}“ na „{to}“ v {count} poznámky?
       other: Přejmenovat „{from}“ na „{to}“ v {count} poznámkách?
     rename: Přejmenovat
     ask_merge: Sloučit štítky?
@@ -523,33 +502,28 @@ settings:
     ask_merge_text:
       one: „{to}“ už existuje. Sloučit s ním „{from}“ v {count} poznámce?
       few: „{to}“ už existuje. Sloučit s ním „{from}“ ve {count} poznámkách?
-      many: „{to}“ už existuje. Sloučit s ním „{from}“ v {count} poznámky?
       other: „{to}“ už existuje. Sloučit s ním „{from}“ v {count} poznámkách?
     merge: Sloučit
     renamed_unused: Štítek „{from}“ byl přejmenován na „{to}“
     renamed:
       one: Štítek „{from}“ byl přejmenován na „{to}“ v {count} poznámce
       few: Štítek „{from}“ byl přejmenován na „{to}“ ve {count} poznámkách
-      many: Štítek „{from}“ byl přejmenován na „{to}“ v {count} poznámky
       other: Štítek „{from}“ byl přejmenován na „{to}“ v {count} poznámkách
     merged_unused: Štítek „{from}“ byl sloučen s „{to}“
     merged:
       one: Štítek „{from}“ byl sloučen s „{to}“ v {count} poznámce
       few: Štítek „{from}“ byl sloučen s „{to}“ ve {count} poznámkách
-      many: Štítek „{from}“ byl sloučen s „{to}“ v {count} poznámky
       other: Štítek „{from}“ byl sloučen s „{to}“ v {count} poznámkách
     ask_delete: Smazat štítek?
     ask_delete_unused: Smazat štítek „{name}“?
     ask_delete_text:
       one: Odebrat štítek „{name}“ z {count} poznámky?
       few: Odebrat štítek „{name}“ ze {count} poznámek?
-      many: Odebrat štítek „{name}“ z {count} poznámky?
       other: Odebrat štítek „{name}“ z {count} poznámek?
     deleted_unused: Štítek „{name}“ byl smazán
     deleted:
       one: Štítek „{name}“ byl smazán a odebrán z {count} poznámky
       few: Štítek „{name}“ byl smazán a odebrán ze {count} poznámek
-      many: Štítek „{name}“ byl smazán a odebrán z {count} poznámky
       other: Štítek „{name}“ byl smazán a odebrán z {count} poznámek
   colors:
     title: Barvy poznámek
@@ -568,7 +542,6 @@ settings:
     ask_delete_text:
       one: Smazat barvu {color}? Přijde o ni {count} poznámka.
       few: Smazat barvu {color}? Přijdou o ni {count} poznámky.
-      many: Smazat barvu {color}? Přijde o ni {count} poznámky.
       other: Smazat barvu {color}? Přijde o ni {count} poznámek.
     deleted: Barva {color} byla smazána
   done_group: Hotové úkoly
@@ -613,7 +586,6 @@ settings:
     days:
       one: dni
       few: dnech
-      many: dne
       other: dnech
     days_field: Počet dní v koši
     invalid_days: 'Zadejte celý počet dní od 1 do {max}. Dál platí: {current}.'
@@ -622,23 +594,19 @@ settings:
     ask_purge_text:
       one: '{count} poznámka, která je v koši {period} nebo déle, bude nyní trvale smazána.'
       few: '{count} poznámky, které jsou v koši {period} nebo déle, budou nyní trvale smazány.'
-      many: '{count} poznámky, které jsou v koši {period} nebo déle, bude nyní trvale smazáno.'
       other: '{count} poznámek, které jsou v koši {period} nebo déle, bude nyní trvale smazáno.'
     period:
       one: '{count} den'
       few: '{count} dny'
-      many: '{count} dne'
       other: '{count} dní'
     ask_empty: Vysypat koš?
     ask_empty_text:
       one: Trvale smazat {count} poznámku z koše?
       few: Trvale smazat {count} poznámky z koše?
-      many: Trvale smazat {count} poznámky z koše?
       other: Trvale smazat {count} poznámek z koše?
     emptied:
       one: Koš byl vysypán ({count} poznámka)
       few: Koš byl vysypán ({count} poznámky)
-      many: Koš byl vysypán ({count} poznámky)
       other: Koš byl vysypán ({count} poznámek)
   help:
     title: Dokumentace

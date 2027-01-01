@@ -26,7 +26,6 @@ common:
 notes:
   count:
     one: '{count} note'
-    many: '{count} notes'
     other: '{count} notes'
   copy: copie
   untitled: Note sans titre
@@ -79,7 +78,6 @@ home:
   trash_kept: Les notes restent ici jusqu’à ce que vous les supprimiez définitivement.
   trash_days:
     one: Les notes sont supprimées définitivement {count} jour après leur arrivée ici.
-    many: Les notes sont supprimées définitivement {count} jours après leur arrivée ici.
     other: Les notes sont supprimées définitivement {count} jours après leur arrivée ici.
 
 selection:
@@ -87,45 +85,35 @@ selection:
   cancel: Terminer la sélection
   selected:
     one: sélectionnée
-    many: sélectionnées
     other: sélectionnées
   select_all: Tout sélectionner
   deselect_all: Tout désélectionner
   labels_title:
     one: Ajouter des étiquettes à {count} note
-    many: Ajouter des étiquettes à {count} notes
     other: Ajouter des étiquettes à {count} notes
   archived:
     one: '{count} note a été archivée'
-    many: '{count} notes ont été archivées'
     other: '{count} notes ont été archivées'
   unarchived:
     one: '{count} note a été sortie des archives'
-    many: '{count} notes ont été sorties des archives'
     other: '{count} notes ont été sorties des archives'
   restored:
     one: '{count} note a été sortie de la corbeille'
-    many: '{count} notes ont été sorties de la corbeille'
     other: '{count} notes ont été sorties de la corbeille'
   trashed:
     one: '{count} note a été mise à la corbeille'
-    many: '{count} notes ont été mises à la corbeille'
     other: '{count} notes ont été mises à la corbeille'
   deleted:
     one: '{count} note a été supprimée définitivement'
-    many: '{count} notes ont été supprimées définitivement'
     other: '{count} notes ont été supprimées définitivement'
   ask_trash:
     one: Mettre {count} note à la corbeille ?
-    many: Mettre {count} notes à la corbeille ?
     other: Mettre {count} notes à la corbeille ?
   ask_delete:
     one: Supprimer définitivement {count} note ?
-    many: Supprimer définitivement {count} notes ?
     other: Supprimer définitivement {count} notes ?
   ask_delete_hint:
     one: Elle n’ira pas à la corbeille.
-    many: Elles n’iront pas à la corbeille.
     other: Elles n’iront pas à la corbeille.
 
 card:
@@ -140,7 +128,6 @@ card:
   done_header: Terminées
   done_count:
     one: '{count} terminée'
-    many: '{count} terminées'
     other: '{count} terminées'
   select: Sélectionner « {title} »
   select_untitled: Sélectionner la note
@@ -312,19 +299,15 @@ share:
   formatted_copied: Le texte mis en forme a été copié dans le presse-papiers
   text_copied_attach:
     one: Texte copié. Joignez vous-même le fichier à votre message.
-    many: Texte copié. Joignez vous-même les {count} fichiers à votre message.
     other: Texte copié. Joignez vous-même les {count} fichiers à votre message.
   text_shared_attach:
     one: Texte partagé. Joignez vous-même le fichier à votre message.
-    many: Texte partagé. Joignez vous-même les {count} fichiers à votre message.
     other: Texte partagé. Joignez vous-même les {count} fichiers à votre message.
   formatted_copied_attach:
     one: Texte mis en forme copié. Joignez vous-même le fichier à votre message.
-    many: Texte mis en forme copié. Joignez vous-même les {count} fichiers à votre message.
     other: Texte mis en forme copié. Joignez vous-même les {count} fichiers à votre message.
   download_files:
     one: Télécharger le fichier
-    many: Télécharger les fichiers
     other: Télécharger les fichiers
   left_out: 'Pièces jointes illisibles laissées de côté : {names}'
   damaged_left_out: 'Notes endommagées absentes de la sauvegarde : {count}'
@@ -342,15 +325,12 @@ import:
   notes_only: Notes seulement
   imported:
     one: '{count} note importée'
-    many: '{count} notes importées'
     other: '{count} notes importées'
   restored:
     one: '{count} note sortie de la corbeille'
-    many: '{count} notes sorties de la corbeille'
     other: '{count} notes sorties de la corbeille'
   skipped:
     one: '{count} note déjà présente ignorée'
-    many: '{count} notes déjà présentes ignorées'
     other: '{count} notes déjà présentes ignorées'
   settings_restored: Paramètres restaurés
   trash_settings_kept: 'Les paramètres de la corbeille ne changent pas : ceux de la sauvegarde supprimeraient des notes tout de suite'
@@ -494,36 +474,30 @@ settings:
     ask_rename: Renommer l’étiquette ?
     ask_rename_text:
       one: Renommer « {from} » en « {to} » dans {count} note ?
-      many: Renommer « {from} » en « {to} » dans {count} notes ?
       other: Renommer « {from} » en « {to} » dans {count} notes ?
     rename: Renommer
     ask_merge: Fusionner les étiquettes ?
     ask_merge_unused: « {to} » existe déjà. Y fusionner « {from} » ?
     ask_merge_text:
       one: « {to} » existe déjà. Y fusionner « {from} » dans {count} note ?
-      many: « {to} » existe déjà. Y fusionner « {from} » dans {count} notes ?
       other: « {to} » existe déjà. Y fusionner « {from} » dans {count} notes ?
     merge: Fusionner
     renamed_unused: L’étiquette « {from} » a été renommée en « {to} »
     renamed:
       one: L’étiquette « {from} » a été renommée en « {to} » dans {count} note
-      many: L’étiquette « {from} » a été renommée en « {to} » dans {count} notes
       other: L’étiquette « {from} » a été renommée en « {to} » dans {count} notes
     merged_unused: L’étiquette « {from} » a été fusionnée avec « {to} »
     merged:
       one: L’étiquette « {from} » a été fusionnée avec « {to} » dans {count} note
-      many: L’étiquette « {from} » a été fusionnée avec « {to} » dans {count} notes
       other: L’étiquette « {from} » a été fusionnée avec « {to} » dans {count} notes
     ask_delete: Supprimer l’étiquette ?
     ask_delete_unused: Supprimer l’étiquette « {name} » ?
     ask_delete_text:
       one: Retirer l’étiquette « {name} » de {count} note ?
-      many: Retirer l’étiquette « {name} » de {count} notes ?
       other: Retirer l’étiquette « {name} » de {count} notes ?
     deleted_unused: L’étiquette « {name} » a été supprimée
     deleted:
       one: L’étiquette « {name} » a été supprimée et retirée de {count} note
-      many: L’étiquette « {name} » a été supprimée et retirée de {count} notes
       other: L’étiquette « {name} » a été supprimée et retirée de {count} notes
   colors:
     title: Couleurs des notes
@@ -541,7 +515,6 @@ settings:
     ask_delete_unused: Supprimer la couleur {color} ?
     ask_delete_text:
       one: Supprimer la couleur {color} ? {count} note la perdra.
-      many: Supprimer la couleur {color} ? {count} notes la perdront.
       other: Supprimer la couleur {color} ? {count} notes la perdront.
     deleted: La couleur {color} a été supprimée
   done_group: Tâches terminées
@@ -585,7 +558,6 @@ settings:
     after: Après
     days:
       one: jour
-      many: jours
       other: jours
     days_field: Jours dans la corbeille
     invalid_days: 'Entrez un nombre entier de jours de 1 à {max}. La valeur reste : {current}.'
@@ -593,20 +565,16 @@ settings:
     ask_purge: Supprimer définitivement ?
     ask_purge_text:
       one: '{count} note dans la corbeille depuis {period} ou plus sera supprimée définitivement maintenant.'
-      many: '{count} notes dans la corbeille depuis {period} ou plus seront supprimées définitivement maintenant.'
       other: '{count} notes dans la corbeille depuis {period} ou plus seront supprimées définitivement maintenant.'
     period:
       one: '{count} jour'
-      many: '{count} jours'
       other: '{count} jours'
     ask_empty: Vider la corbeille ?
     ask_empty_text:
       one: Supprimer définitivement {count} note de la corbeille ?
-      many: Supprimer définitivement {count} notes de la corbeille ?
       other: Supprimer définitivement {count} notes de la corbeille ?
     emptied:
       one: La corbeille a été vidée ({count} note)
-      many: La corbeille a été vidée ({count} notes)
       other: La corbeille a été vidée ({count} notes)
   help:
     title: Documentation
