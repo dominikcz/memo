@@ -1,28 +1,56 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { fromInputValue, suggestedDue, toInputValue } from '../domain/reminder.ts';
+	import DueInput from '../components/DueInput.svelte';
+	import { suggestedDue } from '../domain/reminder.ts';
 	import { m } from '../paraglide/messages.js';
+	import { notificationOffer } from '../state/reminders.ts';
 
 	interface Props {
 		/** Current due date; the parent recreates the panel for another task. */
 		value: string | null;
-		onsave: (remindAt: string | null) => void;
+		onchange: (remindAt: string | null) => void;
+		/** The parent also closes the panel when its text gets the focus back. */
+		onclose: () => void;
 	}
 
-	let { value, onsave }: Props = $props();
+	let { value, onchange, onclose }: Props = $props();
 
-	let input = $state(untrack(() => toInputValue(value ?? suggestedDue())));
+	const offerNotifications = notificationOffer();
+
+	function save(remindAt: string | null) {
+		onchange(remindAt);
+		offerNotifications(remindAt);
+	}
+
+	const open = (input: HTMLInputElement) =>
+		untrack(() => {
+			if (!value) save(suggestedDue());
+			input.focus();
+		});
 </script>
 
 <div class="reminder-panel" role="group" aria-label={m['toolbar.task_due_date']()}>
 	<label>
 		{m['toolbar.task_due_date']()}
-		<input type="datetime-local" bind:value={input} />
+		<DueInput
+			{value}
+			onchange={save}
+			onkeydown={(event: KeyboardEvent) => {
+				if (event.key !== 'Enter' && event.key !== 'Escape') return;
+				event.preventDefault();
+				onclose();
+			}}
+			{@attach open}
+		/>
 	</label>
-	<button type="button" class="button primary" onclick={() => onsave(fromInputValue(input))}>
-		{m['toolbar.set_due_date']()}
-	</button>
-	<button type="button" class="button" onclick={() => onsave(null)}>
+	<button
+		type="button"
+		class="button"
+		onclick={() => {
+			onchange(null);
+			onclose();
+		}}
+	>
 		{m['toolbar.remove_due_date']()}
 	</button>
 </div>

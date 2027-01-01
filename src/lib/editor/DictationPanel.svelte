@@ -20,6 +20,15 @@
 
 	let { phase, interim, local, language, onlanguage, onstop }: Props = $props();
 
+	let height = $state(0);
+
+	// Messages appear at the bottom too, and would cover the panel: `Notices` puts them above it.
+	$effect(() => {
+		const { style } = document.documentElement;
+		style.setProperty('--dictation-space', `${height + 30}px`);
+		return () => style.removeProperty('--dictation-space');
+	});
+
 	const languages = $derived.by(() => {
 		const known = dictationLanguages();
 		// The browser may prefer a variant that is not among the common ones.
@@ -28,7 +37,7 @@
 	});
 </script>
 
-<section class={['panel', phase]} aria-label={m['dictation.label']()}>
+<section class={['panel', phase]} aria-label={m['dictation.label']()} bind:offsetHeight={height}>
 	<span class="mic" aria-hidden="true"><Mic size={22} /></span>
 	<div class="middle">
 		<div class="text" aria-live="polite">

@@ -21,7 +21,7 @@
 	import type { Editor } from '@tiptap/core';
 	import { m } from '../paraglide/messages.js';
 	import type { MediaKind, PickedFile } from '../platform/types.ts';
-	import { indent, outdent, setTaskAttribute, type ToolbarState } from './commands.ts';
+	import { indent, outdent, setImportant, type ToolbarState } from './commands.ts';
 	import MediaButtons from './MediaButtons.svelte';
 	import ToolbarButton from './ToolbarButton.svelte';
 
@@ -123,7 +123,7 @@
 			pressed={state.important}
 			filled={state.important}
 			disabled={state.taskPosition === null}
-			onclick={() => setTaskAttribute(editor, 'important', !state.important)}
+			onclick={() => setImportant(editor, !state.important)}
 		/>
 		<ToolbarButton
 			label={m['toolbar.task_due_date']()}

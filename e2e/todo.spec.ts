@@ -228,7 +228,6 @@ test.describe('TODO editor', () => {
 		await field(page, 0).click();
 		await button(page, 'Task due date').click();
 		await page.locator('.reminder-panel input').fill('2027-01-15T09:30');
-		await button(page, 'Set reminder').click();
 		await expect(taskRows(page)).toContainText(/9:30\sAM/);
 		await save(page);
 

@@ -15,8 +15,12 @@
 		expand
 		visibleToasts={4}
 		gap={10}
-		offset={20}
-		mobileOffset={{ left: 12, right: 12, bottom: 'calc(88px + env(safe-area-inset-bottom))' }}
+		offset={{ bottom: 'max(20px, var(--dictation-space, 0px))' }}
+		mobileOffset={{
+			left: 12,
+			right: 12,
+			bottom: 'calc(max(88px, var(--dictation-space, 0px)) + env(safe-area-inset-bottom))'
+		}}
 		closeButton
 		closeButtonAriaLabel={m['app.dismiss']()}
 		containerAriaLabel={m['app.messages']()}

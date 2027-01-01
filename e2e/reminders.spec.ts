@@ -4,6 +4,13 @@ import { button, card, messages, question, seed, useSettings } from './helpers.t
 const settingsToggle = (page: Page) =>
 	page.getByRole('checkbox', { name: 'Remind me about due dates' });
 
+/** Into a focused field for a date; the order of the day and the month depends on the system. */
+async function typeYear(page: Page, year: string) {
+	await page.keyboard.press('Tab');
+	await page.keyboard.press('Tab');
+	await page.keyboard.type(year);
+}
+
 type Shown = { title: string; body?: string };
 type Recording = typeof globalThis & { shown: Shown[]; failures: number };
 
@@ -131,6 +138,64 @@ test.describe('Reminders', () => {
 		await expect(page.getByLabel('Task due date', { exact: true }).last()).toHaveValue(
 			'2027-01-15T10:00'
 		);
+	});
+
+	for (const type of ['note', 'todo'] as const) {
+		test(`the due date of a task is kept at once (${type})`, async ({ page }) => {
+			await page.clock.install({ time: new Date('2027-01-15T09:10:00') });
+			await seed(page, [{ title: 'Plans', type, body: '- [ ] Buy milk\n- [ ] Call Ann' }]);
+			await card(page, 'Plans').click();
+			const text = (index: number) =>
+				type === 'note'
+					? page.locator('.ProseMirror li p').nth(index)
+					: page.getByRole('textbox', { name: 'Task', exact: true }).nth(index);
+			const panel = page.getByRole('group', { name: 'Task due date' });
+			const field = panel.getByLabel('Task due date');
+			const due = page.locator('.due, .task-reminder').filter({ visible: true });
+
+			await text(0).click();
+			await button(page, 'Task due date').click();
+			await expect(field).toBeFocused();
+			await expect(field).toHaveValue('2027-01-15T10:00');
+			await expect(due).toHaveText(/10:00\sAM/);
+			await typeYear(page, '2028');
+			await expect(field).toHaveValue('2028-01-15T10:00');
+			await expect(due).toHaveText(/2028/);
+
+			await text(1).click();
+			await expect(panel).toBeHidden();
+			await due.click();
+			await expect(field).toHaveValue('2028-01-15T10:00');
+			await button(page, 'Remove reminder').click();
+			await expect(panel).toBeHidden();
+			await expect(due).toHaveCount(0);
+		});
+	}
+
+	test('each new reminder asks about notifications that are off', async ({ page }) => {
+		await seed(page, [{ title: 'Plans', type: 'todo', body: '- [ ] Buy milk' }]);
+		await card(page, 'Plans').click();
+		const question = messages(page).getByText('Notifications are off', { exact: false });
+		await button(page, 'Advanced').click();
+		await button(page, 'Add reminder').click();
+		await expect(question).toBeVisible();
+		await messages(page).getByRole('button', { name: 'Dismiss message' }).click();
+		await expect(question).toBeHidden();
+
+		await page.getByRole('textbox', { name: 'Task', exact: true }).click();
+		await button(page, 'Task due date').click();
+		await expect(question).toBeVisible();
+	});
+
+	test('a year can be typed into the reminder of a note', async ({ page }) => {
+		await page.clock.install({ time: new Date('2027-01-15T09:10:00') });
+		await page.goto('note');
+		await button(page, 'Advanced').click();
+		await button(page, 'Add reminder').click();
+		const field = page.getByLabel('Reminder', { exact: true });
+		await field.focus();
+		await typeYear(page, '2028');
+		await expect(field).toHaveValue('2028-01-15T10:00');
 	});
 
 	test('a card shows the date at its task, and below the date of the note', async ({ page }) => {

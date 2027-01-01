@@ -224,7 +224,6 @@ toolbar:
   add_video: Přidat video
   record: Nahrát
   dictate: Diktovat
-  set_due_date: Nastavit
   remove_due_date: Odebrat termín
 
 todo:

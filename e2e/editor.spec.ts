@@ -98,7 +98,6 @@ test.describe('Editor', () => {
 		await button(page, 'Important task').click();
 		await button(page, 'Task due date').click();
 		await page.locator('.reminder-panel input').fill('2027-01-15T09:30');
-		await button(page, 'Set reminder').click();
 		await save(page);
 
 		expect(await bodyOf(page)).toBe('- [ ] ★ call [remind:2027-01-15 09:30]');
@@ -299,6 +298,16 @@ test.describe('Dictation', () => {
 		await expect(panel).toHaveCount(0);
 		await button(page, 'Dictate').click();
 		await expect(language).toHaveValue('pl-PL');
+		// The message is still there, above the panel, on a phone too.
+		for (const width of [1280, 390]) {
+			await page.setViewportSize({ width, height: 700 });
+			await expect
+				.poll(async () => {
+					const message = (await errorMessages(page).boundingBox())!;
+					return message.y + message.height <= (await panel.boundingBox())!.y;
+				})
+				.toBe(true);
+		}
 		await button(page, 'Stop').click();
 		await expect(panel).toHaveCount(0);
 	});

@@ -31,18 +31,11 @@ export const outdent = (editor: Editor) => {
 };
 
 /** Changes only the task under the cursor - not its parents or the whole note. */
-export function setTaskAttribute(
-	editor: Editor,
-	name: 'important' | 'remindAt',
-	value: boolean | string | null,
-	position = currentItem(editor.state, ['taskItem'])?.start
-): boolean {
-	if (position === undefined || editor.state.doc.nodeAt(position)?.type.name !== 'taskItem') {
-		return false;
-	}
-	editor.view.dispatch(editor.state.tr.setNodeAttribute(position, name, value));
+export function setImportant(editor: Editor, important: boolean) {
+	const position = currentItem(editor.state, ['taskItem'])?.start;
+	if (position === undefined) return;
+	editor.view.dispatch(editor.state.tr.setNodeAttribute(position, 'important', important));
 	editor.view.focus();
-	return true;
 }
 
 /** Active only for a non-empty selection that is fully covered by the mark. */

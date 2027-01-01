@@ -48,7 +48,7 @@ Click a task and press <span class="icon i-star"></span> **Important task** to s
 
 ## Due dates
 
-Click a task, press <span class="icon i-bell"></span> **Task due date**, check the day and time and press **Set reminder**. A new date starts at the next full hour. **Remove reminder** takes it away again.
+Click a task, press <span class="icon i-bell"></span> **Task due date**, and change the day and time if needed. A new date starts at the next full hour, and every change is kept at once. **Remove reminder** takes it away again. To close the panel, click the task or the bell.
 
 A whole note or list can have a date too: open **Advanced** below the editor and press **Add reminder**.
 

@@ -10,8 +10,9 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
-	// The documentation is a package of its own, with its own style; the Android project is Java.
-	globalIgnores(['doc/', 'android/']),
+	// The documentation is a package of its own, with its own style; the Android project is Java;
+	// _dbg has local notes and drafts, kept out of Git.
+	globalIgnores(['doc/', 'android/', '_dbg/']),
 	js.configs.recommended,
 	ts.configs.recommendedTypeChecked,
 	svelte.configs.recommended,

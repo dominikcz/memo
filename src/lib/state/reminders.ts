@@ -9,8 +9,6 @@ import { dateStyle, settings, updateSettings } from './settings.svelte.ts';
 /** How often the running app looks for what became due. */
 export const REMINDER_INTERVAL = 15_000;
 
-let offered = false;
-
 function explainBlocked() {
 	notices.offer('reminders', platform().texts.remindersBlocked());
 }
@@ -25,21 +23,24 @@ async function turnOn() {
 }
 
 /**
- * To be called when a due date is set: without notifications Memo would say nothing about it. Asks
- * once, not to nag someone who does not want them.
+ * For a due date being set: without notifications Memo would say nothing about it. What it returns
+ * is to be called at every change of that date, and asks once.
  */
-export function offerNotifications(remindAt: string | null) {
-	const { notifications } = platform();
-	if (offered || !remindAt || parseDateTime(remindAt) <= new Date()) return;
-	if (!notifications.supported()) return;
-	const permission = notifications.permission();
-	if (settings.notifications && permission === 'granted') return;
-	offered = true;
-	if (permission === 'denied') return explainBlocked();
-	notices.offer('reminders', m['reminders.off'](), {
-		label: m['reminders.turn_on'](),
-		onClick: () => void turnOn()
-	});
+export function notificationOffer() {
+	let offered = false;
+	return (remindAt: string | null) => {
+		const { notifications } = platform();
+		if (offered || !remindAt || parseDateTime(remindAt) <= new Date()) return;
+		if (!notifications.supported()) return;
+		const permission = notifications.permission();
+		if (settings.notifications && permission === 'granted') return;
+		offered = true;
+		if (permission === 'denied') return explainBlocked();
+		notices.offer('reminders', m['reminders.off'](), {
+			label: m['reminders.turn_on'](),
+			onClick: () => void turnOn()
+		});
+	};
 }
 
 async function announce() {

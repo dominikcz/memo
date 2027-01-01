@@ -30,7 +30,6 @@
 	import type { MediaKind, PickedFile } from '../platform/types.ts';
 	import { dialogs } from '../state/dialogs.svelte.ts';
 	import { notices } from '../state/notices.svelte.ts';
-	import { offerNotifications } from '../state/reminders.ts';
 	import { dateStyle, settings } from '../state/settings.svelte.ts';
 	import { deferred } from './deferred.ts';
 	import { spacing } from './dictation.ts';
@@ -221,6 +220,9 @@
 		void focus(id);
 		return true;
 	}
+
+	/** The panel takes the focus; giving it back to an item closes it. */
+	const toggleReminder = (id: number | null) => (reminderId = reminderId === id ? null : id);
 
 	function addBelow(id: number) {
 		const index = indexOf(id);
@@ -461,7 +463,7 @@
 					label={m['toolbar.task_due_date']()}
 					icon={Bell}
 					disabled={!active}
-					onclick={() => (reminderId = activeId)}
+					onclick={() => toggleReminder(activeId)}
 				/>
 			</div>
 		</div>
@@ -471,10 +473,10 @@
 		{#key reminderRow.id}
 			<ReminderPanel
 				value={reminderRow.remindAt}
-				onsave={(remindAt: string | null) => {
-					change(reminderRow.id, { remindAt });
+				onchange={(remindAt: string | null) => change(reminderRow.id, { remindAt }, true)}
+				onclose={() => {
+					void focus(reminderRow.id);
 					reminderId = null;
-					offerNotifications(remindAt);
 				}}
 			/>
 		{/key}
@@ -560,11 +562,14 @@
 							{@attach register(row.id)}
 							oninput={(event) =>
 								change(row.id, { text: event.currentTarget.value.replace(/\n/g, ' ') }, true)}
-							onfocus={() => (activeId = row.id)}
+							onfocus={() => {
+								activeId = row.id;
+								reminderId = null;
+							}}
 							onkeydown={(event) => onkeydown(event, row)}></textarea>
 					</div>
 					{#if row.remindAt}
-						<button type="button" class="due" onclick={() => (reminderId = row.id)}>
+						<button type="button" class="due" onclick={() => toggleReminder(row.id)}>
 							<Bell size="1em" />
 							{formatDate(parseDateTime(row.remindAt), dateStyle(), { withTime: true })}
 						</button>

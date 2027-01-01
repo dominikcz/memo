@@ -211,7 +211,6 @@ toolbar:
   add_video: Ajouter une vidéo
   record: Enregistrer
   dictate: Dicter
-  set_due_date: Définir
   remove_due_date: Retirer l’échéance
 
 todo:

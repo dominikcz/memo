@@ -211,7 +211,6 @@ toolbar:
   add_video: Video hinzufügen
   record: Aufnehmen
   dictate: Diktieren
-  set_due_date: Festlegen
   remove_due_date: Termin entfernen
 
 todo:

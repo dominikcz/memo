@@ -216,7 +216,6 @@ toolbar:
   add_video: Add video
   record: Record
   dictate: Dictate
-  set_due_date: Set reminder
   remove_due_date: Remove reminder
 
 todo:

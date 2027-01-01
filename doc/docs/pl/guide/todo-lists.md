@@ -48,7 +48,7 @@ Kliknij zadanie i naciśnij <span class="icon i-star"></span> **Ważne zadanie**
 
 ## Terminy {#due-dates}
 
-Kliknij zadanie, naciśnij <span class="icon i-bell"></span> **Termin zadania**, sprawdź dzień i godzinę, a potem naciśnij **Ustaw przypomnienie**. Nowy termin zaczyna się od najbliższej pełnej godziny. **Usuń przypomnienie** go zdejmuje.
+Kliknij zadanie, naciśnij <span class="icon i-bell"></span> **Termin zadania**, i w razie potrzeby zmień dzień lub godzinę. Nowy termin zaczyna się od najbliższej pełnej godziny, a każda zmiana zapisuje się od razu. **Usuń przypomnienie** go zdejmuje. Aby zamknąć panel, kliknij zadanie albo dzwonek.
 
 Termin może mieć też cała notatka lub lista: otwórz **Zaawansowane** pod edytorem i naciśnij **Dodaj przypomnienie**.
 

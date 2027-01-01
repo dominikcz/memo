@@ -224,7 +224,6 @@ toolbar:
   add_video: Додати відео
   record: Записати
   dictate: Диктувати
-  set_due_date: Установити
   remove_due_date: Вилучити термін
 
 todo:

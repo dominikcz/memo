@@ -25,7 +25,7 @@
 		type NoteStatus,
 		type NoteType
 	} from '../domain/note.ts';
-	import { fromInputValue, suggestedDue, toInputValue } from '../domain/reminder.ts';
+	import { suggestedDue } from '../domain/reminder.ts';
 	import type { PaletteColor } from '../domain/palette.ts';
 	import TodoEditor from '../editor/TodoEditor.svelte';
 	import { deferred } from '../editor/deferred.ts';
@@ -39,7 +39,7 @@
 	import { dialogs } from '../state/dialogs.svelte.ts';
 	import { noteList } from '../state/note-list.svelte.ts';
 	import { notices } from '../state/notices.svelte.ts';
-	import { offerNotifications } from '../state/reminders.ts';
+	import { notificationOffer } from '../state/reminders.ts';
 	import { settings } from '../state/settings.svelte.ts';
 	import { copyFormatted, exportToFiles, share } from '../state/transfer.ts';
 	import { offerUndo } from '../state/undo.ts';
@@ -49,6 +49,7 @@
 	import AddColor from './AddColor.svelte';
 	import AddLabel from './AddLabel.svelte';
 	import DropdownMenu from './DropdownMenu.svelte';
+	import DueInput from './DueInput.svelte';
 	import type { MenuItem } from './menu.ts';
 	import PageHeader from './PageHeader.svelte';
 
@@ -79,11 +80,13 @@
 	let newLabel = $state('');
 	// Stays while the field is being edited, when its value is incomplete for a moment.
 	let reminderShown = $state(!!initial.remindAt);
+	let offerNotifications = notificationOffer();
 
 	/** With a date filled in already, the picker of the system opens with it selected. */
 	function addReminder() {
 		draft.remindAt = suggestedDue();
 		reminderShown = true;
+		offerNotifications = notificationOffer();
 		offerNotifications(draft.remindAt);
 	}
 
@@ -580,16 +583,13 @@
 					<div class="field">
 						<label for="{uid}-reminder">{m['editor.reminder']()}</label>
 						<div class="row due">
-							<input
+							<DueInput
 								id="{uid}-reminder"
-								type="datetime-local"
-								bind:value={
-									() => toInputValue(draft.remindAt),
-									(value) => {
-										draft.remindAt = fromInputValue(value);
-										offerNotifications(draft.remindAt);
-									}
-								}
+								value={draft.remindAt}
+								onchange={(remindAt: string | null) => {
+									draft.remindAt = remindAt;
+									offerNotifications(remindAt);
+								}}
 							/>
 							<button type="button" class="button" onclick={removeReminder}>
 								{m['editor.remove_reminder']()}

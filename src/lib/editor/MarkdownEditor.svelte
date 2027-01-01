@@ -8,14 +8,7 @@
 	import { m } from '../paraglide/messages.js';
 	import type { MediaKind, PickedFile } from '../platform/types.ts';
 	import { notices } from '../state/notices.svelte.ts';
-	import { offerNotifications } from '../state/reminders.ts';
-	import {
-		indent,
-		outdent,
-		readToolbarState,
-		setTaskAttribute,
-		type ToolbarState
-	} from './commands.ts';
+	import { indent, outdent, readToolbarState, type ToolbarState } from './commands.ts';
 	import { deferred } from './deferred.ts';
 	import { spacing } from './dictation.ts';
 	import EditorToolbar from './EditorToolbar.svelte';
@@ -34,21 +27,32 @@
 
 	let editor = $state.raw<Editor | null>(null);
 	let toolbar = $state.raw<ToolbarState | null>(null);
-	let reminder = $state.raw<{ position: number; value: string | null } | null>(null);
+	let reminder = $state.raw<{ id: number; position: number; value: string | null } | null>(null);
+	let lastReminder = 0;
 
 	const changes = deferred(() => editor && onchange(docToMarkdown(editor.getJSON())));
 	export const flush = changes.flush;
 	onDestroy(changes.cancel);
 
-	function openReminder(position: number) {
+	function readReminder(id: number, position: number) {
 		const node = editor?.state.doc.nodeAt(position);
-		if (node) reminder = { position, value: node.attrs.remindAt as string | null };
+		if (node?.type.name !== 'taskItem') return null;
+		return { id, position, value: node.attrs.remindAt as string | null };
+	}
+
+	/** The panel takes the focus; giving it back to the text closes it. */
+	function toggleReminder(position: number) {
+		reminder = reminder?.position === position ? null : readReminder(++lastReminder, position);
 	}
 
 	function saveReminder(remindAt: string | null) {
-		if (editor && reminder) setTaskAttribute(editor, 'remindAt', remindAt, reminder.position);
+		if (!editor || !reminder) return;
+		editor.view.dispatch(editor.state.tr.setNodeAttribute(reminder.position, 'remindAt', remindAt));
+	}
+
+	function closeReminder() {
 		reminder = null;
-		offerNotifications(remindAt);
+		editor?.view.focus();
 	}
 
 	/** Images go where the cursor is, recordings to the end. */
@@ -153,7 +157,7 @@
 			const instance = new Editor({
 				element,
 				extensions: memoExtensions({
-					taskItem: createTaskItem(openReminder),
+					taskItem: createTaskItem(toggleReminder),
 					image: MemoImage,
 					recording: MemoRecording
 				}),
@@ -169,8 +173,14 @@
 					handleDrop: (_view: EditorView, event: DragEvent) =>
 						takeImages(imageFiles(event.dataTransfer?.files))
 				},
-				onTransaction: ({ editor: current }) => {
+				onTransaction: ({ editor: current, transaction }) => {
 					toolbar = readToolbarState(current);
+					if (reminder && transaction.docChanged) {
+						reminder = readReminder(reminder.id, transaction.mapping.map(reminder.position));
+					}
+				},
+				onFocus: () => {
+					reminder = null;
 				},
 				onUpdate: changes.schedule
 			});
@@ -193,13 +203,13 @@
 			onmedia={addMedia}
 			onrecord={addRecording}
 			ondictate={dictate}
-			onreminder={openReminder}
+			onreminder={toggleReminder}
 		/>
 	{/if}
 
 	{#if reminder}
-		{#key reminder}
-			<ReminderPanel value={reminder.value} onsave={saveReminder} />
+		{#key reminder.id}
+			<ReminderPanel value={reminder.value} onchange={saveReminder} onclose={closeReminder} />
 		{/key}
 	{/if}
 
