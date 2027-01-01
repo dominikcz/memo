@@ -2,6 +2,7 @@
 	"name": "memo",
 	"version": "0.9.42",
 	"private": true,
+	"license": "GPL-3.0-or-later",
 	"type": "module",
 	"imports": {
 		"#lib": "./src/lib/index.js",

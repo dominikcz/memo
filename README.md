@@ -95,3 +95,9 @@ More about it is in the guide: [Privacy and storage](doc/docs/guide/privacy.md).
 ## For developers
 
 Running your own copy, hosting, the data format and the code are described in the [technical documentation](TECHNICAL.md).
+
+## License
+
+Memo is free software: you can use, study, share and change it under the [GNU General Public License](LICENSE), version 3 or later. An [additional permission](APP-STORE-EXCEPTION.md) allows distributing it through app stores. See [CONTRIBUTING.md](CONTRIBUTING.md) if you want to help.
+
+Copyright (C) 2026-2027 Dominik Czechowski
