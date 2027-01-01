@@ -1,4 +1,5 @@
 /** Choosing files with the dialog every browser has; it gives their contents, not a reference. */
+import { onAndroid } from './browser.ts';
 import { mimeFromName } from '../domain/files.ts';
 import { m } from '../paraglide/messages.js';
 import type { MediaKind, PickedFile } from './types.ts';
@@ -23,8 +24,7 @@ export function openFileDialog(options: { accept?: string; multiple?: boolean })
  * Android knows some sounds only as files of an unknown type, also `.weba`, the recordings of Memo,
  * and lets the user choose nothing but what was asked for.
  */
-export const asksForUnknown = (kind: MediaKind) =>
-	kind === 'audio' && /Android/.test(navigator.userAgent);
+export const asksForUnknown = (kind: MediaKind) => kind === 'audio' && onAndroid();
 
 /** The file with the type its name tells where the system gave one of another kind. */
 export function withTypeOf(kind: MediaKind, file: File): File {

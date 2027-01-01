@@ -10,8 +10,13 @@ import { dateStyle, settings, updateSettings } from './settings.svelte.ts';
 export const REMINDER_INTERVAL = 15_000;
 
 function explainBlocked() {
-	notices.offer('reminders', platform().texts.remindersBlocked());
+	notices.offer('reminders', platform().texts.remindersBlocked(), {
+		refuse: { label: m['reminders.never_show'](), onClick: stopOffering }
+	});
 }
+
+/** The settings remain the place to turn notifications on. */
+const stopOffering = () => updateSettings({ notifications: false, offerNotifications: false });
 
 async function turnOn() {
 	try {
@@ -33,12 +38,12 @@ export function notificationOffer() {
 		if (offered || !remindAt || parseDateTime(remindAt) <= new Date()) return;
 		if (!notifications.supported()) return;
 		const permission = notifications.permission();
-		if (settings.notifications && permission === 'granted') return;
+		if (settings.notifications ? permission === 'granted' : !settings.offerNotifications) return;
 		offered = true;
 		if (permission === 'denied') return explainBlocked();
 		notices.offer('reminders', m['reminders.off'](), {
-			label: m['reminders.turn_on'](),
-			onClick: () => void turnOn()
+			accept: { label: m['reminders.turn_on'](), onClick: () => void turnOn() },
+			refuse: { label: m['reminders.never_ask'](), onClick: stopOffering }
 		});
 	};
 }

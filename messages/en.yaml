@@ -258,6 +258,7 @@ dictation:
   network: The speech service of your browser cannot be reached. Some versions of Microsoft Edge have this problem; check the connection or try Chrome or Firefox
   not_allowed: Access to the microphone was denied
   service_not_allowed: The browser does not allow speech recognition
+  service_blocked: 'The speech service of your phone is not allowed to use the microphone. Open the settings of your phone, find “Speech Recognition and Synthesis from Google” among the apps (on Android 11 and older: “Google”), allow it to use the microphone and try again'
   no_microphone: No working microphone was found
   language_not_supported: Speech recognition does not support the chosen language ({language})
 
@@ -286,10 +287,12 @@ recorder:
   nothing_recorded: Nothing was recorded
   no_picture: The camera gave no picture yet
   microphone_blocked: 'Access to the microphone is blocked. To allow it, tap the icon at the start of the address bar, change the permission for the microphone and press “Try again”. An installed app has no address bar: do this with Memo open in the browser'
+  microphone_blocked_phone: 'Access to the microphone is blocked. First open the settings of your phone, find your browser among the apps and allow it to use the microphone. If that is not enough, tap the icon at the start of the address bar, allow it there too and try again. An installed app has no address bar: do this with Memo open in the browser'
   microphone_missing: No microphone found
   microphone_busy: The microphone is being used by another application
   microphone_failed: 'Cannot use the microphone: {reason}'
   camera_blocked: 'Access to the camera is blocked. To allow it, tap the icon at the start of the address bar, change the permission for the camera and press “Try again”. An installed app has no address bar: do this with Memo open in the browser'
+  camera_blocked_phone: 'Access to the camera is blocked. First open the settings of your phone, find your browser among the apps and allow it to use the camera. If that is not enough, tap the icon at the start of the address bar, allow it there too and try again. An installed app has no address bar: do this with Memo open in the browser'
   camera_missing: No camera found
   camera_busy: The camera is being used by another application
   camera_failed: 'Cannot use the camera: {reason}'
@@ -299,6 +302,8 @@ reminders:
   on_text: Memo will tell you here when something is due
   off: Notifications are off. Should Memo notify you when this is due?
   turn_on: Turn on
+  never_ask: Don't ask again
+  never_show: Don't show again
   blocked: Notifications are blocked, so Memo will not remind you. Allow them for this site in your browser, then turn them on in Settings, under Reminders
 
 share:

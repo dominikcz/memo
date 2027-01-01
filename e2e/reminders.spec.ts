@@ -20,8 +20,13 @@ const shown = (page: Page) =>
 		(globalThis as Recording).shown.toSorted((a, b) => a.title.localeCompare(b.title))
 	);
 
-// The headless shell, which Playwright uses by default, refuses notifications.
-test.use({ channel: 'chromium' });
+// The headless shell, which Playwright uses by default for Chromium, refuses notifications.
+test.use({
+	channel: [
+		async ({ browserName }, use) => use(browserName === 'chromium' ? 'chromium' : undefined),
+		{ scope: 'worker' }
+	]
+});
 
 test.describe('Reminders', () => {
 	// Not read with `getNotifications()`: Chromium drops a notification from that list for good
@@ -185,6 +190,16 @@ test.describe('Reminders', () => {
 		await page.getByRole('textbox', { name: 'Task', exact: true }).click();
 		await button(page, 'Task due date').click();
 		await expect(question).toBeVisible();
+
+		await messages(page).getByRole('button', { name: "Don't ask again" }).click();
+		await expect(question).toBeHidden();
+		await button(page, 'Remove reminder').last().click();
+		await page.reload();
+		await button(page, 'Advanced').click();
+		await page.getByRole('textbox', { name: 'Task', exact: true }).click();
+		await button(page, 'Task due date').click();
+		await expect(page.getByRole('group', { name: 'Task due date' })).toBeVisible();
+		await expect(messages(page)).toHaveCount(0);
 	});
 
 	test('a year can be typed into the reminder of a note', async ({ page }) => {

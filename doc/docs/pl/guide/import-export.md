@@ -9,7 +9,7 @@ Pod spodem Twoje notatki to zwykły Markdown, format, który czyta wiele innych 
 
 ## Kopia zapasowa {#making-a-backup}
 
-Memo trzyma notatki w jednej przeglądarce i nigdzie indziej, więc warto robić to co jakiś czas.
+Memo trzyma notatki w jednej przeglądarce albo w aplikacji i nigdzie indziej, więc warto robić to co jakiś czas.
 
 <Steps>
 
@@ -59,6 +59,8 @@ Nic nie zostanie nadpisane:
 ## Przenosiny na inne urządzenie {#moving-to-another-device}
 
 Zrób kopię na starym urządzeniu, wyślij plik ZIP na nowe i tam go zaimportuj. To kopia, a nie połączenie: późniejsze zmiany na jednym urządzeniu nie trafią na drugie.
+
+Tak samo zmienisz przeglądarkę albo przejdziesz z przeglądarki na aplikację na Androida w tym samym telefonie.
 
 ## Udostępnianie {#sharing}
 

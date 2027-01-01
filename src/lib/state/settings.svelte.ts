@@ -59,6 +59,8 @@ export interface Settings {
 	speechConsent: boolean;
 	/** Show a system notification when something is due. */
 	notifications: boolean;
+	/** Mention, when a due date is set, that notifications are off. */
+	offerNotifications: boolean;
 	/** When everything was last backed up, `null` = never. */
 	lastBackup: number | null;
 }
@@ -112,6 +114,7 @@ export function parseSettings(stored: Partial<Settings>, fallback: Settings): Se
 		onboarded: flag(stored.onboarded, fallback.onboarded),
 		speechConsent: flag(stored.speechConsent, fallback.speechConsent),
 		notifications: flag(stored.notifications, fallback.notifications),
+		offerNotifications: flag(stored.offerNotifications, fallback.offerNotifications),
 		lastBackup: typeof stored.lastBackup === 'number' ? stored.lastBackup : fallback.lastBackup
 	};
 }
@@ -143,6 +146,7 @@ function defaults(): Settings {
 		onboarded: false,
 		speechConsent: false,
 		notifications: false,
+		offerNotifications: true,
 		lastBackup: null
 	};
 }
@@ -154,7 +158,13 @@ export const settings = $state<Settings>(defaults());
 overwriteGetLocale(() => settings.language);
 
 /** What belongs to this device and not into a backup. */
-const DEVICE_ONLY = ['onboarded', 'speechConsent', 'notifications', 'lastBackup'];
+const DEVICE_ONLY = [
+	'onboarded',
+	'speechConsent',
+	'notifications',
+	'offerNotifications',
+	'lastBackup'
+];
 
 export const backupSettings = () =>
 	JSON.stringify(settings, (key, value: unknown) =>

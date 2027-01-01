@@ -33,4 +33,8 @@ The result is in the `build` folder: the app, and this documentation in `build/d
 
 Each person who opens your copy has their own notes in their own browser. You do not get to see them.
 
+::: warning Choose the address for good
+A browser keeps notes separately for each address. After a change of the domain, or from `http` to `https`, Memo starts empty, and everyone has to move their notes with a backup made at the old address.
+:::
+
 The structure of the code, the tests and other details are in the [technical documentation](https://github.com/dominikcz/memo/blob/main/TECHNICAL.md){target="_blank" rel="noopener"}.

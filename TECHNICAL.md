@@ -67,11 +67,15 @@ The app is meant for [F-Droid](https://f-droid.org), so everything in it has to 
 ## Quality
 
 ```sh
-npm run check      # types and Svelte
-npm run lint       # Prettier + ESLint
-npm run test:unit  # Vitest
-npm run test:e2e   # Playwright against a fresh static build
+npm run check          # types and Svelte
+npm run lint           # Prettier + ESLint
+npm run test:unit      # Vitest
+npm run test:e2e       # Playwright against a fresh static build, in Chromium
+npm run test:e2e:ff    # the same tests in Firefox, slower
+npm run test:e2e:full  # both, for CI
 ```
+
+While working, run `test:e2e`, and once it passes, `test:e2e:ff`. What the tests need from each browser, such as a fake camera, is set in `playwright.config.ts`.
 
 ## Structure
 
@@ -194,9 +198,13 @@ In the note editor a link to an audio or video attachment with plain text is a n
 
 Firefox does not mark the pieces of sound in a WebM file as places to start from, though all of them are. Chromium, and so the Android app, then cannot jump in such a recording, nor play it after having been idle. The marks are added when a recording is made, attached or imported (`storage/recordings.ts`); nothing else in the file changes. One stored earlier is repaired when it fails to play. A linked file is not touched: a repaired copy takes its place.
 
+On Android, Chrome hands dictation over to “Speech Recognition and Synthesis from Google” (`com.google.android.tts`; before Android 12, to the Google app), which has a permission for the microphone of its own. Without it the page gets `not-allowed`, as if it was refused itself. So `platform/speech.ts` asks for the state of the permission: when the page has it, the service is the one that lacks it. A browser that may not use the camera in the settings of the phone refuses every page at once, with the same error as for a blocked page, so the message there begins with those settings (`platform/recorder.ts`).
+
 Firefox on Android refuses a request for camera and microphone together, without asking, when the microphone is already allowed for the site. After such a refusal the recorder asks for the camera and the microphone one by one (`platform/recorder.ts`).
 
 ## Phone screens
+
+`translate="no"` in `app.html` keeps browsers from translating the page. Chrome does it without asking when set so, and replaces text that Svelte and the editor look after: old texts stay beside new ones. Memo has languages of its own.
 
 The viewport has `interactive-widget=resizes-content`, so the on-screen keyboard shrinks the page and what sits at its bottom (dictation panel, messages) stays visible. The system bars take the background color of the app: `meta[name=theme-color]` follows the theme (`state/settings.svelte.ts`), while the manifest, which cannot depend on it, has the dark one. An installed app may need a day or so to pick up a changed manifest.
 

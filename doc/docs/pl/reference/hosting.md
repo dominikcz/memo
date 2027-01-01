@@ -33,4 +33,8 @@ Wynik jest w folderze `build`: aplikacja oraz ta dokumentacja w `build/doc`.
 
 Każda osoba, która otworzy Twój egzemplarz, ma własne notatki w swojej przeglądarce. Ty ich nie zobaczysz.
 
+::: warning Wybierz adres na stałe
+Przeglądarka trzyma notatki osobno dla każdego adresu. Po zmianie domeny albo przejściu z `http` na `https` Memo jest puste, a każdy musi przenieść swoje notatki kopią zapasową zrobioną pod starym adresem.
+:::
+
 Budowę kodu, testy i inne szczegóły opisuje [dokumentacja techniczna](https://github.com/dominikcz/memo/blob/main/TECHNICAL.md){target="_blank" rel="noopener"} (po angielsku).

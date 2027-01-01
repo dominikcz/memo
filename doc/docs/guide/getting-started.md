@@ -5,7 +5,7 @@ order: 1
 
 # Getting started
 
-Memo runs in your browser. There is nothing to sign up for: open it and it is yours.
+Memo runs in your browser, and on Android also as an app of its own. There is nothing to sign up for: open it and it is yours.
 
 ## The first run
 
@@ -22,7 +22,7 @@ Memo asks three questions and then gets out of the way.
 </figure>
 </div>
 
-- **Language** is that of your browser, if Memo speaks it.
+- **Language** is that of your browser or phone, if Memo speaks it.
 - **Accent color** is used for buttons, links and selections.
 - **Layout** is either a single column (**List**) or cards side by side (**Grid**).
 
@@ -55,18 +55,39 @@ Press the plus button again and choose **TODO list** above the title. Type a tas
 
 If you picked the wrong kind, switch between **Note** and **TODO list** at any time. The text comes along.
 
+## Which version to choose
+
+Memo looks and works the same everywhere. What differs is where your notes are and what Memo can do when it is closed.
+
+| | In the browser | Installed from the browser | Android app |
+| --- | --- | --- | --- |
+| Runs on | Any modern browser | Computers, Android, iPhone and iPad | Android 8 or newer |
+| Notes are kept | In that browser | In the same browser; on an iPhone, apart from Safari | In the app's own storage |
+| Reminders | Only while Memo is running | Only while Memo is running | Also when Memo is closed |
+| Offline | After the first visit | After the first visit | Always |
+
+- **In the browser** is the quickest way to try Memo, and the easiest to lose notes with: see [What can delete your notes](./privacy#what-can-delete-your-notes).
+- **Installed from the browser** is a good choice on a computer and the best one on an iPhone.
+- **The Android app** is the safest place for notes on an Android phone, and the one to choose if you count on reminders. It is not in any store yet; for now you can [build it yourself](https://github.com/dominikcz/memo/blob/main/TECHNICAL.md#android-app){target="_blank" rel="noopener"}.
+
+They do not share notes, even on one device. To change from one to another, [take your notes along](./import-export#moving-to-another-device).
+
 ## Install it like an app
 
-Memo can have its own icon and window, on a computer as well as on a phone.
+The web version can have its own icon and window, on a computer as well as on a phone.
 
 - **Chrome or Edge on a computer:** use the install icon at the end of the address bar.
 - **Chrome on Android:** open the browser menu and choose to add Memo to the home screen.
 - **Safari on iPhone or iPad:** press Share, then **Add to Home Screen**.
 
+::: warning On an iPhone or iPad, install first and write later
+The installed Memo starts empty: it does not see what you wrote in Safari. If you already have notes there, make a backup in Safari and import it in the installed Memo.
+:::
+
 After the first visit Memo also opens without the internet, whether you install it or not.
 
 ## Before you trust it with everything
 
-Notes are kept in the browser you write them in. They do not show up on your other devices, and clearing the data of the site deletes them. That is the price of having no account and no cloud.
+Notes are kept only where you write them: in that browser, or in the app. They do not show up on your other devices. Clearing the data of the site, or uninstalling the app, deletes them. That is the price of having no account and no cloud.
 
 So make a copy from time to time. It takes a few clicks: see [Making a backup](./import-export#making-a-backup).

@@ -34,5 +34,33 @@ export default defineConfig({
 			]
 		}
 	},
-	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }]
+	projects: [
+		// In both, a generated tone and picture stand in for the microphone and the camera.
+		{
+			name: 'chromium',
+			use: {
+				...devices['Desktop Chrome'],
+				launchOptions: {
+					args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
+				}
+			}
+		},
+		{
+			name: 'firefox',
+			use: {
+				...devices['Desktop Firefox'],
+				launchOptions: {
+					firefoxUserPrefs: {
+						'media.navigator.streams.fake': true,
+						'media.navigator.permission.disabled': true,
+						// Reading the clipboard without a question.
+						'dom.events.testing.asyncClipboard': true,
+						// When the address of a link appears in the status bar, Firefox looks where the mouse
+						// is, and that of Playwright is nowhere: a button held down would be let go.
+						'browser.overlink-delay': 600_000
+					}
+				}
+			}
+		}
+	]
 });

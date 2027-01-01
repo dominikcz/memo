@@ -12,12 +12,10 @@ import {
 	save
 } from './helpers.ts';
 
-// A generated tone and picture stand in for the microphone and the camera.
+// Playwright cannot grant these in Firefox, where a setting in its configuration does.
 test.use({
-	launchOptions: {
-		args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
-	},
-	permissions: ['microphone', 'camera']
+	permissions: async ({ browserName }, use) =>
+		use(browserName === 'chromium' ? ['microphone', 'camera'] : [])
 });
 
 const dialog = (page: Page) => page.getByRole('dialog', { name: 'Record' });
@@ -134,9 +132,24 @@ test.describe('Recording', () => {
 		await expect(dialog(page).getByRole('alert')).toContainText(
 			'Access to the microphone is blocked'
 		);
+		await expect(dialog(page).getByRole('alert')).not.toContainText('settings of your phone');
 		await page.evaluate(() => (window as unknown as { allow: () => void }).allow());
 		await button(page, 'Try again').click();
 		await expect(button(page, 'Start recording')).toBeEnabled();
+	});
+
+	test('on a phone explains that the browser may lack the permission', async ({ page }) => {
+		await page.addInitScript(() => {
+			Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (Linux; Android 13)' });
+			navigator.mediaDevices.getUserMedia = () =>
+				Promise.reject(new DOMException('Permission denied', 'NotAllowedError'));
+		});
+		await startNote(page);
+		await button(page, 'Record').click();
+		await dialog(page).getByRole('button', { name: 'Photo' }).click();
+		await expect(dialog(page).getByRole('alert')).toContainText(
+			'Access to the camera is blocked. First open the settings of your phone'
+		);
 	});
 
 	test('a video of Firefox that was stored before is repaired when it fails', async ({ page }) => {

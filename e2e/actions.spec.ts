@@ -257,12 +257,17 @@ test.describe('Selecting several notes', () => {
 		await expect(button(page, 'More actions')).toBeFocused();
 	});
 
-	test('sharing without a share sheet offers the attachments as files', async ({ page }) => {
+	test('sharing without a share sheet offers the attachments as files', async ({
+		page,
+		browserName
+	}) => {
 		await page.addInitScript(() => {
 			delete window.showOpenFilePicker;
 			Object.defineProperty(navigator, 'share', { value: undefined });
 		});
-		await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+		if (browserName === 'chromium') {
+			await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+		}
 		await startNote(page);
 		await title(page).fill('Picture');
 		const chooser = page.waitForEvent('filechooser');

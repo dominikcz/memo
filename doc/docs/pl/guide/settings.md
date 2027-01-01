@@ -76,9 +76,9 @@ Podgląd to działająca lista. Odhacz coś i zobacz, co się stanie.
 
 ## Przypomnienia {#reminders}
 
-**Przypominaj mi o terminach** pokazuje powiadomienie systemowe, gdy nadejdzie termin notatki lub zadania. Przeglądarka najpierw pyta o zgodę. Powiadomienia są wyłączone, dopóki nie zaznaczysz tego pola, i dotyczą tylko tego urządzenia.
+**Przypominaj mi o terminach** pokazuje powiadomienie systemowe, gdy nadejdzie termin notatki lub zadania. Przeglądarka lub telefon najpierw pyta o zgodę. Powiadomienia są wyłączone, dopóki nie zaznaczysz tego pola, i dotyczą tylko tego urządzenia.
 
-Memo może to robić tylko wtedy, gdy działa. Telefon może uśpić je w tle; to, co Cię ominęło, zobaczysz po ponownym otwarciu Memo. Dotknij powiadomienia, aby otworzyć notatkę.
+Aplikacja na Androida robi to także wtedy, gdy jest zamknięta. Wersja web tylko wtedy, gdy działa, a telefon może uśpić ją w tle; to, co Cię ominęło, zobaczysz po ponownym otwarciu Memo. Dotknij powiadomienia, aby otworzyć notatkę.
 
 ## Kopia zapasowa {#backup}
 

@@ -12,10 +12,14 @@ Najpierw sprawdź, czy tylko ich nie widać:
 - Czy w wyszukiwarce coś jest wpisane albo wybrana jest etykieta?
 - Czy to właściwy widok? Zajrzyj też do widoków **Archiwum** i **Kosz**.
 - Czy to ta sama przeglądarka, ten sam profil i ten sam adres co wcześniej? Każde z nich ma własne notatki.
+- Czy masz i aplikację na Androida, i Memo w przeglądarce? Nie dzielą się notatkami.
+- Czy Memo jest zainstalowane z Safari na iPhonie? Na początku jest puste; wcześniejsze notatki są nadal w Safari.
 
-Jeśli dane strony zostały wyczyszczone, notatek nie da się odzyskać z Memo. Jeśli masz [kopię zapasową](/pl/guide/import-export#making-a-backup), zaimportuj ją.
+Jeśli dane strony zostały wyczyszczone albo aplikacja odinstalowana, notatek nie da się odzyskać z Memo. Jeśli masz [kopię zapasową](/pl/guide/import-export#making-a-backup), zaimportuj ją.
 
 ## Nie pojawia się nowa wersja {#a-new-version-does-not-show-up}
+
+To dotyczy wersji web; aplikacja na Androida zmienia się tylko po zainstalowaniu nowszej.
 
 Memo daje znać, gdy nowa wersja jest gotowa: naciśnij **Wczytaj** w komunikacie. Jeśli komunikatu nie ma, a na końcu ustawień wciąż jest stary numer wersji, zamknij wszystkie karty i okna Memo, a potem otwórz je ponownie. Samo odświeżenie strony nie wystarczy, a czyszczenie pamięci podręcznej nie pomaga.
 
@@ -29,7 +33,7 @@ Memo się nie synchronizuje. Notatki można [przenieść](/pl/guide/import-expor
 
 ## Widzę „Nie zapisano” {#it-says-not-saved}
 
-Przeglądarka nie mogła zapisać notatki, na przykład dlatego, że na urządzeniu skończyło się miejsce. Nie zamykaj jeszcze notatki: skopiuj tekst w bezpieczne miejsce, zwolnij trochę pamięci i naciśnij <kbd>Ctrl</kbd> + <kbd>S</kbd>, aby spróbować ponownie.
+Memo nie mogło zapisać notatki, na przykład dlatego, że na urządzeniu skończyło się miejsce. Nie zamykaj jeszcze notatki: skopiuj tekst w bezpieczne miejsce, zwolnij trochę pamięci i naciśnij <kbd>Ctrl</kbd> + <kbd>S</kbd>, aby spróbować ponownie.
 
 ## Nie widać zdjęcia lub nagrania {#a-picture-or-recording-does-not-show}
 
@@ -47,14 +51,17 @@ Dlaczego tak jest, wyjaśniają [Pliki połączone i kopie](/pl/guide/media#link
   Inna przeglądarka, na przykład Chrome, też może działać, ale nie ma notatek z tej. Jak je tam przenieść, opisują [Przenosiny na inne urządzenie](/pl/guide/import-export#moving-to-another-device).
 - **„Usługa mowy Twojej przeglądarki jest nieosiągalna”.** Sprawdź połączenie. Jeśli używasz Microsoft Edge, problem leży najpewniej po jego stronie: w niektórych wersjach usługa mowy odmawia połączenia. Do dyktowania użyj Chrome lub Firefoksa.
 - **Memo proponuje pobranie modelu języka.** Zgódź się, a od tej pory mowa będzie rozpoznawana na Twoim urządzeniu.
-- **Odmówiono dostępu do mikrofonu.** Zezwól na niego w przeglądarce, zwykle ikoną obok adresu, i sprawdź ustawienia prywatności systemu.
+- **Odmówiono dostępu do mikrofonu albo jest zablokowany.** Zezwól na niego w przeglądarce, zwykle ikoną obok adresu, i sprawdź ustawienia prywatności systemu. Na telefonie zrób to, co opisuje [Nagrywanie się nie zaczyna](#recording-does-not-start).
+- **Usługa mowy w telefonie nie ma dostępu do mikrofonu.** Android rozpoznaje mowę osobną aplikacją, która potrzebuje własnej zgody, nawet gdy nagrywanie działa. Otwórz ustawienia telefonu, przejdź do aplikacji, znajdź **Rozpoznawanie i synteza mowy od Google** (na Androidzie 11 i starszym **Google**), otwórz jej uprawnienia i zezwól na mikrofon.
 - **Zapisuje bzdury.** Dyktowanie spodziewa się języka, na który ustawione jest Memo, a mówienie w innym je myli. Wybierz swój w panelu dyktowania albo jako **Język dyktowania** w [ustawieniach](/pl/guide/settings#language).
 
 ## Nagrywanie się nie zaczyna {#recording-does-not-start}
 
 Memo mówi, co poszło nie tak: brak zgody, brak urządzenia albo urządzenie zajęte przez inny program. Zamknij wideorozmowy i inne aplikacje, które mogą używać kamery lub mikrofonu, a potem naciśnij **Spróbuj ponownie**.
 
-Jeśli dostęp jest zablokowany, dotknij lub kliknij ikonę na początku paska adresu, zmień uprawnienie dla kamery lub mikrofonu i naciśnij **Spróbuj ponownie**. Aplikacja na ekranie głównym nie ma paska adresu: otwórz Memo w tej samej przeglądarce i zrób to tam. Jeśli przeglądarka nie pokazuje nic do zmiany, sprawdź, czy system pozwala jej używać kamery i mikrofonu.
+Jeśli dostęp jest zablokowany, dotknij lub kliknij ikonę na początku paska adresu, zmień uprawnienie dla kamery lub mikrofonu i naciśnij **Spróbuj ponownie**. Na telefonie zgody może nie mieć sama przeglądarka. Odmawia wtedy od razu, bez pytania, a przy adresie nie ma czego zmienić. Otwórz ustawienia telefonu, przejdź do aplikacji, znajdź swoją przeglądarkę, otwórz jej uprawnienia i zezwól na aparat i mikrofon. Potem wróć do Memo i naciśnij **Spróbuj ponownie**.
+
+Aplikacja na ekranie głównym nie ma paska adresu: otwórz Memo w tej samej przeglądarce i zrób to tam.
 
 ## Pusty ekran przy wychodzeniu z aplikacji {#a-blank-screen-when-leaving-the-app}
 
@@ -73,8 +80,9 @@ Memo czyta Markdown, tekst, obrazy, dźwięk, wideo i pliki ZIP z taką zawarto�
 ## Memo nie przypomniało o terminie {#memo-did-not-remind-me}
 
 - **Czy powiadomienia są włączone?** Zaznacz **Przypominaj mi o terminach** w [ustawieniach](/pl/guide/settings#reminders). Od razu pojawi się powiadomienie na dowód, że to działa.
-- **Powiadomienie się wtedy nie pojawiło.** Sprawdź, czy system pozwala na powiadomienia z przeglądarki.
-- **Memo było zamknięte lub uśpione.** Może Cię powiadomić tylko wtedy, gdy działa. Telefon może zatrzymać je w tle; to, co Cię ominęło, zobaczysz po ponownym otwarciu.
+- **Powiadomienie się wtedy nie pojawiło.** Sprawdź, czy system pozwala na powiadomienia z przeglądarki, a w aplikacji na Androida na powiadomienia z Memo.
+- **Memo było zamknięte lub uśpione.** Wersja web może Cię powiadomić tylko wtedy, gdy działa. Telefon może zatrzymać ją w tle; to, co Cię ominęło, zobaczysz po ponownym otwarciu.
+- **Wymuszono zatrzymanie aplikacji na Androida** w ustawieniach telefonu. Android porzuca wtedy jej przypomnienia, dopóki znowu nie otworzysz Memo.
 
 Jeśli czegoś nie wolno Ci przegapić, ustaw też budzik.
 
@@ -84,4 +92,4 @@ Większości tłumaczeń nie sprawdziły jeszcze osoby, dla których to język o
 
 ## Coś innego {#something-else}
 
-Opisz to na [GitHubie](https://github.com/dominikcz/memo/issues){target="_blank" rel="noopener"}. Podaj przeglądarkę i wersję Memo, która jest na samym końcu ustawień.
+Opisz to na [GitHubie](https://github.com/dominikcz/memo/issues){target="_blank" rel="noopener"}. Podaj przeglądarkę albo to, że chodzi o aplikację na Androida, oraz wersję Memo, która jest na samym końcu ustawień.

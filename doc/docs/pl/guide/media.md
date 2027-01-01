@@ -35,7 +35,7 @@ W notatce obraz pojawia się w miejscu kursora, a nagranie na końcu tekstu, jak
 <Steps>
 
 1. **Naciśnij Nagraj**
-   Za pierwszym razem przeglądarka zapyta o dostęp do mikrofonu lub kamery. Pozwól na niego.
+   Za pierwszym razem przeglądarka lub telefon zapyta o dostęp do mikrofonu lub kamery. Pozwól na niego.
 
 2. **Wybierz Audio, Wideo lub Zdjęcie**
    Powiedz coś i popatrz na pasek. Jeśli się rusza, mikrofon działa. Na urządzeniu z dwiema kamerami jest przycisk, który je przełącza.
@@ -49,12 +49,12 @@ Przypadkowe naciśnięcie <kbd>Esc</kbd> lub powrót nie przerywa nagrywania.
 
 ## Dyktowanie {#dictation}
 
-Naciśnij <span class="icon i-mic"></span> **Dyktuj** i mów. Panel na dole pokazuje, że Memo słucha i co słyszy; tekst trafia tam, gdzie jest kursor, albo do bieżącego zadania. Na koniec naciśnij **Zatrzymaj**. Po dłuższej ciszy przeglądarka może zakończyć sama, a Memo da wtedy znać.
+Naciśnij <span class="icon i-mic"></span> **Dyktuj** i mów. Panel na dole pokazuje, że Memo słucha i co słyszy; tekst trafia tam, gdzie jest kursor, albo do bieżącego zadania. Na koniec naciśnij **Zatrzymaj**. Po dłuższej ciszy dyktowanie może zakończyć się samo, a Memo da wtedy znać.
 
 Mów w języku, na który ustawione jest Memo. Panel pokazuje, jaki to język, i tam możesz wybrać inny, także w trakcie dyktowania. Memo zapamięta go jako **Język dyktowania** w [ustawieniach](./settings#language).
 
 ::: info Dokąd trafia mój głos?
-To zależy od przeglądarki. Jeśli umie rozpoznawać mowę na urządzeniu, nic go nie opuszcza. W przeciwnym razie dźwięk trafia do usługi mowy przeglądarki, a Memo za pierwszym razem pyta o zgodę.
+To zależy od przeglądarki, a w aplikacji na Androida od telefonu. Jeśli mowa jest rozpoznawana na urządzeniu, nic go nie opuszcza. W przeciwnym razie dźwięk trafia do usługi mowy przeglądarki lub telefonu, a Memo za pierwszym razem pyta o zgodę.
 :::
 
 Nie każda przeglądarka rozpoznaje mowę. Gdy nie umie, **Dyktuj** o tym powie; na telefonie użyj wtedy mikrofonu na klawiaturze. Jeśli widzisz inny błąd, zajrzyj do [Dyktowanie nie działa](/pl/troubleshooting#dictation-does-not-work).
@@ -63,7 +63,7 @@ Nie każda przeglądarka rozpoznaje mowę. Gdy nie umie, **Dyktuj** o tym powie;
 
 W Chrome i Edge Memo zwykle **łączy się** z dołączonym plikiem, zamiast go kopiować. Oszczędza to miejsce, ale oznacza, że oryginał musi zostać tam, gdzie jest. Jeśli go przeniesiesz lub usuniesz, notatka go straci.
 
-W innych przeglądarkach, a także dla wszystkiego, co nagrasz, wkleisz, przeciągniesz lub zaimportujesz, Memo trzyma własną kopię.
+W innych przeglądarkach i w aplikacji na Androida, a także dla wszystkiego, co nagrasz, wkleisz, przeciągniesz lub zaimportujesz, Memo trzyma własną kopię.
 
 ::: tip Prośba o przywrócenie dostępu?
 Po ponownym uruchomieniu przeglądarka może chcieć zgody na odczyt połączonego pliku. Naciśnij **Przywróć dostęp do pliku** i potwierdź.

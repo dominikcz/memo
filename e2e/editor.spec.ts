@@ -312,6 +312,37 @@ test.describe('Dictation', () => {
 		await expect(panel).toHaveCount(0);
 	});
 
+	for (const [state, advice] of [
+		['granted', 'The speech service of your phone is not allowed to use the microphone'],
+		['denied', 'find your browser among the apps']
+	]) {
+		test(`on a phone says who may not use the microphone (${state} to the page)`, async ({
+			page
+		}) => {
+			await useSettings(page, { speechConsent: true });
+			await page.addInitScript((state) => {
+				const fake = class {
+					onerror: ((event: { error: string }) => void) | null = null;
+					onend: (() => void) | null = null;
+					start() {
+						setTimeout(() => {
+							this.onerror?.({ error: 'not-allowed' });
+							this.onend?.();
+						});
+					}
+				};
+				Object.assign(window, { SpeechRecognition: fake, webkitSpeechRecognition: fake });
+				Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (Linux; Android 13)' });
+				navigator.permissions.query = () => Promise.resolve({ state } as PermissionStatus);
+			}, state);
+			await startNote(page);
+			await button(page, 'Dictate').click();
+			await expect(errorMessages(page)).toContainText(advice);
+			await expect(errorMessages(page)).toHaveCount(1);
+			await expect(page.getByRole('region', { name: 'Dictation' })).toHaveCount(0);
+		});
+	}
+
 	test('adds the phrase to the TODO item being edited', async ({ page }) => {
 		await fakeSpeech(page);
 		await startNote(page, 'TODO list');
@@ -608,9 +639,10 @@ test.describe('Attachments', () => {
 				clipboardData.items.add(
 					new File([new Uint8Array(bytes)], 'image.png', { type: 'image/png' })
 				);
-				element.dispatchEvent(
-					new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true })
-				);
+				const paste = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
+				// Firefox empties the data given to the constructor.
+				Object.defineProperty(paste, 'clipboardData', { value: clipboardData });
+				element.dispatchEvent(paste);
 			},
 			[...PNG]
 		);

@@ -179,6 +179,8 @@ export async function startNote(page: Page, type = 'Note') {
 /** Leaves the editor with the Back button; the note is stored on the way. */
 export async function save(page: Page) {
 	await button(page, 'Back').click();
+	// The address alone changes for a moment before the note is stored, too.
+	await fab(page).waitFor();
 	await page.waitForURL('./');
 }
 

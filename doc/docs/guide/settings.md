@@ -76,9 +76,9 @@ The preview is a working list. Check something off and see what happens.
 
 ## Reminders
 
-**Remind me about due dates** shows a notification of your system when a note or a task becomes due. Your browser asks for permission first. It is off until you tick it, and it applies to this device only.
+**Remind me about due dates** shows a notification of your system when a note or a task becomes due. Your browser or phone asks for permission first. It is off until you tick it, and it applies to this device only.
 
-Memo can do this only while it is running. A phone may put it to sleep in the background; what you missed is shown when you open Memo again. Tap a notification to open its note.
+The Android app does this also when it is closed. The web version can do it only while it is running, and a phone may put it to sleep in the background; what you missed is shown when you open Memo again. Tap a notification to open its note.
 
 ## Backup
 

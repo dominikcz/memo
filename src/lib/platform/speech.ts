@@ -1,5 +1,6 @@
 /** Dictation with the speech recognition built into the browser. */
 type Availability = 'unavailable' | 'downloadable' | 'downloading' | 'available';
+import { onAndroid } from './browser.ts';
 import type { DictationOptions, Speech, SpeechModel } from './types.ts';
 
 interface LocalOptions {
@@ -69,6 +70,20 @@ async function localModel(language: string): Promise<SpeechModel> {
 
 const installLocalModel = (language: string) => recognition()!.install!(localOptions(language));
 
+/**
+ * Browsers on Android leave recognizing to a service of the phone, an app with permissions of its
+ * own. When that one may not use the microphone, the error is the same as for a refused page.
+ */
+async function whoIsRefused(): Promise<string> {
+	try {
+		const { state } = await navigator.permissions.query({ name: 'microphone' });
+		if (state === 'granted') return 'service-blocked';
+	} catch (error) {
+		console.warn('Cannot tell whether the microphone is allowed', error);
+	}
+	return 'microphone-blocked';
+}
+
 function startDictation({
 	language,
 	local,
@@ -97,10 +112,15 @@ function startDictation({
 		}
 		oninterim(interim.trim());
 	};
+	let explained: Promise<void> | undefined;
 	session.onerror = ({ error }) => {
-		if (error !== 'aborted' && error !== 'no-speech') onerror(error);
+		if (error === 'not-allowed' && onAndroid()) explained = whoIsRefused().then(onerror);
+		else if (error !== 'aborted' && error !== 'no-speech') onerror(error);
 	};
-	session.onend = onend;
+	session.onend = () => {
+		if (explained) void explained.then(onend);
+		else onend();
+	};
 	session.start();
 	return () => session.stop();
 }

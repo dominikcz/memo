@@ -12,10 +12,14 @@ First check that they are not just out of sight:
 - Is there something in the search box, or a label selected?
 - Are you in the right view? Look in **Archived** and **Deleted** too.
 - Is it the same browser, the same profile and the same address as before? Each has its own notes.
+- Do you have both the Android app and Memo in the browser? They do not share notes.
+- Did you install Memo from Safari on an iPhone? It starts empty; what you wrote before is still in Safari.
 
-If the data of the site was cleared, the notes cannot be recovered from Memo. If you have a [backup](/guide/import-export#making-a-backup), import it.
+If the data of the site was cleared, or the app was uninstalled, the notes cannot be recovered from Memo. If you have a [backup](/guide/import-export#making-a-backup), import it.
 
 ## A new version does not show up
+
+This is about the web version; the Android app changes only when you install a newer one.
 
 Memo tells you when a new version is ready: press **Reload** in the message. If there is no message and the version at the end of the settings is still the old one, close every tab and window of Memo, then open it again. Reloading the page is not enough, and clearing the cache does not help.
 
@@ -29,7 +33,7 @@ Memo does not synchronize. You can [copy them over](/guide/import-export#moving-
 
 ## It says "Not saved"
 
-The browser could not store the note, for example because the device is out of space. Do not close the note yet: copy the text somewhere safe, free some space and press <kbd>Ctrl</kbd> + <kbd>S</kbd> to try again.
+Memo could not store the note, for example because the device is out of space. Do not close the note yet: copy the text somewhere safe, free some space and press <kbd>Ctrl</kbd> + <kbd>S</kbd> to try again.
 
 ## A picture or recording does not show
 
@@ -47,14 +51,17 @@ See [Linked files and copies](/guide/media#linked-files-and-copies) for the reas
   Another browser, such as Chrome, may work too, but it does not have the notes you keep in this one. To take them there, see [Moving to another device](/guide/import-export#moving-to-another-device).
 - **"The speech service of your browser cannot be reached".** Check your connection. If you use Microsoft Edge, the problem is most likely on its side: in some versions the speech service refuses to connect. Use Chrome or Firefox for dictating.
 - **Memo offers to download a language model.** Accept, and speech will be recognized on your device from then on.
-- **Access to the microphone was denied.** Allow it in the browser, usually with the icon next to the address, and check the privacy settings of your system.
+- **Access to the microphone was denied or is blocked.** Allow it in the browser, usually with the icon next to the address, and check the privacy settings of your system. On a phone, do what is described in [Recording does not start](#recording-does-not-start).
+- **The speech service of your phone is not allowed to use the microphone.** Android recognizes speech with a separate app, and that app needs a permission of its own, even when recording works. Open the settings of the phone, go to the apps, find **Speech Recognition and Synthesis from Google** (on Android 11 and older, **Google**), open its permissions and allow the microphone.
 - **It writes nonsense.** Dictation expects the language Memo is set to, and talking in another one confuses it. Pick yours in the dictation panel, or as the **Dictation language** in the [settings](/guide/settings#language).
 
 ## Recording does not start
 
 Memo tells you what went wrong: no permission, no device, or a device used by another program. Close video calls and other apps that may be using the camera or the microphone, then press **Try again**.
 
-If access is blocked, tap or click the icon at the start of the address bar, change the permission for the camera or the microphone and press **Try again**. An app on your home screen has no address bar: open Memo in the same browser and do it there. If the browser shows nothing to change, check that the system allows the browser to use the camera and the microphone.
+If access is blocked, tap or click the icon at the start of the address bar, change the permission for the camera or the microphone and press **Try again**. On a phone, the browser itself may lack the permission. It then refuses at once, without asking you, and there is nothing to change next to the address. Open the settings of the phone, go to the apps, find your browser, open its permissions and allow the camera and the microphone. Then go back to Memo and press **Try again**.
+
+An app on your home screen has no address bar: open Memo in the same browser and do it there.
 
 ## A blank screen when leaving the app
 
@@ -73,8 +80,9 @@ Memo reads Markdown, text, pictures, sound, video and ZIP files with those insid
 ## Memo did not remind me
 
 - **Are notifications on?** Tick **Remind me about due dates** in the [settings](/guide/settings#reminders). A notification appears right away to show that it works.
-- **No notification appeared then.** Check that your system allows notifications from your browser.
-- **Memo was closed or asleep.** It can notify you only while it is running. A phone may stop it in the background; what you missed is shown when you open it again.
+- **No notification appeared then.** Check that your system allows notifications from your browser, or from Memo if you use the Android app.
+- **Memo was closed or asleep.** The web version can notify you only while it is running. A phone may stop it in the background; what you missed is shown when you open it again.
+- **The Android app was forced to stop** in the settings of the phone. Android then drops its reminders until you open Memo again.
 
 For something you must not miss, set an alarm as well.
 
@@ -84,4 +92,4 @@ Most of the translations have not been checked by native speakers yet. Please re
 
 ## Something else
 
-Describe it on [GitHub](https://github.com/dominikcz/memo/issues){target="_blank" rel="noopener"}. Mention your browser and the version of Memo, which is at the very end of the settings.
+Describe it on [GitHub](https://github.com/dominikcz/memo/issues){target="_blank" rel="noopener"}. Mention your browser, or that it is the Android app, and the version of Memo, which is at the very end of the settings.

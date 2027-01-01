@@ -1,6 +1,6 @@
 {
 	"name": "memo",
-	"version": "0.9.37",
+	"version": "0.9.38",
 	"private": true,
 	"type": "module",
 	"imports": {
@@ -21,7 +21,9 @@
 		"format": "prettier --write .",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run && npm run test:e2e",
-		"test:e2e": "playwright install chromium && playwright test"
+		"test:e2e": "playwright install chromium && playwright test --project=chromium",
+		"test:e2e:ff": "playwright install firefox && playwright test --project=firefox",
+		"test:e2e:full": "playwright install chromium firefox && playwright test"
 	},
 	"devDependencies": {
 		"@capacitor/cli": "^9.2.1",

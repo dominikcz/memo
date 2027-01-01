@@ -52,12 +52,12 @@ Kliknij zadanie, naciśnij <span class="icon i-bell"></span> **Termin zadania**,
 
 Termin może mieć też cała notatka lub lista: otwórz **Zaawansowane** pod edytorem i naciśnij **Dodaj przypomnienie**.
 
-Terminy widać na kartach, przy zadaniu, jeśli karta je pokazuje, a wszystkie razem w widoku **Przypomnienia**. Aby dostać wiadomość, gdy termin nadejdzie, zaznacz **Przypominaj mi o terminach** w [ustawieniach](./settings#reminders). Jeśli powiadomienia są wyłączone, Memo zaproponuje ich włączenie, gdy ustawisz termin.
+Terminy widać na kartach, przy zadaniu, jeśli karta je pokazuje, a wszystkie razem w widoku **Przypomnienia**. Aby dostać wiadomość, gdy termin nadejdzie, zaznacz **Przypominaj mi o terminach** w [ustawieniach](./settings#reminders). Jeśli powiadomienia są wyłączone, Memo zaproponuje ich włączenie, gdy ustawisz termin, chyba że naciśniesz **Nie pytaj więcej**.
 
 Powiadomienie o zadaniu podaje nazwę listy i zadanie. Powiadomienie o notatce ma jej tytuł i pierwsze linie treści. **★** oznacza te ważne.
 
-::: warning Memo musi działać
-Powiadomi Cię tylko wtedy, gdy jest otwarte, a telefon może uśpić je w tle. Jeśli czegoś nie wolno Ci przegapić, ustaw też budzik.
+::: warning W przeglądarce Memo musi działać
+Wersja web, także zainstalowana, powiadomi Cię tylko wtedy, gdy jest otwarta, a telefon może uśpić ją w tle. Aplikacja na Androida robi to także po zamknięciu. Jeśli czegoś nie wolno Ci przegapić, ustaw też budzik.
 :::
 
 ## Zdjęcia na liście {#pictures-in-a-list}

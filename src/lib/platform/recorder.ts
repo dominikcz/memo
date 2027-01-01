@@ -1,6 +1,7 @@
 /** Recording sound and video and taking photos with the devices of the browser. */
 import { formatDoneAt } from '../domain/reminder.ts';
 import { m } from '../paraglide/messages.js';
+import { onAndroid } from './browser.ts';
 import type { Capture, CaptureMode, Facing, Recording } from './types.ts';
 
 const captureSupported = () =>
@@ -42,7 +43,10 @@ function captureError(error: unknown, mode: CaptureMode): string {
 	const device = mode === 'audio' ? 'microphone' : 'camera';
 	const name = error instanceof DOMException ? error.name : '';
 	if (name === 'NotAllowedError') {
-		return m[`recorder.${device}_blocked`]();
+		// There the browser itself may lack the permission, and then it refuses without asking.
+		return onAndroid()
+			? m[`recorder.${device}_blocked_phone`]()
+			: m[`recorder.${device}_blocked`]();
 	}
 	if (name === 'NotFoundError' || name === 'OverconstrainedError') {
 		return m[`recorder.${device}_missing`]();

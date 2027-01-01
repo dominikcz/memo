@@ -309,6 +309,11 @@ describe('Dictation with the service of the phone', () => {
 		finish();
 		expect(log).toEqual(['error network', 'end']);
 
+		const service = await dictate();
+		await vi.waitFor(() => expect(device.started).toBe(1));
+		device.listeners.error({ code: 'INSUFFICIENT_PERMISSIONS' });
+		expect(service.log).toEqual(['error service-blocked', 'end']);
+
 		device.microphone = 'denied';
 		const refused = await dictate();
 		await vi.waitFor(() => expect(refused.log).toEqual(['error not-allowed', 'end']));

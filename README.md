@@ -1,6 +1,6 @@
 # Memo
 
-**Notes and TODO lists that stay yours.** No account, no cloud, no tracking: what you write is kept on your device, as plain Markdown.
+**Notes and TODO lists that stay yours.** No account, no cloud, no tracking: what you write is kept on your device, as plain Markdown. Use it in your browser, install it from there like an app, or take the native app for Android.
 
 ![The main screen of Memo with notes, TODO lists and pictures](doc/public/screenshots/guide/home-light.png)
 
@@ -9,7 +9,7 @@
 - **Just start typing.** There is no save button: everything is saved as you write.
 - **Notes with structure:** headings, bold and italic, lists, checkboxes and tables.
 - **Photos, audio and video** attached to any note and browsed right on its card. Record them or take a picture without leaving the note.
-- **Dictate** instead of typing, where your browser can recognize speech. You see that it is listening and what it hears, and you can fix a passage by selecting it and saying it again.
+- **Dictate** instead of typing, where your browser or phone can recognize speech. You see that it is listening and what it hears, and you can fix a passage by selecting it and saying it again.
 - **Search** titles, content and labels. Accents do not matter: `zolw` finds `Żółw`.
 - **Labels, colors and stars** to keep things in order. Add a label or a color of your own right where you write, and rename a label everywhere at once.
 - **Bring your files:** Markdown, text, pictures and recordings become notes, and an export of Memo comes back as it was.
@@ -42,22 +42,55 @@ Light or dark, your accent color, a list or a grid, the font and its size, the w
 
 ![Memo in the dark color scheme](doc/public/screenshots/guide/home-dark.png)
 
+## Three ways to use it
+
+|                | In the browser                                      | Installed from the browser (PWA)                     | Android app              |
+| -------------- | --------------------------------------------------- | ---------------------------------------------------- | ------------------------ |
+| Runs on        | Any modern browser, on a computer or a phone        | Computers, Android, iPhone and iPad                  | Android 8 or newer       |
+| Notes are kept | In that browser                                     | In the same browser; on an iPhone, apart from Safari | In the app's own storage |
+| Reminders      | Only while Memo is running                          | Only while Memo is running                           | Also when Memo is closed |
+| Attached files | Usually linked in Chrome and Edge, copied elsewhere | As in the browser                                    | Copied                   |
+| Offline        | After the first visit                               | After the first visit                                | Always                   |
+
+The Android app is not in any store yet, so for now you have to [build it yourself](TECHNICAL.md#android-app). There is no native app for the iPhone yet: install the web version there.
+
+### What to watch out for
+
+Whichever you choose, **your notes exist only where you wrote them**. There is no synchronization, not even between the browser and the app on one phone, and nobody can recover notes that are gone. A lost or broken device takes them along. So use **Make a full backup** in the settings now and then, and keep the file somewhere else. It holds your notes, the archive and your settings, without deleted notes; **Import files** brings it back, in any of the versions.
+
+**In the browser**
+
+- Clearing the data of the site, or all browsing data, deletes your notes. Cleaning programs can do it too.
+- A browser may delete them by itself when the device runs short of space. Safari does it after seven days of use in which you did not open Memo. Memo asks the browser not to do that; in the settings, under **Backup**, you can see whether it agreed.
+- Notes written in a private window disappear with it.
+- Each browser, each profile and each address of Memo has its own notes.
+
+**Installed from the browser**
+
+- On a computer and on Android it is still the same browser underneath, so clearing its data deletes your notes here as well. When you uninstall Memo, do not agree to delete its data if you want to keep them.
+- On an iPhone or iPad the installed Memo starts empty, because it does not see what you wrote in Safari. Install it first, then write. It is spared the seven-day rule, but removing it deletes its notes.
+
+**Android app**
+
+- Clearing the data of a browser does not touch it. Uninstalling the app, or clearing its data in the settings of the phone, deletes your notes.
+- It keeps no copy in the cloud, not even in the backup of your Google account.
+- After you force it to stop, reminders wait until you open it again.
+
+More about it is in the guide: [Privacy and storage](doc/docs/guide/privacy.md).
+
 ## Private by design
 
-- Your notes stay on your device unless you share or export them. The one exception is dictation: unless your browser can recognize speech on the device, it may send the recording to its service, so Memo asks first.
-- Works offline after the first visit and can be installed like an app.
+- Your notes stay on your device unless you share or export them. The one exception is dictation: unless your browser or phone can recognize speech on the device, it may send the recording to a service, so Memo asks first.
 - Nothing is locked in: take a note away as Markdown, or many of them with their attachments as a ZIP.
 
 ## Good to know
 
-- Notes live in one browser. There is no synchronization, and clearing the data of the site removes them.
-- **Make a full backup** in the settings puts your notes, the archive and your settings in one file, and **Import files** brings it back. Deleted notes are left out.
 - Dictation does not work in some versions of Microsoft Edge, whose speech service refuses the connection, nor in Firefox on Android, which cannot recognize speech yet. Chrome and Firefox on a computer work; on a phone, the microphone on the keyboard is a good replacement.
-- In some browsers an attached file is only linked, so keep the original where it is.
-- Due dates are listed under Reminders. Memo can also notify you about them, but only while it is running: a phone may put it to sleep, so do not rely on it for what you must not miss.
-- Memo speaks English, Czech, French, German, Polish and Ukrainian. It starts in the language of your browser, and you can pick another in the settings. The guide is in English and Polish.
+- Where an attached file is only linked, keep the original where it is: a note loses what you move or delete.
+- Due dates are listed under Reminders. Memo can also notify you about them. The web version does it only while it is running, and a phone may put it to sleep, so do not rely on it for what you must not miss.
+- Memo speaks English, Czech, French, German, Polish and Ukrainian. It starts in the language of your browser or phone, and you can pick another in the settings. The guide is in English and Polish.
 - **Found a mistake in a translation?** Please [report it on GitHub](https://github.com/dominikcz/memo/issues): the language, the text as you see it and how it should read. Most of the translations have not been checked by native speakers yet, so every report helps.
-- Memo is developed for Chromium-based browsers such as Chrome and Edge.
+- The web version should work in any modern browser. It is tested mostly in Chrome, Edge and Firefox.
 
 ## For developers
 

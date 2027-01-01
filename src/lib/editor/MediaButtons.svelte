@@ -33,6 +33,8 @@
 		network: texts.dictationUnreachable,
 		'not-allowed': m['dictation.not_allowed'],
 		'service-not-allowed': m['dictation.service_not_allowed'],
+		'service-blocked': m['dictation.service_blocked'],
+		'microphone-blocked': m['recorder.microphone_blocked_phone'],
 		'audio-capture': m['dictation.no_microphone'],
 		'model-not-ready': m['dictation.model_not_ready'],
 		'language-not-supported': () => m['dictation.language_not_supported']({ language })

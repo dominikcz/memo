@@ -35,7 +35,7 @@ In a note, a picture appears where the cursor is, and a recording is added at th
 <Steps>
 
 1. **Press Record**
-   The first time, your browser asks for access to the microphone or the camera. Allow it.
+   The first time, your browser or phone asks for access to the microphone or the camera. Allow it.
 
 2. **Choose Audio, Video or Photo**
    Say a word and watch the bar. If it moves, the microphone works. On a device with two cameras there is a button to switch between them.
@@ -49,12 +49,12 @@ Pressing <kbd>Esc</kbd> or going back by accident does not interrupt a recording
 
 ## Dictation
 
-Press <span class="icon i-mic"></span> **Dictate** and talk. A panel at the bottom shows that Memo is listening and what it hears; the text goes to where your cursor is, or into the current task. Press **Stop** when you are done. After a longer silence the browser may stop on its own, and Memo tells you when it does.
+Press <span class="icon i-mic"></span> **Dictate** and talk. A panel at the bottom shows that Memo is listening and what it hears; the text goes to where your cursor is, or into the current task. Press **Stop** when you are done. After a longer silence it may stop on its own, and Memo tells you when it does.
 
 Speak the language Memo is set to. The panel shows which one it is, and you can pick another there, also in the middle of dictating. Memo remembers it as the **Dictation language** in the [settings](./settings#language).
 
 ::: info Where does my voice go?
-That depends on the browser. If it can recognize speech on the device, nothing leaves it. Otherwise the sound goes to the speech service of the browser, and Memo asks for your permission before the first time.
+That depends on the browser, or on the phone if you use the Android app. If it can recognize speech on the device, nothing leaves it. Otherwise the sound goes to its speech service, and Memo asks for your permission before the first time.
 :::
 
 Not every browser can recognize speech. Where it cannot, **Dictate** tells you so; on a phone, use the microphone on the keyboard instead. If you get another error, see [Dictation does not work](/troubleshooting#dictation-does-not-work).
@@ -63,7 +63,7 @@ Not every browser can recognize speech. Where it cannot, **Dictate** tells you s
 
 In Chrome and Edge, Memo usually **links** to the file you attach instead of copying it. That saves space, but it means the original has to stay where it is. Move or delete it and the note loses it.
 
-In other browsers, and for everything you record, paste, drag in or import, Memo keeps its own copy.
+In other browsers, in the Android app, and for everything you record, paste, drag in or import, Memo keeps its own copy.
 
 ::: tip Asked to restore access?
 After a restart the browser may want your permission to read a linked file again. Press **Restore file access** and confirm.

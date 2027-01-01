@@ -31,6 +31,7 @@
 				success: 'notice-timed',
 				error: 'notice-error',
 				actionButton: 'notice-undo',
+				cancelButton: 'notice-refuse',
 				closeButton: 'notice-close'
 			}
 		}}
@@ -107,6 +108,33 @@
 			font-weight: 700;
 			letter-spacing: 0.04em;
 			text-transform: uppercase;
+			cursor: pointer;
+		}
+
+		/* With two buttons, these get a line of their own. */
+		.notice:has(.notice-refuse) {
+			flex-wrap: wrap;
+
+			[data-content] {
+				flex-basis: calc(100% - 78px);
+			}
+
+			button {
+				order: 2;
+			}
+
+			.notice-close {
+				order: 1;
+			}
+		}
+
+		.notice-refuse {
+			margin-left: auto;
+			padding: 9px 12px;
+			border: 0;
+			border-radius: 8px;
+			background: none;
+			color: inherit;
 			cursor: pointer;
 		}
 

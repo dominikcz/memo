@@ -266,6 +266,7 @@ dictation:
   network: Služba řeči vašeho prohlížeče není dostupná. Tento problém mají některé verze Microsoft Edge; zkontrolujte připojení nebo zkuste Chrome či Firefox.
   not_allowed: Přístup k mikrofonu byl odepřen.
   service_not_allowed: Prohlížeč nedovoluje rozpoznávání řeči.
+  service_blocked: 'Hlasová služba telefonu nemá povolený přístup k mikrofonu. Otevřete nastavení telefonu, najděte mezi aplikacemi aplikaci od Googlu „Rozpoznávání a syntéza řeči“ (v Androidu 11 a starším: „Google“), povolte jí mikrofon a zkuste to znovu.'
   no_microphone: Nebyl nalezen žádný funkční mikrofon.
   language_not_supported: Rozpoznávání řeči nepodporuje zvolený jazyk ({language}).
 
@@ -293,10 +294,12 @@ recorder:
   nothing_recorded: Nic se nenahrálo
   no_picture: Kamera zatím neposkytla obraz
   microphone_blocked: 'Přístup k mikrofonu je zablokován. Chcete-li ho povolit, klepněte na ikonu na začátku adresního řádku, změňte oprávnění pro mikrofon a stiskněte „Zkusit znovu“. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
+  microphone_blocked_phone: 'Přístup k mikrofonu je zablokován. Nejprve otevřete nastavení telefonu, najděte mezi aplikacemi svůj prohlížeč a povolte mu mikrofon. Pokud to nestačí, klepněte na ikonu na začátku adresního řádku, povolte ho i tam a zkuste to znovu. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
   microphone_missing: Nebyl nalezen žádný mikrofon.
   microphone_busy: Mikrofon používá jiná aplikace.
   microphone_failed: 'Mikrofon nelze použít: {reason}'
   camera_blocked: 'Přístup ke kameře je zablokován. Chcete-li ho povolit, klepněte na ikonu na začátku adresního řádku, změňte oprávnění pro kameru a stiskněte „Zkusit znovu“. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
+  camera_blocked_phone: 'Přístup ke kameře je zablokován. Nejprve otevřete nastavení telefonu, najděte mezi aplikacemi svůj prohlížeč a povolte mu fotoaparát. Pokud to nestačí, klepněte na ikonu na začátku adresního řádku, povolte ji i tam a zkuste to znovu. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
   camera_missing: Nebyla nalezena žádná kamera.
   camera_busy: Kameru používá jiná aplikace.
   camera_failed: 'Kameru nelze použít: {reason}'
@@ -306,6 +309,8 @@ reminders:
   on_text: Memo vám tu dá vědět, až nastane termín.
   off: Oznámení jsou vypnutá. Má vás Memo upozornit, až tento termín nastane?
   turn_on: Zapnout
+  never_ask: Už se neptat
+  never_show: Už nezobrazovat
   blocked: Oznámení jsou zablokovaná, takže vás Memo neupozorní. Povolte je pro tento web v prohlížeči a pak je zapněte v Nastavení, v části Termíny.
 
 share:

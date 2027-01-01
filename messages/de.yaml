@@ -253,6 +253,7 @@ dictation:
   network: Der Sprachdienst deines Browsers ist nicht erreichbar. Einige Versionen von Microsoft Edge haben dieses Problem; prüfe die Verbindung oder versuche es mit Chrome oder Firefox.
   not_allowed: Der Zugriff auf das Mikrofon wurde verweigert.
   service_not_allowed: Der Browser erlaubt keine Spracherkennung.
+  service_blocked: 'Der Sprachdienst deines Smartphones darf das Mikrofon nicht verwenden. Öffne die Einstellungen deines Smartphones, suche unter den Apps die Google-App „Spracherkennung & -Synthese“ (unter Android 11 und älter: „Google“), erlaube ihr das Mikrofon und versuche es erneut.'
   no_microphone: Kein funktionierendes Mikrofon gefunden.
   language_not_supported: Die Spracherkennung unterstützt die gewählte Sprache nicht ({language}).
 
@@ -280,10 +281,12 @@ recorder:
   nothing_recorded: Es wurde nichts aufgenommen
   no_picture: Die Kamera liefert noch kein Bild
   microphone_blocked: 'Der Zugriff auf das Mikrofon ist blockiert. Um ihn zu erlauben, tippe auf das Symbol am Anfang der Adressleiste, ändere die Berechtigung für das Mikrofon und drücke „Erneut versuchen“. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
+  microphone_blocked_phone: 'Der Zugriff auf das Mikrofon ist blockiert. Öffne zuerst die Einstellungen deines Smartphones, suche deinen Browser unter den Apps und erlaube ihm das Mikrofon. Reicht das nicht, tippe auf das Symbol am Anfang der Adressleiste, erlaube es auch dort und versuche es erneut. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
   microphone_missing: Kein Mikrofon gefunden.
   microphone_busy: Das Mikrofon wird von einer anderen Anwendung verwendet.
   microphone_failed: 'Das Mikrofon kann nicht verwendet werden: {reason}'
   camera_blocked: 'Der Zugriff auf die Kamera ist blockiert. Um ihn zu erlauben, tippe auf das Symbol am Anfang der Adressleiste, ändere die Berechtigung für die Kamera und drücke „Erneut versuchen“. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
+  camera_blocked_phone: 'Der Zugriff auf die Kamera ist blockiert. Öffne zuerst die Einstellungen deines Smartphones, suche deinen Browser unter den Apps und erlaube ihm die Kamera. Reicht das nicht, tippe auf das Symbol am Anfang der Adressleiste, erlaube sie auch dort und versuche es erneut. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
   camera_missing: Keine Kamera gefunden.
   camera_busy: Die Kamera wird von einer anderen Anwendung verwendet.
   camera_failed: 'Die Kamera kann nicht verwendet werden: {reason}'
@@ -293,6 +296,8 @@ reminders:
   on_text: Memo sagt dir hier Bescheid, wenn etwas fällig ist.
   off: Benachrichtigungen sind ausgeschaltet. Soll Memo dich benachrichtigen, wenn dies fällig ist?
   turn_on: Einschalten
+  never_ask: Nicht mehr fragen
+  never_show: Nicht mehr anzeigen
   blocked: Benachrichtigungen sind blockiert, deshalb wird Memo dich nicht erinnern. Erlaube sie im Browser für diese Website und schalte sie dann in den Einstellungen unter Termine ein.
 
 share:

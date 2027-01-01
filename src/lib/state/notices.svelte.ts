@@ -4,6 +4,11 @@ import { m } from '../paraglide/messages.js';
 /** How long an action can be undone, in milliseconds. */
 export const UNDO_TIME = 10_000;
 
+interface Choice {
+	label: string;
+	onClick: () => void;
+}
+
 /** Messages for the user; errors stay until dismissed, so nothing gets lost in the console. */
 class Notices {
 	/** The notes that each offer to undo would change. */
@@ -24,8 +29,8 @@ class Notices {
 	}
 
 	/** A question or a hint that waits until answered or dismissed, without getting in the way. */
-	offer(id: string, message: string, action?: { label: string; onClick: () => void }) {
-		toast.info(message, { id, duration: Infinity, action });
+	offer(id: string, message: string, { accept, refuse }: { accept?: Choice; refuse?: Choice }) {
+		toast.info(message, { id, duration: Infinity, action: accept, cancel: refuse });
 	}
 
 	/** A new version of the app is ready to take over. */

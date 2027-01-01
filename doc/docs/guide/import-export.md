@@ -9,7 +9,7 @@ Your notes are plain Markdown underneath, a format that many other apps can read
 
 ## Making a backup
 
-Memo keeps your notes in one browser and nowhere else, so this is worth doing now and then.
+Memo keeps your notes in one browser, or in the app, and nowhere else, so this is worth doing now and then.
 
 <Steps>
 
@@ -59,6 +59,8 @@ Nothing gets overwritten:
 ## Moving to another device
 
 Make a backup on the old device, send the ZIP to the new one and import it there. This is a copy, not a connection: later changes on one device do not reach the other.
+
+Do the same to change browsers, or to go from the browser to the Android app on the same phone.
 
 ## Sharing
 

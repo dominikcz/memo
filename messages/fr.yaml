@@ -253,6 +253,7 @@ dictation:
   network: Le service vocal de votre navigateur est injoignable. Certaines versions de Microsoft Edge ont ce problème ; vérifiez la connexion ou essayez Chrome ou Firefox.
   not_allowed: L’accès au micro a été refusé.
   service_not_allowed: Le navigateur n’autorise pas la reconnaissance vocale.
+  service_blocked: 'Le service vocal de votre téléphone n’est pas autorisé à utiliser le micro. Ouvrez les paramètres du téléphone, cherchez parmi les applications celle de Google nommée « Reconnaissance/synthèse vocale » (sous Android 11 et versions antérieures : « Google »), autorisez-la à utiliser le micro et réessayez.'
   no_microphone: Aucun micro en état de marche n’a été trouvé.
   language_not_supported: La reconnaissance vocale ne prend pas en charge la langue choisie ({language}).
 
@@ -280,10 +281,12 @@ recorder:
   nothing_recorded: Rien n’a été enregistré
   no_picture: La caméra n’a pas encore donné d’image
   microphone_blocked: 'L’accès au micro est bloqué. Pour l’autoriser, touchez l’icône au début de la barre d’adresse, modifiez l’autorisation du micro et appuyez sur « Réessayer ». Une application installée n’a pas de barre d’adresse : faites-le dans Memo ouvert dans le navigateur.'
+  microphone_blocked_phone: 'L’accès au micro est bloqué. Ouvrez d’abord les paramètres du téléphone, cherchez votre navigateur parmi les applications et autorisez-le à utiliser le micro. Si cela ne suffit pas, touchez l’icône au début de la barre d’adresse, autorisez-le là aussi et réessayez. Une application installée n’a pas de barre d’adresse : faites-le dans Memo ouvert dans le navigateur.'
   microphone_missing: Aucun micro trouvé.
   microphone_busy: Le micro est utilisé par une autre application.
   microphone_failed: 'Impossible d’utiliser le micro : {reason}'
   camera_blocked: 'L’accès à la caméra est bloqué. Pour l’autoriser, touchez l’icône au début de la barre d’adresse, modifiez l’autorisation de la caméra et appuyez sur « Réessayer ». Une application installée n’a pas de barre d’adresse : faites-le dans Memo ouvert dans le navigateur.'
+  camera_blocked_phone: 'L’accès à la caméra est bloqué. Ouvrez d’abord les paramètres du téléphone, cherchez votre navigateur parmi les applications et autorisez-le à utiliser la caméra. Si cela ne suffit pas, touchez l’icône au début de la barre d’adresse, autorisez-la là aussi et réessayez. Une application installée n’a pas de barre d’adresse : faites-le dans Memo ouvert dans le navigateur.'
   camera_missing: Aucune caméra trouvée.
   camera_busy: La caméra est utilisée par une autre application.
   camera_failed: 'Impossible d’utiliser la caméra : {reason}'
@@ -293,6 +296,8 @@ reminders:
   on_text: Memo vous préviendra ici à chaque échéance.
   off: Les notifications sont désactivées. Memo doit-il vous prévenir à cette échéance ?
   turn_on: Activer
+  never_ask: Ne plus demander
+  never_show: Ne plus afficher
   blocked: Les notifications sont bloquées, Memo ne vous préviendra donc pas. Autorisez-les pour ce site dans votre navigateur, puis activez-les dans les Paramètres, sous Échéances.
 
 share:

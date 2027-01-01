@@ -30,8 +30,10 @@ async function saveFiles(files: File[]) {
 function offerFiles(done: 'text_copied' | 'text_shared' | 'formatted_copied', files: File[]) {
 	const count = files.length;
 	notices.offer('share', m[`share.${done}_attach`]({ count }), {
-		label: m['share.download_files']({ count }),
-		onClick: () => void saveFiles(files)
+		accept: {
+			label: m['share.download_files']({ count }),
+			onClick: () => void saveFiles(files)
+		}
 	});
 }
 

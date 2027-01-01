@@ -52,12 +52,12 @@ Click a task, press <span class="icon i-bell"></span> **Task due date**, and cha
 
 A whole note or list can have a date too: open **Advanced** below the editor and press **Add reminder**.
 
-Due dates are shown on cards, at their task where the task is visible, and collected in the **Reminders** view. To be told when one arrives, tick **Remind me about due dates** in the [settings](./settings#reminders); if it is off when you set a date, Memo offers to turn it on.
+Due dates are shown on cards, at their task where the task is visible, and collected in the **Reminders** view. To be told when one arrives, tick **Remind me about due dates** in the [settings](./settings#reminders); if it is off when you set a date, Memo offers to turn it on, until you press **Don't ask again**.
 
 A notification of a task names its list and the task. That of a note has its title and the first lines of its content. **★** marks the important ones.
 
-::: warning Memo has to be running
-It can notify you only while it is open, and a phone may put it to sleep in the background. For something you must not miss, set an alarm as well.
+::: warning In the browser, Memo has to be running
+The web version, also an installed one, can notify you only while it is open, and a phone may put it to sleep in the background. The Android app does it when closed too. For something you must not miss, set an alarm as well.
 :::
 
 ## Pictures in a list

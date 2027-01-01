@@ -18,7 +18,8 @@ const REASONS: Record<string, string> = {
 	SERVER: 'network',
 	SERVER_DISCONNECTED: 'network',
 	AUDIO: 'audio-capture',
-	INSUFFICIENT_PERMISSIONS: 'not-allowed',
+	// Those of the service: the app has its own by then.
+	INSUFFICIENT_PERMISSIONS: 'service-blocked',
 	UNSUPPORTED_LOCALE: 'language-not-supported',
 	UNKNOWN_12: 'language-not-supported',
 	UNKNOWN_13: 'language-not-supported',

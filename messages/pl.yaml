@@ -266,6 +266,7 @@ dictation:
   network: Usługa mowy Twojej przeglądarki jest nieosiągalna. Niektóre wersje Microsoft Edge mają ten problem; sprawdź połączenie albo spróbuj w Chrome lub Firefoksie
   not_allowed: Odmówiono dostępu do mikrofonu
   service_not_allowed: Przeglądarka nie pozwala na rozpoznawanie mowy
+  service_blocked: 'Usługa mowy w telefonie nie ma dostępu do mikrofonu. Otwórz ustawienia telefonu, znajdź na liście aplikacji „Rozpoznawanie i synteza mowy od Google” (na Androidzie 11 i starszym: „Google”), zezwól jej na używanie mikrofonu i spróbuj ponownie'
   no_microphone: Nie znaleziono działającego mikrofonu
   language_not_supported: Rozpoznawanie mowy nie obsługuje wybranego języka ({language})
 
@@ -293,10 +294,12 @@ recorder:
   nothing_recorded: Nic się nie nagrało
   no_picture: Kamera nie dała jeszcze obrazu
   microphone_blocked: 'Dostęp do mikrofonu jest zablokowany. Aby go odblokować, dotknij ikony na początku paska adresu, zmień uprawnienie dla mikrofonu i naciśnij „Spróbuj ponownie”. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
+  microphone_blocked_phone: 'Dostęp do mikrofonu jest zablokowany. Najpierw otwórz ustawienia telefonu, znajdź na liście aplikacji swoją przeglądarkę i zezwól jej na używanie mikrofonu. Jeśli to nie wystarczy, dotknij ikony na początku paska adresu, zezwól także tam i spróbuj ponownie. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
   microphone_missing: Nie znaleziono mikrofonu
   microphone_busy: Mikrofonu używa inna aplikacja
   microphone_failed: 'Nie można użyć mikrofonu: {reason}'
   camera_blocked: 'Dostęp do kamery jest zablokowany. Aby go odblokować, dotknij ikony na początku paska adresu, zmień uprawnienie dla kamery i naciśnij „Spróbuj ponownie”. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
+  camera_blocked_phone: 'Dostęp do kamery jest zablokowany. Najpierw otwórz ustawienia telefonu, znajdź na liście aplikacji swoją przeglądarkę i zezwól jej na używanie aparatu. Jeśli to nie wystarczy, dotknij ikony na początku paska adresu, zezwól także tam i spróbuj ponownie. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
   camera_missing: Nie znaleziono kamery
   camera_busy: Kamery używa inna aplikacja
   camera_failed: 'Nie można użyć kamery: {reason}'
@@ -306,6 +309,8 @@ reminders:
   on_text: Memo da Ci tu znać, gdy nadejdzie termin
   off: Powiadomienia są wyłączone. Czy Memo ma Cię powiadomić, gdy nadejdzie ten termin?
   turn_on: Włącz
+  never_ask: Nie pytaj więcej
+  never_show: Nie pokazuj więcej
   blocked: Powiadomienia są zablokowane, więc Memo nie przypomni o terminie. Zezwól na nie dla tej strony w przeglądarce, a potem włącz je w Ustawieniach, w sekcji Przypomnienia
 
 share:
