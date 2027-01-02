@@ -341,6 +341,11 @@ share:
   left_out: 'Vynechány nečitelné přílohy: {names}'
   damaged_left_out: 'Poškozené poznámky vynechané ze zálohy: {count}'
   backup_ready: Šifrovaná záloha je připravena
+  file_saved: 'Uloženo: {file}'
+  files_saved:
+    one: Uložen {count} soubor
+    few: Uloženy {count} soubory
+    other: Uloženo {count} souborů
   attachment: příloha
   due: termín {date}
 
@@ -400,7 +405,6 @@ key_card:
   on_card: Tato karta otevírá šifrované zálohy z Memo. Uschovejte ji na bezpečném místě, mimo zařízení s poznámkami i mimo samotné zálohy. Kdo má kartu i zálohu, může vaše poznámky číst. Ztracenou kartu nelze obnovit.
   save: Obrázek
   export: Exportovat
-  saved: Uloženo jako {file}
   copy: Kopírovat
   copied: Kód byl zkopírován do schránky
   keep: Mám ji na bezpečném místě
@@ -445,7 +449,10 @@ phone:
   notifications_blocked: Oznámení jsou zablokovaná. Chcete-li je povolit, otevřete nastavení telefonu, najděte Memo mezi aplikacemi, zapněte oznámení a políčko znovu zaškrtněte.
   reminders_blocked: Oznámení jsou zablokovaná, takže vás Memo neupozorní. Povolte je pro Memo v nastavení telefonu a pak je zapněte v Nastavení, v části Termíny.
   data_protected: Poznámky zůstanou zachovány, dokud je nesmažete, nevymažete data Memo v nastavení telefonu nebo aplikaci neodinstalujete.
-  files_saved: Soubor je ve složce Stažené v telefonu.
+  files_saved:
+    one: Uložen {count} soubor do složky Stažené
+    few: Uloženy {count} soubory do složky Stažené
+    other: Uloženo {count} souborů do složky Stažené
   file_saved: '{file} uložen do složky Stažené'
 
 welcome:

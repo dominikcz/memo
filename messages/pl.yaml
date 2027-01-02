@@ -341,6 +341,11 @@ share:
   left_out: 'Pominięto nieczytelne załączniki: {names}'
   damaged_left_out: 'Uszkodzone notatki pominięte w kopii: {count}'
   backup_ready: Zaszyfrowana kopia jest gotowa
+  file_saved: Zapisano {file}
+  files_saved:
+    one: Zapisano {count} plik
+    few: Zapisano {count} pliki
+    other: Zapisano {count} plików
   attachment: załącznik
   due: termin {date}
 
@@ -400,7 +405,6 @@ key_card:
   on_card: Ta karta otwiera zaszyfrowane kopie z Memo. Trzymaj ją w bezpiecznym miejscu, z dala od urządzenia z notatkami i od samych kopii. Kto ma i kartę, i kopię, przeczyta Twoje notatki. Zgubionej karty nie da się odtworzyć.
   save: Obrazek
   export: Eksportuj
-  saved: Zapisano jako {file}
   copy: Kopiuj
   copied: Kod skopiowano do schowka
   keep: Mam ją w bezpiecznym miejscu
@@ -445,7 +449,10 @@ phone:
   notifications_blocked: Powiadomienia są zablokowane. Aby je odblokować, otwórz ustawienia telefonu, znajdź Memo na liście aplikacji, włącz powiadomienia i zaznacz to pole ponownie
   reminders_blocked: Powiadomienia są zablokowane, więc Memo nie przypomni o terminie. Zezwól na nie dla Memo w ustawieniach telefonu, a potem włącz je w Ustawieniach, w sekcji Przypomnienia
   data_protected: Notatki zostaną w telefonie, dopóki ich nie usuniesz, nie wyczyścisz danych Memo w ustawieniach telefonu albo nie odinstalujesz aplikacji
-  files_saved: Plik jest w folderze „Pobrane” w telefonie
+  files_saved:
+    one: Zapisano {count} plik w „Pobrane”
+    few: Zapisano {count} pliki w „Pobrane”
+    other: Zapisano {count} plików w „Pobrane”
   file_saved: Zapisano {file} w „Pobrane”
 
 welcome:

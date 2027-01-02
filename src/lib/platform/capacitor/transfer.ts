@@ -2,7 +2,7 @@
 import { FileSharer } from '@capgo/capacitor-file-sharer';
 import { Printer } from '@capgo/capacitor-printer';
 import { App } from '@capacitor/app';
-import { Filesystem } from '@capacitor/filesystem';
+import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { webTransfer } from '../transfer.ts';
 import type { Progressed, SharedContent, ShareOutcome, Transfer } from '../types.ts';
@@ -68,6 +68,17 @@ async function untilCovered(open: () => Promise<void>) {
 	}
 }
 
+/** The names of the files in Downloads that the app can see, such as its own; `null` if none. */
+async function downloads(): Promise<string[] | null> {
+	try {
+		const directory = Directory.ExternalStorage;
+		const { files } = await Filesystem.readdir({ directory, path: 'Download' });
+		return files.map(({ name }) => name);
+	} catch {
+		return null;
+	}
+}
+
 export const nativeTransfer: Transfer = {
 	share,
 	// Measured on a phone: writing a file takes that many times longer than reading it.
@@ -84,6 +95,7 @@ export const nativeTransfer: Transfer = {
 	// The plugin answers before the print dialog is there, hence the waiting.
 	print: ({ name, svg }) => untilCovered(() => Printer.printHtml({ name, html: PAGE + svg })),
 	async save(files, onprogress) {
+		const names: string[] = [];
 		for (const [index, file] of files.entries()) {
 			const path = await writeOutgoing(file, (done) => onprogress?.((index + done) / files.length));
 			const saveFile = () =>
@@ -94,6 +106,7 @@ export const nativeTransfer: Transfer = {
 					contentType: 'application/octet-stream',
 					android: { saveDirectory: 'downloads' }
 				});
+			const before = await downloads();
 			try {
 				await saveFile();
 			} catch (error) {
@@ -102,6 +115,10 @@ export const nativeTransfer: Transfer = {
 				if (publicStorage !== 'granted') throw error;
 				await saveFile();
 			}
+			// Android adds a number to a name that is taken, and the plugin does not tell.
+			const added = before && (await downloads())?.filter((name) => !before.includes(name));
+			names.push(added?.length === 1 ? added[0] : file.name);
 		}
+		return names;
 	}
 };

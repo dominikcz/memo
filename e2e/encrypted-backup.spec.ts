@@ -311,7 +311,7 @@ test.describe('Encrypted backup', () => {
 		// The backup opens by itself, and the note is here already.
 		await choose(page, 'Import files', backup);
 		await answer(page, 'Notes only');
-		await expect(messages(page)).toContainText('Skipped 1 note');
+		await expect(messages(page).filter({ hasText: 'Skipped 1 note' })).toBeVisible();
 	});
 
 	test('a card from elsewhere takes the place of the one in use after the same warning', async ({

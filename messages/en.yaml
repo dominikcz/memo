@@ -329,6 +329,10 @@ share:
   left_out: 'Left out unreadable attachments: {names}'
   damaged_left_out: 'Damaged notes left out of the backup: {count}'
   backup_ready: The encrypted backup is ready
+  file_saved: Saved {file}
+  files_saved:
+    one: Saved {count} file
+    other: Saved {count} files
   # In a text that was copied: a file that did not come along, and the date of a task.
   attachment: attachment
   due: due {date}
@@ -387,7 +391,6 @@ key_card:
   on_card: This card opens encrypted backups of Memo. Keep it safe, away from the device with your notes and from the backups themselves. Anyone who has both the card and a backup can read your notes. A lost card cannot be recovered.
   save: Picture
   export: Export
-  saved: Saved as {file}
   copy: Copy
   copied: The code has been copied to the clipboard
   keep: I have put it away
@@ -432,7 +435,9 @@ phone:
   notifications_blocked: Notifications are blocked. To allow them, open the settings of your phone, find Memo among the apps, turn on notifications and tick the box again
   reminders_blocked: Notifications are blocked, so Memo will not remind you. Allow them for Memo in the settings of your phone, then turn them on in Settings, under Reminders
   data_protected: Your notes are kept until you delete them, clear the data of Memo in the settings of your phone or uninstall the app
-  files_saved: The file is in the Downloads folder of your phone
+  files_saved:
+    one: Saved {count} file in “Downloads”
+    other: Saved {count} files in “Downloads”
   file_saved: Saved {file} in “Downloads”
 
 welcome:

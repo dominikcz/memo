@@ -15,6 +15,7 @@ type Listener = (event: object) => void;
 interface Device {
 	sql: unknown;
 	files: Map<string, string[]>;
+	downloads: string[];
 	planned: unknown[];
 	display: string;
 	microphone: string;
@@ -26,6 +27,7 @@ interface Device {
 const device = vi.hoisted((): Device => ({
 	sql: undefined,
 	files: new Map(),
+	downloads: [],
 	planned: [],
 	display: 'granted',
 	microphone: 'granted',
@@ -65,7 +67,7 @@ vi.mock('@capacitor-community/sqlite', () => ({
 }));
 
 vi.mock('@capacitor/filesystem', () => ({
-	Directory: { Data: 'DATA', Cache: 'CACHE' },
+	Directory: { Data: 'DATA', Cache: 'CACHE', ExternalStorage: 'EXTERNAL_STORAGE' },
 	Filesystem: {
 		writeFile({ path, data }: { path: string; data: string }) {
 			device.files.set(path, [data]);
@@ -79,12 +81,30 @@ vi.mock('@capacitor/filesystem', () => ({
 			device.files.delete(path);
 			return Promise.resolve();
 		},
-		readdir: () =>
+		readdir: ({ directory }: { directory?: string } = {}) =>
 			Promise.resolve({
-				files: [...device.files.keys()].map((path) => ({ name: path.split('/')[1] }))
+				files:
+					directory === 'EXTERNAL_STORAGE'
+						? device.downloads.map((name) => ({ name }))
+						: [...device.files.keys()].map((path) => ({ name: path.split('/')[1] }))
 			})
 	}
 }));
+
+vi.mock('@capgo/capacitor-file-sharer', () => ({
+	FileSharer: {
+		// Like Android, which adds a number to a name that is taken.
+		save({ filename }: { filename: string }) {
+			const taken = device.downloads.includes(filename);
+			device.downloads.push(taken ? filename.replace('.', ' (1).') : filename);
+			return Promise.resolve({});
+		}
+	}
+}));
+
+vi.mock('@capgo/capacitor-printer', () => ({ Printer: {} }));
+vi.mock('@capacitor/share', () => ({ Share: {} }));
+vi.mock('@capacitor/app', () => ({ App: {} }));
 
 vi.mock('@capacitor/local-notifications', () => ({
 	LocalNotifications: {
@@ -144,6 +164,7 @@ vi.stubGlobal(
 const { nativeAttachments, nativeNoteStore } = await import('./stores.ts');
 const { nativeNotifications } = await import('./notifications.ts');
 const { nativeSpeech } = await import('./speech.ts');
+const { nativeTransfer } = await import('./transfer.ts');
 
 const sql = () => device.sql as DatabaseSync;
 
@@ -255,6 +276,15 @@ describe('Attachments in the files of the phone', () => {
 
 		expect(contents()).toEqual([Buffer.from('photo')]);
 		expect(await nativeAttachments.ids()).toEqual(['a']);
+	});
+});
+
+describe('Files saved to Downloads', () => {
+	it('are reported by the names they got', async () => {
+		const file = new File(['x'], 'backup.memo');
+
+		expect(await nativeTransfer.save([file])).toEqual(['backup.memo']);
+		expect(await nativeTransfer.save([file])).toEqual(['backup (1).memo']);
 	});
 });
 

@@ -56,6 +56,8 @@ There is no native code of ours: `android/` is the project Capacitor generates, 
 
 The storage of a web view is not used for notes, because the system may delete it when space runs out. Clearing the data of a browser has no effect on the app either way. Settings are copied to `localStorage` only for the script in `app.html`.
 
+Saving to Downloads adds a number to a name that is taken, and the plugin does not tell. So the app lists its files there before and after, and names the new one in its message (`capacitor/transfer.ts`).
+
 Android does not know the type of `.weba`, the sound recordings of Memo, and grays such files out in its file dialog when asked for sounds. So files of an unknown type are allowed too, and the name decides (`platform/file-input.ts`).
 
 A web view shows a sign of its own instead of the first frame of a video, unless it is asked for a moment in it (`#t=0.001`). Recordings of Firefox need a repair, see [Dictation and recording](#dictation-and-recording).

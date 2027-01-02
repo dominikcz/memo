@@ -323,6 +323,10 @@ share:
   left_out: 'Pièces jointes illisibles laissées de côté : {names}'
   damaged_left_out: 'Notes endommagées absentes de la sauvegarde : {count}'
   backup_ready: La sauvegarde chiffrée est prête
+  file_saved: '{file} enregistré'
+  files_saved:
+    one: '{count} fichier enregistré'
+    other: '{count} fichiers enregistrés'
   attachment: pièce jointe
   due: échéance {date}
 
@@ -379,7 +383,6 @@ key_card:
   on_card: Cette carte ouvre les sauvegardes chiffrées de Memo. Gardez-la en lieu sûr, loin de l’appareil où sont vos notes et des sauvegardes elles-mêmes. Quiconque a la carte et une sauvegarde peut lire vos notes. Une carte perdue ne peut pas être récupérée.
   save: Image
   export: Exporter
-  saved: Enregistrée sous {file}
   copy: Copier
   copied: Le code a été copié dans le presse-papiers
   keep: Je l’ai mise en lieu sûr
@@ -424,7 +427,9 @@ phone:
   notifications_blocked: Les notifications sont bloquées. Pour les autoriser, ouvrez les paramètres du téléphone, cherchez Memo parmi les applications, activez les notifications et cochez à nouveau la case.
   reminders_blocked: Les notifications sont bloquées, Memo ne vous préviendra donc pas. Autorisez-les pour Memo dans les paramètres du téléphone, puis activez-les dans les Paramètres, sous Échéances.
   data_protected: Vos notes sont gardées jusqu’à ce que vous les supprimiez, effaciez les données de Memo dans les paramètres du téléphone ou désinstalliez l’application.
-  files_saved: Le fichier est dans le dossier « Téléchargements » du téléphone.
+  files_saved:
+    one: '{count} fichier enregistré dans « Téléchargements »'
+    other: '{count} fichiers enregistrés dans « Téléchargements »'
   file_saved: '{file} enregistré dans « Téléchargements »'
 
 welcome:

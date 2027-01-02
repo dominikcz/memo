@@ -284,10 +284,11 @@ test.describe('Selecting several notes', () => {
 		const download = page.waitForEvent('download');
 		await messages(page).getByRole('button', { name: 'Download file' }).click();
 		expect((await download).suggestedFilename()).toBe('dot.png');
+		await expect(messages(page).filter({ hasText: 'Saved dot.png' })).toBeVisible();
 		await expect(errorMessages(page)).toHaveCount(0);
 
 		await noteAction(page, 'Copy formatted');
-		await expect(messages(page)).toContainText('Formatted text copied.');
+		await expect(messages(page).filter({ hasText: 'Formatted text copied.' })).toBeVisible();
 		const copied = await page.evaluate(async () => {
 			const [item] = await navigator.clipboard.read();
 			const read = async (type: string) => (await item.getType(type)).text();

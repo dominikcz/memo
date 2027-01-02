@@ -67,8 +67,10 @@ export async function createCapacitorPlatform(onchange: () => void): Promise<Pla
 			notificationsBlocked: m['phone.notifications_blocked'],
 			remindersBlocked: m['phone.reminders_blocked'],
 			dataProtected: m['phone.data_protected'],
-			filesSaved: m['phone.files_saved'],
-			fileSaved: (file) => m['phone.file_saved']({ file })
+			saved: (names) =>
+				names.length === 1
+					? m['phone.file_saved']({ file: names[0] })
+					: m['phone.files_saved']({ count: names.length })
 		},
 		colorSystemBars(scheme) {
 			void SystemBars.setStyle({ style: STYLES[scheme] });

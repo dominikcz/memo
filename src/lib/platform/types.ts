@@ -88,8 +88,11 @@ export interface Transfer {
 	sharesAnyFile(): boolean;
 	/** Puts formatted text on the clipboard, with plain text for places that take no other. */
 	copy(content: { html: string; text: string }): Promise<void>;
-	/** Saves files to the device. */
-	save(files: readonly File[], onprogress?: Progressed): Promise<void>;
+	/**
+	 * Saves files to the device and gives the names they got, which the platform may change where
+	 * a name is taken.
+	 */
+	save(files: readonly File[], onprogress?: Progressed): Promise<string[]>;
 	/**
 	 * How long writing a file out takes, compared with reading it; 0 where it is done at once.
 	 * For telling how long a piece of work will take.
@@ -228,10 +231,8 @@ export interface PlatformTexts {
 	/** Elsewhere, after a due date was set. */
 	remindersBlocked: () => string;
 	dataProtected: () => string;
-	/** Where the saved files are; `null` where the system tells it. */
-	filesSaved: (() => string) | null;
-	/** That one file was saved, with its name, for a message of the app itself. */
-	fileSaved: (file: string) => string;
+	/** That files were saved, with their names. */
+	saved: (names: readonly string[]) => string;
 }
 
 export type ColorScheme = 'system' | 'light' | 'dark';

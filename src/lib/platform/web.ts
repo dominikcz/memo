@@ -209,9 +209,10 @@ export const webPlatform: Platform = {
 		notificationsBlocked: m['settings.notifications.blocked'],
 		remindersBlocked: m['reminders.blocked'],
 		dataProtected: m['settings.backup.persisted'],
-		filesSaved: null,
-		// The browser says where it put it, or can be asked.
-		fileSaved: (file) => m['key_card.saved']({ file })
+		saved: (names) =>
+			names.length === 1
+				? m['share.file_saved']({ file: names[0] })
+				: m['share.files_saved']({ count: names.length })
 	},
 	colorSystemBars,
 	shown() {},

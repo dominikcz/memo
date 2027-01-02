@@ -80,8 +80,7 @@
 			async () => {
 				const file = await make(code);
 				const { transfer, texts } = platform();
-				await transfer.save([file]);
-				return texts.fileSaved(file.name);
+				return texts.saved(await transfer.save([file]));
 			},
 			m['errors.save_files']()
 		);

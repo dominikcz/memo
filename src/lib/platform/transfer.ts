@@ -66,5 +66,9 @@ export const webTransfer: Transfer = {
 	// The browser takes a download over at once.
 	writingCost: 0,
 	// eslint-disable-next-line @typescript-eslint/require-await
-	save: async (files) => files.forEach(download)
+	save: async (files) => {
+		files.forEach(download);
+		// A browser may rename them, but tells nobody.
+		return files.map((file) => file.name);
+	}
 };

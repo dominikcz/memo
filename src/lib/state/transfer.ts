@@ -16,8 +16,7 @@ function reportMissing(missing: string[]) {
 
 async function save(files: File[], onprogress?: (done: number) => void) {
 	const { transfer, texts } = platform();
-	await transfer.save(files, onprogress);
-	if (texts.filesSaved) notices.info(texts.filesSaved());
+	notices.info(texts.saved(await transfer.save(files, onprogress)));
 }
 
 async function saveFiles(files: File[]) {
