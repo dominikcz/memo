@@ -68,7 +68,7 @@ Memo looks and works the same everywhere. What differs is where your notes are a
 
 - **In the browser** is the quickest way to try Memo, and the easiest to lose notes with: see [What can delete your notes](./privacy#what-can-delete-your-notes).
 - **Installed from the browser** is a good choice on a computer and the best one on an iPhone.
-- **The Android app** is the safest place for notes on an Android phone, and the one to choose if you count on reminders. It is not in any store yet; for now you can [build it yourself](https://github.com/dominikcz/memo/blob/main/TECHNICAL.md#android-app){target="_blank" rel="noopener"}.
+- **The Android app** is the safest place for notes on an Android phone, and the one to choose if you count on reminders. It is not in any store yet: download the `.apk` file of the [latest release](https://github.com/dominikcz/memo/releases/latest){target="_blank" rel="noopener"} and open it on your phone. Android asks you to allow installing from outside a store. Install newer versions the same way, over the old one; your notes stay.
 
 They do not share notes, even on one device. To change from one to another, [take your notes along](./import-export#moving-to-another-device).
 

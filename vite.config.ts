@@ -28,24 +28,29 @@ const previewFallback: Plugin = {
 };
 
 /**
- * The version shown in the settings: the one from `package.json`, and in a build also the
- * commit it was made from. SvelteKit's own `version` stays unique per build, because the
- * service worker names its cache after it.
+ * The version from `package.json`, in a build with the commit it was made from. Git itself would
+ * pick the length of the short hash after the size of the clone, so two builds could differ.
+ */
+function readVersion(command: 'build' | 'serve'): string {
+	const version = `v${packageInfo.version}`;
+	if (command !== 'build') return version;
+	try {
+		return `${version}@${execSync('git rev-parse HEAD', { encoding: 'utf8' }).slice(0, 7)}`;
+	} catch {
+		console.warn('No git commit found, the app version is shown without a hash.');
+		return version;
+	}
+}
+
+/**
+ * The version shown in the settings. SvelteKit's own `version` of the site stays unique per
+ * build, because the service worker names its cache after it.
  */
 const appVersion: Plugin = {
 	name: 'app-version',
-	config(_config, { command }) {
-		let version = `v${packageInfo.version}`;
-		if (command === 'build') {
-			try {
-				const hash = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
-				version += `@${hash}`;
-			} catch {
-				console.warn('No git commit found, the app version is shown without a hash.');
-			}
-		}
-		return { define: { __APP_VERSION__: JSON.stringify(version) } };
-	}
+	config: (_config, { command }) => ({
+		define: { __APP_VERSION__: JSON.stringify(readVersion(command)) }
+	})
 };
 
 /** The site, with the rules for its server. */
@@ -59,10 +64,15 @@ const site = {
 	paths: { base: BASE_PATH } as const
 };
 
-/** `vite build --mode app`: the same for the phone app, where the files are at hand anyway. */
+/**
+ * `vite build --mode app`: the same for the phone app, where the files are at hand anyway.
+ * SvelteKit's default `version` is the time of the build; F-Droid needs the same code to always
+ * give the same file.
+ */
 const phoneApp = {
 	adapter: adapter({ pages: APP_BUILD, fallback: 'index.html' }),
-	serviceWorker: { register: false }
+	serviceWorker: { register: false },
+	version: { name: packageInfo.version }
 };
 
 export default defineConfig(({ mode }) => ({

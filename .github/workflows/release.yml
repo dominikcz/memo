@@ -1,0 +1,86 @@
+name: Build a release of the Android app
+
+# Started by hand, it only builds the file, without making a release.
+on:
+  push:
+    tags: 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_apk:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      apk_url: ${{ steps.upload.outputs.artifact-url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          # A release is built from scratch, never from files kept by another workflow.
+          package-manager-cache: false
+
+      - name: Install Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME does not match version $version in package.json"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the web part
+        run: npm run build:app
+
+      - name: Build the app
+        working-directory: android
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Name the file
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: cp android/app/build/outputs/apk/release/app-release-unsigned.apk "memo-$VERSION-unsigned.apk"
+
+      - name: Upload the unsigned app
+        id: upload
+        uses: actions/upload-artifact@v7
+        with:
+          path: memo-${{ steps.version.outputs.version }}-unsigned.apk
+          archive: false
+          if-no-files-found: error
+
+  # The key never leaves the computer of the author, so the draft waits for the signed file.
+  draft_release:
+    if: github.ref_type == 'tag'
+    needs: build_apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build_apk.outputs.version }}
+          APK_URL: ${{ needs.build_apk.outputs.apk_url }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --generate-notes --title "Memo $VERSION"
+          echo "[Unsigned app]($APK_URL) to sign with \`npm run sign:app\` and add to the draft in [releases]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases)." >> "$GITHUB_STEP_SUMMARY"

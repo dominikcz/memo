@@ -68,7 +68,7 @@ Memo wszędzie wygląda i działa tak samo. Różni się to, gdzie są notatki i
 
 - **W przeglądarce** najszybciej wypróbujesz Memo, ale też najłatwiej stracisz notatki: zobacz [Co może usunąć Twoje notatki](./privacy#what-can-delete-your-notes).
 - **Zainstalowane z przeglądarki** to dobry wybór na komputerze i najlepszy na iPhonie.
-- **Aplikacja na Androida** to najbezpieczniejsze miejsce na notatki w telefonie z Androidem. Wybierz ją, jeśli liczysz na przypomnienia. Nie ma jej jeszcze w żadnym sklepie; na razie można ją [zbudować samodzielnie](https://github.com/dominikcz/memo/blob/main/TECHNICAL.md#android-app){target="_blank" rel="noopener"} (opis po angielsku).
+- **Aplikacja na Androida** to najbezpieczniejsze miejsce na notatki w telefonie z Androidem. Wybierz ją, jeśli liczysz na przypomnienia. Nie ma jej jeszcze w żadnym sklepie: pobierz plik `.apk` z [najnowszego wydania](https://github.com/dominikcz/memo/releases/latest){target="_blank" rel="noopener"} i otwórz go w telefonie. Android poprosi o zgodę na instalowanie spoza sklepu. Nowsze wersje instaluj tak samo, na starą; notatki zostają.
 
 Wersje nie dzielą się notatkami, nawet na jednym urządzeniu. Przy zmianie wersji [zabierz notatki ze sobą](./import-export#moving-to-another-device).
 

@@ -1,6 +1,6 @@
 {
 	"name": "memo",
-	"version": "0.9.53",
+	"version": "0.9.54",
 	"private": true,
 	"license": "GPL-3.0-or-later",
 	"type": "module",
@@ -13,6 +13,7 @@
 		"build": "vite build && node build-docs.js",
 		"build:app": "vite build --mode app && cap sync android",
 		"run:android": "npm run build:app && cap run android",
+		"sign:app": "node sign-apk.js",
 		"preview": "vite preview",
 		"i18n": "paraglide-js compile --silent",
 		"prepare": "npm run i18n && svelte-kit sync || echo ''",

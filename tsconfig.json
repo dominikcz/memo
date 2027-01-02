@@ -10,6 +10,7 @@
 		"base-path.js",
 		"project.inlang/paraglide.config.js",
 		"build-docs.js",
+		"sign-apk.js",
 		"server-rules.ts",
 		"vite.config.ts",
 		"capacitor.config.ts",

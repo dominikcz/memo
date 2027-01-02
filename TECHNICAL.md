@@ -68,6 +68,32 @@ Copies of the app data in the cloud of Google are turned off; only moving to a n
 
 The app is meant for [F-Droid](https://f-droid.org), so everything in it has to be free software built from source: no Google Play services, no Firebase. An app signed with another key cannot replace an installed one, so notes have to be moved with a backup when changing from a debug build to a published one.
 
+### Releases
+
+The app is published in [GitHub Releases](https://github.com/dominikcz/memo/releases). GitHub builds it ([release.yml](.github/workflows/release.yml)), but the key stays with the author, so the file is signed by hand:
+
+1. Set the version with `npm version 1.2.3 --no-git-tag-version`, commit it and push it with its tag: `git tag v1.2.3`, then `git push origin main v1.2.3`. A tag that differs from `package.json` stops the build.
+2. When the workflow ends, its summary links to the unsigned app and to the draft of the release. Download the app.
+3. Sign it with `npm run sign:app -- path/to/memo-1.2.3-unsigned.apk` ([sign-apk.js](sign-apk.js)). It asks for the password and puts `memo-1.2.3.apk` next to the file.
+4. Add `memo-1.2.3.apk` to the draft, describe the changes and publish it.
+
+Run by hand, the workflow only builds the app, to check that it can be built.
+
+The key is made once and signs all apps of the author. It is read from `~/.android/release.p12`, or from the file in `ANDROID_KEYSTORE`:
+
+```sh
+keytool -genkeypair -storetype PKCS12 -keystore release.p12 -alias release -keyalg RSA -keysize 4096 -validity 18250 -dname "CN=Dominik Czechowski"
+```
+
+Without the key or its password no update can ever be installed over a published app, so both need a copy in another place. They must never get into the repository.
+
+The same commit always gives the same unsigned file, byte for byte. This lets F-Droid build the app by itself, compare it with the release and publish it with the signature of the author, so the two can replace each other on a phone. So nothing that changes from build to build, like the time or a path, may get into the app. To check it, build a commit in two folders and compare the files:
+
+```sh
+npm ci && npm run build:app
+cd android && ./gradlew clean assembleRelease --no-build-cache
+```
+
 ## Quality
 
 ```sh

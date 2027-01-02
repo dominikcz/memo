@@ -52,7 +52,7 @@ Light or dark, your accent color, a list or a grid, the font and its size, the w
 | Attached files | Usually linked in Chrome and Edge, copied elsewhere | As in the browser                                    | Copied                   |
 | Offline        | After the first visit                               | After the first visit                                | Always                   |
 
-The Android app is not in any store yet, so for now you have to [build it yourself](TECHNICAL.md#android-app). There is no native app for the iPhone yet: install the web version there.
+The Android app is not in any store yet. Download the `.apk` file of the [latest release](https://github.com/dominikcz/memo/releases/latest) and open it on your phone; Android asks you to allow installing from outside a store. A newer version installs over the old one and keeps your notes. There is no native app for the iPhone yet: install the web version there.
 
 ### What to watch out for
 
