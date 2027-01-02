@@ -363,6 +363,9 @@ progress:
   reading_files: Dateien werden gelesen
   decrypting: Wird entschlüsselt
   importing: Notizen werden gespeichert
+  unpacking: Wird entpackt
+  seconds_left: Noch etwa {seconds} s
+  minutes_left: Noch etwa {minutes} min
 
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
@@ -374,9 +377,9 @@ key_card:
   explain: 'Diese Karte öffnet deine verschlüsselten Sicherungen. Ohne sie kann das niemand, auch du nicht. Am besten druckst du sie aus und bewahrst sie bei deinen wichtigen Unterlagen auf: Papier geht nicht zusammen mit dem Gerät kaputt, und niemand kann es über das Internet stehlen.'
   picture: Die Schlüsselkarte mit einem QR-Code
   on_card: Diese Karte öffnet verschlüsselte Sicherungen von Memo. Bewahre sie sicher auf, getrennt vom Gerät mit deinen Notizen und von den Sicherungen selbst. Wer die Karte und eine Sicherung hat, kann deine Notizen lesen. Eine verlorene Karte lässt sich nicht wiederherstellen.
-  save: Als Bild speichern
+  save: Bild
   saved: Gespeichert als {file}
-  copy: Code kopieren
+  copy: Kopieren
   copied: Der Code wurde in die Zwischenablage kopiert
   keep: Ich habe sie sicher verwahrt
   replace: Neue Karte erstellen
@@ -389,7 +392,7 @@ key_card:
   wrong_code: Das ist kein Code einer Schlüsselkarte. Prüfe ihn auf Tippfehler.
   wrong_card: Das ist die Schlüsselkarte {number}, gebraucht wird {needed}.
   print: Karte drucken
-  save_text: Als Text speichern
+  save_text: Text
   choose_file: Datei mit der Karte auswählen
   file_hint: Ein Bild oder Foto der Karte oder eine Textdatei mit dem Code. Am Computer kannst du die Datei auch hier ablegen oder einfügen.
   type_by_hand: Ich kann den Code nur eintippen

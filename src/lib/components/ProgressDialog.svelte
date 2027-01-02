@@ -21,15 +21,23 @@
 	>
 		<p id="{id}-stage">{m[`progress.${current.stage}`]()}</p>
 		<div
-			class={['bar', { unknown: current.done === null }]}
+			class="bar"
 			role="progressbar"
 			aria-labelledby="{id}-stage"
 			aria-valuemin="0"
 			aria-valuemax="100"
-			aria-valuenow={current.done === null ? undefined : Math.round(current.done * 100)}
+			aria-valuenow={Math.round(current.done * 100)}
 		>
-			<span style:transform={current.done === null ? undefined : `scaleX(${current.done})`}></span>
+			<span style:transform="scaleX({current.done})"></span>
 		</div>
+		<!-- Its line is there from the start, so that nothing moves when the estimate comes. -->
+		<p class="left">
+			{#if current.left !== null}
+				{current.left < 60
+					? m['progress.seconds_left']({ seconds: current.left })
+					: m['progress.minutes_left']({ minutes: Math.round(current.left / 60) })}
+			{/if}
+		</p>
 	</dialog>
 {/if}
 
@@ -72,17 +80,15 @@
 		height: 100%;
 		background: var(--accent);
 		transform-origin: left;
+		transition: transform 0.4s linear;
 	}
 
-	/* Moved by `transform`, which goes on also while the page is busy. */
-	.unknown span {
-		width: 40%;
-		animation: slide 1.2s ease-in-out infinite alternate;
-	}
-
-	@keyframes slide {
-		to {
-			transform: translateX(150%);
-		}
+	.left {
+		min-height: 1.5em;
+		margin: 8px 0 0;
+		color: var(--muted);
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+		text-align: right;
 	}
 </style>

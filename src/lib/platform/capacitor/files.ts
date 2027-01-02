@@ -5,8 +5,11 @@
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import type { Progressed } from '../types.ts';
 
-/** Divisible by three, so that the Base64 of a piece needs no padding. */
-const PIECE = 3 * 256 * 1024;
+/**
+ * Large pieces cross to the phone much faster than small ones: 14 MB a second against 6 with
+ * 768 KB. Divisible by three, so that the Base64 of a piece needs no padding.
+ */
+const PIECE = 6 * 1024 * 1024;
 
 const base64 = (blob: Blob) =>
 	new Promise<string>((resolve, reject) => {

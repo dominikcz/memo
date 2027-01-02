@@ -90,6 +90,11 @@ export interface Transfer {
 	copy(content: { html: string; text: string }): Promise<void>;
 	/** Saves files to the device. */
 	save(files: readonly File[], onprogress?: Progressed): Promise<void>;
+	/**
+	 * How long writing a file out takes, compared with reading it; 0 where it is done at once.
+	 * For telling how long a piece of work will take.
+	 */
+	writingCost: number;
 	/** Opens the print dialog of the system with a drawing; nobody tells what became of it. */
 	print(drawing: { name: string; svg: string }): Promise<void>;
 }

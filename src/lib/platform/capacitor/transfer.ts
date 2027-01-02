@@ -70,6 +70,8 @@ async function untilCovered(open: () => Promise<void>) {
 
 export const nativeTransfer: Transfer = {
 	share,
+	// Measured on a phone: writing a file takes that many times longer than reading it.
+	writingCost: 3.5,
 	sharesAnyFile: () => true,
 	async copy(content) {
 		try {

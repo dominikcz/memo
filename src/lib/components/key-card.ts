@@ -66,6 +66,8 @@ export interface KeyCard {
 	svg: string;
 	width: number;
 	height: number;
+	/** The QR code of the card alone, to be shown on a screen. */
+	qr: string;
 }
 
 /** Black on white, whatever the theme: it is made for a printer and should spare its ink. */
@@ -100,7 +102,8 @@ export async function keyCard(code: string): Promise<KeyCard> {
 		...notes.map((line, n) => textAt(MARGIN, notesTop + n * LINE, textFont, line))
 	];
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${height}" viewBox="0 0 ${WIDTH} ${height}">${parts.join('')}</svg>`;
-	return { number, svg, width: WIDTH, height };
+	const qr = `<svg xmlns="http://www.w3.org/2000/svg" width="${QR_SIZE}" height="${QR_SIZE}" viewBox="0 0 ${QR_SIZE} ${QR_SIZE}"><rect width="${QR_SIZE}" height="${QR_SIZE}" fill="#fff"/>${qrPath(qrText(code), 0, 0)}</svg>`;
+	return { number, svg, width: WIDTH, height, qr };
 }
 
 export const svgUrl = (svg: string) =>

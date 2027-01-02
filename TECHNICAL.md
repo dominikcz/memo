@@ -48,7 +48,7 @@ There is no native code of ours: `android/` is the project Capacitor generates, 
 | File               | What it does                                                                                                                                                | Plugin                                                                         |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | `database.ts`      | SQLite database with the notes and settings, as JSON the app makes and checks, and the list of attachments. The encryption of the plugin is not used.       | `@capacitor-community/sqlite`                                                  |
-| `files.ts`         | attachments, and temporary copies for other apps; written in pieces of 768 KB, because plugins accept only text                                             | `@capacitor/filesystem`                                                        |
+| `files.ts`         | attachments, and temporary copies for other apps; written in pieces of 6 MB, because plugins accept only text                                               | `@capacitor/filesystem`                                                        |
 | `transfer.ts`      | the share sheet, saving to the Downloads folder, formatted text on the clipboard, printing                                                                  | `@capacitor/share`, `@capgo/capacitor-file-sharer`, `@capgo/capacitor-printer` |
 | `speech.ts`        | dictation with the speech service of the phone, on the device where it can; a service ends after each phrase, so it is started again until it hears nothing | `@capgo/capacitor-speech-recognition`                                          |
 | `notifications.ts` | due dates planned ahead                                                                                                                                     | `@capacitor/local-notifications`                                               |
@@ -221,7 +221,9 @@ A card is printed by `transfer.print`, no larger than the upper half of an A4 pa
 
 A picture is never made with `canvas.toBlob`: a web view encodes it when idle, which took 4 s on a phone, against 0.05 s of `toDataURL` (`fileFromDataUrl` in `domain/files.ts`).
 
-Backing up and importing block the app with a dialog that shows the stage and, where it can be told, how far it is (`state/progress.svelte.ts`). ZIP files are packed and unpacked in one go, which holds the page up, so that stage only shows that something happens.
+Backing up and importing block the app with a dialog that shows the stage, one bar for the whole work and, once it can be told, the time left (`state/progress.svelte.ts`). Each stage has a weight, taken from how long it took on a phone; `transfer.writingCost` says how slow writing a file is on the platform. ZIP files are packed and unpacked in one go, which holds the page up, so the bar stands meanwhile.
+
+Files cross to the phone as Base64 in pieces of 6 MB (`capacitor/files.ts`): with pieces of 768 KB a phone wrote 6 MB a second, with these 14.
 
 **Share** is offered where any file can be shared: in the Android app and in Safari. Chromium shares only files of the kinds it knows (`sharesAnyFile` in `platform/transfer.ts`).
 

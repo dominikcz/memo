@@ -23,7 +23,7 @@ async function download(page: Page, name: string): Promise<Saved> {
 	const file = await waiting;
 	return {
 		name: file.suggestedFilename(),
-		mimeType: name === 'Save as a picture' ? 'image/png' : 'application/octet-stream',
+		mimeType: name === 'Picture' ? 'image/png' : 'application/octet-stream',
 		buffer: await readFile(await file.path())
 	};
 }
@@ -82,7 +82,7 @@ async function backUp(page: Page) {
 	await seed(page, [{ title: 'Secret plan', body: 'Buy a boat' }]);
 	await page.getByRole('link', { name: 'Settings' }).click();
 	await button(page, 'Create a key card').click();
-	const picture = await download(page, 'Save as a picture');
+	const picture = await download(page, 'Picture');
 	await expect(page.getByRole('dialog').getByRole('status')).toContainText(picture.name);
 	await button(page, 'I have put it away').click();
 	const backup = await download(page, 'Save an encrypted backup');
@@ -204,7 +204,7 @@ test.describe('Encrypted backup', () => {
 	test('the card opens a backup as a text file, dropped or pasted too', async ({ page }) => {
 		const { backup, code } = await backUp(page);
 		await button(page, 'Show the key card').click();
-		const text = await download(page, 'Save as text');
+		const text = await download(page, 'Text');
 		expect(text.name).toMatch(/^memo-key-card-.*\.txt$/);
 		await button(page, 'Close').click();
 		await clearDevice(page);

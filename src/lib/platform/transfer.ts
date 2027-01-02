@@ -63,6 +63,8 @@ export const webTransfer: Transfer = {
 	sharesAnyFile,
 	copy,
 	print,
+	// The browser takes a download over at once.
+	writingCost: 0,
 	// eslint-disable-next-line @typescript-eslint/require-await
 	save: async (files) => files.forEach(download)
 };

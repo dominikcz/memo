@@ -7,7 +7,7 @@ import { platform } from '../platform/registry.ts';
 import { lockBackup, packBackup, packExport, shareContent } from '../storage/outgoing.ts';
 import { markKeyCardUsed } from './key-cards.ts';
 import { notices } from './notices.svelte.ts';
-import { progress } from './progress.svelte.ts';
+import { progress, type Plan } from './progress.svelte.ts';
 import { backupSettings, dateStyle, settings, updateSettings } from './settings.svelte.ts';
 
 function reportMissing(missing: string[]) {
@@ -86,19 +86,24 @@ export async function exportToFiles(notes: readonly Note[]) {
 
 /**
  * Puts everything but the trash in one file, the archive included, and hands it to `pass`, which
- * tells whether the file got out.
+ * tells whether the file got out. `extra` are the stages `pass` adds before saving the file.
  */
-async function makeBackup(pass: (backup: File) => Promise<boolean>) {
+async function makeBackup(pass: (backup: File) => Promise<boolean>, extra: Plan = []) {
 	try {
-		progress.show('reading_attachments', 0);
+		// The weights are how long the stages took on a phone, for the same amount of data.
+		progress.start([
+			['reading_attachments', 1],
+			['packing', 0.25],
+			...extra,
+			['saving', platform().transfer.writingCost]
+		]);
 		const { notes, errors } = await platform().notes.list();
 		const { file, missing } = await packBackup(
 			notes.filter((note) => note.deletedAt === null),
 			platform().media,
 			settings.colors,
 			backupSettings(),
-			(stage, done) =>
-				progress.show(stage === 'reading' ? 'reading_attachments' : 'packing', done ?? null)
+			(stage, done) => progress.show(stage === 'reading' ? 'reading_attachments' : 'packing', done)
 		);
 		const passed = await pass(file);
 		if (errors.length) notices.error(m['share.damaged_left_out']({ count: errors.length }));
@@ -142,6 +147,7 @@ async function shareBackup(file: File, code: string): Promise<boolean> {
 	// Making a large backup took longer than a browser remembers the click, so it wants another.
 	const again = async () => {
 		try {
+			progress.start([['saving', 1]]);
 			if (await shareBackup(file, code)) updateSettings({ lastBackup: Date.now() });
 		} catch (error) {
 			notices.error(m['errors.share'](), error);
@@ -155,11 +161,14 @@ async function shareBackup(file: File, code: string): Promise<boolean> {
 
 /** The same backup, which only the key card with this code opens. */
 export const backUpEncrypted = (code: string, way: 'save' | 'share') =>
-	makeBackup(async (backup) => {
-		progress.show('encrypting', 0);
-		const file = await lockBackup(backup, code, (done) => progress.show('encrypting', done));
-		if (way === 'share') return shareBackup(file, code);
-		await saveBackup(file);
-		markKeyCardUsed(code);
-		return true;
-	});
+	makeBackup(
+		async (backup) => {
+			progress.show('encrypting');
+			const file = await lockBackup(backup, code, (done) => progress.show('encrypting', done));
+			if (way === 'share') return shareBackup(file, code);
+			await saveBackup(file);
+			markKeyCardUsed(code);
+			return true;
+		},
+		[['encrypting', 0.15]]
+	);

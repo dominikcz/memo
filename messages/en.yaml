@@ -371,6 +371,9 @@ progress:
   reading_files: Reading the files
   decrypting: Decrypting
   importing: Saving the notes
+  unpacking: Unpacking
+  seconds_left: About {seconds} s left
+  minutes_left: About {minutes} min left
 
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
@@ -382,9 +385,9 @@ key_card:
   explain: 'This card opens your encrypted backups. Without it nobody can, not even you. It is best to print it and keep it with your important documents: paper does not break together with your device, and nobody can steal it over the internet'
   picture: The key card, with a QR code
   on_card: This card opens encrypted backups of Memo. Keep it safe, away from the device with your notes and from the backups themselves. Anyone who has both the card and a backup can read your notes. A lost card cannot be recovered.
-  save: Save as a picture
+  save: Picture
   saved: Saved as {file}
-  copy: Copy the code
+  copy: Copy
   copied: The code has been copied to the clipboard
   keep: I have put it away
   replace: Make a new card
@@ -397,7 +400,7 @@ key_card:
   wrong_code: This is not the code of a key card. Check it for mistakes
   wrong_card: This is key card {number}, and card {needed} is needed
   print: Print the card
-  save_text: Save as text
+  save_text: Text
   choose_file: Choose a file with the card
   file_hint: A picture or a photo of the card, or a text file with its code. On a computer you can also drop the file here or paste it
   type_by_hand: I can only type the code

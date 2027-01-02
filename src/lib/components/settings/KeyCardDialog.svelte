@@ -1,14 +1,17 @@
 <!-- Shows a key card: a new one, which is used once it is put away, or one from before. -->
 <script lang="ts">
+	import Check from '@lucide/svelte/icons/check';
 	import Copy from '@lucide/svelte/icons/copy';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import Image from '@lucide/svelte/icons/image';
 	import Printer from '@lucide/svelte/icons/printer';
+	import { onDestroy } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import { printedCode } from '../../domain/key-code.ts';
 	import { m } from '../../paraglide/messages.js';
 	import { platform } from '../../platform/registry.ts';
 	import { keyCard, keyCardPicture, printKeyCard, svgUrl, writeKeyCard } from '../key-card.ts';
+	import Logo from '../Logo.svelte';
 	import Spinner from '../Spinner.svelte';
 
 	interface Props {
@@ -22,28 +25,36 @@
 
 	const id = $props.id();
 	const card = $derived(keyCard(code));
+	type Work = 'print' | 'picture' | 'text' | 'copy';
+
 	/** The card is on screen, or it is known that it cannot be. */
 	let ready = $state(false);
-	let working = $state<'print' | 'picture' | 'text' | 'copy' | null>(null);
+	let working = $state<Work | null>(null);
+	/** What has just succeeded, marked for a moment. */
+	let succeeded = $state<Work | null>(null);
 	let done = $state('');
 	/** Printed, saved or copied at least once, as far as anyone can tell. */
 	let taken = $state(false);
 	let problem = $state('');
 	const busy = $derived(!ready || working !== null);
+	let timer: ReturnType<typeof setTimeout> | undefined;
+
+	onDestroy(() => clearTimeout(timer));
 
 	/** Reported here, because messages of the app are behind the dialog. */
-	async function report(
-		what: NonNullable<typeof working>,
-		work: () => Promise<string>,
-		failed: string
-	) {
-		done = problem = '';
+	async function report(what: Work, work: () => Promise<string>, failed: string) {
+		problem = '';
+		succeeded = null;
+		clearTimeout(timer);
 		working = what;
 		try {
 			done = await work();
 			taken = true;
+			succeeded = what;
+			timer = setTimeout(() => (succeeded = null), 2000);
 		} catch (error) {
 			console.error(failed, error);
+			done = '';
 			problem = failed;
 		}
 		working = null;
@@ -88,6 +99,16 @@
 	};
 </script>
 
+{#snippet mark(what: Work, Plain: typeof Copy, size: number)}
+	{#if working === what}
+		<Spinner {size} />
+	{:else if succeeded === what}
+		<span class="check"><Check {size} strokeWidth={3} /></span>
+	{:else}
+		<Plain {size} />
+	{/if}
+{/snippet}
+
 <dialog
 	aria-labelledby="{id}-title"
 	aria-describedby="{id}-text"
@@ -99,44 +120,60 @@
 	<div class="preview">
 		{#await card}
 			<p class="preparing" role="status"><Spinner size={32} /> {m['key_card.preparing']()}</p>
-		{:then { svg }}
-			<img src={svgUrl(svg)} alt={m['key_card.picture']()} onload={() => (ready = true)} />
+		{:then { qr, number }}
+			<img src={svgUrl(qr)} alt={m['key_card.picture']()} onload={() => (ready = true)} />
+			<p class="caption"><Logo /> {m['key_card.name']({ number })}</p>
 		{:catch}
 			<p class="code" {@attach () => void (ready = true)}>{printedCode(code)}</p>
 		{/await}
 	</div>
-	<div class="row">
+	<button
+		type="button"
+		class={['button', 'print', { primary: !onkeep || !taken }]}
+		disabled={busy}
+		onclick={print}
+	>
+		{@render mark('print', Printer, 18)}
+		{m['key_card.print']()}
+	</button>
+	<div class="tiles">
 		<button
 			type="button"
-			class={['button', 'print', { primary: !onkeep || !taken }]}
-			disabled={busy}
-			onclick={print}
-		>
-			{#if working === 'print'}<Spinner size={18} />{:else}<Printer size={18} />{/if}
-			{m['key_card.print']()}
-		</button>
-		<button
-			type="button"
-			class="chip"
+			class={['button', 'tile', { succeeded: succeeded === 'picture' }]}
 			disabled={busy}
 			onclick={() => save('picture', keyCardPicture)}
 		>
-			{#if working === 'picture'}<Spinner size={14} />{:else}<Image size={14} />{/if}
+			{@render mark('picture', Image, 24)}
 			{m['key_card.save']()}
 		</button>
-		<button type="button" class="chip" disabled={busy} onclick={() => save('text', writeKeyCard)}>
-			{#if working === 'text'}<Spinner size={14} />{:else}<FileText size={14} />{/if}
+		<button
+			type="button"
+			class={['button', 'tile', { succeeded: succeeded === 'text' }]}
+			disabled={busy}
+			onclick={() => save('text', writeKeyCard)}
+		>
+			{@render mark('text', FileText, 24)}
 			{m['key_card.save_text']()}
 		</button>
-		<button type="button" class="chip" disabled={busy} onclick={copyCode}>
-			<Copy size={14} />
+		<button
+			type="button"
+			class={['button', 'tile', { succeeded: succeeded === 'copy' }]}
+			disabled={busy}
+			onclick={copyCode}
+		>
+			{@render mark('copy', Copy, 24)}
 			{m['key_card.copy']()}
 		</button>
 	</div>
-	<p class="muted" role="status">{done}</p>
-	{#if problem}
-		<p class="problem" role="alert">{problem}</p>
-	{/if}
+	<!-- Its room is there from the start, so that a message moves nothing. -->
+	<div class="status">
+		<p role="status">
+			{#key done}<span class="appear">{done}</span>{/key}
+		</p>
+		{#if problem}
+			<p class="problem appear" role="alert">{problem}</p>
+		{/if}
+	</div>
 	<div class="actions">
 		{#if onkeep}
 			<button type="button" class="button" disabled={working !== null} onclick={onclose}>
@@ -155,7 +192,9 @@
 
 <style>
 	dialog {
+		--success: light-dark(#1a7f37, #4ac26b);
 		width: min(30rem, calc(100vw - 24px));
+		max-height: calc(100dvh - 16px);
 		padding: 20px;
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
@@ -178,20 +217,31 @@
 
 	/* Its room is kept while the card is being drawn, so that nothing jumps. */
 	.preview {
-		display: grid;
-		place-items: center;
 		/* What is left by the texts and buttons, so that the last of them stays in sight. */
-		height: clamp(180px, 100dvh - 36rem, 560px);
+		--code-size: clamp(140px, 100dvh - 37rem, 240px);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		height: calc(var(--code-size) + 40px);
 		margin-bottom: 14px;
 	}
 
 	img {
-		display: block;
-		max-width: 100%;
-		max-height: 100%;
-		min-height: 0;
+		width: var(--code-size);
+		height: var(--code-size);
 		border: 1px solid var(--border);
 		border-radius: 8px;
+	}
+
+	.caption {
+		--logo-size: 24px;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		font-weight: 600;
 	}
 
 	.preparing {
@@ -206,37 +256,96 @@
 		overflow-wrap: anywhere;
 	}
 
-	.row,
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-	}
-
-	.row {
-		justify-content: center;
-		margin-bottom: 10px;
-	}
-
-	.muted {
-		margin: 0;
-		font-size: 0.875rem;
-		text-align: center;
-	}
-
-	.problem {
-		margin: 0;
-		color: var(--danger);
-	}
-
-	.actions {
-		justify-content: flex-end;
-		margin-top: 16px;
+	.button {
+		/* Work that is over at once does not make the buttons blink. */
+		transition:
+			opacity 0.2s 0.15s,
+			background-color 0.3s,
+			border-color 0.3s;
 	}
 
 	.print {
 		width: 100%;
 		padding-block: 10px;
 		font-weight: 600;
+	}
+
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 8px;
+		margin-top: 8px;
+	}
+
+	.tile {
+		flex-direction: column;
+		min-height: 72px;
+		padding: 10px 4px;
+	}
+
+	.tile.succeeded {
+		border-color: var(--success);
+		background: color-mix(in srgb, var(--success) 16%, var(--surface));
+	}
+
+	.check {
+		display: inline-flex;
+		animation: pop 0.35s ease-out;
+	}
+
+	.tile .check {
+		color: var(--success);
+	}
+
+	.status {
+		min-height: 3rem;
+		margin: 8px 0 0;
+		font-size: 0.875rem;
+		text-align: center;
+	}
+
+	.status p {
+		margin: 0;
+		color: var(--muted);
+	}
+
+	.status .problem {
+		color: var(--danger);
+	}
+
+	.appear {
+		animation: appear 0.3s ease-out;
+	}
+
+	@keyframes pop {
+		from {
+			transform: scale(0.3);
+			opacity: 0;
+		}
+
+		60% {
+			transform: scale(1.35);
+		}
+	}
+
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.check,
+		.appear {
+			animation: none;
+		}
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 8px;
+		margin-top: 8px;
 	}
 </style>

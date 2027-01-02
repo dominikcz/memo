@@ -384,6 +384,9 @@ progress:
   reading_files: Načítání souborů
   decrypting: Dešifrování
   importing: Ukládání poznámek
+  unpacking: Rozbalování
+  seconds_left: Zbývá asi {seconds} s
+  minutes_left: Zbývá asi {minutes} min
 
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
@@ -395,9 +398,9 @@ key_card:
   explain: 'Tato karta otevírá vaše šifrované zálohy. Bez ní je neotevře nikdo, ani vy. Nejlépe ji vytiskněte a uschovejte u důležitých dokladů: papír se nepokazí spolu se zařízením a nikdo ho neukradne přes internet.'
   picture: Karta s klíčem a QR kódem
   on_card: Tato karta otevírá šifrované zálohy z Memo. Uschovejte ji na bezpečném místě, mimo zařízení s poznámkami i mimo samotné zálohy. Kdo má kartu i zálohu, může vaše poznámky číst. Ztracenou kartu nelze obnovit.
-  save: Uložit jako obrázek
+  save: Obrázek
   saved: Uloženo jako {file}
-  copy: Kopírovat kód
+  copy: Kopírovat
   copied: Kód byl zkopírován do schránky
   keep: Mám ji na bezpečném místě
   replace: Vytvořit novou kartu
@@ -410,7 +413,7 @@ key_card:
   wrong_code: Toto není kód karty s klíčem. Zkontrolujte, zda v něm není chyba.
   wrong_card: Toto je karta s klíčem {number}, ale potřebná je {needed}.
   print: Vytisknout kartu
-  save_text: Uložit jako text
+  save_text: Text
   choose_file: Vybrat soubor s kartou
   file_hint: Obrázek nebo fotka karty, případně textový soubor s jejím kódem. Na počítači sem můžete soubor také přetáhnout nebo vložit.
   type_by_hand: Kód mohu jen opsat

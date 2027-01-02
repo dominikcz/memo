@@ -104,7 +104,7 @@ async function openEncrypted(
 			}
 			if (!key) return null;
 			codes.push(key);
-			progress.show('decrypting', 0);
+			progress.show('decrypting');
 			const data = await decryptBackup(file.data, key, (done) => progress.show('decrypting', done));
 			opened.files.push({ name: `${file.name}.zip`, type: 'application/zip', data });
 			opened.key = key;
@@ -119,7 +119,13 @@ async function openEncrypted(
 
 export async function importFiles(files: readonly File[], ask: Asking) {
 	try {
-		progress.show('reading_files');
+		progress.start([
+			['reading_files', 0.3],
+			['decrypting', 0.2],
+			['unpacking', 0.3],
+			// Writing the attachments; storing the notes alone takes a moment too.
+			['importing', Math.max(0.5, platform().transfer.writingCost)]
+		]);
 		const read: ImportFile[] = await Promise.all(
 			files.map(async (file) => ({
 				name: file.name,
@@ -129,7 +135,7 @@ export async function importFiles(files: readonly File[], ask: Asking) {
 		);
 		const opened = await openEncrypted(read, ask.key);
 		if (!opened) return;
-		progress.show('reading_files');
+		progress.show('unpacking');
 		// Unpacking holds the page up, so what was just reported has to be shown first.
 		await new Promise((resolve) => setTimeout(resolve, 30));
 		const plan = readImport(opened.files);
@@ -151,7 +157,7 @@ export async function importFiles(files: readonly File[], ask: Asking) {
 			? restoredSettings(plan.settings!, (await platform().notes.list()).notes, opened.key)
 			: null;
 		const colors = restoring?.change.colors ?? settings.colors;
-		progress.show('importing', 0);
+		progress.show('importing');
 		const { added, skipped, restored, palette } = await applyImport(
 			plan,
 			types,
