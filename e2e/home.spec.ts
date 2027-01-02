@@ -47,7 +47,7 @@ test.describe('First run', () => {
 		await button(page, 'Custom accent color').click();
 		await page.getByRole('textbox', { name: 'hex color' }).fill('#ffff00');
 		// The ready accents are on the screen already, so the popover has only the editor.
-		await expect(page.getByRole('group', { name: 'Ready colors' })).toHaveCount(0);
+		await expect(page.getByRole('group', { name: 'Preset colors' })).toHaveCount(0);
 		await page.keyboard.press('Escape');
 		await expect(button(page, 'Custom accent color (selected)')).toBeVisible();
 		await button(page, 'Get started').click();

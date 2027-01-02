@@ -5,66 +5,66 @@ order: 4
 
 # Zdjęcia, nagrania i dyktowanie
 
-Te przyciski są w każdej notatce i liście:
+W każdej notatce i na każdej liście zadań znajdziesz następujące przyciski:
 
 | Przycisk | Co robi |
 | --- | --- |
 | <span class="icon i-image-plus"></span> **Dodaj zdjęcie** | Dołącza obraz z urządzenia |
 | <span class="icon i-music"></span> **Dodaj audio** | Dołącza plik dźwiękowy |
 | <span class="icon i-video"></span> **Dodaj wideo** | Dołącza plik wideo |
-| <span class="icon i-circle-dot"></span> **Nagraj** | Nagrywa dźwięk lub wideo albo robi zdjęcie, od razu |
+| <span class="icon i-circle-dot"></span> **Nagraj** | Pozwala nagrać dźwięk lub wideo albo zrobić zdjęcie |
 | <span class="icon i-mic"></span> **Dyktuj** | Zapisuje to, co mówisz |
 
 Obraz można też wkleić albo przeciągnąć z innego okna.
 
-W notatce obraz pojawia się w miejscu kursora, a nagranie na końcu tekstu, jako odtwarzacz. Na liście wszystko stoi nad zadaniami. Aby usunąć nagranie, naciśnij **×** obok jego nazwy; **Cofnij** je przywraca. Na ekranie głównym możesz przeglądać multimedia notatki i odtworzyć nagranie bez jej otwierania.
+W notatce obraz pojawia się w miejscu kursora, a odtwarzacz nagrania na końcu tekstu. Na liście zadań wszystkie multimedia pojawiają się nad zadaniami. Aby usunąć nagranie, wybierz **×** obok jego nazwy. Aby je przywrócić, wybierz **Cofnij**. Na ekranie głównym możesz przeglądać zdjęcia i odtwarzać nagrania bez otwierania notatki.
 
 ## Nagrywanie {#recording}
 
 <div class="shots">
 <figure>
 <Image src="/screenshots/pl/guide/recording-light.png" dark="/screenshots/pl/guide/recording-dark.png" alt="Nagrywanie dźwięku z czasem i miernikiem poziomu" />
-<figcaption>Nagrywanie: pasek porusza się razem z głosem</figcaption>
+<figcaption>Nagrywanie: pasek wskazuje poziom dźwięku</figcaption>
 </figure>
 <figure>
 <Image src="/screenshots/pl/guide/dictation-light.png" dark="/screenshots/pl/guide/dictation-dark.png" alt="Dyktowanie z pokazanymi rozpoznanymi słowami" />
-<figcaption>Dyktowanie: panel pokazuje, co słyszy Memo</figcaption>
+<figcaption>Dyktowanie: podgląd rozpoznanego tekstu</figcaption>
 </figure>
 </div>
 
 <Steps>
 
-1. **Naciśnij Nagraj**
-   Za pierwszym razem przeglądarka lub telefon zapyta o dostęp do mikrofonu lub kamery. Pozwól na niego.
+1. **Wybierz Nagraj**
+   Jeśli pojawi się prośba o dostęp do mikrofonu lub kamery, zezwól na dostęp stronie Memo w przeglądarce lub PWA. W osobnej aplikacji na Androida przyznaj uprawnienia aplikacji Memo.
 
 2. **Wybierz Audio, Wideo lub Zdjęcie**
-   Powiedz coś i popatrz na pasek. Jeśli się rusza, mikrofon działa. Na urządzeniu z dwiema kamerami jest przycisk, który je przełącza.
+   Przy nagrywaniu dźwięku sprawdź, czy pasek reaguje na głos. Jeśli urządzenie ma kilka kamer, możesz wybrać **Przełącz kamerę**.
 
-3. **Zacznij nagrywać, a potem Zakończ i dodaj**
-   Nagranie trafia do notatki. **Odrzuć** je wyrzuca. Aby zrobić zdjęcie, naciśnij **Zrób zdjęcie**.
+3. **Dodaj nagranie lub zdjęcie**
+   Wybierz **Zacznij nagrywać**, a następnie **Zakończ i dodaj**. Aby zrezygnować z nagrania, wybierz **Odrzuć**. W trybie zdjęć wybierz **Zrób zdjęcie**.
 
 </Steps>
 
-Przypadkowe naciśnięcie <kbd>Esc</kbd> lub powrót nie przerywa nagrywania.
+Naciśnięcie <kbd>Esc</kbd> lub wybranie **Wstecz** nie przerywa nagrywania.
 
 ## Dyktowanie {#dictation}
 
-Naciśnij <span class="icon i-mic"></span> **Dyktuj** i mów. Panel na dole pokazuje, że Memo słucha i co słyszy; tekst trafia tam, gdzie jest kursor, albo do bieżącego zadania. Na koniec naciśnij **Zatrzymaj**. Po dłuższej ciszy dyktowanie może zakończyć się samo, a Memo da wtedy znać.
+Wybierz <span class="icon i-mic"></span> **Dyktuj** i zacznij mówić. W panelu na dole zobaczysz stan mikrofonu i rozpoznany tekst. Memo wstawia tekst w miejscu kursora lub w bieżącym zadaniu. Na koniec wybierz **Zatrzymaj**. Po dłuższej ciszy dyktowanie może zakończyć się automatycznie. Memo wyświetli wtedy komunikat.
 
-Mów w języku, na który ustawione jest Memo. Panel pokazuje, jaki to język, i tam możesz wybrać inny, także w trakcie dyktowania. Memo zapamięta go jako **Język dyktowania** w [ustawieniach](./settings#language).
+Mów w języku widocznym w panelu. Możesz go zmienić także w trakcie dyktowania. Memo zapamięta wybór w polu **Język dyktowania** w [ustawieniach](./settings#language).
 
 ::: info Dokąd trafia mój głos?
-To zależy od przeglądarki, a w aplikacji na Androida od telefonu. Jeśli mowa jest rozpoznawana na urządzeniu, nic go nie opuszcza. W przeciwnym razie dźwięk trafia do usługi mowy przeglądarki lub telefonu, a Memo za pierwszym razem pyta o zgodę.
+Sposób rozpoznawania mowy zależy od przeglądarki lub telefonu. W trybie lokalnym dźwięk pozostaje na urządzeniu. W trybie online przeglądarka lub telefon wysyła dźwięk do usługi rozpoznawania mowy. Przed pierwszym użyciem tej usługi Memo pyta o zgodę.
 :::
 
-Nie każda przeglądarka rozpoznaje mowę. Gdy nie umie, **Dyktuj** o tym powie; na telefonie użyj wtedy mikrofonu na klawiaturze. Jeśli widzisz inny błąd, zajrzyj do [Dyktowanie nie działa](/pl/troubleshooting#dictation-does-not-work).
+Jeśli przeglądarka nie obsługuje rozpoznawania mowy, po wybraniu **Dyktuj** zobaczysz komunikat. Na telefonie możesz wtedy użyć mikrofonu na klawiaturze. W razie innych problemów zobacz [Dyktowanie nie działa](/pl/troubleshooting#dictation-does-not-work).
 
 ## Pliki połączone i kopie {#linked-files-and-copies}
 
-W Chrome i Edge Memo zwykle **łączy się** z dołączonym plikiem, zamiast go kopiować. Oszczędza to miejsce, ale oznacza, że oryginał musi zostać tam, gdzie jest. Jeśli go przeniesiesz lub usuniesz, notatka go straci.
+W Chrome i Edge Memo zwykle zapisuje **odwołanie do pliku** zamiast jego kopii. Oszczędza to miejsce, ale po przeniesieniu lub usunięciu oryginału Memo nie będzie mogło go odczytać.
 
-W innych przeglądarkach i w aplikacji na Androida, a także dla wszystkiego, co nagrasz, wkleisz, przeciągniesz lub zaimportujesz, Memo trzyma własną kopię.
+W innych przeglądarkach i w osobnej aplikacji na Androida Memo przechowuje własne kopie plików. Niezależnie od wersji zapisuje też kopie nagrań oraz plików dodanych przez wklejenie, przeciągnięcie lub import.
 
 ::: tip Prośba o przywrócenie dostępu?
-Po ponownym uruchomieniu przeglądarka może chcieć zgody na odczyt połączonego pliku. Naciśnij **Przywróć dostęp do pliku** i potwierdź.
+Po ponownym uruchomieniu przeglądarka może poprosić o zgodę na odczyt pliku. Wybierz **Przywróć dostęp do pliku** i potwierdź.
 :::

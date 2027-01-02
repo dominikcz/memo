@@ -5,7 +5,7 @@ order: 2
 
 # Notatki
 
-Notatka może być czymkolwiek: myślą, przepisem, zapisem spotkania. To, co widzisz podczas pisania, jest tym, co dostajesz.
+W notatce możesz łączyć tekst z tabelami, listami i zadaniami. Efekty formatowania widzisz od razu w edytorze.
 
 <div class="shots wide">
 <figure>
@@ -15,19 +15,19 @@ Notatka może być czymkolwiek: myślą, przepisem, zapisem spotkania. To, co wi
 
 ## Formatowanie {#formatting}
 
-Zaznacz tekst i naciśnij przycisk albo najpierw naciśnij, a potem pisz. Przyciski, które nie mają sensu w miejscu kursora, są wyszarzone, ale nigdy nie zmieniają położenia.
+Zaznacz tekst i wybierz sposób formatowania. Możesz też wybrać format przed rozpoczęciem pisania. Przyciski niedostępne w bieżącym położeniu kursora są wyszarzone.
 
 | Przycisk | Co robi |
 | --- | --- |
 | <span class="icon i-bold"></span> <span class="icon i-italic"></span> | Pogrubienie i kursywa |
-| <span class="icon i-heading-1"></span> <span class="icon i-heading-2"></span> | Duży i mniejszy nagłówek |
+| <span class="icon i-heading-1"></span> <span class="icon i-heading-2"></span> | Nagłówek 1 i Nagłówek 2 |
 | <span class="icon i-list"></span> <span class="icon i-list-ordered"></span> <span class="icon i-list-todo"></span> | Lista punktowana, numerowana i lista zadań |
 | <span class="icon i-indent-decrease"></span> <span class="icon i-indent-increase"></span> | Zmniejsza lub zwiększa wcięcie punktu listy |
-| <span class="icon i-undo-2"></span> <span class="icon i-redo-2"></span> | Cofa i ponawia |
+| <span class="icon i-undo-2"></span> <span class="icon i-redo-2"></span> | Cofa lub ponawia zmianę |
 
 ## Formatowanie w trakcie pisania {#formatting-as-you-type}
 
-Jeśli znasz trochę Markdown, nie musisz odrywać rąk od klawiatury. Wpisz na początku wiersza:
+Możesz też używać skrótów Markdown. Wpisz na początku wiersza:
 
 | Wpisz | Aby uzyskać |
 | --- | --- |
@@ -42,7 +42,7 @@ Są też [skróty klawiszowe](/pl/reference/shortcuts).
 
 ## Tabele {#tables}
 
-Naciśnij <span class="icon i-table"></span> **Wstaw tabelę**, aby dostać małą tabelę z wierszem nagłówka. Gdy kursor jest w środku, ożywają przyciski obok:
+Wybierz <span class="icon i-table"></span> **Wstaw tabelę**, aby dodać tabelę z wierszem nagłówka. Gdy ustawisz kursor w tabeli, możesz użyć sąsiednich przycisków:
 
 | Przycisk | Co robi |
 | --- | --- |
@@ -52,16 +52,16 @@ Naciśnij <span class="icon i-table"></span> **Wstaw tabelę**, aby dostać mał
 
 ## Zadania w notatce {#tasks-inside-a-note}
 
-Notatka może mieć kilka zadań między akapitami. Ustaw kursor w jednym z nich i użyj <span class="icon i-star"></span> **Ważne zadanie** albo <span class="icon i-bell"></span> **Termin zadania**, tak samo jak na liście.
+Między akapitami możesz wstawiać zadania. Ustaw kursor w zadaniu i wybierz <span class="icon i-star"></span> **Ważne zadanie** albo <span class="icon i-bell"></span> **Termin zadania**, tak jak na liście.
 
-Gdy zadań zrobi się więcej niż tekstu, zamień notatkę w listę.
+Jeśli notatka składa się głównie z zadań, możesz ją zamienić w listę.
 
-## Zamiana notatki w listę i z powrotem {#turning-a-note-into-a-list-and-back}
+## Zamiana notatki w listę i z powrotem {#switching-between-notes-and-lists}
 
-Wybierz **Lista zadań** nad tytułem. Każdy akapit, nagłówek, punkt listy, wiersz tabeli i linia kodu staje się zadaniem. Formatowanie znika, a zdjęcia i nagrania przechodzą nad listę.
+Wybierz **Lista zadań** nad tytułem. Memo zamieni akapity, nagłówki, punkty listy, wiersze tabeli i wiersze kodu w osobne zadania. Usunie formatowanie i przeniesie zdjęcia oraz nagrania nad listę.
 
-Wybierz **Notatka**, aby zrobić to samo w drugą stronę: zadania staną się zwykłymi punktami.
+Aby zamienić listę w notatkę, wybierz **Notatka**. Zadania staną się punktami listy.
 
-::: tip Można śmiało próbować
-**Cofnij zmianę**, obok wyboru rodzaju, przywraca notatkę dokładnie taką, jaka była, razem z formatowaniem, nawet jeśli coś już na liście zmieniono. Gdyby przez to przepadło coś napisanego później, Memo najpierw zapyta. Przełączenie z powrotem bez żadnych zmian działa tak samo. Można to zrobić do wyjścia z edytora.
+::: tip Przywracanie poprzedniej treści
+Przed wyjściem z edytora możesz wybrać **Cofnij zmianę** obok pola **Rodzaj notatki**, aby przywrócić poprzednią treść i formatowanie. Jeśli spowoduje to utratę późniejszych zmian, Memo poprosi o potwierdzenie. Jeśli treść się nie zmieniła, wystarczy ponownie wybrać poprzedni rodzaj notatki.
 :::

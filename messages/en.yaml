@@ -1,6 +1,8 @@
 # American English: the base of the other languages, shown also where one of them lacks a text.
 # Text in {braces} is replaced by the app. A text with a number has one form for each plural
 # category of the language (one, few, many, other); src/lib/messages.spec.ts checks them all.
+# Follow Material Design 3: omit final periods in short single-sentence UI text,
+# but use them in multi-sentence messages. Sample notes keep their own punctuation.
 
 app:
   new_version: A new version of Memo is ready
@@ -35,7 +37,7 @@ notes:
   untitled_task: Untitled task
   type:
     note: Note
-    todo: TODO list
+    todo: To-do list
 
 views:
   label: View
@@ -69,14 +71,14 @@ home:
   all_labels: All
   no_label: No label
   start_title: Start with one thought
-  start_text: Write a note, make a list or attach a file. Everything stays on this device
+  start_text: Write a note, make a list, or attach a file. Everything stays on this device.
   start_hint: Use the + button in the bottom right corner
   import_backup: Or import a backup
-  empty_important: Nothing important is waiting
+  empty_important: No important notes or tasks
   empty_reminders: No active reminders
   empty_archived: No archived notes
   empty_deleted: The trash is empty
-  nothing_found: No notes match the search
+  nothing_found: No notes found
   nothing_labeled: No notes for the selected labels
   trash_kept: Notes stay here until you delete them permanently
   trash_days:
@@ -117,8 +119,8 @@ selection:
     one: Delete {count} note permanently?
     other: Delete {count} notes permanently?
   ask_delete_hint:
-    one: It will not go to the trash
-    other: They will not go to the trash
+    one: It won’t go to the trash
+    other: They won’t go to the trash
 
 card:
   done: done
@@ -148,15 +150,15 @@ media:
   restore_access: Restore file access
   restore_access_to: Restore access to file “{name}”
   download: Download file
-  missing: The attachment is not on this device
-  unreadable: Cannot read the file “{name}” - it may have been moved or deleted
+  missing: The attachment isn’t on this device
+  unreadable: Can’t read the file “{name}”. It may have been moved or deleted.
   damaged: The attachment is damaged
   # Descriptions of file types in the dialog of the system.
   images: Images
   audio: Audio recordings
   video: Video recordings
-  select_again: the browser does not allow reading the file; select it again and a copy will be saved
-  not_audio: this is not a sound file
+  select_again: your browser won’t let Memo read the file; select it again to save a copy
+  not_audio: this isn’t an audio file
 
 editor:
   new_title: New note
@@ -164,7 +166,7 @@ editor:
   note_type: Note type
   undo_type: Undo change
   ask_undo_type: Go back to what it was before the change?
-  ask_undo_type_hint: What you have written since will be lost
+  ask_undo_type_hint: You’ll lose anything you’ve written since the change
   title: Title
   content: Content
   saving: Saving…
@@ -179,10 +181,10 @@ editor:
   reminder: Reminder
   add_reminder: Add reminder
   remove_reminder: Remove reminder
-  not_found: Note not found. It may have been deleted
+  not_found: Note not found. It may have been deleted.
   back_to_list: Back to list
   stop_recording_first: Stop or discard the recording first
-  duplicated: The note has been duplicated. You are now editing the copy
+  duplicated: The note has been duplicated. You’re now editing the copy.
   archived: The note has been moved to the archive
   unarchived: The note has been restored from the archive
   restored: The note has been restored from the trash
@@ -190,7 +192,7 @@ editor:
   deleted: The note has been permanently deleted
   ask_trash: Move this note to the trash?
   ask_delete: Delete this note permanently?
-  ask_delete_hint: It will not go to the trash
+  ask_delete_hint: It won’t go to the trash
   ask_discard: Saving failed
   ask_discard_hint: Leave and discard your changes?
   discard: Discard changes
@@ -224,7 +226,7 @@ toolbar:
   remove_due_date: Remove reminder
 
 todo:
-  editor: TODO editor
+  editor: To-do list editor
   sample: Sample list
   tasks: Tasks
   task: Task
@@ -245,31 +247,31 @@ dictation:
   label: Dictation
   starting: Starting the microphone…
   listening: Listening…
-  hearing: Hearing you…
-  speak_local: Speak now - analyzed locally on this device
-  speak_online: Speak now - analyzed by an online service
+  hearing: Speech detected…
+  speak_local: Speak now. Speech is processed on this device.
+  speak_online: Speak now. Speech is processed online.
   ended: Dictation ended
   ask_title: Use speech recognition?
-  ask_text: Dictation uses the speech recognition of your browser, which may send the recording to an online service
+  ask_text: Dictation uses your browser’s speech recognition feature. Your browser may send the recording to an online service.
   ask_confirm: Continue
-  offer: The online speech service cannot be reached. Speech can be recognized on this device instead, after a one-time download of the language model
+  offer: The online speech service isn’t available. Download the language model once to use speech recognition on this device.
   download: Download
   downloading: Downloading…
   failed: Dictation failed
   failed_code: Dictation failed ({code})
   download_failed: Failed to download the speech model
-  model_not_ready: The language model is being downloaded. Try dictating again in a while
-  unsupported: This browser cannot recognize speech. On a phone, use the microphone on the keyboard instead. Another browser, such as Chrome, may work, but you would have to move your notes there yourself
-  network: The speech service of your browser cannot be reached. Some versions of Microsoft Edge have this problem; check the connection or try Chrome or Firefox
+  model_not_ready: The language model is being downloaded. Try dictating again in a while.
+  unsupported: This browser can’t recognize speech. On a phone, use the microphone on the keyboard. If you switch to another browser, such as Chrome, you’ll need to transfer your notes manually.
+  network: Your browser’s speech service isn’t available. Some versions of Microsoft Edge have this issue. Check your connection or try Chrome or Firefox.
   not_allowed: Access to the microphone was denied
-  service_not_allowed: The browser does not allow speech recognition
-  service_blocked: 'The speech service of your phone is not allowed to use the microphone. Open the settings of your phone, find “Speech Recognition and Synthesis from Google” among the apps (on Android 11 and older: “Google”), allow it to use the microphone and try again'
+  service_not_allowed: Your browser doesn’t allow speech recognition
+  service_blocked: 'Your phone’s speech service can’t use the microphone. In your phone’s settings, allow microphone access for “Speech Recognition and Synthesis from Google.” On Android 11 or earlier, choose “Google” instead. Try again.'
   no_microphone: No working microphone was found
-  language_not_supported: Speech recognition does not support the chosen language ({language})
+  language_not_supported: Speech recognition isn’t available for {language}
 
 recorder:
   title: Record
-  what: What to record
+  what: What would you like to record?
   audio: Audio
   video: Video
   photo: Photo
@@ -277,7 +279,7 @@ recorder:
   switch_camera: Switch camera
   recording: Recording
   ready: Ready
-  ready_microphone: Ready - the microphone is active
+  ready_microphone: Microphone ready
   waiting: Waiting for access…
   level: Microphone level
   discard: Discard
@@ -290,14 +292,14 @@ recorder:
   photo_file: Photo
   failed: Recording failed
   nothing_recorded: Nothing was recorded
-  no_picture: The camera gave no picture yet
-  microphone_blocked: 'Access to the microphone is blocked. To allow it, tap the icon at the start of the address bar, change the permission for the microphone and press “Try again”. An installed app has no address bar: do this with Memo open in the browser'
-  microphone_blocked_phone: 'Access to the microphone is blocked. First open the settings of your phone, find your browser among the apps and allow it to use the microphone. If that is not enough, tap the icon at the start of the address bar, allow it there too and try again. An installed app has no address bar: do this with Memo open in the browser'
+  no_picture: No camera image yet
+  microphone_blocked: 'Access to the microphone is blocked. Open Memo in your browser. Select the icon at the start of the address bar, allow microphone access, and select “Try again.”'
+  microphone_blocked_phone: 'Access to the microphone is blocked. In your phone’s settings, allow your browser to use the microphone. If that doesn’t work, open Memo in your browser and check site permissions using the icon at the start of the address bar.'
   microphone_missing: No microphone found
   microphone_busy: The microphone is being used by another application
   microphone_failed: 'Cannot use the microphone: {reason}'
-  camera_blocked: 'Access to the camera is blocked. To allow it, tap the icon at the start of the address bar, change the permission for the camera and press “Try again”. An installed app has no address bar: do this with Memo open in the browser'
-  camera_blocked_phone: 'Access to the camera is blocked. First open the settings of your phone, find your browser among the apps and allow it to use the camera. If that is not enough, tap the icon at the start of the address bar, allow it there too and try again. An installed app has no address bar: do this with Memo open in the browser'
+  camera_blocked: 'Access to the camera is blocked. Open Memo in your browser. Select the icon at the start of the address bar, allow camera access, and select “Try again.”'
+  camera_blocked_phone: 'Access to the camera is blocked. In your phone’s settings, allow your browser to use the camera. If that doesn’t work, open Memo in your browser and check site permissions using the icon at the start of the address bar.'
   camera_missing: No camera found
   camera_busy: The camera is being used by another application
   camera_failed: 'Cannot use the camera: {reason}'
@@ -309,20 +311,20 @@ reminders:
   turn_on: Turn on
   never_ask: Don't ask again
   never_show: Don't show again
-  blocked: Notifications are blocked, so Memo will not remind you. Allow them for this site in your browser, then turn them on in Settings, under Reminders
+  blocked: Notifications are blocked, so Memo won’t send reminders. Allow notifications for this site in your browser, then turn them on in Settings under Reminders.
 
 share:
   text_copied: The text has been copied to the clipboard as Markdown
   formatted_copied: The formatted text has been copied to the clipboard
   text_copied_attach:
-    one: Text copied. Attach the file to your message yourself
-    other: Text copied. Attach the {count} files to your message yourself
+    one: Text copied. Attach the file to your message yourself.
+    other: Text copied. Attach the {count} files to your message yourself.
   text_shared_attach:
-    one: Text shared. Attach the file to your message yourself
-    other: Text shared. Attach the {count} files to your message yourself
+    one: Text shared. Attach the file to your message yourself.
+    other: Text shared. Attach the {count} files to your message yourself.
   formatted_copied_attach:
-    one: Formatted text copied. Attach the file to your message yourself
-    other: Formatted text copied. Attach the {count} files to your message yourself
+    one: Formatted text copied. Attach the file to your message yourself.
+    other: Formatted text copied. Attach the {count} files to your message yourself.
   download_files:
     one: Download file
     other: Download files
@@ -340,10 +342,10 @@ share:
 import:
   button: Import files
   confirm: Import
-  ask_type: What should these become?
+  ask_type: How would you like to import these files?
   all_as: 'All: {type}'
   ask_settings: Restore the settings too?
-  ask_settings_hint: The backup has your settings. The notes are imported either way
+  ask_settings_hint: The backup has your settings. The notes are imported either way.
   restore_settings: Restore settings
   notes_only: Notes only
   imported:
@@ -356,15 +358,15 @@ import:
     one: Skipped {count} note already here
     other: Skipped {count} notes already here
   settings_restored: Restored the settings
-  trash_settings_kept: 'The trash settings stay: the ones in the backup would delete notes now'
+  trash_settings_kept: Your trash settings haven’t changed. Restoring the settings from the backup would immediately delete some notes.
   nothing: There was nothing to import
   problems: 'Not imported: {files}'
   # Added in parentheses to the name of a file.
   damaged_archive: damaged archive
   damaged_settings: damaged settings
   damaged_backup: damaged, or not complete
-  newer_backup: made by a newer version of Memo; update this one
-  unknown_file: not a text, picture, audio or video file
+  newer_backup: created with a newer version of Memo; update the app
+  unknown_file: not a text, image, audio, or video file
 
 # What the dialog that blocks the app says while it is busy.
 progress:
@@ -387,38 +389,38 @@ key_card:
   title: Key card
   name: Key card {number}
   new_title: Your new key card
-  explain: 'This card opens your encrypted backups. Without it nobody can, not even you. It is best to print it and keep it with your important documents: paper does not break together with your device, and nobody can steal it over the internet'
+  explain: 'You need this card to open your encrypted backups. Print it and keep it somewhere safe, separate from your device and your backups.'
   picture: The key card, with a QR code
-  on_card: This card opens encrypted backups of Memo. Keep it safe, away from the device with your notes and from the backups themselves. Anyone who has both the card and a backup can read your notes. A lost card cannot be recovered.
+  on_card: This card opens encrypted Memo backups. Keep it safe, separate from your device and your backups. Anyone with the card and a backup can read your notes. A lost card can’t be recovered.
   save: Picture
   export: Export
   copy: Copy
   copied: The code has been copied to the clipboard
-  keep: I have put it away
+  keep: I’ve stored it safely
   replace: Make a new card
   use_text: 'One card is enough for all your devices: it will open the backups made on this one too'
   needed: This backup is encrypted
-  needed_text: Key card {number} opens “{file}”. Show it to Memo in one of these ways
+  needed_text: Key card {number} opens “{file}”. Show it to Memo in one of these ways.
   scan: Scan with the camera
   hold_still: Hold the QR code of the card in front of the camera
   use_code: Use the code
-  wrong_code: This is not the code of a key card. Check it for mistakes
+  wrong_code: This isn’t a valid key card code. Check it for mistakes.
   wrong_card: This is key card {number}, and card {needed} is needed
   print: Print the card
   save_text: Text
   choose_file: Choose a file with the card
-  file_hint: A picture or a photo of the card, or a text file with its code. On a computer you can also drop the file here or paste it
-  type_by_hand: I can only type the code
-  type_hint: Letter case does not matter. The next box is selected by itself
+  file_hint: A picture or a photo of the card, or a text file with its code. On a computer you can also drop the file here or paste it.
+  type_by_hand: Enter the code manually
+  type_hint: Letter case doesn’t matter. The next field is selected automatically.
   group: Group {number} of {count}
-  not_in_file: There is no key card to be found in “{file}”. Try a sharper picture with the whole QR code
-  not_pasted: There is no key card in what was pasted
-  not_fitting: Key card {number} has the right number, but it does not open this backup. It may be another card with the same number, or the file is damaged
+  not_in_file: No key card found in “{file}”. Try a clearer image showing the entire QR code.
+  not_pasted: No key card found in the pasted content
+  not_fitting: Key card {number} has the right number but won’t open this backup. It may be a different card with the same number, or the file may be damaged.
   in_use: This card, {number}, is in use already
   replace_title: You may lose access to your old backups
-  replace_warning: The new card will NOT open the backups made so far
-  replace_text: They open only with key card {number}. If you lose this device and do not have that card printed, those backups are gone forever. Nobody can recover them
-  replace_kept: While this device works, you will find the old card here, among the previous ones
+  replace_warning: The new card won’t open existing backups
+  replace_text: You need key card {number} to open existing backups. Keep a printed copy of the card. If you lose both this device and the card, you won’t be able to recover data from those backups.
+  replace_kept: As long as this device works, you’ll find the old card under Previous cards
   replace_next: Key card {number} will be used from now on
   replace_type: 'To confirm, type the number of the current card: {number}'
   print_old: Print the old card
@@ -426,16 +428,16 @@ key_card:
 
 # The app for phones, where the texts for browsers would be wrong.
 phone:
-  privacy: 'Memo works locally and privately. Notes stay on this device - no account, no cloud and no tracking. Dictation is the exception: the speech service of your phone may send the recording to its provider'
+  privacy: 'Your notes stay on this device. Memo doesn’t require an account, use cloud storage, or track you. Dictation is the exception: the speech service of your phone may send the recording to its provider.'
   dictation_consent: Dictation uses the speech service of your phone, which may send the recording to its provider
-  dictation_unsupported: This phone has no speech service that apps can use. Use the microphone on the keyboard instead, or install an app that recognizes speech
-  dictation_unreachable: The speech service of your phone cannot be reached. Check the connection and try again
-  microphone_blocked: Access to the microphone is blocked. To allow it, open the settings of your phone, find Memo among the apps, change the permission for the microphone and press “Try again”
-  camera_blocked: Access to the camera is blocked. To allow it, open the settings of your phone, find Memo among the apps, change the permission for the camera and press “Try again”
+  dictation_unsupported: This phone has no speech service that apps can use. Use the microphone on the keyboard instead, or install an app that recognizes speech.
+  dictation_unreachable: Your phone’s speech service isn’t available. Check your connection and try again.
+  microphone_blocked: Access to the microphone is blocked. In your phone’s settings, select Memo, allow microphone access, and select “Try again.”
+  camera_blocked: Access to the camera is blocked. In your phone’s settings, select Memo, allow camera access, and select “Try again.”
   about_notifications: Select this option to get system notifications when a note or a task becomes due, also when Memo is closed
-  notifications_blocked: Notifications are blocked. To allow them, open the settings of your phone, find Memo among the apps, turn on notifications and tick the box again
-  reminders_blocked: Notifications are blocked, so Memo will not remind you. Allow them for Memo in the settings of your phone, then turn them on in Settings, under Reminders
-  data_protected: Your notes are kept until you delete them, clear the data of Memo in the settings of your phone or uninstall the app
+  notifications_blocked: Notifications are blocked. In your phone’s settings, select Memo, allow notifications, and check this box again.
+  reminders_blocked: Notifications are blocked, so Memo won’t send reminders. Allow notifications for Memo in your phone’s settings, then turn them on in Settings under Reminders.
+  data_protected: Your notes stay on your phone until you delete them, clear Memo’s data in your phone’s settings, or uninstall the app
   files_saved:
     one: Saved {count} file in “Downloads”
     other: Saved {count} files in “Downloads”
@@ -444,13 +446,13 @@ phone:
 welcome:
   page_title: Welcome
   title: Welcome to Memo
-  text: Notes and TODO lists that stay on this device. Pick how it should look; you can change it later in the settings
+  text: Your notes and to-do lists stay on this device. Choose how Memo looks. You can change it later in Settings.
   start: Get started
 
 settings:
   filter: Filter
   filter_settings: Filter settings
-  privacy: 'Memo works locally and privately. Notes stay on this device - no account, no cloud and no tracking. Dictation is the exception: your browser may send the recording to its speech service'
+  privacy: 'Your notes stay on this device. Memo doesn’t require an account, use cloud storage, or track you. Dictation is the exception: your browser may send the recording to its speech service.'
   nothing_found: No settings match the filter
   back_to_top: Back to top
   on_this_page: On this page
@@ -459,7 +461,7 @@ settings:
     main_screen: Main screen
     note_appearance: Note appearance
     labels_colors: Labels and colors
-    done_tasks: Done tasks in TODO lists
+    done_tasks: Completed tasks in to-do lists
     reminders: Reminders
     backup: Backup
     deleting: Deleting
@@ -471,20 +473,20 @@ settings:
   language_group: Language
   language:
     title: App language
-    text: Your notes are not translated
+    text: Your notes aren’t translated
   dictation:
     title: Dictation language
     text: The language you speak when you dictate
     app: Same as the app
   theme:
     title: Color scheme
-    text: Light, dark or following the device
+    text: Light, dark, or the device’s color scheme
     system: System
     light: Light
     dark: Dark
   accent:
     title: Accent color
-    text: Used for buttons, links and selections. The shade is adjusted to stay readable
+    text: Used for buttons, links, and selections. The shade adjusts to keep text readable.
     custom: Custom accent color
     custom_selected: Custom accent color (selected)
     custom_keyword: Custom
@@ -510,7 +512,7 @@ settings:
     created: Recently created
     created_hint: The newest notes on top
     updated: Recently updated
-    updated_hint: The notes changed last on top
+    updated_hint: Most recently edited notes first
     important: Important first
     important_hint: Starred notes on top, then the rest; the newest first
     deadline: Nearest due date
@@ -518,9 +520,9 @@ settings:
   home_view:
     title: Default view
     text: The view the main screen opens with
-    notes_hint: All notes that are not archived or deleted
-    important_hint: Marked as important - notes or tasks
-    reminders_hint: Notes with a reminder set
+    notes_hint: All notes that aren’t archived or deleted
+    important_hint: Starred notes and notes with unfinished starred tasks
+    reminders_hint: Notes with a reminder on the note itself or on an unfinished task
     archived_hint: Archived notes
     deleted_hint: Deleted notes
   text_group: Text and labels
@@ -539,12 +541,12 @@ settings:
   images_group: Media on cards
   note_images:
     title: Media in notes
-    text: Photos, videos or recordings on the cards of notes
+    text: Photos, videos, or recordings on note cards
     option: Show media in notes
   todo_images:
-    title: Media in TODO lists
-    text: Photos, videos or recordings on the cards of TODO lists
-    option: Show media in TODO lists
+    title: Media in to-do lists
+    text: Photos, videos, or recordings on to-do list cards
+    option: Show media in to-do lists
   date:
     title: Date and time
     text: How dates of notes and due dates are written
@@ -567,12 +569,12 @@ settings:
     tint: Card tinted with the color
   labels:
     title: Labels
-    text: Here you can add, change or delete labels in all notes at once
+    text: Add, rename, or delete labels across all notes at once
     keywords: Add label Rename Delete Merge
     none: There are no labels yet
     name_of: Name of label {name}
     delete: Delete label {name}
-    exists: There is a label called “{name}” already
+    exists: A label named “{name}” already exists
     ask_rename: Rename the label?
     ask_rename_text:
       one: Rename “{from}” to “{to}” in {count} note?
@@ -603,11 +605,11 @@ settings:
       other: The label “{name}” has been deleted and removed from {count} notes
   colors:
     title: Note colors
-    text: The colors a note can be marked with. Press one to change or delete it; notes follow
+    text: Select a color to change or delete it. The change applies to all notes that use that color.
     keywords: Add color Delete color palette
     color: Color {color}
     add: Add color
-    ready: Ready colors
+    ready: Preset colors
     hue: hue
     saturation: saturation
     brightness: brightness
@@ -616,8 +618,8 @@ settings:
     ask_delete: Delete the color?
     ask_delete_unused: Delete the color {color}?
     ask_delete_text:
-      one: Delete the color {color}? {count} note will lose it
-      other: Delete the color {color}? {count} notes will lose it
+      one: Delete the color {color}? {count} note will lose it.
+      other: Delete the color {color}? {count} notes will lose it.
     deleted: The color {color} has been deleted
   done_group: Done tasks
   done_order:
@@ -628,38 +630,38 @@ settings:
     completion: Strike through and move to the end, in the order of completion
   group_done:
     title: Group done tasks
-    text: With this option on, done tasks go to a list at the end, closed until you open it. A done subtask is there together with its parent task
+    text: Completed tasks are grouped at the end of the list. The group stays collapsed until you expand it. Completed subtasks appear with their parent task.
     option: Group done tasks at the end
   notifications:
     title: Notifications
-    text: Select this option to get system notifications when a note or a task becomes due while Memo is open. A phone may put the app to sleep in the background; you will then see what you missed when you come back to Memo
+    text: Get notifications when a note or task is due while Memo is open. If your phone pauses Memo in the background, you’ll see missed reminders when you return.
     keywords: reminders due dates alerts
-    option: Remind me about due dates
-    offer: When I set a due date, tell me that notifications are off
-    blocked: 'Notifications are blocked. To allow them, tap the icon at the start of the address bar, change the permission for notifications and tick the box again. An installed app has no address bar: do this with Memo open in the browser'
-    unsupported: This browser cannot show notifications
+    option: Show due date reminders
+    offer: Show a warning when you set a due date with notifications off
+    blocked: 'Notifications are blocked. Open Memo in your browser. Select the icon at the start of the address bar, allow notifications, and check this box again.'
+    unsupported: This browser can’t show notifications
   backup:
     title: Backup
-    text: Your notes exist only on this device. A backup is one ZIP file with your notes, the archive and your settings; deleted notes are left out
+    text: Your notes are stored only on this device. A backup is a ZIP file with your notes, archived notes, and settings. Deleted notes aren’t included.
     keywords: Back up everything Make a full backup Import files restore export
     button: Make a full backup
     last: 'Last backup: {date}'
     never: 'Last backup: never'
     persisted: The browser keeps your notes until you delete them or clear the data of this site
-    not_persisted: The browser may delete your notes when the device runs short of space. Installing Memo as an app helps
+    not_persisted: The browser may delete your notes when the device runs short of space. Installing Memo as an app helps.
   encrypted:
     title: Encrypted backup
-    text: The same backup, locked with a key card that only you have. Nobody else can read it, so you can keep it in any cloud or send it by e-mail
+    text: The same backup, locked with a key card that only you have. Nobody else can read it, so you can keep it in any cloud or send it by e-mail.
     keywords: key card encryption password secure private cloud e-mail create share
     create: Create a key card
-    use: Use a card I have
+    use: Use an existing card
     save: Save an encrypted backup
     share: Share
     show: Show the key card
     opens: Key card {number} will open this backup
     use_other: Use a different card
     previous: Previous cards
-    previous_hint: Each one still opens the backups made with it. Keep them printed for as long as you keep those backups
+    previous_hint: Each card still opens the backups made with it. Keep a printed copy of each card for as long as you keep those backups.
   trash:
     title: How notes are deleted
     text: Choose what happens to deleted notes and lists
@@ -677,7 +679,7 @@ settings:
       one: day
       other: days
     days_field: Days in the trash
-    invalid_days: Enter a whole number of days from 1 to {max}. It stays at {current}
+    invalid_days: Enter a whole number of days from 1 to {max}. It stays at {current}.
     empty: Empty the trash ({count})
     ask_purge: Delete permanently?
     ask_purge_text:
@@ -696,14 +698,14 @@ settings:
       other: The trash has been emptied ({count} notes)
   help:
     title: Documentation
-    text: Describes how everything in Memo works, with pictures, keyboard shortcuts and solutions to common problems. Opens in a new tab and needs an internet connection
+    text: Learn how to use Memo with illustrations, keyboard shortcuts, and solutions to common problems. The guide opens in a new tab and requires an internet connection.
     keywords: help guide manual
     open: Open the documentation
 
 licenses:
   title: Licenses
-  own: 'Memo is free software: you can use, study, share and change it under the GNU General Public License, version 3 or later. It comes without any warranty'
-  libraries: It is made with these libraries. Each keeps its own license
+  own: 'Memo is free software: you can use, study, share, and change it under the GNU General Public License, version 3 or later. It comes without any warranty.'
+  libraries: Memo uses these libraries. Each has its own license.
 
 # Notes in the previews of the settings.
 samples:

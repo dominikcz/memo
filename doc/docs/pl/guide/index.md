@@ -5,7 +5,7 @@ order: 1
 
 # Przewodnik
 
-Memo to mała aplikacja do notatek i list zadań. Większości rzeczy użyjesz bez czytania czegokolwiek, więc traktuj ten przewodnik jak miejsce, w którym można coś sprawdzić.
+W Memo możesz tworzyć notatki i listy zadań. W przewodniku znajdziesz też instrukcje porządkowania notatek, tworzenia kopii zapasowych i zmiany ustawień.
 
 Zaczynasz? [Pierwsze kroki](./getting-started) zajmą około pięciu minut.
 
@@ -17,22 +17,22 @@ Zaczynasz? [Pierwsze kroki](./getting-started) zajmą około pięciu minut.
 
 ## Pisanie {#writing}
 
-- [Notatki](./notes): formatowanie, tabele i skróty dla tych, którzy znają Markdown
-- [Listy zadań](./todo-lists): zadania, podzadania, terminy i to, co dzieje się z wykonaną pracą
-- [Zdjęcia, nagrania i dyktowanie](./media): dołączanie plików, nagrywanie i mówienie zamiast pisania
+- [Notatki](./notes): formatowanie, tabele i skróty Markdown
+- [Listy zadań](./todo-lists): podzadania, terminy i wyświetlanie wykonanych zadań
+- [Zdjęcia, nagrania i dyktowanie](./media): dołączanie plików, nagrywanie i rozpoznawanie mowy
 
-## Porządek {#keeping-order}
+## Porządek {#organizing-your-work}
 
 - [Porządkowanie notatek](./organizing): etykiety, kolory, gwiazdki, widoki i wyszukiwanie
-- [Archiwum i kosz](./archive-and-trash): odkładanie notatek, usuwanie i zmiana zdania
+- [Archiwum i kosz](./archive-and-trash): archiwizowanie, usuwanie i przywracanie notatek
 
 ## Twoje dane {#your-data}
 
-- [Import, eksport i udostępnianie](./import-export): kopie zapasowe, przenosiny na inne urządzenie, wysłanie komuś notatki
-- [Prywatność i przechowywanie](./privacy): gdzie są Twoje notatki i co może się z nimi stać
+- [Import, eksport i udostępnianie](./import-export): kopie zapasowe, przenoszenie notatek na inne urządzenie i wysyłanie ich innym osobom
+- [Prywatność i przechowywanie](./privacy): miejsce zapisu notatek i ochrona przed utratą danych
 
-## Po swojemu {#making-it-yours}
+## Dostosowywanie Memo {#customizing-memo}
 
-- [Ustawienia](./settings): język, kolory, czcionki, układ i wszystko inne, co można zmienić
+- [Ustawienia](./settings): język, kolory, czcionki, układ i pozostałe opcje
 
 Jeśli coś nie działa tak, jak się spodziewasz, zajrzyj do [Rozwiązywania problemów](/pl/troubleshooting).

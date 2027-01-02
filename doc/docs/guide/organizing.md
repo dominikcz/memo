@@ -5,16 +5,16 @@ order: 5
 
 # Organizing notes
 
-With ten notes you need none of this. With a hundred, you will be glad it is there.
+Use labels, colors, and stars to organize your notes. Views and search help you narrow down what you see.
 
-## Labels, color and importance
+## Labels, colors, and stars
 
-Open a note and press **Advanced** below the text. Actions such as sharing or deleting are in the <span class="icon i-ellipsis-vertical"></span> menu at the top.
+Open a note and select **Advanced** below the text. To share or delete the note, use <span class="icon i-ellipsis-vertical"></span> **More actions** at the top.
 
 <div class="shots">
 <figure>
-<Image src="/screenshots/guide/advanced-light.png" dark="/screenshots/guide/advanced-dark.png" alt="The Advanced section with labels, colors and reminder" />
-<figcaption>Everything about the note, below its text</figcaption>
+<Image src="/screenshots/guide/advanced-light.png" dark="/screenshots/guide/advanced-dark.png" alt="The Advanced section with labels, colors, and a reminder" />
+<figcaption>Note options under Advanced</figcaption>
 </figure>
 <figure>
 <Image src="/screenshots/guide/views-light.png" dark="/screenshots/guide/views-dark.png" alt="The menu of views" />
@@ -22,38 +22,38 @@ Open a note and press **Advanced** below the text. Actions such as sharing or de
 </figure>
 </div>
 
-- **Labels** are words of your choice, as many per note as you like. Pick one you already use or type a new one.
-- **Color** marks the card, so you can spot it at a glance. You can add a color of your own right there.
-- **Important note** adds a star and puts the note in the **Important** view.
-- **Reminder** gives the note a date. See [Due dates](./todo-lists#due-dates).
+- **Labels**: Select an existing label or type a new one. Add as many as you need.
+- **Color**: Choose a preset color or create your own to make the card easier to spot.
+- **Important note**: Star the note to include it in the **Important** view.
+- **Reminder**: Set a date and time for the note. See [Due dates](./todo-lists#due-dates).
 
-To label many notes in one go, [select them](#several-notes-at-once) first.
+To label several notes at once, [select them](#selecting-multiple-notes) first.
 
 ## Views
 
-The menu next to the search switches between five views:
+Use the **View** menu next to the search field to switch between five views:
 
-| View | What is in it |
+| View | What it shows |
 | --- | --- |
-| <span class="icon i-notebook"></span> **Notes** | Everything except what you archived or deleted |
-| <span class="icon i-star"></span> **Important** | Starred notes, and those with an unfinished starred task |
-| <span class="icon i-bell"></span> **Reminders** | Notes with a date, or with a dated task still to do, including overdue ones |
-| <span class="icon i-archive"></span> **Archived** | Notes you put away |
-| <span class="icon i-trash-2"></span> **Deleted** | The trash |
+| <span class="icon i-notebook"></span> **Notes** | All notes except archived and deleted notes |
+| <span class="icon i-star"></span> **Important** | Starred notes and notes with an unfinished starred task |
+| <span class="icon i-bell"></span> **Reminders** | Notes with a reminder on the note or an unfinished task, including overdue reminders |
+| <span class="icon i-archive"></span> **Archived** | Archived notes |
+| <span class="icon i-trash-2"></span> **Deleted** | Notes in the trash |
 
-Memo opens with **Notes**. If you live in **Important**, make it the default in [the settings](./settings#main-screen).
+Memo opens in **Notes** by default. To start in another view, change **Default view** in [Settings](./settings#main-screen).
 
 ## Search
 
-Type in the box at the top. Memo looks through titles, text and labels, and shows the notes that contain every word you typed. Capital letters and accents do not matter: `zolw` finds `Żółw`.
+Type in the search field at the top. Memo searches titles, text, and labels and shows notes that contain every word you entered. Search ignores capitalization and accents, so `zolw` finds `Żółw`.
 
-Search looks only in the view you are in. To find an archived note, switch to **Archived** first.
+Search covers only the current view. To find an archived note, switch to **Archived** first.
 
 ## Filtering by label
 
-Once notes have labels, a row of them appears under the search. Press one to see only its notes; press another to add its notes too. **No label** shows what you have not sorted yet and **All** clears the choice.
+Labels appear in a row below the search field. Select a label to see notes with that label. Select more labels to include notes with any of them. Select **No label** to see unlabeled notes or **All** to clear the filter.
 
-## Several notes at once
+## Selecting multiple notes
 
 <div class="shots">
 <figure>
@@ -62,13 +62,15 @@ Once notes have labels, a row of them appears under the search. Press one to see
 </figure>
 </div>
 
-Hold a card for half a second, or press <kbd>Space</kbd> when it has the focus. Then tap the others you want.
+Hold a card for half a second or press <kbd>Space</kbd> when the card has keyboard focus. Then select the other cards you want.
 
-The bar at the top lets you archive or delete them. The <span class="icon i-ellipsis-vertical"></span> **More actions** menu adds labels, shares, copies as formatted text, exports or duplicates them. <span class="icon i-list-checks"></span> **Select all** takes everything on the screen, and <span class="icon i-x"></span>, <kbd>Esc</kbd> or **Back** ends the selection.
+Use the toolbar to **Archive** or **Delete** the selected notes. Open <span class="icon i-ellipsis-vertical"></span> **More actions** for **Add labels**, **Share**, **Copy formatted**, **Export**, or **Duplicate**.
 
-## Tidying up labels and colors
+Select <span class="icon i-list-checks"></span> **Select all** to include all notes in the current results. To exit selection mode, select <span class="icon i-x"></span> **Cancel selection** or **Back**, or press <kbd>Esc</kbd>.
 
-Go to **Settings** and find **Labels and colors**.
+## Managing labels and colors
+
+Open **Settings** > **Labels and colors**.
 
 <div class="shots wide">
 <figure>
@@ -76,10 +78,10 @@ Go to **Settings** and find **Labels and colors**.
 </figure>
 </div>
 
-- **Add a label** with the form under the list, **or a color** with the **+** after the dots.
-- **Rename a label** by editing its name. After you confirm, it changes in every note, including archived and deleted ones. Give it a name that already exists and the two become one.
-- **Delete a label** and the notes stay, just without it.
-- **Change a color:** press its dot and pick a ready shade or mix your own. Notes marked with it follow.
-- **Delete a color** with the button under the shades. The notes that used it have no color.
+- To add a label, enter its name below the list and select **Add label**. To add a color, select **+** after the color swatches.
+- To rename a label, edit its name and select **Rename**. The change applies to every note with that label, including archived and deleted notes. If the name already exists, select **Merge** to combine the labels.
+- Deleting a label removes it from all notes without deleting the notes.
+- To change a color, select its swatch and choose a preset or mix your own. Memo updates all notes that use the color.
+- To delete a color, select the button below the swatches. Notes that used that color no longer have a color.
 
-Changed your mind after renaming or deleting? Press **Undo** in the message that appears. It stays for ten seconds, longer while the pointer is over it.
+After renaming or deleting a label, select **Undo** within 10 seconds to reverse the change. The message stays visible longer if you hold the pointer over it.

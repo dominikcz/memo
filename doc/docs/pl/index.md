@@ -21,27 +21,27 @@ hero:
 
 features:
   - icon: <span class="icon i-notebook"></span>
-    title: Po prostu pisz
-    details: Nie ma przycisku zapisu. Nagłówki, listy i tabele czekają, aż będą potrzebne.
+    title: Notatki z automatycznym zapisem
+    details: Dodawaj nagłówki, listy i tabele. Memo zapisuje zmiany podczas pisania.
     link: /pl/guide/notes
   - icon: <span class="icon i-list-todo"></span>
-    title: Listy, które nadążają
-    details: Podzadania, gwiazdki i terminy. Kolejność zmienisz przeciąganiem, a wcięcie przesunięciem palca.
+    title: Listy zadań
+    details: Twórz podzadania, oznaczaj ważne zadania gwiazdką i ustawiaj terminy. Przeciągaj zadania, aby zmienić ich kolejność.
     link: /pl/guide/todo-lists
   - icon: <span class="icon i-mic"></span>
-    title: Zdjęcia, dźwięk i głos
-    details: Dołączaj pliki, nagrywaj na miejscu albo dyktuj zamiast pisać.
+    title: Zdjęcia, nagrania i dyktowanie
+    details: Dołączaj pliki, nagrywaj dźwięk lub wideo albo dyktuj tekst.
     link: /pl/guide/media
   - icon: <span class="icon i-tags"></span>
-    title: Łatwo znaleźć
-    details: Etykiety, kolory, gwiazdki i wyszukiwarka, której nie przeszkadza brak polskich znaków.
+    title: Porządkowanie i wyszukiwanie
+    details: Oznaczaj notatki etykietami, kolorami i gwiazdkami. Możesz wyszukiwać tekst bez polskich znaków.
     link: /pl/guide/organizing
   - icon: <span class="icon i-lock-keyhole"></span>
-    title: Prywatność od podstaw
-    details: Notatki są na Twoim urządzeniu. Nie ma serwera, który mógłby je przeczytać.
+    title: Prywatność
+    details: Memo przechowuje notatki na Twoim urządzeniu i nie wysyła ich na serwer.
     link: /pl/guide/privacy
   - icon: <span class="icon i-download"></span>
-    title: Nic nie jest zamknięte
-    details: Zabierz wszystko jako zwykły Markdown i równie łatwo wczytaj z powrotem.
+    title: Import i eksport
+    details: Zapisuj notatki w formacie Markdown i wczytuj je ponownie w Memo.
     link: /pl/guide/import-export
 ---

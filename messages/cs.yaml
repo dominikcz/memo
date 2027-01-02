@@ -68,19 +68,19 @@ home:
   no_label: Bez štítku
   start_title: Začněte jednou myšlenkou
   start_text: Napište poznámku, vytvořte seznam nebo připojte soubor. Všechno zůstává v tomto zařízení.
-  start_hint: Použijte tlačítko + v pravém dolním rohu.
+  start_hint: Použijte tlačítko + v pravém dolním rohu
   import_backup: Nebo importujte zálohu
-  empty_important: Nic důležitého nečeká.
-  empty_reminders: Žádné nadcházející termíny.
-  empty_archived: Archiv je prázdný.
-  empty_deleted: Koš je prázdný.
-  nothing_found: Hledání neodpovídá žádná poznámka.
-  nothing_labeled: Žádné poznámky s vybranými štítky.
-  trash_kept: Poznámky tu zůstanou, dokud je trvale nesmažete.
+  empty_important: Žádné důležité poznámky ani úkoly
+  empty_reminders: Žádné nadcházející termíny
+  empty_archived: Archiv je prázdný
+  empty_deleted: Koš je prázdný
+  nothing_found: Nebyly nalezeny žádné poznámky
+  nothing_labeled: Žádné poznámky s vybranými štítky
+  trash_kept: Poznámky tu zůstanou, dokud je trvale nesmažete
   trash_days:
-    one: Poznámky se trvale smažou {count} den po přesunutí do koše.
-    few: Poznámky se trvale smažou {count} dny po přesunutí do koše.
-    other: Poznámky se trvale smažou {count} dní po přesunutí do koše.
+    one: Poznámky se trvale smažou {count} den po přesunutí do koše
+    few: Poznámky se trvale smažou {count} dny po přesunutí do koše
+    other: Poznámky se trvale smažou {count} dní po přesunutí do koše
 
 selection:
   toolbar: Výběr
@@ -124,9 +124,9 @@ selection:
     few: Trvale smazat {count} poznámky?
     other: Trvale smazat {count} poznámek?
   ask_delete_hint:
-    one: Nepřesune se do koše.
-    few: Nepřesunou se do koše.
-    other: Nepřesunou se do koše.
+    one: Nepřesune se do koše
+    few: Nepřesunou se do koše
+    other: Nepřesunou se do koše
 
 card:
   done: hotovo
@@ -158,9 +158,9 @@ media:
   restore_access: Obnovit přístup k souboru
   restore_access_to: Obnovit přístup k souboru „{name}“
   download: Stáhnout soubor
-  missing: Příloha v tomto zařízení není.
-  unreadable: Soubor „{name}“ nelze přečíst - možná byl přesunut nebo smazán.
-  damaged: Příloha je poškozená.
+  missing: Příloha v tomto zařízení není
+  unreadable: Soubor „{name}“ nelze přečíst. Možná byl přesunut nebo smazán.
+  damaged: Příloha je poškozená
   images: Obrázky
   audio: Zvukové nahrávky
   video: Videonahrávky
@@ -173,14 +173,14 @@ editor:
   note_type: Druh poznámky
   undo_type: Vrátit změnu
   ask_undo_type: Vrátit se k obsahu před změnou?
-  ask_undo_type_hint: Co jste od té doby napsali, se ztratí.
+  ask_undo_type_hint: Co jste od té doby napsali, se ztratí
   title: Název
   content: Obsah
   saving: Ukládání…
   not_saved: Neuloženo
   loading: Načítání editoru…
-  in_trash: Tato poznámka je v koši.
-  in_archive: Tato poznámka je v archivu.
+  in_trash: Tato poznámka je v koši
+  in_archive: Tato poznámka je v archivu
   advanced: Pokročilé
   color: Barva
   no_color: žádná
@@ -191,7 +191,7 @@ editor:
   not_found: Poznámka nebyla nalezena. Možná byla smazána.
   back_to_list: Zpět na seznam
   stop_recording_first: Nejdřív ukončete nebo zahoďte nahrávání
-  duplicated: Poznámka byla duplikována. Teď upravujete kopii
+  duplicated: Poznámka byla duplikována. Teď upravujete kopii.
   archived: Poznámka byla přesunuta do archivu
   unarchived: Poznámka byla vrácena z archivu
   restored: Poznámka byla obnovena z koše
@@ -199,7 +199,7 @@ editor:
   deleted: Poznámka byla trvale smazána
   ask_trash: Přesunout tuto poznámku do koše?
   ask_delete: Trvale smazat tuto poznámku?
-  ask_delete_hint: Nepřesune se do koše.
+  ask_delete_hint: Nepřesune se do koše
   ask_discard: Uložení se nezdařilo
   ask_discard_hint: Odejít a zahodit změny?
   discard: Zahodit změny
@@ -253,13 +253,13 @@ todo:
 dictation:
   label: Diktování
   starting: Spouštění mikrofonu…
-  listening: Poslouchám…
-  hearing: Slyším vás…
-  speak_local: Mluvte - v tomto zařízení
-  speak_online: Mluvte - online služba
+  listening: Naslouchání…
+  hearing: Rozpoznána řeč…
+  speak_local: Mluvte. Řeč se zpracovává v tomto zařízení.
+  speak_online: Mluvte. Řeč se zpracovává online.
   ended: Diktování skončilo
   ask_title: Použít rozpoznávání řeči?
-  ask_text: Diktování využívá rozpoznávání řeči prohlížeče, který může nahrávku odeslat online službě.
+  ask_text: Diktování využívá rozpoznávání řeči prohlížeče, který může nahrávku odeslat online službě
   ask_confirm: Pokračovat
   offer: Online služba rozpoznávání řeči není dostupná. Řeč lze místo toho rozpoznávat v tomto zařízení, po jednorázovém stažení jazykového modelu.
   download: Stáhnout
@@ -268,17 +268,17 @@ dictation:
   failed_code: Diktování se nezdařilo ({code})
   download_failed: Model řeči se nepodařilo stáhnout
   model_not_ready: Jazykový model se právě stahuje. Zkuste diktovat znovu za chvíli.
-  unsupported: Tento prohlížeč neumí rozpoznávat řeč. V telefonu použijte mikrofon na klávesnici. Jiný prohlížeč, například Chrome, to možná umí, ale má vlastní, oddělené poznámky.
+  unsupported: Tento prohlížeč nepodporuje rozpoznávání řeči. V telefonu použijte mikrofon na klávesnici. Jiný prohlížeč, například Chrome, může tuto funkci podporovat. Pokud změníte prohlížeč, budete muset poznámky přenést ručně.
   network: Služba řeči vašeho prohlížeče není dostupná. Tento problém mají některé verze Microsoft Edge; zkontrolujte připojení nebo zkuste Chrome či Firefox.
-  not_allowed: Přístup k mikrofonu byl odepřen.
-  service_not_allowed: Prohlížeč nedovoluje rozpoznávání řeči.
-  service_blocked: 'Hlasová služba telefonu nemá povolený přístup k mikrofonu. Otevřete nastavení telefonu, najděte mezi aplikacemi aplikaci od Googlu „Rozpoznávání a syntéza řeči“ (v Androidu 11 a starším: „Google“), povolte jí mikrofon a zkuste to znovu.'
-  no_microphone: Nebyl nalezen žádný funkční mikrofon.
-  language_not_supported: Rozpoznávání řeči nepodporuje zvolený jazyk ({language}).
+  not_allowed: Přístup k mikrofonu byl odepřen
+  service_not_allowed: Prohlížeč nedovoluje rozpoznávání řeči
+  service_blocked: 'Hlasová služba nemá přístup k mikrofonu. V nastavení telefonu ho povolte aplikaci „Rozpoznávání a syntéza řeči“ od Googlu. V Androidu 11 a starším vyberte „Google“. Zkuste to znovu.'
+  no_microphone: Nebyl nalezen žádný funkční mikrofon
+  language_not_supported: Rozpoznávání řeči nepodporuje zvolený jazyk ({language})
 
 recorder:
   title: Nahrávání
-  what: Co nahrát
+  what: Co chcete nahrát?
   audio: Zvuk
   video: Video
   photo: Fotka
@@ -286,7 +286,7 @@ recorder:
   switch_camera: Přepnout kameru
   recording: Nahrává se
   ready: Připraveno
-  ready_microphone: Připraveno - mikrofon poslouchá
+  ready_microphone: Mikrofon je připraven
   waiting: Čeká se na přístup…
   level: Úroveň mikrofonu
   discard: Zahodit
@@ -297,22 +297,22 @@ recorder:
   recording_file: Nahrávka
   photo_file: Fotka
   failed: Nahrávání se nezdařilo
-  nothing_recorded: Nic se nenahrálo
-  no_picture: Kamera zatím neposkytla obraz
-  microphone_blocked: 'Přístup k mikrofonu je zablokován. Chcete-li ho povolit, klepněte na ikonu na začátku adresního řádku, změňte oprávnění pro mikrofon a stiskněte „Zkusit znovu“. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
-  microphone_blocked_phone: 'Přístup k mikrofonu je zablokován. Nejprve otevřete nastavení telefonu, najděte mezi aplikacemi svůj prohlížeč a povolte mu mikrofon. Pokud to nestačí, klepněte na ikonu na začátku adresního řádku, povolte ho i tam a zkuste to znovu. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
-  microphone_missing: Nebyl nalezen žádný mikrofon.
-  microphone_busy: Mikrofon používá jiná aplikace.
+  nothing_recorded: Nebylo nic nahráno
+  no_picture: Zatím není k dispozici obraz z kamery
+  microphone_blocked: 'Přístup k mikrofonu je zablokován. Otevřete Memo v prohlížeči. Klepněte na ikonu na začátku adresního řádku, povolte přístup a zvolte „Zkusit znovu“.'
+  microphone_blocked_phone: 'Přístup k mikrofonu je zablokován. V nastavení telefonu povolte přístup prohlížeči. Pokud to nepomůže, otevřete Memo v prohlížeči a zkontrolujte oprávnění webu pomocí ikony na začátku adresního řádku.'
+  microphone_missing: Nebyl nalezen žádný mikrofon
+  microphone_busy: Mikrofon používá jiná aplikace
   microphone_failed: 'Mikrofon nelze použít: {reason}'
-  camera_blocked: 'Přístup ke kameře je zablokován. Chcete-li ho povolit, klepněte na ikonu na začátku adresního řádku, změňte oprávnění pro kameru a stiskněte „Zkusit znovu“. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
-  camera_blocked_phone: 'Přístup ke kameře je zablokován. Nejprve otevřete nastavení telefonu, najděte mezi aplikacemi svůj prohlížeč a povolte mu fotoaparát. Pokud to nestačí, klepněte na ikonu na začátku adresního řádku, povolte ji i tam a zkuste to znovu. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
-  camera_missing: Nebyla nalezena žádná kamera.
-  camera_busy: Kameru používá jiná aplikace.
+  camera_blocked: 'Přístup ke kameře je zablokován. Otevřete Memo v prohlížeči. Klepněte na ikonu na začátku adresního řádku, povolte přístup a zvolte „Zkusit znovu“.'
+  camera_blocked_phone: 'Přístup ke kameře je zablokován. V nastavení telefonu povolte přístup prohlížeči. Pokud to nepomůže, otevřete Memo v prohlížeči a zkontrolujte oprávnění webu pomocí ikony na začátku adresního řádku.'
+  camera_missing: Nebyla nalezena žádná kamera
+  camera_busy: Kameru používá jiná aplikace
   camera_failed: 'Kameru nelze použít: {reason}'
 
 reminders:
   on_title: Oznámení jsou zapnutá
-  on_text: Memo vám tu dá vědět, až nastane termín.
+  on_text: Memo vám tu dá vědět, až nastane termín
   off: Oznámení jsou vypnutá. Má vás Memo upozornit, až tento termín nastane?
   turn_on: Zapnout
   never_ask: Už se neptat
@@ -352,7 +352,7 @@ share:
 import:
   button: Importovat soubory
   confirm: Importovat
-  ask_type: Co se z nich má stát?
+  ask_type: Jak chcete soubory importovat?
   all_as: 'Všechny: {type}'
   ask_settings: Obnovit i nastavení?
   ask_settings_hint: Záloha obsahuje vaše nastavení. Poznámky se importují v každém případě.
@@ -377,7 +377,7 @@ import:
   damaged_archive: poškozený archiv
   damaged_settings: poškozené nastavení
   damaged_backup: poškozená nebo neúplná
-  newer_backup: pochází z novější verze Memo; aktualizujte tuto
+  newer_backup: pochází z novější verze Memo; aktualizujte aplikaci
   unknown_file: není to text, obrázek, zvuk ani video
 
 # What the dialog that blocks the app says while it is busy.
@@ -396,12 +396,12 @@ progress:
 
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
-  preparing: Připravuji kartu…
-  reading: Čtu kartu…
+  preparing: Příprava karty…
+  reading: Načítání karty…
   title: Karta s klíčem
   name: Karta s klíčem {number}
   new_title: Vaše nová karta s klíčem
-  explain: 'Tato karta otevírá vaše šifrované zálohy. Bez ní je neotevře nikdo, ani vy. Nejlépe ji vytiskněte a uschovejte u důležitých dokladů: papír se nepokazí spolu se zařízením a nikdo ho neukradne přes internet.'
+  explain: 'Tuto kartu potřebujete k otevření šifrovaných záloh. Vytiskněte ji a uložte na bezpečné místo odděleně od zařízení a záloh.'
   picture: Karta s klíčem a QR kódem
   on_card: Tato karta otevírá šifrované zálohy z Memo. Uschovejte ji na bezpečném místě, mimo zařízení s poznámkami i mimo samotné zálohy. Kdo má kartu i zálohu, může vaše poznámky číst. Ztracenou kartu nelze obnovit.
   save: Obrázek
@@ -410,46 +410,46 @@ key_card:
   copied: Kód byl zkopírován do schránky
   keep: Mám ji na bezpečném místě
   replace: Vytvořit novou kartu
-  use_text: 'Jedna karta stačí pro všechna vaše zařízení: otevře i zálohy z tohoto.'
+  use_text: 'Jedna karta stačí pro všechna vaše zařízení: otevře i zálohy z tohoto'
   needed: Tato záloha je šifrovaná
   needed_text: Soubor „{file}“ otevírá karta s klíčem {number}. Ukažte ji Memo jedním z těchto způsobů.
   scan: Naskenovat fotoaparátem
   hold_still: Podržte QR kód z karty před fotoaparátem
   use_code: Použít kód
   wrong_code: Toto není kód karty s klíčem. Zkontrolujte, zda v něm není chyba.
-  wrong_card: Toto je karta s klíčem {number}, ale potřebná je {needed}.
+  wrong_card: Toto je karta s klíčem {number}, ale potřebná je {needed}
   print: Vytisknout kartu
   save_text: Text
   choose_file: Vybrat soubor s kartou
   file_hint: Obrázek nebo fotka karty, případně textový soubor s jejím kódem. Na počítači sem můžete soubor také přetáhnout nebo vložit.
-  type_by_hand: Kód mohu jen opsat
+  type_by_hand: Zadat kód ručně
   type_hint: Na velikosti písmen nezáleží. Další pole se vybere samo.
   group: Skupina {number} z {count}
   not_in_file: V souboru „{file}“ není karta s klíčem vidět. Zkuste ostřejší obrázek s celým QR kódem.
-  not_pasted: Ve vloženém obsahu není karta s klíčem.
+  not_pasted: Ve vloženém obsahu není karta s klíčem
   not_fitting: Karta s klíčem {number} má správné číslo, ale tuto zálohu neotevírá. Může to být jiná karta se stejným číslem, nebo je soubor poškozený.
-  in_use: Tato karta, {number}, se už používá.
+  in_use: Tato karta, {number}, se už používá
   replace_title: Můžete ztratit přístup ke starým zálohám
-  replace_warning: Nová karta NEOTEVŘE dosavadní zálohy
-  replace_text: Otevírá je jen karta s klíčem {number}. Pokud přijdete o toto zařízení a nebudete ji mít vytištěnou, budou tyto zálohy navždy ztracené. Nikdo je neobnoví.
-  replace_kept: Dokud toto zařízení funguje, najdete starou kartu zde mezi předchozími.
-  replace_next: Od této chvíle se bude používat karta s klíčem {number}.
+  replace_warning: Nová karta neotevře dosavadní zálohy
+  replace_text: K otevření dosavadních záloh potřebujete kartu s klíčem {number}. Uschovejte si její výtisk. Pokud ztratíte zařízení i kartu, data z těchto záloh už nepůjde obnovit.
+  replace_kept: Dokud toto zařízení funguje, najdete starou kartu zde mezi předchozími
+  replace_next: Od této chvíle se bude používat karta s klíčem {number}
   replace_type: 'Pro potvrzení opište číslo současné karty: {number}'
   print_old: Vytisknout starou kartu
   change: Změnit kartu
 
 # The app for phones, where the texts for browsers would be wrong.
 phone:
-  privacy: 'Memo funguje místně a soukromě. Poznámky zůstávají v tomto zařízení - bez účtu, bez cloudu a bez sledování. Výjimkou je diktování: služba řeči v telefonu může nahrávku odeslat svému poskytovateli.'
-  dictation_consent: Diktování využívá službu řeči v telefonu, která může nahrávku odeslat svému poskytovateli.
+  privacy: 'Poznámky zůstávají v tomto zařízení. Memo nevyžaduje účet, nepoužívá cloud a nesleduje vás. Výjimkou je diktování: služba řeči v telefonu může nahrávku odeslat svému poskytovateli.'
+  dictation_consent: Diktování využívá službu řeči v telefonu, která může nahrávku odeslat svému poskytovateli
   dictation_unsupported: Tento telefon nemá službu řeči, kterou by mohly aplikace používat. Použijte mikrofon na klávesnici nebo nainstalujte aplikaci, která rozpoznává řeč.
   dictation_unreachable: Služba řeči v telefonu není dostupná. Zkontrolujte připojení a zkuste to znovu.
-  microphone_blocked: Přístup k mikrofonu je zablokován. Chcete-li ho povolit, otevřete nastavení telefonu, najděte Memo mezi aplikacemi, změňte oprávnění pro mikrofon a stiskněte „Zkusit znovu“.
-  camera_blocked: Přístup ke kameře je zablokován. Chcete-li ho povolit, otevřete nastavení telefonu, najděte Memo mezi aplikacemi, změňte oprávnění pro kameru a stiskněte „Zkusit znovu“.
-  about_notifications: Systémové oznámení, když nastane termín poznámky nebo úkolu, i když je Memo zavřené.
+  microphone_blocked: Přístup k mikrofonu je zablokován. V nastavení telefonu vyberte Memo, povolte přístup a zvolte „Zkusit znovu“.
+  camera_blocked: Přístup ke kameře je zablokován. V nastavení telefonu vyberte Memo, povolte přístup a zvolte „Zkusit znovu“.
+  about_notifications: Systémové oznámení, když nastane termín poznámky nebo úkolu, i když je Memo zavřené
   notifications_blocked: Oznámení jsou zablokovaná. Chcete-li je povolit, otevřete nastavení telefonu, najděte Memo mezi aplikacemi, zapněte oznámení a políčko znovu zaškrtněte.
   reminders_blocked: Oznámení jsou zablokovaná, takže vás Memo neupozorní. Povolte je pro Memo v nastavení telefonu a pak je zapněte v Nastavení, v části Termíny.
-  data_protected: Poznámky zůstanou zachovány, dokud je nesmažete, nevymažete data Memo v nastavení telefonu nebo aplikaci neodinstalujete.
+  data_protected: Poznámky zůstanou zachovány, dokud je nesmažete, nevymažete data Memo v nastavení telefonu nebo aplikaci neodinstalujete
   files_saved:
     one: Uložen {count} soubor do složky Stažené
     few: Uloženy {count} soubory do složky Stažené
@@ -465,8 +465,8 @@ welcome:
 settings:
   filter: Filtrovat
   filter_settings: Filtrovat nastavení
-  privacy: 'Memo funguje místně a soukromě. Poznámky zůstávají v tomto zařízení - bez účtu, bez cloudu a bez sledování. Výjimkou je diktování: prohlížeč může nahrávku odeslat své službě řeči.'
-  nothing_found: Filtru neodpovídá žádné nastavení.
+  privacy: 'Poznámky zůstávají v tomto zařízení. Memo nevyžaduje účet, nepoužívá cloud a nesleduje vás. Výjimkou je diktování: prohlížeč může nahrávku odeslat své službě řeči.'
+  nothing_found: Filtru neodpovídá žádné nastavení
   back_to_top: Nahoru
   on_this_page: Na této stránce
   preview: Náhled
@@ -485,14 +485,14 @@ settings:
   language_group: Jazyk
   language:
     title: Jazyk aplikace
-    text: Vaše poznámky se nepřekládají.
+    text: Vaše poznámky se nepřekládají
   dictation:
     title: Jazyk diktování
-    text: Jazyk, kterým při diktování mluvíte.
+    text: Jazyk, kterým při diktování mluvíte
     app: Stejný jako v aplikaci
   theme:
     title: Barevné schéma
-    text: Světlé, tmavé nebo podle zařízení.
+    text: Světlé, tmavé nebo podle zařízení
     system: Podle systému
     light: Světlé
     dark: Tmavé
@@ -514,54 +514,54 @@ settings:
     graphite: Grafitová
   layout:
     title: Rozvržení
-    text: Jeden sloupec, nebo mřížka různě vysokých karet.
+    text: Jeden sloupec, nebo mřížka různě vysokých karet
     list: Seznam
     grid: Mřížka
   sort:
     title: Řazení
-    text: Pořadí poznámek na hlavní obrazovce.
+    text: Pořadí poznámek na hlavní obrazovce
     preview: Náhled řazení
     created: Naposledy vytvořené
-    created_hint: Nejnovější poznámky nahoře.
+    created_hint: Nejnovější poznámky nahoře
     updated: Naposledy změněné
-    updated_hint: Naposledy změněné poznámky nahoře.
+    updated_hint: Naposledy změněné poznámky nahoře
     important: Nejdřív důležité
-    important_hint: Nahoře poznámky s hvězdičkou, pak ostatní; od nejnovějších.
+    important_hint: Nahoře poznámky s hvězdičkou, pak ostatní; od nejnovějších
     deadline: Nejbližší termín
-    deadline_hint: Nejbližší termín nahoře; poznámky bez termínu na konci.
+    deadline_hint: Nejbližší termín nahoře; poznámky bez termínu na konci
   home_view:
     title: Výchozí zobrazení
-    text: Zobrazení, se kterým se otevírá hlavní obrazovka.
-    notes_hint: Všechny poznámky, které nejsou v archivu ani v koši.
-    important_hint: Poznámky s hvězdičkou a nehotové úkoly s hvězdičkou.
-    reminders_hint: Poznámky s termínem, který ještě čeká.
-    archived_hint: Odložené poznámky.
-    deleted_hint: Smazané poznámky.
+    text: Zobrazení, se kterým se otevírá hlavní obrazovka
+    notes_hint: Všechny poznámky, které nejsou v archivu ani v koši
+    important_hint: Poznámky s hvězdičkou a poznámky s nedokončenými úkoly označenými hvězdičkou
+    reminders_hint: Poznámky s připomenutím pro samotnou poznámku nebo nedokončený úkol
+    archived_hint: Archivované poznámky
+    deleted_hint: Smazané poznámky
   text_group: Text a štítky
   font:
     title: Písmo
-    text: Používá se v celé aplikaci.
+    text: Používá se v celé aplikaci
     sans: Bezpatkové
     serif: Patkové
     mono: Neproporcionální
   font_size:
     title: Velikost písma
-    text: Text poznámek na kartách a v editoru, od {min} do {max} pixelů.
+    text: Text poznámek na kartách a v editoru, od {min} do {max} pixelů
   card_labels:
     title: Štítky na kartě
-    text: Ostatní se počítají jako +X; 0 štítky skryje.
+    text: Ostatní se počítají jako +X; 0 štítky skryje
   images_group: Média na kartách
   note_images:
     title: Média v poznámkách
-    text: Fotky, videa a nahrávky na kartách poznámek.
+    text: Fotky, videa a nahrávky na kartách poznámek
     option: Zobrazovat média v poznámkách
   todo_images:
     title: Média v seznamech úkolů
-    text: Fotky, videa a nahrávky na kartách seznamů úkolů.
+    text: Fotky, videa a nahrávky na kartách seznamů úkolů
     option: Zobrazovat média v seznamech úkolů
   date:
     title: Datum a čas
-    text: Jak se zapisují data poznámek a termíny.
+    text: Jak se zapisují data poznámek a termíny
     system: Výchozí podle systému
     long: Dlouhý
     short: Krátký
@@ -575,18 +575,18 @@ settings:
     due_date: Termín
   note_color:
     title: Barva poznámky
-    text: Jak se barva poznámky ukáže na její kartě.
+    text: Jak se barva poznámky ukáže na její kartě
     marker: Jen značka
     fill: Karta vyplněná barvou
     tint: Karta s nádechem barvy
   labels:
     title: Štítky
-    text: Přidávejte štítky nebo je přejmenujte a smažte ve všech poznámkách najednou.
+    text: Přidávejte štítky nebo je přejmenujte a smažte ve všech poznámkách najednou
     keywords: Přidat štítek Přejmenovat Smazat Sloučit
-    none: Zatím tu nejsou žádné štítky.
+    none: Zatím tu nejsou žádné štítky
     name_of: Název štítku {name}
     delete: Smazat štítek {name}
-    exists: Štítek „{name}“ už existuje.
+    exists: Štítek „{name}“ už existuje
     ask_rename: Přejmenovat štítek?
     ask_rename_text:
       one: Přejmenovat „{from}“ na „{to}“ v {count} poznámce?
@@ -643,7 +643,7 @@ settings:
   done_group: Hotové úkoly
   done_order:
     title: Pořadí hotových úkolů
-    text: Kam se úkol přesune po odškrtnutí.
+    text: Kam se úkol přesune po odškrtnutí
     inline: Přeškrtnout a nechat na místě
     original: Přeškrtnout a přesunout na konec, v pořadí seznamu
     completion: Přeškrtnout a přesunout na konec, v pořadí dokončení
@@ -655,25 +655,25 @@ settings:
     title: Oznámení
     text: Systémové oznámení, když nastane termín poznámky nebo úkolu a Memo je otevřené. Telefon může aplikaci na pozadí uspat; co jste zmeškali, uvidíte po návratu do Memo.
     keywords: připomínky termíny upozornění
-    option: Upozornit mě, když nastane termín
-    offer: Když nastavím termín, upozornit mě, že jsou oznámení vypnutá
-    blocked: 'Oznámení jsou zablokovaná. Chcete-li je povolit, klepněte na ikonu na začátku adresního řádku, změňte oprávnění pro oznámení a políčko znovu zaškrtněte. Nainstalovaná aplikace adresní řádek nemá: udělejte to v Memo otevřeném v prohlížeči.'
-    unsupported: Tento prohlížeč neumí zobrazovat oznámení.
+    option: Upozorňovat na termíny
+    offer: Při nastavení termínu upozornit na vypnutá oznámení
+    blocked: 'Oznámení jsou zablokovaná. Otevřete Memo v prohlížeči. Klepněte na ikonu na začátku adresního řádku, povolte oznámení a znovu zaškrtněte toto políčko.'
+    unsupported: Tento prohlížeč neumí zobrazovat oznámení
   backup:
     title: Záloha
     text: Vaše poznámky existují jen v tomto zařízení. Záloha je jeden soubor ZIP s poznámkami, archivem a nastavením; smazané poznámky v ní nejsou.
     keywords: Zálohovat vše Importovat soubory obnovit export
-    button: Zálohovat vše
+    button: Vytvořit úplnou zálohu
     last: 'Poslední záloha: {date}'
     never: 'Poslední záloha: nikdy'
-    persisted: Prohlížeč vaše poznámky uchová, dokud je nesmažete nebo nevymažete data tohoto webu.
+    persisted: Prohlížeč vaše poznámky uchová, dokud je nesmažete nebo nevymažete data tohoto webu
     not_persisted: Prohlížeč může vaše poznámky smazat, když v zařízení dojde místo. Pomůže nainstalovat Memo jako aplikaci.
   encrypted:
     title: Šifrovaná záloha
     text: Stejná záloha, zamčená kartou s klíčem, kterou máte jen vy. Nikdo jiný ji nepřečte, takže ji můžete mít v jakémkoli cloudu nebo ji poslat e-mailem.
     keywords: karta klíč šifrování heslo bezpečná soukromá cloud e-mail vytvořit sdílet
     create: Vytvořit kartu s klíčem
-    use: Použít kartu, kterou mám
+    use: Použít existující kartu
     save: Uložit šifrovanou zálohu
     share: Sdílet
     show: Zobrazit kartu s klíčem
@@ -683,13 +683,13 @@ settings:
     previous_hint: Každá stále otevírá zálohy, které s ní vznikly. Mějte je vytištěné tak dlouho, dokud máte tyto zálohy.
   trash:
     title: Koš
-    text: Co se stane se smazanými poznámkami a seznamy.
+    text: Co se stane se smazanými poznámkami a seznamy
     keywords: Používat koš Mazat hned Vysypávat koš automaticky Nikdy Po dnech Vysypat koš hned
     group: Mazání
     use: Používat koš
-    use_hint: Smazané poznámky z něj lze obnovit.
+    use_hint: Smazané poznámky z něj lze obnovit
     immediately: Mazat hned
-    immediately_hint: Smazané poznámky okamžitě zmizí.
+    immediately_hint: Poznámky se ihned trvale smažou
     automatically: Vysypávat koš automaticky
     never: Nikdy
     after: Po
@@ -702,9 +702,9 @@ settings:
     empty: Vysypat koš ({count})
     ask_purge: Trvale smazat?
     ask_purge_text:
-      one: '{count} poznámka, která je v koši {period} nebo déle, bude nyní trvale smazána.'
-      few: '{count} poznámky, které jsou v koši {period} nebo déle, budou nyní trvale smazány.'
-      other: '{count} poznámek, které jsou v koši {period} nebo déle, bude nyní trvale smazáno.'
+      one: '{count} poznámka, která je v koši {period} nebo déle, bude nyní trvale smazána'
+      few: '{count} poznámky, které jsou v koši {period} nebo déle, budou nyní trvale smazány'
+      other: '{count} poznámek, které jsou v koši {period} nebo déle, bude nyní trvale smazáno'
     period:
       one: '{count} den'
       few: '{count} dny'

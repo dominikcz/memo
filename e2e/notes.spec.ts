@@ -163,7 +163,7 @@ test.describe('Saving and navigation', () => {
 	});
 
 	test('a TODO list is saved while it is written, without moving the cursor', async ({ page }) => {
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		await taskFields(page).click();
 		await page.keyboard.type('milk');
 		await expect(page).toHaveURL(/\/note\/.+/);
@@ -205,7 +205,7 @@ test.describe('Saving and navigation', () => {
 	});
 
 	test('leaving an untouched new TODO list saves nothing', async ({ page }) => {
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		await button(page, 'Back').click();
 
 		await expect(page).toHaveURL('./');
@@ -550,7 +550,7 @@ test.describe('Filters, sorting and cards', () => {
 
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 		await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(19, 19, 22)');
-		await expect(page.getByText('no account, no cloud')).toBeVisible();
+		await expect(page.getByText('doesn’t require an account, use cloud storage')).toBeVisible();
 		// The bars of the system follow, whatever the system prefers.
 		for (const meta of await page.locator('meta[name="theme-color"]').all()) {
 			await expect(meta).toHaveAttribute('content', '#131316');

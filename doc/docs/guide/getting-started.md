@@ -5,89 +5,89 @@ order: 1
 
 # Getting started
 
-Memo runs in your browser, and on Android also as an app of its own. There is nothing to sign up for: open it and it is yours.
+Use Memo in your browser or install the native Android app. You don’t need an account.
 
-## The first run
+## Setting up Memo
 
-Memo asks three questions and then gets out of the way.
+The first time you open Memo, choose a language, an accent color, and a layout.
 
 <div class="shots">
 <figure>
-<Image src="/screenshots/guide/welcome-light.png" dark="/screenshots/guide/welcome-dark.png" alt="The welcome screen with the language, accent colors and two layouts" />
-<figcaption>Pick a language, a color and a layout, then press Get started</figcaption>
+<Image src="/screenshots/guide/welcome-light.png" dark="/screenshots/guide/welcome-dark.png" alt="The welcome screen with language options, accent colors, and two layouts" />
+<figcaption>Choose your preferences, then select Get started</figcaption>
 </figure>
 <figure>
 <Image src="/screenshots/guide/phone-light.png" dark="/screenshots/guide/phone-dark.png" alt="The main screen on a phone" />
-<figcaption>The main screen, once there is something in it</figcaption>
+<figcaption>Notes and lists on the main screen</figcaption>
 </figure>
 </div>
 
-- **Language** is that of your browser or phone, if Memo speaks it.
-- **Accent color** is used for buttons, links and selections.
-- **Layout** is either a single column (**List**) or cards side by side (**Grid**).
+- **App language** defaults to your browser or phone language if Memo supports it. Otherwise, Memo uses English.
+- **Accent color** sets the color of buttons, links, and selections.
+- **Layout** displays cards in one column (**List**) or side by side (**Grid**).
 
-None of these choices is final. They are all in the [settings](./settings), along with many more.
+You can change these preferences anytime in [Settings](./settings).
 
 ## Your first note
 
 <Steps>
 
-1. **Press the plus button**
-   It sits in the bottom right corner of the main screen.
+1. **Select the + button**
+   Look for it in the bottom right corner of the main screen.
 
-2. **Write something**
-   A title, some text, or both. Pictures and tables can wait.
+2. **Write your note**
+   Enter a title, some text, or both.
 
 3. **Go back**
-   Press the arrow at the top. The note is already saved and waiting on the main screen.
+   Select the back arrow at the top to see your note on the main screen.
 
 </Steps>
 
-You will not find a save button. Memo saves shortly after you stop typing, and the word **Saved** at the top tells you when it has.
+Memo saves automatically shortly after you stop typing. Look for **Saved** at the top of the editor.
 
 ::: tip Changed your mind?
-A new note with no title and no text is not kept. Just go back.
+Go back without adding anything. Memo discards empty new notes.
 :::
 
 ## Your first list
 
-Press the plus button again and choose **TODO list** above the title. Type a task, press <kbd>Enter</kbd>, type the next one. That is enough to get going; [TODO lists](./todo-lists) covers the rest.
+Select the **+** button again, then select **To-do list** above the title. Type a task and press <kbd>Enter</kbd> to start the next one. See [To-do lists](./todo-lists) for subtasks, due dates, and more.
 
-If you picked the wrong kind, switch between **Note** and **TODO list** at any time. The text comes along.
+You can switch between **Note** and **To-do list** at any time. Memo keeps the text, but the formatting may change.
 
 ## Which version to choose
 
-Memo looks and works the same everywhere. What differs is where your notes are and what Memo can do when it is closed.
+The versions differ mainly in where they store your notes and when they can send reminders.
 
 | | In the browser | Installed from the browser | Android app |
 | --- | --- | --- | --- |
-| Runs on | Any modern browser | Computers, Android, iPhone and iPad | Android 8 or newer |
-| Notes are kept | In that browser | In the same browser; on an iPhone, apart from Safari | In the app's own storage |
+| Runs on | Any modern browser | Computers, Android, iPhone, and iPad | Android 8 or later |
+| Storage | In your browser profile | Usually shared with that browser profile, but separate on iPhone and iPad | In the app’s own storage |
 | Reminders | Only while Memo is running | Only while Memo is running | Also when Memo is closed |
 | Offline | After the first visit | After the first visit | Always |
 
-- **In the browser** is the quickest way to try Memo, and the easiest to lose notes with: see [What can delete your notes](./privacy#what-can-delete-your-notes).
-- **Installed from the browser** is a good choice on a computer and the best one on an iPhone.
-- **The Android app** is the safest place for notes on an Android phone, and the one to choose if you count on reminders. It is not in any store yet: download the `.apk` file of the [latest release](https://github.com/dominikcz/memo/releases/latest){target="_blank" rel="noopener"} and open it on your phone. Android asks you to allow installing from outside a store. Install newer versions the same way, over the old one; your notes stay.
+- **Open Memo in a browser** to try it right away. Learn [what can delete your notes](./privacy#what-can-delete-your-notes) before you rely on browser storage.
+- **Install Memo from your browser** for a dedicated icon and window. On iPhone and iPad, install it before you start writing.
+- **Use the native Android app** for storage independent of your browser and reminders even when Memo is closed. The app isn’t in an app store yet. Download the `.apk` file from the [latest release](https://github.com/dominikcz/memo/releases/latest){target="_blank" rel="noopener"} and open it on your phone. If Android asks, allow installation from this source. To update without losing notes, install the new version over the existing one.
 
-They do not share notes, even on one device. To change from one to another, [take your notes along](./import-export#moving-to-another-device).
+Different browsers, browser profiles, and the native Android app store notes separately. To switch between them, [transfer your notes](./import-export#moving-to-another-device).
 
-## Install it like an app
+## Installing Memo from your browser
 
-The web version can have its own icon and window, on a computer as well as on a phone.
+To install the web version as a progressive web app (PWA), follow the steps for your browser:
 
-- **Chrome or Edge on a computer:** use the install icon at the end of the address bar.
-- **Chrome on Android:** open the browser menu and choose to add Memo to the home screen.
-- **Safari on iPhone or iPad:** press Share, then **Add to Home Screen**.
+- **Chrome or Edge on a computer:** Select the install icon at the end of the address bar.
+- **Chrome on Android:** Open the browser menu and select **Add to Home screen**.
+- **Safari on iPhone or iPad:** Select **Share**, then **Add to Home Screen**.
 
 ::: warning On an iPhone or iPad, install first and write later
-The installed Memo starts empty: it does not see what you wrote in Safari. If you already have notes there, make a backup in Safari and import it in the installed Memo.
+The installed web app starts empty because it uses separate storage. If you already have notes in Safari, make a backup there and import it into the installed web app.
 :::
 
-After the first visit Memo also opens without the internet, whether you install it or not.
+After your first visit, you can open Memo offline even if you don’t install it.
 
-## Before you trust it with everything
+## Protecting your notes
 
-Notes are kept only where you write them: in that browser, or in the app. They do not show up on your other devices. Clearing the data of the site, or uninstalling the app, deletes them. That is the price of having no account and no cloud.
+Memo doesn’t sync notes across devices. Clearing site data deletes notes stored in that browser. Uninstalling the native Android app deletes its notes.
 
-So make a copy from time to time. It takes a few clicks: see [Making a backup](./import-export#making-a-backup).
+[Make regular backups](./import-export#making-a-backup) and keep them on another device.

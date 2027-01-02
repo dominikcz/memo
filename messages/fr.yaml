@@ -67,18 +67,18 @@ home:
   no_label: Sans étiquette
   start_title: Commencez par une idée
   start_text: Écrivez une note, faites une liste ou joignez un fichier. Tout reste sur cet appareil.
-  start_hint: Utilisez le bouton + en bas à droite.
+  start_hint: Utilisez le bouton + en bas à droite
   import_backup: Ou importez une sauvegarde
-  empty_important: Rien d’important n’attend.
-  empty_reminders: Aucune échéance en attente.
-  empty_archived: Aucune note archivée.
-  empty_deleted: La corbeille est vide.
-  nothing_found: Aucune note ne correspond à la recherche.
-  nothing_labeled: Aucune note avec les étiquettes choisies.
-  trash_kept: Les notes restent ici jusqu’à ce que vous les supprimiez définitivement.
+  empty_important: Aucune note ni tâche importante
+  empty_reminders: Aucune échéance en attente
+  empty_archived: Aucune note archivée
+  empty_deleted: La corbeille est vide
+  nothing_found: Aucune note trouvée
+  nothing_labeled: Aucune note avec les étiquettes choisies
+  trash_kept: Les notes restent ici jusqu’à ce que vous les supprimiez définitivement
   trash_days:
-    one: Les notes sont supprimées définitivement {count} jour après leur arrivée ici.
-    other: Les notes sont supprimées définitivement {count} jours après leur arrivée ici.
+    one: Les notes sont supprimées définitivement {count} jour après leur arrivée ici
+    other: Les notes sont supprimées définitivement {count} jours après leur arrivée ici
 
 selection:
   toolbar: Sélection
@@ -113,8 +113,8 @@ selection:
     one: Supprimer définitivement {count} note ?
     other: Supprimer définitivement {count} notes ?
   ask_delete_hint:
-    one: Elle n’ira pas à la corbeille.
-    other: Elles n’iront pas à la corbeille.
+    one: Elle n’ira pas à la corbeille
+    other: Elles n’iront pas à la corbeille
 
 card:
   done: terminée
@@ -144,9 +144,9 @@ media:
   restore_access: Rétablir l’accès au fichier
   restore_access_to: Rétablir l’accès au fichier « {name} »
   download: Télécharger le fichier
-  missing: La pièce jointe n’est pas sur cet appareil.
-  unreadable: Impossible de lire le fichier « {name} » - il a peut-être été déplacé ou supprimé.
-  damaged: La pièce jointe est endommagée.
+  missing: La pièce jointe n’est pas sur cet appareil
+  unreadable: Impossible de lire le fichier « {name} ». Il a peut-être été déplacé ou supprimé.
+  damaged: La pièce jointe est endommagée
   images: Images
   audio: Enregistrements audio
   video: Enregistrements vidéo
@@ -159,14 +159,14 @@ editor:
   note_type: Type de note
   undo_type: Annuler le changement
   ask_undo_type: Revenir au contenu d’avant le changement ?
-  ask_undo_type_hint: Ce que vous avez écrit depuis sera perdu.
+  ask_undo_type_hint: Ce que vous avez écrit depuis sera perdu
   title: Titre
   content: Contenu
   saving: Enregistrement…
   not_saved: Non enregistré
   loading: Chargement de l’éditeur…
-  in_trash: Cette note est dans la corbeille.
-  in_archive: Cette note est archivée.
+  in_trash: Cette note est dans la corbeille
+  in_archive: Cette note est archivée
   advanced: Avancé
   color: Couleur
   no_color: aucune
@@ -177,7 +177,7 @@ editor:
   not_found: Note introuvable. Elle a peut-être été supprimée.
   back_to_list: Retour à la liste
   stop_recording_first: Terminez ou abandonnez d’abord l’enregistrement
-  duplicated: La note a été dupliquée. Vous modifiez maintenant la copie
+  duplicated: La note a été dupliquée. Vous modifiez maintenant la copie.
   archived: La note a été archivée
   unarchived: La note a été sortie des archives
   restored: La note a été sortie de la corbeille
@@ -185,7 +185,7 @@ editor:
   deleted: La note a été supprimée définitivement
   ask_trash: Mettre cette note à la corbeille ?
   ask_delete: Supprimer définitivement cette note ?
-  ask_delete_hint: Elle n’ira pas à la corbeille.
+  ask_delete_hint: Elle n’ira pas à la corbeille
   ask_discard: Échec de l’enregistrement
   ask_discard_hint: Quitter et abandonner vos modifications ?
   discard: Abandonner les modifications
@@ -240,12 +240,12 @@ dictation:
   label: Dictée
   starting: Démarrage du micro…
   listening: À l’écoute…
-  hearing: Je vous entends…
-  speak_local: Parlez maintenant - sur cet appareil
-  speak_online: Parlez maintenant - service en ligne
+  hearing: Parole détectée…
+  speak_local: Parlez maintenant. La reconnaissance vocale s’effectue sur cet appareil.
+  speak_online: Parlez maintenant. La reconnaissance vocale s’effectue en ligne.
   ended: Dictée terminée
   ask_title: Utiliser la reconnaissance vocale ?
-  ask_text: La dictée utilise la reconnaissance vocale de votre navigateur, qui peut envoyer l’enregistrement à un service en ligne.
+  ask_text: La dictée utilise la reconnaissance vocale de votre navigateur, qui peut envoyer l’enregistrement à un service en ligne
   ask_confirm: Continuer
   offer: Le service vocal en ligne est injoignable. La parole peut être reconnue sur cet appareil, après un seul téléchargement du modèle de langue.
   download: Télécharger
@@ -254,17 +254,17 @@ dictation:
   failed_code: Échec de la dictée ({code})
   download_failed: Échec du téléchargement du modèle vocal
   model_not_ready: Le modèle de langue est en cours de téléchargement. Réessayez la dictée dans un moment.
-  unsupported: Ce navigateur ne reconnaît pas la parole. Sur un téléphone, utilisez plutôt le micro du clavier. Un autre navigateur, comme Chrome, peut convenir, mais il a ses propres notes, séparées.
+  unsupported: Ce navigateur ne prend pas en charge la reconnaissance vocale. Sur un téléphone, utilisez plutôt le micro du clavier. Un autre navigateur, comme Chrome, peut proposer cette fonction. Si vous changez de navigateur, vous devrez transférer vos notes manuellement.
   network: Le service vocal de votre navigateur est injoignable. Certaines versions de Microsoft Edge ont ce problème ; vérifiez la connexion ou essayez Chrome ou Firefox.
-  not_allowed: L’accès au micro a été refusé.
-  service_not_allowed: Le navigateur n’autorise pas la reconnaissance vocale.
-  service_blocked: 'Le service vocal de votre téléphone n’est pas autorisé à utiliser le micro. Ouvrez les paramètres du téléphone, cherchez parmi les applications celle de Google nommée « Reconnaissance/synthèse vocale » (sous Android 11 et versions antérieures : « Google »), autorisez-la à utiliser le micro et réessayez.'
-  no_microphone: Aucun micro en état de marche n’a été trouvé.
-  language_not_supported: La reconnaissance vocale ne prend pas en charge la langue choisie ({language}).
+  not_allowed: L’accès au micro a été refusé
+  service_not_allowed: Le navigateur n’autorise pas la reconnaissance vocale
+  service_blocked: 'Le service vocal n’a pas accès au micro. Dans les paramètres du téléphone, autorisez « Reconnaissance/synthèse vocale » de Google à utiliser le micro. Sous Android 11 ou antérieur, choisissez « Google ». Réessayez.'
+  no_microphone: Aucun micro en état de marche n’a été trouvé
+  language_not_supported: La reconnaissance vocale ne prend pas en charge la langue choisie ({language})
 
 recorder:
   title: Enregistrer
-  what: Que faut-il enregistrer
+  what: Que souhaitez-vous enregistrer ?
   audio: Audio
   video: Vidéo
   photo: Photo
@@ -272,7 +272,7 @@ recorder:
   switch_camera: Changer de caméra
   recording: Enregistrement
   ready: Prêt
-  ready_microphone: Prêt - le micro écoute
+  ready_microphone: Micro prêt
   waiting: En attente de l’accès…
   level: Niveau du micro
   discard: Abandonner
@@ -284,21 +284,21 @@ recorder:
   photo_file: Photo
   failed: Échec de l’enregistrement
   nothing_recorded: Rien n’a été enregistré
-  no_picture: La caméra n’a pas encore donné d’image
-  microphone_blocked: 'L’accès au micro est bloqué. Pour l’autoriser, touchez l’icône au début de la barre d’adresse, modifiez l’autorisation du micro et appuyez sur « Réessayer ». Une application installée n’a pas de barre d’adresse : faites-le dans Memo ouvert dans le navigateur.'
-  microphone_blocked_phone: 'L’accès au micro est bloqué. Ouvrez d’abord les paramètres du téléphone, cherchez votre navigateur parmi les applications et autorisez-le à utiliser le micro. Si cela ne suffit pas, touchez l’icône au début de la barre d’adresse, autorisez-le là aussi et réessayez. Une application installée n’a pas de barre d’adresse : faites-le dans Memo ouvert dans le navigateur.'
-  microphone_missing: Aucun micro trouvé.
-  microphone_busy: Le micro est utilisé par une autre application.
+  no_picture: Aucune image de la caméra pour le moment
+  microphone_blocked: 'L’accès au micro est bloqué. Ouvrez Memo dans le navigateur. Appuyez sur l’icône au début de la barre d’adresse, autorisez l’accès et choisissez « Réessayer ».'
+  microphone_blocked_phone: 'L’accès au micro est bloqué. Dans les paramètres du téléphone, autorisez l’accès pour votre navigateur. Si nécessaire, ouvrez Memo dans le navigateur et vérifiez les autorisations du site via l’icône au début de la barre d’adresse.'
+  microphone_missing: Aucun micro trouvé
+  microphone_busy: Le micro est utilisé par une autre application
   microphone_failed: 'Impossible d’utiliser le micro : {reason}'
-  camera_blocked: 'L’accès à la caméra est bloqué. Pour l’autoriser, touchez l’icône au début de la barre d’adresse, modifiez l’autorisation de la caméra et appuyez sur « Réessayer ». Une application installée n’a pas de barre d’adresse : faites-le dans Memo ouvert dans le navigateur.'
-  camera_blocked_phone: 'L’accès à la caméra est bloqué. Ouvrez d’abord les paramètres du téléphone, cherchez votre navigateur parmi les applications et autorisez-le à utiliser la caméra. Si cela ne suffit pas, touchez l’icône au début de la barre d’adresse, autorisez-la là aussi et réessayez. Une application installée n’a pas de barre d’adresse : faites-le dans Memo ouvert dans le navigateur.'
-  camera_missing: Aucune caméra trouvée.
-  camera_busy: La caméra est utilisée par une autre application.
+  camera_blocked: 'L’accès à la caméra est bloqué. Ouvrez Memo dans le navigateur. Appuyez sur l’icône au début de la barre d’adresse, autorisez l’accès et choisissez « Réessayer ».'
+  camera_blocked_phone: 'L’accès à la caméra est bloqué. Dans les paramètres du téléphone, autorisez l’accès pour votre navigateur. Si nécessaire, ouvrez Memo dans le navigateur et vérifiez les autorisations du site via l’icône au début de la barre d’adresse.'
+  camera_missing: Aucune caméra trouvée
+  camera_busy: La caméra est utilisée par une autre application
   camera_failed: 'Impossible d’utiliser la caméra : {reason}'
 
 reminders:
   on_title: Les notifications sont activées
-  on_text: Memo vous préviendra ici à chaque échéance.
+  on_text: Memo vous préviendra ici à chaque échéance
   off: Les notifications sont désactivées. Memo doit-il vous prévenir à cette échéance ?
   turn_on: Activer
   never_ask: Ne plus demander
@@ -333,7 +333,7 @@ share:
 import:
   button: Importer des fichiers
   confirm: Importer
-  ask_type: Que doivent-ils devenir ?
+  ask_type: Comment souhaitez-vous importer ces fichiers ?
   all_as: 'Tous : {type}'
   ask_settings: Restaurer aussi les paramètres ?
   ask_settings_hint: La sauvegarde contient vos paramètres. Les notes sont importées dans tous les cas.
@@ -355,7 +355,7 @@ import:
   damaged_archive: archive endommagée
   damaged_settings: paramètres endommagés
   damaged_backup: endommagée ou incomplète
-  newer_backup: créée par une version plus récente de Memo ; mettez celle-ci à jour
+  newer_backup: créée avec une version plus récente de Memo ; mettez Memo à jour
   unknown_file: ni texte, ni image, ni son, ni vidéo
 
 # What the dialog that blocks the app says while it is busy.
@@ -379,7 +379,7 @@ key_card:
   title: Carte-clé
   name: Carte-clé {number}
   new_title: Votre nouvelle carte-clé
-  explain: 'Cette carte ouvre vos sauvegardes chiffrées. Sans elle, personne ne le peut, pas même vous. Le mieux est de l’imprimer et de la garder avec vos documents importants : le papier ne tombe pas en panne avec l’appareil et personne ne peut le voler par Internet.'
+  explain: 'Cette carte est nécessaire pour ouvrir vos sauvegardes chiffrées. Imprimez-la et conservez-la en lieu sûr, à l’écart de votre appareil et de vos sauvegardes.'
   picture: La carte-clé avec un code QR
   on_card: Cette carte ouvre les sauvegardes chiffrées de Memo. Gardez-la en lieu sûr, loin de l’appareil où sont vos notes et des sauvegardes elles-mêmes. Quiconque a la carte et une sauvegarde peut lire vos notes. Une carte perdue ne peut pas être récupérée.
   save: Image
@@ -388,46 +388,46 @@ key_card:
   copied: Le code a été copié dans le presse-papiers
   keep: Je l’ai mise en lieu sûr
   replace: Créer une nouvelle carte
-  use_text: 'Une seule carte suffit pour tous vos appareils : elle ouvrira aussi les sauvegardes de celui-ci.'
+  use_text: 'Une seule carte suffit pour tous vos appareils : elle ouvrira aussi les sauvegardes de celui-ci'
   needed: Cette sauvegarde est chiffrée
   needed_text: La carte-clé {number} ouvre « {file} ». Montrez-la à Memo de l’une de ces façons.
   scan: Scanner avec l’appareil photo
   hold_still: Placez le code QR de la carte devant l’appareil photo
   use_code: Utiliser le code
   wrong_code: Ce n’est pas le code d’une carte-clé. Vérifiez qu’il n’y a pas d’erreur.
-  wrong_card: C’est la carte-clé {number}, et il faut la carte {needed}.
+  wrong_card: C’est la carte-clé {number}, et il faut la carte {needed}
   print: Imprimer la carte
   save_text: Texte
   choose_file: Choisir un fichier avec la carte
   file_hint: Une image ou une photo de la carte, ou un fichier texte avec son code. Sur un ordinateur, vous pouvez aussi déposer le fichier ici ou le coller.
-  type_by_hand: Je peux seulement saisir le code
+  type_by_hand: Saisir le code manuellement
   type_hint: Majuscules ou minuscules, peu importe. La case suivante se sélectionne toute seule.
   group: Groupe {number} sur {count}
   not_in_file: Aucune carte-clé n’est visible dans « {file} ». Essayez une image plus nette avec le code QR entier.
-  not_pasted: Il n’y a pas de carte-clé dans ce qui a été collé.
+  not_pasted: Il n’y a pas de carte-clé dans ce qui a été collé
   not_fitting: La carte-clé {number} a le bon numéro, mais elle n’ouvre pas cette sauvegarde. C’est peut-être une autre carte avec le même numéro, ou le fichier est endommagé.
-  in_use: Cette carte, {number}, est déjà utilisée.
+  in_use: Cette carte, {number}, est déjà utilisée
   replace_title: Vous risquez de perdre l’accès à vos anciennes sauvegardes
-  replace_warning: La nouvelle carte n’ouvrira PAS les sauvegardes déjà faites
-  replace_text: Seule la carte-clé {number} les ouvre. Si vous perdez cet appareil sans avoir imprimé cette carte, ces sauvegardes sont perdues pour toujours. Personne ne pourra les récupérer.
-  replace_kept: Tant que cet appareil fonctionne, vous trouverez l’ancienne carte ici, parmi les précédentes.
-  replace_next: La carte-clé {number} sera utilisée à partir de maintenant.
+  replace_warning: La nouvelle carte n’ouvrira pas les sauvegardes existantes
+  replace_text: La carte-clé {number} est nécessaire pour ouvrir les sauvegardes existantes. Gardez une copie imprimée de cette carte. Si vous perdez l’appareil et la carte, vous ne pourrez plus récupérer les données de ces sauvegardes.
+  replace_kept: Tant que cet appareil fonctionne, vous trouverez l’ancienne carte ici, parmi les précédentes
+  replace_next: La carte-clé {number} sera utilisée à partir de maintenant
   replace_type: 'Pour confirmer, saisissez le numéro de la carte actuelle : {number}'
   print_old: Imprimer l’ancienne carte
   change: Changer de carte
 
 # The app for phones, where the texts for browsers would be wrong.
 phone:
-  privacy: 'Memo fonctionne localement et en privé. Les notes restent sur cet appareil - sans compte, sans cloud et sans pistage. La dictée est l’exception : le service vocal de votre téléphone peut envoyer l’enregistrement à son fournisseur.'
-  dictation_consent: La dictée utilise le service vocal de votre téléphone, qui peut envoyer l’enregistrement à son fournisseur.
+  privacy: 'Vos notes restent sur cet appareil. Memo ne nécessite aucun compte, n’utilise pas de stockage cloud et ne suit pas votre activité. La dictée est l’exception : le service vocal de votre téléphone peut envoyer l’enregistrement à son fournisseur.'
+  dictation_consent: La dictée utilise le service vocal de votre téléphone, qui peut envoyer l’enregistrement à son fournisseur
   dictation_unsupported: Ce téléphone n’a pas de service vocal utilisable par les applications. Utilisez plutôt le micro du clavier ou installez une application de reconnaissance vocale.
   dictation_unreachable: Le service vocal de votre téléphone est injoignable. Vérifiez la connexion et réessayez.
-  microphone_blocked: L’accès au micro est bloqué. Pour l’autoriser, ouvrez les paramètres du téléphone, cherchez Memo parmi les applications, modifiez l’autorisation du micro et appuyez sur « Réessayer ».
-  camera_blocked: L’accès à la caméra est bloqué. Pour l’autoriser, ouvrez les paramètres du téléphone, cherchez Memo parmi les applications, modifiez l’autorisation de la caméra et appuyez sur « Réessayer ».
-  about_notifications: Une notification du système à l’échéance d’une note ou d’une tâche, même quand Memo est fermé.
+  microphone_blocked: L’accès au micro est bloqué. Dans les paramètres du téléphone, sélectionnez Memo, autorisez l’accès et appuyez sur « Réessayer ».
+  camera_blocked: L’accès à la caméra est bloqué. Dans les paramètres du téléphone, sélectionnez Memo, autorisez l’accès et appuyez sur « Réessayer ».
+  about_notifications: Une notification du système à l’échéance d’une note ou d’une tâche, même quand Memo est fermé
   notifications_blocked: Les notifications sont bloquées. Pour les autoriser, ouvrez les paramètres du téléphone, cherchez Memo parmi les applications, activez les notifications et cochez à nouveau la case.
   reminders_blocked: Les notifications sont bloquées, Memo ne vous préviendra donc pas. Autorisez-les pour Memo dans les paramètres du téléphone, puis activez-les dans les Paramètres, sous Échéances.
-  data_protected: Vos notes sont gardées jusqu’à ce que vous les supprimiez, effaciez les données de Memo dans les paramètres du téléphone ou désinstalliez l’application.
+  data_protected: Vos notes sont gardées jusqu’à ce que vous les supprimiez, effaciez les données de Memo dans les paramètres du téléphone ou désinstalliez l’application
   files_saved:
     one: '{count} fichier enregistré dans « Téléchargements »'
     other: '{count} fichiers enregistrés dans « Téléchargements »'
@@ -442,8 +442,8 @@ welcome:
 settings:
   filter: Filtrer
   filter_settings: Filtrer les paramètres
-  privacy: 'Memo fonctionne localement et en privé. Les notes restent sur cet appareil - sans compte, sans cloud et sans pistage. La dictée est l’exception : votre navigateur peut envoyer l’enregistrement à son service vocal.'
-  nothing_found: Aucun paramètre ne correspond au filtre.
+  privacy: 'Vos notes restent sur cet appareil. Memo ne nécessite aucun compte, n’utilise pas de stockage cloud et ne suit pas votre activité. La dictée est l’exception : votre navigateur peut envoyer l’enregistrement à son service vocal.'
+  nothing_found: Aucun paramètre ne correspond au filtre
   back_to_top: Haut de la page
   on_this_page: Sur cette page
   preview: Aperçu
@@ -462,14 +462,14 @@ settings:
   language_group: Langue
   language:
     title: Langue de l’application
-    text: Vos notes ne sont pas traduites.
+    text: Vos notes ne sont pas traduites
   dictation:
     title: Langue de dictée
-    text: La langue dans laquelle vous dictez.
+    text: La langue dans laquelle vous dictez
     app: Celle de l’application
   theme:
     title: Thème
-    text: Clair, sombre ou comme l’appareil.
+    text: Clair, sombre ou comme l’appareil
     system: Système
     light: Clair
     dark: Sombre
@@ -491,55 +491,55 @@ settings:
     graphite: Graphite
   layout:
     title: Disposition
-    text: Une colonne, ou une grille de cartes de hauteurs différentes.
+    text: Une colonne, ou une grille de cartes de hauteurs différentes
     list: Liste
     grid: Grille
   sort:
     title: Tri
-    text: L’ordre des notes sur l’écran principal.
+    text: L’ordre des notes sur l’écran principal
     preview: Aperçu du tri
     created: Créées récemment
-    created_hint: Les notes les plus récentes en haut.
+    created_hint: Les notes les plus récentes en haut
     updated: Modifiées récemment
-    updated_hint: Les dernières notes modifiées en haut.
+    updated_hint: Les dernières notes modifiées en haut
     important: Importantes d’abord
-    important_hint: Les notes avec une étoile en haut, puis les autres ; les plus récentes d’abord.
+    important_hint: Les notes avec une étoile en haut, puis les autres ; les plus récentes d’abord
     deadline: Échéance la plus proche
-    deadline_hint: L’échéance la plus proche en haut ; les notes sans échéance à la fin.
+    deadline_hint: L’échéance la plus proche en haut ; les notes sans échéance à la fin
   home_view:
     title: Affichage par défaut
-    text: L’affichage sur lequel s’ouvre l’écran principal.
-    notes_hint: Toutes les notes qui ne sont ni archivées ni supprimées.
-    important_hint: Les notes avec une étoile et les tâches en cours avec une étoile.
-    reminders_hint: Les notes dont une échéance est en attente.
-    archived_hint: Les notes mises de côté.
-    deleted_hint: Les notes supprimées.
+    text: L’affichage sur lequel s’ouvre l’écran principal
+    notes_hint: Toutes les notes qui ne sont ni archivées ni supprimées
+    important_hint: Notes marquées d’une étoile ou contenant des tâches non terminées marquées d’une étoile
+    reminders_hint: Notes avec un rappel pour la note elle-même ou pour une tâche non terminée
+    archived_hint: Notes archivées
+    deleted_hint: Les notes supprimées
   text_group: Texte et étiquettes
   font:
     title: Police
-    text: Utilisée dans toute l’application.
+    text: Utilisée dans toute l’application
     sans: Sans empattement
     serif: Avec empattement
     mono: Chasse fixe
   font_size:
     title: Taille de la police
-    text: Texte des notes sur les cartes et dans l’éditeur, de {min} à {max} pixels.
+    text: Texte des notes sur les cartes et dans l’éditeur, de {min} à {max} pixels
   card_labels:
     title: Étiquettes sur une carte
-    text: Les autres sont comptées par +X ; 0 masque les étiquettes.
+    text: Les autres sont comptées par +X ; 0 masque les étiquettes
   images_group: Médias sur les cartes
   note_images:
     title: Médias des notes
-    text: Les photos, vidéos et enregistrements sur les cartes des notes.
+    text: Les photos, vidéos et enregistrements sur les cartes des notes
     option: Afficher les médias des notes
   todo_images:
     title: Médias des listes de tâches
-    text: Les photos, vidéos et enregistrements sur les cartes des listes de tâches.
+    text: Les photos, vidéos et enregistrements sur les cartes des listes de tâches
     option: Afficher les médias des listes de tâches
   date:
     title: Date et heure
-    text: Comment sont écrites les dates des notes et les échéances.
-    system: Par défaut du système
+    text: Comment sont écrites les dates des notes et les échéances
+    system: Format système par défaut
     long: Longue
     short: Courte
     relative: Relative
@@ -552,18 +552,18 @@ settings:
     due_date: Échéance
   note_color:
     title: Couleur de la note
-    text: Comment la couleur d’une note apparaît sur sa carte.
+    text: Comment la couleur d’une note apparaît sur sa carte
     marker: Repère seulement
-    fill: Carte de la couleur
+    fill: Carte entièrement colorée
     tint: Carte teintée de la couleur
   labels:
     title: Étiquettes
-    text: Ajoutez des étiquettes, ou renommez-les et supprimez-les dans toutes les notes à la fois.
+    text: Ajoutez des étiquettes, ou renommez-les et supprimez-les dans toutes les notes à la fois
     keywords: Ajouter une étiquette Renommer Supprimer Fusionner
-    none: Il n’y a pas encore d’étiquettes.
+    none: Il n’y a pas encore d’étiquettes
     name_of: Nom de l’étiquette {name}
     delete: Supprimer l’étiquette {name}
-    exists: L’étiquette « {name} » existe déjà.
+    exists: L’étiquette « {name} » existe déjà
     ask_rename: Renommer l’étiquette ?
     ask_rename_text:
       one: Renommer « {from} » en « {to} » dans {count} note ?
@@ -613,7 +613,7 @@ settings:
   done_group: Tâches terminées
   done_order:
     title: Ordre des tâches terminées
-    text: Où va une tâche une fois cochée.
+    text: Où va une tâche une fois cochée
     inline: Barrer et laisser à sa place
     original: Barrer et déplacer à la fin, dans l’ordre de la liste
     completion: Barrer et déplacer à la fin, dans l’ordre d’achèvement
@@ -625,41 +625,41 @@ settings:
     title: Notifications
     text: Une notification du système à l’échéance d’une note ou d’une tâche, tant que Memo est ouvert. Un téléphone peut mettre en veille une application en arrière-plan ; ce que vous avez manqué s’affiche à votre retour dans Memo.
     keywords: rappels échéances alertes
-    option: Me prévenir à chaque échéance
-    offer: Quand je fixe une échéance, me signaler que les notifications sont désactivées
-    blocked: 'Les notifications sont bloquées. Pour les autoriser, touchez l’icône au début de la barre d’adresse, modifiez l’autorisation des notifications et cochez à nouveau la case. Une application installée n’a pas de barre d’adresse : faites-le dans Memo ouvert dans le navigateur.'
-    unsupported: Ce navigateur ne peut pas afficher de notifications.
+    option: Afficher les rappels d’échéance
+    offer: Signaler les notifications désactivées lors de la définition d’une échéance
+    blocked: 'Les notifications sont bloquées. Ouvrez Memo dans votre navigateur. Appuyez sur l’icône au début de la barre d’adresse, autorisez les notifications et cochez à nouveau cette case.'
+    unsupported: Ce navigateur ne peut pas afficher de notifications
   backup:
     title: Sauvegarde
     text: Vos notes n’existent que sur cet appareil. Une sauvegarde est un seul fichier ZIP avec vos notes, les archives et vos paramètres ; les notes supprimées n’y sont pas.
     keywords: Tout sauvegarder Importer des fichiers restaurer exporter
-    button: Tout sauvegarder
+    button: Créer une sauvegarde complète
     last: 'Dernière sauvegarde : {date}'
     never: 'Dernière sauvegarde : jamais'
-    persisted: Le navigateur garde vos notes jusqu’à ce que vous les supprimiez ou effaciez les données de ce site.
+    persisted: Le navigateur garde vos notes jusqu’à ce que vous les supprimiez ou effaciez les données de ce site
     not_persisted: Le navigateur peut supprimer vos notes si l’appareil manque de place. Installer Memo comme application aide à l’éviter.
   encrypted:
     title: Sauvegarde chiffrée
     text: 'La même sauvegarde, verrouillée avec une carte-clé que vous êtes seul à avoir. Personne d’autre ne peut la lire : vous pouvez la garder dans n’importe quel cloud ou l’envoyer par e-mail.'
     keywords: carte clé chiffrement mot de passe sécurisé privé cloud e-mail créer partager
     create: Créer une carte-clé
-    use: Utiliser une carte que j’ai
+    use: Utiliser une carte existante
     save: Enregistrer une sauvegarde chiffrée
     share: Partager
     show: Afficher la carte-clé
     opens: La carte-clé {number} ouvrira cette sauvegarde
     use_other: Utiliser une autre carte
     previous: Cartes précédentes
-    previous_hint: Chacune ouvre toujours les sauvegardes faites avec elle. Gardez-les imprimées aussi longtemps que ces sauvegardes.
+    previous_hint: Chaque carte ouvre toujours les sauvegardes créées avec elle. Conservez une copie imprimée de chaque carte tant que vous gardez ces sauvegardes.
   trash:
     title: Corbeille
-    text: Ce que deviennent les notes et les listes supprimées.
+    text: Ce que deviennent les notes et les listes supprimées
     keywords: Utiliser la corbeille Supprimer tout de suite Vider la corbeille automatiquement Jamais Après jours Vider la corbeille maintenant
     group: Suppression
     use: Utiliser la corbeille
-    use_hint: Les notes supprimées peuvent en être restaurées.
+    use_hint: Les notes supprimées peuvent en être restaurées
     immediately: Supprimer tout de suite
-    immediately_hint: Les notes supprimées disparaissent aussitôt.
+    immediately_hint: Les notes sont immédiatement supprimées de façon définitive
     automatically: Vider la corbeille automatiquement
     never: Jamais
     after: Après
@@ -671,8 +671,8 @@ settings:
     empty: Vider la corbeille ({count})
     ask_purge: Supprimer définitivement ?
     ask_purge_text:
-      one: '{count} note dans la corbeille depuis {period} ou plus sera supprimée définitivement maintenant.'
-      other: '{count} notes dans la corbeille depuis {period} ou plus seront supprimées définitivement maintenant.'
+      one: '{count} note dans la corbeille depuis {period} ou plus sera supprimée définitivement maintenant'
+      other: '{count} notes dans la corbeille depuis {period} ou plus seront supprimées définitivement maintenant'
     period:
       one: '{count} jour'
       other: '{count} jours'

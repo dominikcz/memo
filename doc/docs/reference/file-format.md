@@ -5,11 +5,11 @@ order: 3
 
 # File format
 
-You do not need this page to use Memo. It is for the curious, and for those who want to open exported notes in other programs or prepare files for import.
+Use these examples to open exported notes in other apps or prepare files to import into Memo.
 
 ## A note
 
-An exported note is a Markdown file. The title is the first heading, and what Markdown has no way to express is kept in a block at the top, called front matter:
+Memo exports a note as a Markdown file. The first heading is the title. A block at the top, called *front matter*, stores details such as labels, colors, and reminders:
 
 ```md
 ---
@@ -32,21 +32,21 @@ The cabin is booked from **Friday**.
 
 | Entry | Meaning |
 | --- | --- |
-| `labels` | Labels; `tags` from other apps are read as well |
-| `color` | Shade of the color; files from earlier versions, with a name here and `colorValue`, are read as well |
-| `important` | The note has a star |
-| `remind` | Date of the reminder, in local time |
+| `labels` | The note’s labels. Memo also accepts `tags` from other apps. |
+| `color` | The note’s hex color code. Memo also reads older files that use a color name here and a separate `colorValue` field. |
+| `important` | Whether the note is starred |
+| `remind` | The reminder’s date and time in local time |
 | `type` | `note` or `todo` |
-| `id`, `updated` | How Memo recognizes a note it already has |
-| `created` | When the note was made |
-| `archived` | The note was in the archive |
-| `media` | Types of attached files, when their names do not tell |
+| `id`, `updated` | The note ID and last update time, which Memo uses to recognize existing notes |
+| `created` | When you created the note |
+| `archived` | Whether the note was archived |
+| `media` | Attachment types when Memo can’t determine them from filenames |
 
-All of them are optional when importing. Entries that Memo does not know stay in the note as a block of code, so nothing gets lost.
+All fields are optional on import. Memo preserves unrecognized entries in a code block in the note.
 
-## A TODO list
+## A to-do list
 
-Pictures and recordings come first, then the tasks:
+Photos and recordings appear before the tasks. Here’s an example of the task format:
 
 ```md
 - [ ] ★ Submit the form [remind:2027-01-15 09:30]
@@ -54,13 +54,13 @@ Pictures and recordings come first, then the tasks:
 - [x] Find the old passport [done:2027-01-10 18:05:12.000]
 ```
 
-- `★` at the start marks an important task
-- `[remind:…]` is the due date
-- `[done:…]` is when the task was finished
-- two spaces at the start of a line make a subtask
+- `★` at the start of the task text marks an important task.
+- `[remind:…]` sets the due date and time.
+- `[done:…]` records when you completed the task.
+- Two spaces at the start of a line indent a subtask.
 
-A file with a heading and nothing but tasks under it is imported as a TODO list without asking.
+If a file contains a heading followed only by tasks, Memo automatically imports it as a to-do list.
 
 ## The ZIP file
 
-One `.md` file for each note, and a `media` folder with the attachments.
+A ZIP export contains one `.md` file per note and a `media` folder for attachments.

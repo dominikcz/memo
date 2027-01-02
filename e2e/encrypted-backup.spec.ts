@@ -84,7 +84,7 @@ async function backUp(page: Page) {
 	await button(page, 'Create a key card').click();
 	const picture = await download(page, 'Picture');
 	await expect(page.getByRole('dialog').getByRole('status')).toContainText(picture.name);
-	await button(page, 'I have put it away').click();
+	await button(page, 'I’ve stored it safely').click();
 	const backup = await download(page, 'Save an encrypted backup');
 	return { picture, backup, code: (await storedKey(page))! };
 }
@@ -123,14 +123,14 @@ test.describe('Encrypted backup', () => {
 		await choose(page, 'Or import a backup', backup);
 
 		await expect(codeBox(page, 1)).toHaveCount(0);
-		await button(page, 'I can only type the code').click();
+		await button(page, 'Enter the code manually').click();
 		const wrong = code.slice(0, -1) + (code.endsWith('7') ? '8' : '7');
 		// Typing goes on from one box to the next.
 		await codeBox(page, 1).click();
 		await page.keyboard.type(wrong.toLowerCase());
 		await expect(codeBox(page, 14)).toHaveValue(wrong.slice(-4));
 		await page.keyboard.press('Enter');
-		await expect(reader(page).getByRole('alert')).toContainText('not the code of a key card');
+		await expect(reader(page).getByRole('alert')).toContainText('isn’t a valid key card code');
 		await codeBox(page, 1).fill('000G40R40M30E209185GR38E1W8124GK2GAHC5RR34D1P70X3RFT2M57');
 		await button(page, 'Use the code').click();
 		await expect(reader(page).getByRole('alert')).toContainText('This is key card 7YT8-8JH1');
@@ -149,10 +149,12 @@ test.describe('Encrypted backup', () => {
 		await clearDevice(page);
 		const text = backup.buffer.toString('latin1').replace(number, '7YT8-8JH1');
 		await choose(page, 'Or import a backup', { ...backup, buffer: Buffer.from(text, 'latin1') });
-		await button(page, 'I can only type the code').click();
+		await button(page, 'Enter the code manually').click();
 		await codeBox(page, 1).fill('000G40R40M30E209185GR38E1W8124GK2GAHC5RR34D1P70X3RFT2M57');
 		await button(page, 'Use the code').click();
-		await expect(reader(page).getByRole('alert')).toContainText('has the right number, but');
+		await expect(reader(page).getByRole('alert')).toContainText(
+			'has the right number but won’t open this backup'
+		);
 	});
 
 	test('the card can be shown to the camera', async ({ page }) => {
@@ -227,7 +229,7 @@ test.describe('Encrypted backup', () => {
 				[type, content]
 			);
 		await give('paste', 'Nothing of the kind');
-		await expect(reader(page).getByRole('alert')).toContainText('no key card to be found');
+		await expect(reader(page).getByRole('alert')).toContainText('No key card found');
 		await give('drop', text.buffer.toString());
 		await answer(page, 'Restore settings');
 		await expect(card(page, 'Secret plan')).toBeVisible();
@@ -276,11 +278,11 @@ test.describe('Encrypted backup', () => {
 		expect(await storedCards(page)).toEqual([]);
 
 		await button(page, 'Create a key card').click();
-		await button(page, 'I have put it away').click();
+		await button(page, 'I’ve stored it safely').click();
 		const first = await numberInUse(page);
 		await button(page, 'Make a new card').click();
 		await page.getByRole('dialog', { name: 'Your new key card' }).waitFor();
-		await button(page, 'I have put it away').click();
+		await button(page, 'I’ve stored it safely').click();
 		await expect(page.getByText(first)).toHaveCount(0);
 		expect(await storedCards(page)).toMatchObject([{ used: false }]);
 	});
@@ -291,7 +293,7 @@ test.describe('Encrypted backup', () => {
 		const { backup, code } = await backUp(page);
 		const first = await numberInUse(page);
 		await button(page, 'Make a new card').click();
-		await expect(warning(page)).toContainText('will NOT open the backups made so far');
+		await expect(warning(page)).toContainText('won’t open existing backups');
 		const agree = warning(page).getByRole('button', { name: 'Make a new card' });
 		await expect(agree).toBeDisabled();
 		await warning(page).getByRole('textbox').fill('AAAA-AAAA');
@@ -301,7 +303,7 @@ test.describe('Encrypted backup', () => {
 		await agree.click();
 		// Nothing has changed until the new card is put away.
 		expect(await storedKey(page)).toBe(code);
-		await button(page, 'I have put it away').click();
+		await button(page, 'I’ve stored it safely').click();
 		await expect.poll(() => storedKey(page)).not.toBe(code);
 
 		await page.getByText('Previous cards').click();

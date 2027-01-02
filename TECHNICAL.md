@@ -1,12 +1,14 @@
 # Memo: technical documentation
 
-What the app does is described in the [README](README.md).
+For a feature overview, see the [README](README.md).
 
-Memo is a static PWA without a backend, also packed as an Android app with Capacitor: Svelte 5 (runes), SvelteKit 3, TypeScript and Vite. The note editor is built on Tiptap, Markdown is processed with `mdast` and `micromark`, data is stored in IndexedDB (`idb`), ZIP files are made with `fflate`, texts are compiled by Paraglide JS and the icons come from Lucide.
+Memo is a static progressive web app (PWA) with no backend. Capacitor packages the same app for Android.
+
+The app uses Svelte 5 (runes), SvelteKit 3, TypeScript, and Vite. Tiptap powers the editor, and `mdast` and `micromark` handle Markdown. The web app uses `idb` to access IndexedDB. Both versions use `fflate` for ZIP archives, Paraglide JS for translations, and Lucide for icons.
 
 ## Getting started
 
-Requires Node.js with npm. The app runs in the `/memo/` subdirectory (set in [base-path.js](base-path.js)).
+Install Node.js and npm. The app runs under `/memo/` by default. To change the base path, edit [base-path.js](base-path.js).
 
 ```sh
 npm install
@@ -17,22 +19,32 @@ npm run preview        # after a build: http://localhost:4173/memo/
 
 ## Build and hosting
 
-`npm run build` puts the app into `build/` and the documentation from [doc](doc) into `build/doc/` ([build-docs.js](build-docs.js)), so both are deployed at once; the documentation is then at `/memo/doc/`. It installs the packages of the documentation by itself. For writing, `npm run dev` in `doc/` serves it alone.
+`npm run build` writes the app to `build/`. The [documentation build script](build-docs.js) installs the dependencies for [doc](doc) automatically and writes the guide to `build/doc/`. Deploy both together to serve the guide at `/memo/doc/`.
 
-On a host, the contents of `build/` must be available under `/memo/`. The app is not prerendered: the build has a single page, `200.html`, and no `index.html`. The server has to use `200.html` as the default document and answer with it every address that is no file. The build writes these rules for both common servers ([server-rules.ts](server-rules.ts)):
+To preview just the guide while editing, run `npm run dev` in `doc/`.
 
-- Apache: `.htaccess`, needs `mod_rewrite` and `AllowOverride All`, or at least `FileInfo Indexes Options=MultiViews`. The last one is for the documentation, which turns `MultiViews` off: with it Apache answers addresses like `doc/troubleshooting` with 404, because of the Markdown file of the same name. Where this is not allowed, the documentation answers with 500 and the app keeps working.
-- IIS: `web.config`, needs the [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) module.
+Serve the contents of `build/` under `/memo/`. The app isn’t prerendered. The default build produces one page, `200.html`, instead of `index.html`. Configure the server to use `200.html` as the default document and serve it for requests that don’t match an existing file.
 
-Other servers need the same rules by hand, for the app and again for the documentation in `doc/`. The service worker (offline support) works only in the build, over HTTPS or on `localhost`; it leaves the documentation to the server, so the documentation is not available offline. **Help** in the settings links to it; the link works only where both are deployed, not in `npm run dev` or `npm run preview`.
+The build generates [server rules](server-rules.ts) for two servers:
 
-After every push to `main`, [pages.yml](.github/workflows/pages.yml) runs `npm run build` and publishes the result at <https://dominikcz.github.io/memo/>. GitHub Pages cannot rewrite addresses; it shows `404.html` for those without a file. So the workflow sets `SPA_FALLBACK=404.html`, which names the page of the app so, and adds an `index.html` for the main page. The app then works at all of its addresses, though with the status 404. The documentation keeps its `200.html`, and [build-docs.js](build-docs.js) copies it to the address of each of its pages. All sites of `dominikcz.github.io` share one origin, so they could read the notes and key cards kept there.
+- **Apache:** `.htaccess` requires `mod_rewrite` and `AllowOverride All`, or at least `FileInfo Indexes Options=MultiViews`. The guide disables `MultiViews` to prevent conflicts between routes such as `doc/troubleshooting` and Markdown files with the same name. With `MultiViews` enabled, those routes can return HTTP 404. If Apache forbids the override, the guide returns HTTP 500, but the app still works.
+- **IIS:** `web.config` requires the [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) module.
 
-The end of the settings shows the version from `package.json`, in a build followed by the commit it was made from (`v0.9.3@1a2b3c4`).
+On other servers, configure equivalent rules separately for the app and the guide in `doc/`.
+
+The service worker runs only in a production build over HTTPS or on `localhost`. It doesn’t cache the guide, so documentation requires a network connection. The **Help** link in **Settings** requires a deployment of both the app and the guide. It doesn’t work with `npm run dev` or `npm run preview`.
+
+After each push to `main`, [pages.yml](.github/workflows/pages.yml) runs `npm run build` and publishes the result at <https://dominikcz.github.io/memo/>.
+
+GitHub Pages serves `404.html` for missing files instead of rewriting URLs. The workflow sets `SPA_FALLBACK=404.html` and adds `index.html` for the home page. Direct requests to other app routes load the app with HTTP status 404. The guide keeps `200.html`, and [build-docs.js](build-docs.js) copies it to each documentation route.
+
+All sites under `dominikcz.github.io` share an origin. Scripts on any of them could read notes and key cards stored on that origin.
+
+The bottom of **Settings** shows the version from `package.json`. Production builds append the commit hash, for example `v0.9.3@1a2b3c4`.
 
 ## Android app
 
-The app in [android](android) is the same code in a web view, made with [Capacitor](https://capacitorjs.com). It needs JDK 21 and the Android SDK (platform 37 and its build tools), with `JAVA_HOME` and `ANDROID_HOME` set; Android Studio is not needed.
+The [Android project](android) runs Memo in a WebView using [Capacitor](https://capacitorjs.com). Install JDK 21, Android SDK Platform 37, and the corresponding build tools. Set `JAVA_HOME` and `ANDROID_HOME`. Android Studio is optional.
 
 ```sh
 npm run build:app                     # web part into build-app/, copied into android/
@@ -41,53 +53,61 @@ cd android
 ./gradlew assembleDebug               # android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-`build:app` is `vite build --mode app`: no subdirectory, no service worker, no documentation, and `src/hooks.client.ts` takes the services from `src/lib/platform/capacitor`. Neither build has the code of the other. The number of the version comes from `package.json`.
+`build:app` runs `vite build --mode app` followed by `cap sync android`. The Android build uses the root path and excludes the service worker and documentation. `src/hooks.client.ts` loads services from `src/lib/platform/capacitor`. Each build includes only its own platform implementation. The version number comes from `package.json`.
 
-There is no native code of ours: `android/` is the project Capacitor generates, with our icons, colors, permissions and backup rules. The app talks to the phone from TypeScript, through ready-made plugins, in `src/lib/platform/capacitor`:
+Memo uses the native project generated by Capacitor with custom icons, colors, permissions, and backup rules. Instead of custom native code, the TypeScript modules in `src/lib/platform/capacitor` use these plugins:
 
-| File               | What it does                                                                                                                                                | Plugin                                                                         |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `database.ts`      | SQLite database with the notes and settings, as JSON the app makes and checks, and the list of attachments. The encryption of the plugin is not used.       | `@capacitor-community/sqlite`                                                  |
-| `files.ts`         | attachments, and temporary copies for other apps; written in pieces of 6 MB, because plugins accept only text                                               | `@capacitor/filesystem`                                                        |
-| `transfer.ts`      | the share sheet, saving to the Downloads folder, formatted text on the clipboard, printing                                                                  | `@capacitor/share`, `@capgo/capacitor-file-sharer`, `@capgo/capacitor-printer` |
-| `speech.ts`        | dictation with the speech service of the phone, on the device where it can; a service ends after each phrase, so it is started again until it hears nothing | `@capgo/capacitor-speech-recognition`                                          |
-| `notifications.ts` | due dates planned ahead                                                                                                                                     | `@capacitor/local-notifications`                                               |
-| `index.ts`         | “Back”, the bars of the system, the splash screen                                                                                                           | `@capacitor/app`, `@capacitor/splash-screen`                                   |
+| File               | What it does                                                                                                                     | Plugin                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `database.ts`      | Stores notes and settings as validated JSON in SQLite, along with the attachment list. Memo doesn’t use the plugin’s encryption. | `@capacitor-community/sqlite`                                                  |
+| `files.ts`         | Writes attachments and temporary copies for other apps in 6 MB chunks.                                                           | `@capacitor/filesystem`                                                        |
+| `transfer.ts`      | Handles the share sheet, downloads, formatted clipboard content, and printing.                                                   | `@capacitor/share`, `@capgo/capacitor-file-sharer`, `@capgo/capacitor-printer` |
+| `speech.ts`        | Uses on-device recognition when available. Restarts the speech service after each phrase until it detects silence.               | `@capgo/capacitor-speech-recognition`                                          |
+| `notifications.ts` | Schedules reminders.                                                                                                             | `@capacitor/local-notifications`                                               |
+| `index.ts`         | Handles the Back button, system bars, and splash screen.                                                                         | `@capacitor/app`, `@capacitor/splash-screen`                                   |
 
-The storage of a web view is not used for notes, because the system may delete it when space runs out. Clearing the data of a browser has no effect on the app either way. Settings are copied to `localStorage` only for the script in `app.html`.
+Memo avoids WebView storage for notes because Android may clear it when space runs low. Clearing browser data doesn’t affect the native app. Memo copies settings to `localStorage` only for the script in `app.html`.
 
-Saving to Downloads adds a number to a name that is taken, and the plugin does not tell. So the app lists its files there before and after, and names the new one in its message (`capacitor/transfer.ts`).
+Android adds a number to duplicate filenames in Downloads. The plugin doesn’t return the resulting filename, so `capacitor/transfer.ts` compares directory listings before and after saving to display the actual name.
 
-Android does not know the type of `.weba`, the sound recordings of Memo, and grays such files out in its file dialog when asked for sounds. So files of an unknown type are allowed too, and the name decides (`platform/file-input.ts`).
+Android doesn’t recognize Memo’s `.weba` recordings as audio, so an audio-only file picker disables them. `platform/file-input.ts` also accepts unknown file types and checks the filename.
 
-A web view shows a sign of its own instead of the first frame of a video, unless it is asked for a moment in it (`#t=0.001`). Recordings of Firefox need a repair, see [Dictation and recording](#dictation-and-recording).
+To show a video frame instead of the WebView placeholder, Memo requests a timestamp near the start of the video (`#t=0.001`). For Firefox recordings, see [Dictation and recording](#dictation-and-recording).
 
-Due dates are planned ahead as exact alarms, so the notification comes while the app is closed and after the phone is restarted. They are planned again whenever a note is saved (`announceSoon` in `state/reminders.ts`): what is planned is compared with what should be, and only the difference is changed. After a start everything is planned once more, because Android drops the alarms of an app stopped by force. At most the nearest 200 are planned.
+Memo schedules reminders as exact alarms on Android, so notifications work even when the app is closed or the phone restarts.
 
-Copies of the app data in the cloud of Google are turned off; only moving to a new phone (Android 12 and newer) takes the notes along.
+Whenever a note is saved, `announceSoon` in `state/reminders.ts` compares the current alarm schedule with the required schedule and applies only the differences.
 
-The app is meant for [F-Droid](https://f-droid.org), so everything in it has to be free software built from source: no Google Play services, no Firebase. An app signed with another key cannot replace an installed one, so notes have to be moved with a backup when changing from a debug build to a published one.
+Memo reschedules alarms on startup because Android removes them when the user force-stops the app. Memo schedules only the next 200 reminders.
+
+Memo disables Google cloud backups of app data. On Android 12 and later, device-to-device transfers can still copy notes to a new phone.
+
+To meet [F-Droid](https://f-droid.org) requirements, the app uses only free software built from source. It doesn’t depend on Google Play services or Firebase.
+
+Android won’t install an update signed with a different key. Before switching from a debug build to a release build, back up your notes and keep the backup outside the app. Restore it after installing the release.
 
 ### Releases
 
-The app is published in [GitHub Releases](https://github.com/dominikcz/memo/releases). GitHub builds it ([release.yml](.github/workflows/release.yml)), but the key stays with the author, so the file is signed by hand:
+The [release workflow](.github/workflows/release.yml) builds an unsigned APK for [GitHub Releases](https://github.com/dominikcz/memo/releases). The author signs the APK locally so the signing key stays off GitHub.
 
-1. Set the version with `npm version 1.2.3 --no-git-tag-version`, commit it and push it with its tag: `git tag v1.2.3`, then `git push origin main v1.2.3`. A tag that differs from `package.json` stops the build.
-2. When the workflow ends, its summary links to the unsigned app and to the draft of the release. Download the app.
-3. Sign it with `npm run sign:app -- path/to/memo-1.2.3-unsigned.apk` ([sign-apk.js](sign-apk.js)). It asks for the password and puts `memo-1.2.3.apk` next to the file.
-4. Add `memo-1.2.3.apk` to the draft, describe the changes and publish it.
+1. Set the version with `npm version 1.2.3 --no-git-tag-version` and commit the change. Create the tag with `git tag v1.2.3`, then run `git push origin main v1.2.3`. The build fails if the tag doesn’t match the version in `package.json`.
+2. Open the workflow summary to find the unsigned APK and the draft release. Download the APK.
+3. Run `npm run sign:app -- path/to/memo-1.2.3-unsigned.apk`. The [signing script](sign-apk.js) prompts for the password and writes `memo-1.2.3.apk` alongside the unsigned file.
+4. Attach `memo-1.2.3.apk` to the draft, describe the changes, and publish the release.
 
-Run by hand, the workflow only builds the app, to check that it can be built.
+Running the workflow manually checks the build without creating a release.
 
-The key is made once and signs all apps of the author. It is read from `~/.android/release.p12`, or from the file in `ANDROID_KEYSTORE`:
+The author uses one signing key for all apps. The script reads the keystore from `~/.android/release.p12` or the path in `ANDROID_KEYSTORE`. Generate the key only once:
 
 ```sh
 keytool -genkeypair -storetype PKCS12 -keystore release.p12 -alias release -keyalg RSA -keysize 4096 -validity 18250 -dname "CN=Dominik Czechowski"
 ```
 
-Without the key or its password no update can ever be installed over a published app, so both need a copy in another place. They must never get into the repository.
+Back up the key and its password securely outside the repository. Without both, you can’t sign updates for existing installations. Never commit either one.
 
-The same commit always gives the same unsigned file, byte for byte. This lets F-Droid build the app by itself, compare it with the release and publish it with the signature of the author, so the two can replace each other on a phone. So nothing that changes from build to build, like the time or a path, may get into the app. To check it, build a commit in two folders and compare the files:
+Builds of the same commit must produce byte-for-byte identical unsigned APKs. This lets F-Droid verify the release independently and distribute it with the author’s signature. Users can then switch between release sources without reinstalling the app.
+
+Keep timestamps, local paths, and other machine-specific data out of the APK. To check reproducibility, run these commands for the same commit in two directories and compare the unsigned APKs:
 
 ```sh
 npm ci && npm run build:app
@@ -105,75 +125,93 @@ npm run test:e2e:ff    # the same tests in Firefox, slower
 npm run test:e2e:full  # both, for CI
 ```
 
-While working, run `test:e2e`; `test:e2e:ff` is for changes that depend on the browser and before a release. What the tests need from each browser, such as a fake camera, is set in `playwright.config.ts`.
+Use `npm run test:e2e` during development. Run `npm run test:e2e:ff` for browser-specific changes and before a release. `playwright.config.ts` defines browser-specific test settings, including simulated camera input.
 
 ## Licenses
 
-Memo is under the GNU GPL, version 3 or later, with an exception for app stores ([LICENSE](LICENSE), [APP-STORE-EXCEPTION.md](APP-STORE-EXCEPTION.md)). Most licenses of libraries require their text to come with the app, so the settings link to a page with all of them. The plugin in [licenses.ts](licenses.ts) makes the list while building, from the modules that ended up in the files, and puts it into the page, so it also works offline. In development the page shows only Memo.
+Memo uses the [GNU GPL, version 3 or later](LICENSE), with an [exception for app stores](APP-STORE-EXCEPTION.md). Many dependencies require distribution of their license texts. **Settings** links to a page that lists these licenses.
 
-Libraries that Gradle adds to the Android app cannot be found this way. They are listed by hand in the same file, with their texts in [licenses](licenses). After a change of the plugins, compare the list with `./gradlew :app:dependencies --configuration releaseRuntimeClasspath`.
+At build time, the plugin in [licenses.ts](licenses.ts) identifies the modules in the final bundle and embeds their licenses in the page for offline access. In development, the page lists only Memo.
+
+Gradle dependencies aren’t part of the web bundle. Maintain their list manually in the same file and store the license texts in [licenses](licenses). After changing Android plugins, compare the list with the output of `./gradlew :app:dependencies --configuration releaseRuntimeClasspath`.
 
 ## Structure
 
-| Directory            | Contents                                                                                                                     |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `src/routes`         | screens: main screen, note editor, settings                                                                                  |
-| `src/lib/components` | cards, selection, note form, settings, first-run screen, notices                                                             |
-| `src/lib/editor`     | note editor (Tiptap), TODO editor, their toolbars                                                                            |
-| `src/lib/domain`     | note model with validation, views, search, TODO operations, dates, sorting                                                   |
-| `src/lib/markdown`   | Markdown ↔ editor document and TODO list, card previews, export                                                              |
-| `src/lib/platform`   | platform interfaces, their registry and the web version: files, settings, sharing, speech, recording, updates, notifications |
-| `src/lib/storage`    | IndexedDB repositories and actions on notes (archive, trash, copies, labels), import, putting exports and backups together   |
-| `src/lib/state`      | settings, loaded notes, filters, messages, navigation                                                                        |
-| `src/service-worker` | offline support                                                                                                              |
+| Directory            | Contents                                                                                                               |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `src/routes`         | Main screen, note editor, and settings                                                                                 |
+| `src/lib/components` | Cards, selection, note form, settings, first-run screen, and notices                                                   |
+| `src/lib/editor`     | Tiptap note editor, to-do list editor, and toolbars                                                                    |
+| `src/lib/domain`     | Note model, validation, views, search, task operations, dates, and sorting                                             |
+| `src/lib/markdown`   | Conversion between Markdown, editor documents, and to-do lists; card previews and export                               |
+| `src/lib/platform`   | Platform interfaces, registry, and implementations for storage, sharing, speech, recording, updates, and notifications |
+| `src/lib/storage`    | IndexedDB repositories, note operations, import, export, and backup                                                    |
+| `src/lib/state`      | Settings, loaded notes, filters, messages, and navigation                                                              |
+| `src/service-worker` | Offline support                                                                                                        |
 
 ## Platform services
 
-Everything that differs between a browser, Capacitor and Tauri is described in `platform/types.ts`: stores, settings, file picker, media, sharing, speech, capture, protection of the data, updates, notifications, other open windows and the address of the documentation. The app asks `platform()` from `platform/registry.ts` for them. The web version is `platform/web.ts` and the Android one `platform/capacitor/index.ts`; `src/hooks.client.ts` provides one of them at start and then loads the settings. Texts that would be wrong elsewhere, such as where to allow notifications, are part of the platform too (`texts`). ESLint forbids importing an implementation anywhere else, and forbids the platform to import `state`, `components` or `editor`: what is shared or saved is put together in `storage/outgoing.ts`, and the platform only passes it on.
+`platform/types.ts` defines the services that vary by platform: storage, settings, file selection, media, sharing, speech, capture, data protection, updates, notifications, window management, and the documentation URL. The `texts` service supplies platform-specific instructions, such as how to allow notifications.
+
+At startup, `src/hooks.client.ts` registers the web implementation (`platform/web.ts`) or the Android implementation (`platform/capacitor/index.ts`), then loads settings. The rest of the app accesses services through `platform()` in `platform/registry.ts`.
+
+ESLint restricts direct imports of platform implementations and prevents platform code from importing `state`, `components`, or `editor`. For example, `storage/outgoing.ts` prepares data for saving or sharing. The platform only transfers it.
 
 ## Languages
 
-The texts are in `messages/`, one YAML file per language; `en.yaml` (American English) is the base. [Paraglide JS](https://paraglidejs.com) compiles them to typed functions in `src/lib/paraglide` (not in the repository): `m['selection.archived']({ count })`. Vite does it by itself, also while a file is edited; `npm run check` and `npm install` do it with `npm run i18n`. The languages are listed in `project.inlang/settings.json`, and their names in `src/lib/i18n.ts`.
+`messages/` contains one YAML file per language. `en.yaml` (US English) is the source for all translations. [Paraglide JS](https://paraglidejs.com) compiles messages into typed functions such as `m['selection.archived']({ count })` in `src/lib/paraglide`. The generated files aren’t tracked in Git.
 
-- A text with a number is a group of plural forms, and its parameter is called `count`. The forms are `one`, `few` (Polish, Czech and Ukrainian) and `other`, which is used for all remaining numbers. There is no `many`: counts are whole numbers, and a separate form would only matter for fractions (or for millions in French).
-- Whole sentences are translated, never put together from pieces, because the order and the forms of words differ.
-- The build does not mind a missing text and shows the English one. `src/lib/messages.spec.ts` does: it compares the keys, parameters and plural forms of every language.
-- The language is a setting, and `getLocale` of Paraglide is told to read it (`state/settings.svelte.ts`). As the settings are reactive, a new language is shown without a reload. A text must therefore be asked for when it is shown, not kept in a constant.
-- `domain` has no texts, only identifiers such as `deadline`; the components turn them into words.
+Vite recompiles translations automatically when you edit a file. Both `npm run check` and `npm install` run `npm run i18n`. `project.inlang/settings.json` lists the supported locales, and `src/lib/i18n.ts` defines their display names.
 
-The documentation is in English and Polish: `doc/docs` and, with the same names of files, `doc/docs/pl`, joined by `locales` in [doc/greg.config.ts](doc/greg.config.ts). A change goes into both. Polish headings have the English anchors (`{#due-dates}`), so that links and switching the language keep working, and names of buttons are those of `messages/pl.yaml`. Its screenshots are in `doc/public/screenshots/pl`. **Help** in the settings opens the version given by `docsPath` in `src/lib/i18n.ts`.
+- Use `count` for pluralized messages. Memo uses `one`, `few` (Polish, Czech, and Ukrainian), and `other`. Counts are integers. Paraglide falls back to `other` for categories without a separate entry, including `many`.
+- Translate complete sentences. Word order and inflection vary by language, so don’t assemble sentences from fragments.
+- Missing translations don’t cause the build to fail. The app falls back to English. `src/lib/messages.spec.ts` checks keys, parameters, and plural forms across languages.
+- Paraglide’s `getLocale` reads the reactive language setting in `state/settings.svelte.ts`. To support language changes without reloading, call message functions at render time instead of storing their results in constants.
+- Keep user-facing text out of `domain`. Components translate identifiers such as `deadline` into display text.
+
+Maintain the English guide in `doc/docs` and its Polish counterpart in `doc/docs/pl`. Update both versions together. Use matching filenames and preserve the same heading anchors in both languages, for example `{#due-dates}`. This keeps existing links and language switching intact. [doc/greg.config.ts](doc/greg.config.ts) maps the two locales.
+
+Quote UI labels exactly as they appear in the corresponding YAML file. For actions available on both desktop and mobile, use “Select” in English and “Wybierz” in Polish. Reserve device-specific verbs for gestures and keyboard shortcuts. Polish screenshots go in `doc/public/screenshots/pl`. **Help** opens the guide selected by `docsPath` in `src/lib/i18n.ts`.
 
 To add a language, copy `en.yaml`, translate it, and add the language to `project.inlang/settings.json` and `LANGUAGES`.
 
-The YAML plugin of Paraglide is not in the npm registry, so it is installed from GitHub, pinned to a commit in `package-lock.json`. npm refuses such packages by default; `.npmrc` allows them for the direct dependencies of this project (`allow-git=root`).
+The Paraglide YAML plugin isn’t in the npm registry. npm installs it from GitHub at the commit pinned in `package-lock.json`. The project’s `.npmrc` allows Git dependencies only for direct dependencies (`allow-git=root`).
 
-Mistakes in translations are reported as [issues on GitHub](https://github.com/dominikcz/memo/issues).
+Report translation errors in [GitHub issues](https://github.com/dominikcz/memo/issues).
 
 ## Updates and keeping the data
 
-A new build brings a new service worker, which waits while any tab still uses the old one, so reloading alone does not update the app. The app says that a new version is ready, and **Reload** switches to it (`platform/updates.ts`). It looks for one when the page is loaded, when the tab comes back to the front and every hour.
+`platform/updates.ts` checks for updates on page load, when the tab returns to the foreground, and every hour. Each build installs a new service worker. It waits while any tab still uses the old worker, so refreshing the page alone may not update the app. Select **Reload** in the update notification to activate the new version.
 
-Once there are notes, the app asks the browser to keep its data (`navigator.storage.persist()`), so that it is not deleted to free space. Chromium decides by itself, Firefox asks the user. The **Backup** settings show the result.
+Once the user has notes, Memo calls `navigator.storage.persist()` to request protection from automatic storage eviction. Chromium decides automatically, while Firefox prompts the user. The **Backup** section in **Settings** shows the result.
 
 ## Data
 
-In a browser, notes and attachments are kept in the IndexedDB database `dominikcz/memo`, settings in `localStorage` under `dominikcz/memo:settings`. An attachment is a reference to the original file where the File System Access API allows it, and a copy elsewhere. Files are never embedded in the text of a note.
+The browser stores notes and attachments in the `dominikcz/memo` IndexedDB database and settings in `localStorage` under `dominikcz/memo:settings`. When the File System Access API permits it, Memo stores a reference to the original file. Otherwise, it stores a copy. Memo never embeds files in note text.
 
-A browser may drop the connection to the database, as phones do to an app in the background. `withDatabase()` in `storage/db.ts` then opens it again and repeats the operation, which is always a single transaction. Settings changed in one tab are taken over by the others through the `storage` event, because every save writes all of them; notes are not synchronized between tabs.
+Browsers may close the database connection, especially when a mobile app runs in the background. `withDatabase()` in `storage/db.ts` reopens the connection and retries the operation as a single transaction.
+
+Each settings update writes the entire settings object. Other tabs receive the change through the `storage` event. Notes don’t sync across tabs.
 
 ## Saving
 
-A note is written shortly after each change and again when the editor is left or the tab is hidden. A new note is created once something is written in it. Attachments no note refers to are deleted when the app is started the next time, unless it is open in another tab (`state/leftovers.ts`): until then undo, or pasting a photo cut from one note into another, can bring them back. Deleting a note for good deletes its attachments at once. Notes in the trash keep their attachments. An action on several notes changes all of them or none.
+Memo creates a note when the user first adds content. It saves changes after a short delay and again when the user leaves the editor or hides the tab. Operations on multiple notes are atomic: either all changes succeed or none do.
+
+Notes in the trash retain their attachments. Permanent deletion removes the note and its attachments together. For attachments removed during editing, `state/leftovers.ts` defers cleanup until the next startup and skips it if another tab is open. This gives users time to undo an edit or paste a photo they cut from another note.
 
 ## Undo and questions
 
-Deleting notes, labels and colors, renaming labels and emptying the trash can be undone from a message for ten seconds. Messages are [svelte-sonner](https://github.com/wobsoriano/svelte-sonner) toasts; the rest of the app reports them through `state/notices.svelte.ts`. The screen changes before the storage does, and goes back if storing fails (`state/undo.ts`). The actions in `storage/note-actions.ts` return their own undo, which puts back only what they changed, so later edits stay; permanently deleted notes and attachments are kept in memory until then. Questions are asked with `dialogs.ask()`, never with `confirm()`; only leaving the page with unsaved changes uses the warning of the browser.
+Users have 10 seconds to undo deleting notes, labels, or colors, renaming labels, or manually emptying the trash. Automatic trash cleanup can’t be undone. `state/notices.svelte.ts` displays the **Undo** action in a [svelte-sonner](https://github.com/wobsoriano/svelte-sonner) toast.
 
-Colors are chosen with ready swatches and the editor of [svelte-awesome-color-picker](https://github.com/Ennoriel/svelte-awesome-color-picker). The note editor (Tiptap) is the only part loaded on demand.
+`state/undo.ts` updates the UI immediately and rolls back the change if the write fails. Each action in `storage/note-actions.ts` returns an undo function that reverses only its own changes, preserving later edits. Memo retains permanently deleted notes and attachments in memory during the undo period.
+
+Use `dialogs.ask()` instead of `confirm()`. Memo relies on the browser’s own warning only when a user leaves the page with unsaved changes.
+
+The color picker combines preset swatches with the [svelte-awesome-color-picker](https://github.com/Ennoriel/svelte-awesome-color-picker) editor. Only the Tiptap note editor loads on demand.
 
 ## Content format
 
-A note is free-form Markdown. A TODO list keeps its photos and recordings first, then the tasks:
+A note contains free-form Markdown. In a to-do list, photos and recordings precede the tasks:
 
 ```md
 ![Photo](memo://attachments/<id>)
@@ -185,17 +223,19 @@ A note is free-form Markdown. A TODO list keeps its photos and recordings first,
 - [x] Done task [done:2027-01-10 18:05:12.000]
 ```
 
-The `[done:…]` time is recorded when a task is checked, so that done tasks can be listed in the order of completion at any time.
+Checking a task records a `[done:…]` timestamp so Memo can sort completed tasks by completion time.
 
-Turning a note into a TODO list makes every paragraph, heading, table row and line of code a task with plain text. Switching back before any edit restores the original. Editing an existing list keeps the formatting and links of the tasks whose text did not change.
+Converting a note to a to-do list turns each paragraph, heading, table row, and line of code into a plain-text task. Switching back before editing restores the original note. When a user edits an existing list, tasks with unchanged text retain their formatting and links.
 
 Raw HTML from Markdown is shown as text and never executed.
 
 ## Export and sharing
 
-Export gives one `.md` file for a single note without attachments, otherwise a `.zip` with a `.md` file per note and the attachments in `media/`. Sharing uses the share sheet of the system, or copies the Markdown to the clipboard where there is none. What cannot go along is offered as files to download.
+**Export** creates a single `.md` file for one note without attachments. Otherwise, it creates a `.zip` archive with one `.md` file per note and attachments in `media/`.
 
-**Copy formatted** puts HTML on the clipboard, with tidy plain text without Markdown beside it for places that take no formatting (`markdown/html.ts`). Tasks become `☐`/`☑`, attachments are named only, and HTML written in a note stays text.
+**Share** opens the system share sheet. If the share sheet isn’t available, Memo copies Markdown to the clipboard. Attachments that can’t be shared are available for download.
+
+**Copy formatted** writes HTML and a plain-text alternative without Markdown syntax to the clipboard (`markdown/html.ts`). Tasks use `☐` or `☑`, attachments appear as filenames, and HTML entered in the note remains literal text.
 
 Every exported note carries its metadata in front matter, so that importing it restores the note:
 
@@ -214,73 +254,103 @@ media: { 'media/clip.webm': 'audio/webm' }
 ---
 ```
 
-`media` lists only the types that file names do not tell.
+`media` lists only MIME types that Memo can’t infer from filenames.
 
-A backup is such a `.zip` with every note but the deleted ones, plus `memo-settings.json`. The file holds the settings without what belongs to the device (first-run screen, dictation consent, time of the last backup, key card).
+A full backup uses the same ZIP format. It includes all active and archived notes, excludes deleted notes, and adds `memo-settings.json`. That file omits device-specific settings: first-run status, dictation consent, the last backup time, and key cards.
 
 ## Encrypted backup
 
-An encrypted backup (`.memo`) is the same `.zip`, locked with a key card (`storage/encryption.ts`). Everything is done by Web Crypto. Files of version 1 have to open in every later version; a sample in `encryption.spec.ts` watches over it.
+An encrypted backup (`.memo`) contains the same ZIP archive, encrypted using a key card. `storage/encryption.ts` uses the Web Crypto API. Every later version of Memo must still open version 1 backups. A fixture in `encryption.spec.ts` checks backward compatibility.
 
-**The key card** is drawn by the app as SVG (`components/key-card.ts`), so it appears at once and prints sharp; a PNG is made of it only when saved as a picture. It holds a random key of 256 bits. Its code (`domain/key-code.ts`) is the number `key × 2^24 + key mod (2^24 − 3)`, written with 56 characters of the [Crockford alphabet](https://www.crockford.com/base32.html), so a mistake in copying is noticed. The QR code says `IO.GITHUB.DOMINIKCZ.MEMO:KEY:1:` and the code; capital letters keep it small. It is read from what the picture shows, so a card survives being scaled, compressed or photographed. [qr](https://github.com/paulmillr/qr) makes and reads the QR codes.
+**Key card.** `components/key-card.ts` renders the card as SVG for immediate display and sharp printing. Memo creates a PNG only when the user saves the card as an image.
 
-**The file**, with numbers in big-endian order:
+The card contains a random 256-bit key. To detect transcription errors, `domain/key-code.ts` encodes `key × 2^24 + key mod (2^24 − 3)` as 56 characters using the [Crockford alphabet](https://www.crockford.com/base32.html).
 
-| Bytes    | Contents                                                                          |
-| -------- | --------------------------------------------------------------------------------- |
-| 31       | `io.github.dominikcz.memo:backup`; import goes by it, not by the name of the file |
-| 1        | version, `1`                                                                      |
-| 4        | length of the header                                                              |
-| header   | JSON: `{"keys":[{"kind":"card","number":"7YT8-8JH1","iv":"…","key":"…"}]}`        |
-| the rest | pieces of 1 MiB (the last one may be shorter), each with a 16-byte tag            |
+The QR payload consists of `IO.GITHUB.DOMINIKCZ.MEMO:KEY:1:` followed by the code. Uppercase letters keep the QR code compact. The [qr](https://github.com/paulmillr/qr) library generates and reads the visible code, so Memo can also read resized, compressed, or photographed cards.
 
-- Every file has a random AES-256-GCM key. `key` is that key encrypted with AES-256-GCM, nonce `iv` and the key of the card, both in Base64. The key of the card is HKDF-SHA-256 of the 32 bytes with no salt and `io.github.dominikcz.memo:card-lock:1` as the info.
-- The nonce of a piece is 7 zero bytes, its index in 4 bytes, and `1` for the last piece or `0`. Everything before the first piece is its additional data. So nothing can be changed, moved or cut off unnoticed.
-- `number` only tells the user which card is needed. It is 40 bits of HKDF with `io.github.dominikcz.memo:card-number:1`, as 8 characters. Two cards may have the same number, so Memo goes by whether a card decrypts `key` (`opensBackup`).
-- `keys` is a list so that another way of opening a backup, such as a password, can be added. Kinds that are not known are skipped.
+**File layout.** All numbers use big-endian byte order.
 
-There is no public-key cryptography in it, which is what quantum computers are expected to break; for AES and HKDF, 256 bits leave a wide margin.
+| Bytes           | Contents                                                                           |
+| --------------- | ---------------------------------------------------------------------------------- |
+| 31              | `io.github.dominikcz.memo:backup` identifies the format regardless of the filename |
+| 1               | version, `1`                                                                       |
+| 4               | length of the header                                                               |
+| header          | JSON: `{"keys":[{"kind":"card","number":"7YT8-8JH1","iv":"…","key":"…"}]}`         |
+| Remaining bytes | 1 MiB chunks, each with a 16-byte tag. The final chunk may be shorter.             |
 
-Whoever keeps the file can see its size and when it was made, and nothing of the notes.
+- Each file has a random AES-256-GCM key. Memo encrypts that file key with AES-256-GCM using the card’s wrapping key and nonce `iv`. The header stores the encrypted file key (`key`) and `iv` in Base64. Memo derives the wrapping key from the card’s 32 bytes using HKDF-SHA-256 with no salt and `io.github.dominikcz.memo:card-lock:1` as the info parameter.
+- Each chunk’s nonce contains 7 zero bytes, a 4-byte chunk index, and a final byte set to `1` for the last chunk or `0` otherwise. The bytes preceding the first chunk serve as additional authenticated data.
+- `number` helps users identify the card. It encodes 40 bits of HKDF output as 8 characters, using `io.github.dominikcz.memo:card-number:1` as the info parameter. Two cards can share a number, so `opensBackup` checks whether the card can decrypt `key`.
+- The `keys` array allows for future access methods, such as passwords. Memo skips unknown key types.
 
-The codes of the cards are kept with the settings of the device (`keyCards`), next to notes that are not encrypted there either. They are never put into a backup. The first card locks new backups. The others did so before, and still open theirs; a card that never locked any (`used`) is dropped when replaced, and replaced without a warning. One that comes from elsewhere counts as used. A device that has no card takes over the one that opened a backup when the settings are restored from it.
+The format uses symmetric encryption and doesn’t require public-key cryptography.
 
-A card is printed by `transfer.print`, no larger than the upper half of an A4 page. In a browser, `app.css` leaves out the page while a `.print-sheet` is there. The web view of Android ignores `window.print`, and its share sheet has no printing for other apps, so the app uses a plugin; it answers before the print dialog is there, so the app waits until it is paused.
+Encryption protects the contents of the notes, not the file size or filesystem timestamps.
 
-A picture is never made with `canvas.toBlob`: a web view encodes it when idle, which took 4 s on a phone, against 0.05 s of `toDataURL` (`fileFromDataUrl` in `domain/files.ts`).
+**Local storage.** Memo stores card codes in the device settings (`keyCards`). Like local notes, these codes aren’t encrypted by Memo. Backups never include the codes.
 
-Backing up and importing block the app with a dialog that shows the stage, one bar for the whole work and, once it can be told, the time left (`state/progress.svelte.ts`). Each stage has a weight, taken from how long it took on a phone; `transfer.writingCost` says how slow writing a file is on the platform. Attachments count by their sizes, and on a phone also while one of them is being written, as a single video may be most of a backup. ZIP files are packed and unpacked in one go, which holds the page up, so the bar stands meanwhile.
+The first card encrypts new backups. Previous cards still open their own backups. When replacing a card, Memo checks the `used` flag. It discards an unused card without prompting and treats imported cards as used. If a device has no card and the user restores settings from an encrypted backup, Memo adopts the card that opened it.
 
-Files cross to the phone as Base64 in pieces of 6 MB (`capacitor/files.ts`): with pieces of 768 KB a phone wrote 6 MB a second, with these 14.
+**Printing.** `transfer.print` fits the card into the upper half of an A4 page. In the browser, `app.css` hides the rest of the page when `.print-sheet` is present. Android WebView ignores `window.print`, and the share sheet doesn’t offer printing, so Memo uses a plugin. The plugin returns before the print dialog opens, so Memo waits for the app to pause.
 
-**Share** is offered where any file can be shared: in the Android app and in Safari. Chromium shares only files of the kinds it knows (`sharesAnyFile` in `platform/transfer.ts`).
+**Image export.** WebView defers `canvas.toBlob` encoding until idle. On a test phone, this took 4 seconds compared with 0.05 seconds for `toDataURL`. Memo uses the latter with `fileFromDataUrl` in `domain/files.ts`.
+
+**Progress.** A modal dialog blocks interaction during backup and import. It shows the current stage, overall progress, and estimated time remaining when available (`state/progress.svelte.ts`).
+
+Stage weights reflect timings measured on a phone. `transfer.writingCost` accounts for platform-specific write speeds. Attachment weights depend on file size. On phones, progress also updates during individual writes because a single video can account for most of a backup. ZIP compression and extraction run synchronously, so the progress bar pauses during those operations.
+
+**File transfer.** `capacitor/files.ts` sends files to the native plugin as Base64 in 6 MB chunks. On a test phone, increasing the chunk size from 768 KB to 6 MB raised throughput from 6 MB/s to 14 MB/s.
+
+Memo offers **Share** for encrypted backups on platforms that can share arbitrary files: the Android app and Safari. Chromium can share only recognized file types (`sharesAnyFile` in `platform/transfer.ts`).
 
 ## Import
 
-`markdown/import.ts` reads Markdown and `storage/import.ts` plans the import of the chosen files, ZIP archives included, and stores it: attachments first, then all notes in one transaction. A note with the same `id` and `updated` is skipped (or taken out of the trash), another version of it is added as a copy. Front matter that is not understood stays in the note as a `yaml` block. Settings from a backup are restored only on request and never remove a color that notes here use; trash settings that would delete notes at once are left as they were.
+`markdown/import.ts` parses Markdown. `storage/import.ts` plans the import of selected files, including ZIP archives. It saves attachments first, then writes all notes in one transaction.
+
+- If `id` and `updated` both match an existing note, Memo skips the duplicate or restores the existing note from the trash.
+- If the same `id` has a different `updated` value, Memo imports the other version as a copy.
+- Unrecognized front matter stays in the note as a `yaml` block.
+
+Memo restores settings only on request. It preserves colors used by local notes and keeps the current trash settings if applying the backup settings would immediately delete notes.
 
 ## Notifications
 
-The Android app plans them ahead, see [Android app](#android-app). A web app cannot plan a notification ahead without a push server, and Memo has none. So the running app reads the notes every 15 seconds and when it comes back to the front (`state/reminders.ts`), and the platform shows what became due since the last time (`platform/notifications.ts`), which it remembers in `localStorage`. The notifications are shown through the service worker, because Android requires it; a tap on one opens the note.
+The [Android app](#android-app) schedules reminders in advance. The web app has no push server, so it checks for due items only while running.
+
+`state/reminders.ts` reads notes every 15 seconds and whenever the app returns to the foreground. `platform/notifications.ts` uses `localStorage` to track the last check and displays notifications for items that have become due since then. It uses the service worker to meet Android’s notification requirements. Selecting a notification opens the note.
 
 ## Dictation and recording
 
-Speech is recognized on the device when the browser reports its model as available, otherwise by the service of the browser. The language is that of the app or the one picked in the settings (`speechLocale` in `src/lib/i18n.ts`). A phrase works like typing: it goes where the cursor is and replaces the selection. Recordings are made with `MediaRecorder`; sound alone is saved as `.weba`, `.ogg` or `.m4a`, depending on what the browser can write.
+Memo uses on-device speech recognition when the browser reports that the language model is available. Otherwise, it uses the browser’s speech service. `speechLocale` in `src/lib/i18n.ts` selects the configured dictation language or defaults to the app language. Dictated text replaces the selection or appears at the cursor.
 
-In the note editor a link to an audio or video attachment with plain text is a node of its own (`recording` in `editor/schema.ts`): a player with the name and a button that removes it. In Markdown it stays the same link.
+Memo records media with `MediaRecorder`. Depending on browser support, audio-only recordings use `.weba`, `.ogg`, or `.m4a`.
 
-Firefox does not mark the pieces of sound in a WebM file as places to start from, though all of them are. Chromium, and so the Android app, then cannot jump in such a recording, nor play it after having been idle. The marks are added when a recording is made, attached or imported (`storage/recordings.ts`); nothing else in the file changes. One stored earlier is repaired when it fails to play. A linked file is not touched: a repaired copy takes its place.
+The editor renders a plain-text link to an audio or video attachment as a `recording` node (`editor/schema.ts`). The node displays a player, the filename, and a remove button. The underlying Markdown link stays intact.
 
-On Android, Chrome hands dictation over to “Speech Recognition and Synthesis from Google” (`com.google.android.tts`; before Android 12, to the Google app), which has a permission for the microphone of its own. Without it the page gets `not-allowed`, as if it was refused itself. So `platform/speech.ts` asks for the state of the permission: when the page has it, the service is the one that lacks it. A browser that may not use the camera in the settings of the phone refuses every page at once, with the same error as for a blocked page, so the message there begins with those settings (`platform/recorder.ts`).
+Firefox doesn’t mark WebM audio blocks as valid starting points for playback. Without those markers, Chromium and the Android app may fail to seek or resume playback after an idle period.
 
-Firefox on Android refuses a request for camera and microphone together, without asking, when the microphone is already allowed for the site. After such a refusal the recorder asks for the camera and the microphone one by one (`platform/recorder.ts`).
+`storage/recordings.ts` adds the missing markers when Memo records, attaches, or imports audio. It leaves the rest of the file unchanged. Memo repairs older recordings if playback fails. For linked files, it replaces the link with a repaired copy and leaves the original untouched.
+
+On Android, Chrome delegates dictation to “Speech Recognition and Synthesis from Google” (`com.google.android.tts`) or, before Android 12, to the Google app. The speech service needs its own microphone permission. If either the site or the service lacks permission, Chrome reports `not-allowed`. `platform/speech.ts` checks the site permission first. If the site already has access, Memo directs the user to the speech service’s permissions.
+
+If Android denies camera access to the browser, every site receives the same error as a site blocked by the browser. The instructions in `platform/recorder.ts` therefore start with the phone’s settings.
+
+When a site already has microphone access, Firefox on Android can reject a combined camera and microphone request without prompting. The recorder then requests each permission separately (`platform/recorder.ts`).
 
 ## Phone screens
 
-`translate="no"` in `app.html` keeps browsers from translating the page. Chrome does it without asking when set so, and replaces text that Svelte and the editor look after: old texts stay beside new ones. Memo has languages of its own.
+`app.html` sets `translate="no"` because Memo provides its own translations. Chrome’s automatic translation can replace text managed by Svelte and the editor, leaving both old and new text on screen.
 
-The viewport has `interactive-widget=resizes-content`, so the on-screen keyboard shrinks the page and what sits at its bottom (dictation panel, messages) stays visible. The system bars take the background color of the app: `meta[name=theme-color]` follows the theme (`state/settings.svelte.ts`), while the manifest, which cannot depend on it, has the dark one. An installed app may need a day or so to pick up a changed manifest.
+The viewport uses `interactive-widget=resizes-content` so the on-screen keyboard resizes the page instead of covering the dictation panel and messages.
 
-Chrome on Android shows a maskable icon on the splash screen of an installed web app, cut to a circle. It takes the smallest one that is large enough, and a smaller one for the launcher. Firefox takes the largest one for the launcher. So the manifest has three: `icon-maskable-332.png` and `icon-maskable-1016x1024.png`, blue to the edges, are for the launcher in Chrome and in Firefox, and `icon-splash-512.png`, between them, has the logo on the background of the splash screen, where the circle cannot be seen. An icon of a launcher always fills a shape chosen by the phone, so it cannot be transparent around the logo.
+`meta[name=theme-color]` sets the system bar color to match the current theme (`state/settings.svelte.ts`). The static manifest uses the dark theme’s background color. Installed web apps may take a day or so to pick up manifest changes.
 
-The icon for Firefox is not square on purpose. Until it is restarted, Firefox adds an app to the home screen with its icon only once, and without any after that, because it destroys the copy it keeps in memory ([bug 2106885](https://bugzilla.mozilla.org/show_bug.cgi?id=2106885)). An icon it has to make square first is copied, and so escapes this. Once the bug is fixed, a square one will do.
+On Android, Chrome crops the splash icon to a circle and picks the smallest maskable icon large enough for the splash screen. It uses a smaller icon for the launcher. Firefox uses the largest icon for the launcher. The manifest provides three sizes:
+
+- `icon-maskable-332.png` fills Chrome’s launcher icon with blue up to the edges.
+- `icon-splash-512.png` matches the splash screen background so the circular crop isn’t visible.
+- `icon-maskable-1016x1024.png` fills Firefox’s launcher icon with blue up to the edges.
+
+The phone determines the launcher icon shape, so the area around the logo needs a solid background.
+
+The Firefox icon is deliberately rectangular. Firefox discards the in-memory icon after adding the first shortcut, so subsequent shortcuts lack an icon until the browser restarts ([bug 2106885](https://bugzilla.mozilla.org/show_bug.cgi?id=2106885)). Firefox copies a rectangular image before making it square, preserving the original. Once the bug is fixed, the manifest can use a square icon.

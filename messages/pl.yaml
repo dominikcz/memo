@@ -67,14 +67,14 @@ home:
   all_labels: Wszystkie
   no_label: Bez etykiety
   start_title: Zacznij od jednej myśli
-  start_text: Napisz notatkę, zrób listę albo dołącz plik. Wszystko zostaje na tym urządzeniu
+  start_text: Napisz notatkę, zrób listę albo dołącz plik. Wszystko zostaje na tym urządzeniu.
   start_hint: Użyj przycisku + w prawym dolnym rogu
   import_backup: Albo zaimportuj kopię zapasową
-  empty_important: Nic ważnego nie czeka
+  empty_important: Brak ważnych notatek i zadań
   empty_reminders: Brak nadchodzących terminów
   empty_archived: Archiwum jest puste
   empty_deleted: Kosz jest pusty
-  nothing_found: Żadna notatka nie pasuje do wyszukiwania
+  nothing_found: Nie znaleziono notatek
   nothing_labeled: Brak notatek z wybranymi etykietami
   trash_kept: Notatki zostają tu, dopóki nie usuniesz ich trwale
   trash_days:
@@ -159,7 +159,7 @@ media:
   restore_access_to: Przywróć dostęp do pliku „{name}”
   download: Pobierz plik
   missing: Tego załącznika nie ma na tym urządzeniu
-  unreadable: Nie można odczytać pliku „{name}” - mógł zostać przeniesiony lub usunięty
+  unreadable: Nie można odczytać pliku „{name}”. Mógł zostać przeniesiony lub usunięty.
   damaged: Załącznik jest uszkodzony
   images: Obrazy
   audio: Nagrania audio
@@ -188,10 +188,10 @@ editor:
   reminder: Przypomnienie
   add_reminder: Dodaj przypomnienie
   remove_reminder: Usuń przypomnienie
-  not_found: Nie znaleziono notatki. Mogła zostać usunięta
+  not_found: Nie znaleziono notatki. Mogła zostać usunięta.
   back_to_list: Wróć do listy
   stop_recording_first: Najpierw zakończ lub odrzuć nagranie
-  duplicated: Notatka została zduplikowana. Edytujesz teraz kopię
+  duplicated: Notatka została zduplikowana. Edytujesz teraz kopię.
   archived: Notatka została przeniesiona do archiwum
   unarchived: Notatka została przywrócona z archiwum
   restored: Notatka została przywrócona z kosza
@@ -253,32 +253,32 @@ todo:
 dictation:
   label: Dyktowanie
   starting: Uruchamianie mikrofonu…
-  listening: Słucham…
-  hearing: Słyszę Cię…
-  speak_local: Mów teraz - analiza lokalna na urządzeniu
-  speak_online: Mów teraz - analiza w usłudze online
+  listening: Nasłuchiwanie…
+  hearing: Wykryto mowę…
+  speak_local: Mów teraz. Analiza odbywa się na urządzeniu.
+  speak_online: Mów teraz. Analiza odbywa się online.
   ended: Dyktowanie zakończone
   ask_title: Użyć rozpoznawania mowy?
-  ask_text: Dyktowanie korzysta z rozpoznawania mowy przeglądarki, która może wysłać nagranie do usługi online
+  ask_text: Dyktowanie korzysta z funkcji rozpoznawania mowy w przeglądarce, która może wysłać nagranie do usługi online
   ask_confirm: Kontynuuj
-  offer: Usługa rozpoznawania mowy online jest nieosiągalna. Mowę można za to rozpoznawać na tym urządzeniu, po jednorazowym pobraniu modelu języka
+  offer: Usługa rozpoznawania mowy online jest nieosiągalna. Mowę można za to rozpoznawać na tym urządzeniu, po jednorazowym pobraniu modelu języka.
   download: Pobierz
   downloading: Pobieranie…
   failed: Dyktowanie nie powiodło się
   failed_code: Dyktowanie nie powiodło się ({code})
   download_failed: Nie udało się pobrać modelu mowy
-  model_not_ready: Model języka jest właśnie pobierany. Spróbuj dyktować ponownie za jakiś czas
-  unsupported: Ta przeglądarka nie rozpoznaje mowy. Na telefonie użyj mikrofonu na klawiaturze. Inna przeglądarka, na przykład Chrome, może to potrafić, ale zmieniając przeglądarkę, musisz przenieść ręcznie notatki
-  network: Usługa mowy Twojej przeglądarki jest nieosiągalna. Niektóre wersje Microsoft Edge mają ten problem; sprawdź połączenie albo spróbuj w Chrome lub Firefoksie
+  model_not_ready: Model języka jest właśnie pobierany. Spróbuj dyktować ponownie za jakiś czas.
+  unsupported: Ta przeglądarka nie rozpoznaje mowy. Na telefonie użyj mikrofonu na klawiaturze. Inna przeglądarka, na przykład Chrome, może obsługiwać tę funkcję, ale zmieniając przeglądarkę, musisz ręcznie przenieść notatki.
+  network: Usługa mowy Twojej przeglądarki jest nieosiągalna. Niektóre wersje Microsoft Edge mają ten problem; sprawdź połączenie albo spróbuj w Chrome lub Firefoksie.
   not_allowed: Odmówiono dostępu do mikrofonu
   service_not_allowed: Przeglądarka nie pozwala na rozpoznawanie mowy
-  service_blocked: 'Usługa mowy w telefonie nie ma dostępu do mikrofonu. Otwórz ustawienia telefonu, znajdź na liście aplikacji „Rozpoznawanie i synteza mowy od Google” (na Androidzie 11 i starszym: „Google”), zezwól jej na używanie mikrofonu i spróbuj ponownie'
+  service_blocked: 'Usługa mowy nie ma dostępu do mikrofonu. W ustawieniach telefonu zezwól na dostęp aplikacji „Rozpoznawanie i synteza mowy od Google”. Na Androidzie 11 i starszych wersjach wybierz „Google”. Spróbuj ponownie.'
   no_microphone: Nie znaleziono działającego mikrofonu
   language_not_supported: Rozpoznawanie mowy nie obsługuje wybranego języka ({language})
 
 recorder:
   title: Nagrywanie
-  what: Co nagrać
+  what: Co nagrać?
   audio: Audio
   video: Wideo
   photo: Zdjęcie
@@ -286,8 +286,8 @@ recorder:
   switch_camera: Przełącz kamerę
   recording: Nagrywanie
   ready: Gotowe
-  ready_microphone: Gotowe - mikrofon aktywny
-  waiting: Czekam na dostęp…
+  ready_microphone: Mikrofon jest gotowy
+  waiting: Oczekiwanie na dostęp…
   level: Poziom mikrofonu
   discard: Odrzuć
   try_again: Spróbuj ponownie
@@ -297,15 +297,15 @@ recorder:
   recording_file: Nagranie
   photo_file: Zdjęcie
   failed: Nagrywanie nie powiodło się
-  nothing_recorded: Nic się nie nagrało
-  no_picture: Kamera nie dała jeszcze obrazu
-  microphone_blocked: 'Dostęp do mikrofonu jest zablokowany. Aby go odblokować, dotknij ikony na początku paska adresu, zmień uprawnienie dla mikrofonu i naciśnij „Spróbuj ponownie”. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
-  microphone_blocked_phone: 'Dostęp do mikrofonu jest zablokowany. Najpierw otwórz ustawienia telefonu, znajdź na liście aplikacji swoją przeglądarkę i zezwól jej na używanie mikrofonu. Jeśli to nie wystarczy, dotknij ikony na początku paska adresu, zezwól także tam i spróbuj ponownie. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
+  nothing_recorded: Nie zarejestrowano nagrania
+  no_picture: Brak obrazu z kamery
+  microphone_blocked: 'Dostęp do mikrofonu jest zablokowany. Otwórz Memo w przeglądarce. Dotknij ikony na początku paska adresu, zezwól na dostęp do mikrofonu i naciśnij „Spróbuj ponownie”.'
+  microphone_blocked_phone: 'Dostęp do mikrofonu jest zablokowany. W ustawieniach telefonu zezwól przeglądarce na dostęp do mikrofonu. Jeśli to nie pomoże, otwórz Memo w przeglądarce i sprawdź uprawnienia strony pod ikoną na początku paska adresu.'
   microphone_missing: Nie znaleziono mikrofonu
   microphone_busy: Mikrofonu używa inna aplikacja
   microphone_failed: 'Nie można użyć mikrofonu: {reason}'
-  camera_blocked: 'Dostęp do kamery jest zablokowany. Aby go odblokować, dotknij ikony na początku paska adresu, zmień uprawnienie dla kamery i naciśnij „Spróbuj ponownie”. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
-  camera_blocked_phone: 'Dostęp do kamery jest zablokowany. Najpierw otwórz ustawienia telefonu, znajdź na liście aplikacji swoją przeglądarkę i zezwól jej na używanie aparatu. Jeśli to nie wystarczy, dotknij ikony na początku paska adresu, zezwól także tam i spróbuj ponownie. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
+  camera_blocked: 'Dostęp do kamery jest zablokowany. Otwórz Memo w przeglądarce. Dotknij ikony na początku paska adresu, zezwól na dostęp do kamery i naciśnij „Spróbuj ponownie”.'
+  camera_blocked_phone: 'Dostęp do kamery jest zablokowany. W ustawieniach telefonu zezwól przeglądarce na dostęp do kamery. Jeśli to nie pomoże, otwórz Memo w przeglądarce i sprawdź uprawnienia strony pod ikoną na początku paska adresu.'
   camera_missing: Nie znaleziono kamery
   camera_busy: Kamery używa inna aplikacja
   camera_failed: 'Nie można użyć kamery: {reason}'
@@ -317,23 +317,23 @@ reminders:
   turn_on: Włącz
   never_ask: Nie pytaj więcej
   never_show: Nie pokazuj więcej
-  blocked: Powiadomienia są zablokowane, więc Memo nie przypomni o terminie. Zezwól na nie dla tej strony w przeglądarce, a potem włącz je w Ustawieniach, w sekcji Przypomnienia
+  blocked: Powiadomienia są zablokowane, więc Memo nie przypomni o terminie. Zezwól na nie dla tej strony w przeglądarce, a potem włącz je w Ustawieniach, w sekcji Przypomnienia.
 
 share:
   text_copied: Tekst został skopiowany do schowka jako Markdown
   formatted_copied: Sformatowany tekst został skopiowany do schowka
   text_copied_attach:
-    one: Skopiowano tekst. Plik dołącz do wiadomości samodzielnie
-    few: Skopiowano tekst. Dołącz {count} pliki do wiadomości samodzielnie
-    other: Skopiowano tekst. Dołącz {count} plików do wiadomości samodzielnie
+    one: Skopiowano tekst. Plik dołącz do wiadomości samodzielnie.
+    few: Skopiowano tekst. Dołącz {count} pliki do wiadomości samodzielnie.
+    other: Skopiowano tekst. Dołącz {count} plików do wiadomości samodzielnie.
   text_shared_attach:
-    one: Udostępniono tekst. Plik dołącz do wiadomości samodzielnie
-    few: Udostępniono tekst. Dołącz {count} pliki do wiadomości samodzielnie
-    other: Udostępniono tekst. Dołącz {count} plików do wiadomości samodzielnie
+    one: Udostępniono tekst. Plik dołącz do wiadomości samodzielnie.
+    few: Udostępniono tekst. Dołącz {count} pliki do wiadomości samodzielnie.
+    other: Udostępniono tekst. Dołącz {count} plików do wiadomości samodzielnie.
   formatted_copied_attach:
-    one: Skopiowano sformatowany tekst. Plik dołącz do wiadomości samodzielnie
-    few: Skopiowano sformatowany tekst. Dołącz {count} pliki do wiadomości samodzielnie
-    other: Skopiowano sformatowany tekst. Dołącz {count} plików do wiadomości samodzielnie
+    one: Skopiowano sformatowany tekst. Plik dołącz do wiadomości samodzielnie.
+    few: Skopiowano sformatowany tekst. Dołącz {count} pliki do wiadomości samodzielnie.
+    other: Skopiowano sformatowany tekst. Dołącz {count} plików do wiadomości samodzielnie.
   download_files:
     one: Pobierz plik
     few: Pobierz pliki
@@ -352,10 +352,10 @@ share:
 import:
   button: Importuj pliki
   confirm: Importuj
-  ask_type: Czym mają się stać?
+  ask_type: Jak zaimportować pliki?
   all_as: 'Wszystkie: {type}'
   ask_settings: Przywrócić też ustawienia?
-  ask_settings_hint: Kopia zawiera Twoje ustawienia. Notatki zostaną zaimportowane tak czy inaczej
+  ask_settings_hint: Kopia zawiera Twoje ustawienia. Notatki zostaną zaimportowane tak czy inaczej.
   restore_settings: Przywróć ustawienia
   notes_only: Tylko notatki
   imported:
@@ -377,61 +377,61 @@ import:
   damaged_archive: uszkodzone archiwum
   damaged_settings: uszkodzone ustawienia
   damaged_backup: uszkodzona albo niekompletna
-  newer_backup: pochodzi z nowszej wersji Memo; zaktualizuj tę
+  newer_backup: pochodzi z nowszej wersji Memo; zaktualizuj aplikację
   unknown_file: to nie jest tekst, obraz, audio ani wideo
 
 # What the dialog that blocks the app says while it is busy.
 progress:
-  reading_attachments: Czytam załączniki
-  packing: Pakuję
-  encrypting: Szyfruję
-  saving: Zapisuję plik
-  reading_files: Czytam pliki
-  decrypting: Odszyfrowuję
-  saving_attachments: Zapisuję załączniki
-  importing: Zapisuję notatki
-  unpacking: Rozpakowuję
-  seconds_left: Zostało ok. {seconds} s
-  minutes_left: Zostało ok. {minutes} min
+  reading_attachments: Wczytywanie załączników
+  packing: Pakowanie
+  encrypting: Szyfrowanie
+  saving: Zapisywanie pliku
+  reading_files: Wczytywanie plików
+  decrypting: Odszyfrowywanie
+  saving_attachments: Zapisywanie załączników
+  importing: Zapisywanie notatek
+  unpacking: Rozpakowywanie
+  seconds_left: Zostało około {seconds} s
+  minutes_left: Zostało około {minutes} min
 
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
-  preparing: Przygotowuję kartę…
-  reading: Czytam kartę…
+  preparing: Przygotowywanie karty…
+  reading: Wczytywanie karty…
   title: Karta-klucz
   name: Karta-klucz {number}
   new_title: Twoja nowa karta-klucz
-  explain: 'Ta karta otwiera Twoje zaszyfrowane kopie. Bez niej nie otworzy ich nikt, nawet Ty. Najlepiej ją wydrukuj i trzymaj z ważnymi dokumentami: papier nie zepsuje się razem z urządzeniem i nikt nie wykradnie go przez internet'
+  explain: 'Ta karta otwiera zaszyfrowane kopie zapasowe. Bez niej nie odzyskasz danych z tych kopii. Wydrukuj ją i przechowuj w bezpiecznym miejscu, z dala od urządzenia i kopii.'
   picture: Karta-klucz z kodem QR
-  on_card: Ta karta otwiera zaszyfrowane kopie z Memo. Trzymaj ją w bezpiecznym miejscu, z dala od urządzenia z notatkami i od samych kopii. Kto ma i kartę, i kopię, przeczyta Twoje notatki. Zgubionej karty nie da się odtworzyć.
+  on_card: Ta karta otwiera zaszyfrowane kopie z Memo. Trzymaj ją w bezpiecznym miejscu, z dala od urządzenia z notatkami i od samych kopii. Kto ma kartę i kopię, przeczyta Twoje notatki. Zgubionej karty nie da się odtworzyć.
   save: Obrazek
   export: Eksportuj
   copy: Kopiuj
   copied: Kod skopiowano do schowka
   keep: Mam ją w bezpiecznym miejscu
   replace: Zrób nową kartę
-  use_text: 'Jedna karta wystarczy na wszystkie urządzenia: otworzy też kopie zrobione na tym'
+  use_text: 'Jedna karta wystarczy na wszystkie urządzenia: otworzy też kopie utworzone na tym urządzeniu'
   needed: Ta kopia jest zaszyfrowana
-  needed_text: Plik „{file}” otwiera karta-klucz {number}. Pokaż ją Memo w jeden z tych sposobów
+  needed_text: Plik „{file}” otwiera karta-klucz {number}. Pokaż ją Memo w jeden z tych sposobów.
   scan: Zeskanuj aparatem
   hold_still: Ustaw kod QR z karty przed aparatem
   use_code: Użyj kodu
-  wrong_code: To nie jest kod karty-klucza. Sprawdź, czy nie ma w nim pomyłki
+  wrong_code: To nie jest kod karty-klucza. Sprawdź, czy nie ma w nim pomyłki.
   wrong_card: To jest karta-klucz {number}, a potrzebna jest {needed}
   print: Wydrukuj kartę
   save_text: Tekst
   choose_file: Wybierz plik z kartą
-  file_hint: Obrazek lub zdjęcie karty albo plik tekstowy z jej kodem. Na komputerze możesz też upuścić tu plik albo go wkleić
-  type_by_hand: Mogę tylko wpisać kod
-  type_hint: Wielkość liter nie ma znaczenia. Kolejne pole wybiera się samo
+  file_hint: Obrazek lub zdjęcie karty albo plik tekstowy z jej kodem. Na komputerze możesz też upuścić tu plik albo go wkleić.
+  type_by_hand: Wpisz kod ręcznie
+  type_hint: Wielkość liter nie ma znaczenia. Kolejne pole wybiera się samo.
   group: Grupa {number} z {count}
-  not_in_file: W pliku „{file}” nie widać karty-klucza. Spróbuj z ostrzejszym obrazkiem, z całym kodem QR
+  not_in_file: W pliku „{file}” nie widać karty-klucza. Spróbuj z ostrzejszym obrazkiem, z całym kodem QR.
   not_pasted: We wklejonej treści nie ma karty-klucza
-  not_fitting: Karta-klucz {number} ma właściwy numer, ale nie otwiera tej kopii. To może być inna karta o tym samym numerze albo plik jest uszkodzony
+  not_fitting: Karta-klucz {number} ma właściwy numer, ale nie otwiera tej kopii. To może być inna karta o tym samym numerze albo plik jest uszkodzony.
   in_use: Ta karta, {number}, jest już używana
   replace_title: Możesz stracić dostęp do starych kopii
-  replace_warning: Nowa karta NIE otworzy kopii zrobionych do tej pory
-  replace_text: Otwiera je tylko karta-klucz {number}. Jeśli stracisz to urządzenie, a nie masz wydruku tej karty, tamte kopie przepadną na zawsze. Nikt ich nie odzyska
+  replace_warning: Nowa karta nie otworzy dotychczasowych kopii
+  replace_text: Do otwarcia dotychczasowych kopii potrzebujesz karty-klucza {number}. Zachowaj jej wydruk. Jeśli utracisz urządzenie i kartę, odzyskanie danych z tych kopii nie będzie możliwe.
   replace_kept: Dopóki to urządzenie działa, starą kartę znajdziesz tutaj, wśród poprzednich
   replace_next: Od teraz używana będzie karta-klucz {number}
   replace_type: 'Aby potwierdzić, przepisz numer obecnej karty: {number}'
@@ -440,32 +440,32 @@ key_card:
 
 # The app for phones, where the texts for browsers would be wrong.
 phone:
-  privacy: 'Memo działa lokalnie i prywatnie. Notatki zostają na tym urządzeniu - bez konta, bez chmury i bez śledzenia. Wyjątkiem jest dyktowanie: usługa mowy w telefonie może wysłać nagranie do swojego dostawcy'
+  privacy: 'Notatki zostają na tym urządzeniu. Memo nie wymaga konta, nie korzysta z chmury i nie śledzi użytkowników. Wyjątkiem jest dyktowanie: usługa mowy w telefonie może wysłać nagranie do swojego dostawcy.'
   dictation_consent: Dyktowanie korzysta z usługi mowy w telefonie, która może wysłać nagranie do swojego dostawcy
-  dictation_unsupported: Ten telefon nie ma usługi mowy, z której mogą korzystać aplikacje. Użyj mikrofonu na klawiaturze albo zainstaluj aplikację, która rozpoznaje mowę
-  dictation_unreachable: Usługa mowy w telefonie jest nieosiągalna. Sprawdź połączenie i spróbuj ponownie
-  microphone_blocked: Dostęp do mikrofonu jest zablokowany. Aby go odblokować, otwórz ustawienia telefonu, znajdź Memo na liście aplikacji, zmień uprawnienie dla mikrofonu i naciśnij „Spróbuj ponownie”
-  camera_blocked: Dostęp do kamery jest zablokowany. Aby go odblokować, otwórz ustawienia telefonu, znajdź Memo na liście aplikacji, zmień uprawnienie dla kamery i naciśnij „Spróbuj ponownie”
+  dictation_unsupported: Ten telefon nie ma usługi mowy, z której mogą korzystać aplikacje. Użyj mikrofonu na klawiaturze albo zainstaluj aplikację, która rozpoznaje mowę.
+  dictation_unreachable: Usługa mowy w telefonie jest nieosiągalna. Sprawdź połączenie i spróbuj ponownie.
+  microphone_blocked: Dostęp do mikrofonu jest zablokowany. W ustawieniach telefonu wybierz Memo, zezwól na dostęp do mikrofonu i naciśnij „Spróbuj ponownie”.
+  camera_blocked: Dostęp do kamery jest zablokowany. W ustawieniach telefonu wybierz Memo, zezwól na dostęp do kamery i naciśnij „Spróbuj ponownie”.
   about_notifications: Zaznacz tę opcję, aby otrzymywać powiadomienia systemowe, gdy nadejdzie termin notatki lub zadania, także przy zamkniętym Memo
-  notifications_blocked: Powiadomienia są zablokowane. Aby je odblokować, otwórz ustawienia telefonu, znajdź Memo na liście aplikacji, włącz powiadomienia i zaznacz to pole ponownie
-  reminders_blocked: Powiadomienia są zablokowane, więc Memo nie przypomni o terminie. Zezwól na nie dla Memo w ustawieniach telefonu, a potem włącz je w Ustawieniach, w sekcji Przypomnienia
+  notifications_blocked: Powiadomienia są zablokowane. Aby je odblokować, otwórz ustawienia telefonu, znajdź Memo na liście aplikacji, włącz powiadomienia i zaznacz to pole ponownie.
+  reminders_blocked: Powiadomienia są zablokowane, więc Memo nie przypomni o terminie. Zezwól na nie dla Memo w ustawieniach telefonu, a potem włącz je w Ustawieniach, w sekcji Przypomnienia.
   data_protected: Notatki zostaną w telefonie, dopóki ich nie usuniesz, nie wyczyścisz danych Memo w ustawieniach telefonu albo nie odinstalujesz aplikacji
   files_saved:
-    one: Zapisano {count} plik w „Pobrane”
-    few: Zapisano {count} pliki w „Pobrane”
-    other: Zapisano {count} plików w „Pobrane”
-  file_saved: Zapisano {file} w „Pobrane”
+    one: Zapisano {count} plik w folderze „Pobrane”
+    few: Zapisano {count} pliki w folderze „Pobrane”
+    other: Zapisano {count} plików w folderze „Pobrane”
+  file_saved: Zapisano {file} w folderze „Pobrane”
 
 welcome:
   page_title: Witaj
   title: Witaj w Memo
-  text: Notatki i listy zadań, które zostają na tym urządzeniu. Wybierz wygląd; możesz go później zmienić w ustawieniach
+  text: Notatki i listy zadań, które zostają na tym urządzeniu. Wybierz wygląd; możesz go później zmienić w ustawieniach.
   start: Zaczynamy
 
 settings:
   filter: Filtruj
   filter_settings: Filtruj ustawienia
-  privacy: 'Memo działa lokalnie i prywatnie. Notatki zostają na tym urządzeniu - bez konta, bez chmury i bez śledzenia. Wyjątkiem jest dyktowanie: przeglądarka może wysłać nagranie do swojej usługi mowy'
+  privacy: 'Notatki zostają na tym urządzeniu. Memo nie wymaga konta, nie korzysta z chmury i nie śledzi użytkowników. Wyjątkiem jest dyktowanie: przeglądarka może wysłać nagranie do swojej usługi mowy.'
   nothing_found: Żadne ustawienie nie pasuje do filtra
   back_to_top: Na górę
   on_this_page: Na tej stronie
@@ -489,7 +489,7 @@ settings:
   dictation:
     title: Język dyktowania
     text: Język, w którym mówisz podczas dyktowania
-    app: Taki sam jak aplikacji
+    app: Taki sam jak język aplikacji
   theme:
     title: Motyw
     text: Jasny, ciemny albo taki jak na urządzeniu
@@ -498,7 +498,7 @@ settings:
     dark: Ciemny
   accent:
     title: Kolor akcentu
-    text: Używany w przyciskach, linkach i zaznaczeniach. Odcień jest dopasowywany tak, by był czytelny
+    text: Używany w przyciskach, linkach i zaznaczeniach. Odcień jest dopasowywany tak, by był czytelny.
     custom: Własny kolor akcentu
     custom_selected: Własny kolor akcentu (wybrany)
     custom_keyword: Własny
@@ -533,8 +533,8 @@ settings:
     title: Widok domyślny
     text: Widok, z którym otwiera się ekran główny
     notes_hint: Wszystkie notatki poza archiwum i koszem
-    important_hint: Oznaczone jako ważne - notatki lub zadania
-    reminders_hint: Notatki z ustawionym przypomnieniem
+    important_hint: Ważne notatki oraz notatki z ważnymi zadaniami do wykonania
+    reminders_hint: Notatki z przypomnieniem ustawionym dla notatki lub niewykonanego zadania
     archived_hint: Notatki zarchiwizowane
     deleted_hint: Usunięte notatki
   text_group: Tekst i etykiety
@@ -623,7 +623,7 @@ settings:
       other: Etykieta „{name}” została usunięta, także z {count} notatek
   colors:
     title: Kolory notatek
-    text: Kolory, którymi można oznaczać notatki. Naciśnij kolor, aby go zmienić lub usunąć; notatki zmienią się razem z nim
+    text: Kolory, którymi można oznaczać notatki. Naciśnij kolor, aby go zmienić lub usunąć; notatki zmienią się razem z nim.
     keywords: Dodaj kolor Usuń kolor paleta
     color: Kolor {color}
     add: Dodaj kolor
@@ -631,14 +631,14 @@ settings:
     hue: barwa
     saturation: nasycenie
     brightness: jasność
-    hex: kolor szesnastkowo
+    hex: kolor w zapisie szesnastkowym
     exists: Ten kolor jest już w palecie
     ask_delete: Usunąć kolor?
     ask_delete_unused: Usunąć kolor {color}?
     ask_delete_text:
-      one: Usunąć kolor {color}? Straci go {count} notatka
-      few: Usunąć kolor {color}? Stracą go {count} notatki
-      other: Usunąć kolor {color}? Straci go {count} notatek
+      one: Usunąć kolor {color}? Straci go {count} notatka.
+      few: Usunąć kolor {color}? Stracą go {count} notatki.
+      other: Usunąć kolor {color}? Straci go {count} notatek.
     deleted: Kolor {color} został usunięty
   done_group: Wykonane zadania
   done_order:
@@ -649,38 +649,38 @@ settings:
     completion: Przekreśl i przenieś na koniec, w kolejności wykonania
   group_done:
     title: Grupowanie wykonanych zadań
-    text: Jeśli włączysz tę opcję, wykonane zadania będą trafiać na listę na końcu, zwiniętą, dopóki jej nie otworzysz. Wykonane podzadanie będzie tam wraz ze swoim zadaniem nadrzędnym
+    text: Jeśli włączysz tę opcję, wykonane zadania będą grupowane na końcu listy. Grupa pozostanie zwinięta, dopóki jej nie rozwiniesz. Wykonane podzadania będą wyświetlane razem z zadaniem nadrzędnym.
     option: Grupuj wykonane zadania na końcu
   notifications:
     title: Powiadomienia
-    text: Zaznacz tę opcję, aby otrzymywać powiadomienia systemowe, gdy nadejdzie termin notatki lub zadania, a Memo jest otwarte. Telefon może uśpić aplikację w tle; wtedy to, co Cię ominęło, zobaczysz po powrocie do Memo
+    text: Zaznacz tę opcję, aby otrzymywać powiadomienia systemowe, gdy nadejdzie termin notatki lub zadania, a Memo jest otwarte. Telefon może uśpić aplikację w tle; wtedy to, co Cię ominęło, zobaczysz po powrocie do Memo.
     keywords: przypomnienia terminy alerty
-    option: Przypominaj mi o terminach
-    offer: Gdy ustawiam termin, informuj mnie, że powiadomienia są wyłączone
-    blocked: 'Powiadomienia są zablokowane. Aby je odblokować, dotknij ikony na początku paska adresu, zmień uprawnienie dla powiadomień i zaznacz to pole ponownie. Zainstalowana aplikacja nie ma paska adresu: zrób to w Memo otwartym w przeglądarce'
+    option: Przypominaj o terminach
+    offer: Przy ustawianiu terminu informuj o wyłączonych powiadomieniach
+    blocked: 'Powiadomienia są zablokowane. Otwórz Memo w przeglądarce. Dotknij ikony na początku paska adresu, zezwól na powiadomienia i ponownie zaznacz to pole.'
     unsupported: Ta przeglądarka nie potrafi pokazywać powiadomień
   backup:
     title: Kopia zapasowa
-    text: Twoje notatki istnieją tylko na tym urządzeniu. Kopia to jeden plik ZIP z notatkami, archiwum i ustawieniami; bez notatek usuniętych
-    keywords: Zapisz kopię wszystkiego całościową Importuj pliki przywracanie eksport
-    button: Zapisz kopię całościową
+    text: Twoje notatki istnieją tylko na tym urządzeniu. Kopia to jeden plik ZIP z notatkami, archiwum i ustawieniami; bez notatek usuniętych.
+    keywords: Zapisz pełną kopię zapasową wszystkiego całościową Importuj pliki przywracanie eksport
+    button: Zapisz pełną kopię zapasową
     last: 'Ostatnia kopia: {date}'
     never: 'Ostatnia kopia: nigdy'
     persisted: Przeglądarka zachowa notatki, dopóki ich nie usuniesz albo nie wyczyścisz danych tej strony
-    not_persisted: Przeglądarka może usunąć notatki, gdy na urządzeniu zabraknie miejsca. Pomaga zainstalowanie Memo jako aplikacji
+    not_persisted: Przeglądarka może usunąć notatki, gdy na urządzeniu zabraknie miejsca. Pomaga zainstalowanie Memo jako aplikacji.
   encrypted:
     title: Zaszyfrowana kopia
-    text: Ta sama kopia, zamknięta kartą-kluczem, którą masz tylko Ty. Nikt inny jej nie odczyta, więc możesz ją trzymać w dowolnej chmurze albo wysłać e-mailem
+    text: Ta sama kopia, zamknięta kartą-kluczem, którą masz tylko Ty. Nikt inny jej nie odczyta, więc możesz ją trzymać w dowolnej chmurze albo wysłać e-mailem.
     keywords: karta klucz szyfrowanie hasło bezpieczna prywatna chmura e-mail utwórz udostępnij
     create: Utwórz kartę-klucz
-    use: Użyj karty, którą mam
+    use: Użyj istniejącej karty
     save: Zapisz zaszyfrowaną kopię
     share: Udostępnij
     show: Pokaż kartę-klucz
     opens: Tę kopię otworzy karta-klucz {number}
     use_other: Użyj innej karty
     previous: Poprzednie karty
-    previous_hint: Każda nadal otwiera kopie, które nią zamknięto. Miej ich wydruki tak długo, jak trzymasz te kopie
+    previous_hint: Każda nadal otwiera kopie, które nią zamknięto. Miej ich wydruki tak długo, jak trzymasz te kopie.
   trash:
     title: Sposób usuwania
     text: Określ, co ma się dziać z usuniętymi notatkami i listami
@@ -698,7 +698,7 @@ settings:
       few: dniach
       other: dniach
     days_field: Liczba dni w koszu
-    invalid_days: 'Podaj całkowitą liczbę dni od 1 do {max}. Nadal obowiązuje: {current}'
+    invalid_days: 'Podaj całkowitą liczbę dni od 1 do {max}. Nadal obowiązuje: {current}.'
     empty: Opróżnij kosz ({count})
     ask_purge: Usunąć trwale?
     ask_purge_text:
@@ -720,14 +720,14 @@ settings:
       other: Kosz został opróżniony ({count} notatek)
   help:
     title: Dokumentacja
-    text: Opisuje, jak działa wszystko w Memo, z obrazkami, skrótami klawiszowymi i rozwiązaniami typowych problemów. Otwiera się w nowej karcie i wymaga połączenia z internetem
+    text: Opisuje, jak działa wszystko w Memo, z obrazkami, skrótami klawiszowymi i rozwiązaniami typowych problemów. Otwiera się w nowej karcie i wymaga połączenia z internetem.
     keywords: pomoc przewodnik instrukcja
     open: Otwórz dokumentację
 
 licenses:
   title: Licencje
-  own: 'Memo to wolne oprogramowanie: można go używać, poznawać jego budowę, udostępniać je i zmieniać na warunkach Powszechnej Licencji Publicznej GNU (GPL) w wersji 3 lub nowszej. Nie jest objęte żadną gwarancją'
-  libraries: Powstało z użyciem tych bibliotek. Każda ma własną licencję
+  own: 'Memo to wolne oprogramowanie: można go używać, poznawać jego budowę, udostępniać je i zmieniać na warunkach Powszechnej Licencji Publicznej GNU (GPL) w wersji 3 lub nowszej. Nie jest objęte żadną gwarancją.'
+  libraries: Powstało z użyciem tych bibliotek. Każda ma własną licencję.
 
 samples:
   weekend: Plany na weekend

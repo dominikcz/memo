@@ -5,34 +5,34 @@ order: 1
 
 # Guide
 
-Memo is a small app for notes and TODO lists. You can use most of it without reading anything, so treat this guide as a place to look things up.
+Use this guide to learn how to write notes, manage to-do lists, and back up your work in Memo.
 
 New here? [Getting started](./getting-started) takes about five minutes.
 
 <div class="shots wide">
 <figure>
-<Image src="/screenshots/guide/home-light.png" dark="/screenshots/guide/home-dark.png" alt="The main screen of Memo with notes, lists and a photo" />
+<Image src="/screenshots/guide/home-light.png" dark="/screenshots/guide/home-dark.png" alt="Memo’s main screen with notes, lists, and a photo" />
 </figure>
 </div>
 
 ## Writing
 
-- [Notes](./notes): formatting, tables and shortcuts for those who know Markdown
-- [TODO lists](./todo-lists): tasks, subtasks, due dates and what happens to finished work
-- [Photos, recordings and dictation](./media): attaching files, recording and talking instead of typing
+- [Notes](./notes): formatting, tables, and Markdown shortcuts
+- [To-do lists](./todo-lists): tasks, subtasks, due dates, and completed tasks
+- [Photos, recordings, and dictation](./media): attach files, record audio or video, and dictate text
 
-## Keeping order
+## Organizing your work
 
-- [Organizing notes](./organizing): labels, colors, stars, views and search
-- [Archive and trash](./archive-and-trash): putting notes away, deleting them and changing your mind
+- [Organizing notes](./organizing): labels, colors, stars, views, and search
+- [Archive and trash](./archive-and-trash): archive, delete, and restore notes
 
 ## Your data
 
-- [Import, export and sharing](./import-export): backups, moving to another device, sending a note to someone
-- [Privacy and storage](./privacy): where your notes are and what can happen to them
+- [Import, export, and sharing](./import-export): back up your notes, move them to another device, or share them
+- [Privacy and storage](./privacy): where Memo stores your notes and how to protect them
 
-## Making it yours
+## Customizing Memo
 
-- [Settings](./settings): language, colors, fonts, layout and everything else you can change
+- [Settings](./settings): language, colors, fonts, layout, and other preferences
 
-If something does not work the way you expect, try [Troubleshooting](/troubleshooting).
+If something doesn’t work as expected, see [Troubleshooting](/troubleshooting).

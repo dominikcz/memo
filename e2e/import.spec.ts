@@ -36,9 +36,9 @@ test.describe('Import', () => {
 			textFile('shop.md', '# Shop\n\n- [ ] Milk'),
 			textFile('errands.txt', 'Post office\nBank')
 		]);
-		const dialog = page.getByRole('dialog', { name: 'What should these become?' });
+		const dialog = page.getByRole('dialog', { name: 'How would you like to import these files?' });
 		await expect(dialog.getByRole('group')).toHaveCount(1);
-		await dialog.getByText('TODO list', { exact: true }).click();
+		await dialog.getByText('To-do list', { exact: true }).click();
 		await button(page, 'Import').click();
 
 		await expect(messages(page)).toContainText('Imported 2 notes');
@@ -53,7 +53,7 @@ test.describe('Import', () => {
 	test('cancelling the question imports nothing', async ({ page }) => {
 		await page.goto('./');
 		await importFiles(page, [textFile('a.txt', 'Text')]);
-		await page.getByRole('dialog', { name: 'What should these become?' }).waitFor();
+		await page.getByRole('dialog', { name: 'How would you like to import these files?' }).waitFor();
 		await page.keyboard.press('Escape');
 
 		await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -148,7 +148,7 @@ test.describe('Import', () => {
 		await answer(other, 'Restore settings');
 		await expect(messages(other)).toContainText('Imported 2 notes. Restored the settings');
 		// Restoring the settings must not delete anything.
-		await expect(messages(other)).toContainText('The trash settings stay');
+		await expect(messages(other)).toContainText('Your trash settings haven’t changed.');
 
 		const notes = await storedNotes(other);
 		expect(notes.map((note) => [note.title, !!note.archived, note.color]).sort()).toEqual([
@@ -233,7 +233,7 @@ test.describe('Labels and colors', () => {
 		const newLabel = page.getByRole('textbox', { name: 'New label' });
 		await newLabel.fill('Home');
 		await newLabel.press('Enter');
-		await expect(page.getByRole('alert')).toContainText('There is a label called “Home” already');
+		await expect(page.getByRole('alert')).toContainText('A label named “Home” already exists');
 		await newLabel.fill('Ideas');
 		await button(page, 'Add label').click();
 		await expect(labelName(page, 'Ideas')).toBeVisible();

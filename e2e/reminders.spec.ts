@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { button, card, messages, question, seed, useSettings } from './helpers.ts';
 
 const settingsToggle = (page: Page) =>
-	page.getByRole('checkbox', { name: 'Remind me about due dates' });
+	page.getByRole('checkbox', { name: 'Show due date reminders' });
 
 /** Into a focused field for a date; the order of the day and the month depends on the system. */
 async function typeYear(page: Page, year: string) {
@@ -137,7 +137,7 @@ test.describe('Reminders', () => {
 		await button(page, 'Remove reminder').click();
 		await expect(button(page, 'Add reminder')).toBeVisible();
 
-		await page.getByText('TODO list', { exact: true }).click();
+		await page.getByText('To-do list', { exact: true }).click();
 		await page.getByRole('textbox', { name: 'Task', exact: true }).click();
 		await button(page, 'Task due date').click();
 		await expect(page.getByLabel('Task due date', { exact: true }).last()).toHaveValue(
@@ -203,7 +203,9 @@ test.describe('Reminders', () => {
 
 		// The settings show the choice and take it back.
 		await page.goto('settings');
-		const offer = page.getByRole('checkbox', { name: 'tell me that notifications are off' });
+		const offer = page.getByRole('checkbox', {
+			name: 'Show a warning when you set a due date with notifications off'
+		});
 		await expect(offer).not.toBeChecked();
 		await offer.check();
 		await page.goto('note');

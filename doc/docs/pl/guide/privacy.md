@@ -5,50 +5,51 @@ order: 8
 
 # Prywatność i przechowywanie
 
-## Gdzie są Twoje notatki {#where-your-notes-are}
+## Gdzie są Twoje notatki {#where-memo-stores-your-notes}
 
-Na Twoim urządzeniu: w pamięci przeglądarki albo aplikacji na Androida. Memo nie ma serwera, który mógłby je dostać, więc nie ma konta do założenia ani hasła, które mogłoby wyciec. Nie ma też statystyk ani reklam.
+Memo przechowuje notatki na Twoim urządzeniu. Nie wysyła ich na serwer, nie wymaga konta, nie zbiera statystyk i nie wyświetla reklam.
 
-## Kiedy coś jednak opuszcza urządzenie {#when-something-does-leave-the-device}
+## Kiedy dane mogą opuścić urządzenie {#when-data-leaves-your-device}
 
-Tylko w tych przypadkach:
+Zwróć uwagę na trzy sytuacje:
 
-- **Udostępniasz lub eksportujesz notatkę.** Właśnie o to wtedy chodzi. [Zaszyfrowaną kopię](./import-export#encrypted-backup) odczyta tylko ktoś, kto ma Twoją kartę-klucz.
-- **Dyktujesz,** a przeglądarka lub telefon korzysta z usługi mowy online. Memo pyta przed pierwszym razem. Zobacz [Dyktowanie](./media#dictation).
-- **Notatka zawiera obraz z internetu,** na przykład w zaimportowanym tekście. Pokazanie go oznacza pobranie, a tamta strona widzi to żądanie.
+- **Udostępnianie i eksport.** Jeśli wyślesz notatkę lub zapiszesz plik w chmurze, dane trafią do wybranej usługi. Do odczytania [zaszyfrowanej kopii](./import-export#encrypted-backup) potrzebna jest odpowiednia karta-klucz.
+- **Dyktowanie.** Przeglądarka lub telefon może wysłać dźwięk do usługi rozpoznawania mowy online. Przed pierwszym użyciem usługi Memo pyta o zgodę. Zobacz [Dyktowanie](./media#dictation).
+- **Obrazy z internetu.** Jeśli notatka zawiera obraz z internetu, np. w zaimportowanym tekście, wyświetlenie obrazu wymaga jego pobrania. Serwer z obrazem otrzymuje żądanie pobrania.
 
 ## Co może usunąć Twoje notatki {#what-can-delete-your-notes}
 
-Innego egzemplarza nie ma, więc niczego z poniższej listy nie da się cofnąć bez [kopii zapasowej](./import-export#making-a-backup). To samo dotyczy urządzenia zgubionego, zepsutego lub przywróconego do ustawień fabrycznych.
+Bez [kopii zapasowej](./import-export#making-a-backup) nie odzyskasz notatek po usunięciu danych Memo, utracie urządzenia, awarii lub przywróceniu ustawień fabrycznych.
 
 ### W przeglądarce {#in-the-browser}
 
 - Wyczyszczenie danych strony albo wszystkich danych przeglądania. Mogą to zrobić także programy do czyszczenia komputera lub telefonu.
-- Odinstalowanie przeglądarki lub usunięcie jej profilu
-- Pisanie w oknie prywatnym: wszystko znika po jego zamknięciu
-- Przeglądarka, która sama sprząta, gdy brakuje miejsca. Safari robi to też po siedmiu dniach używania, w których Memo nie było otwierane.
+- Odinstalowanie przeglądarki lub usunięcie jej profilu.
+- Zakończenie sesji prywatnej. Notatki utworzone w tym trybie znikają po zamknięciu wszystkich okien prywatnych.
+- Automatyczne usuwanie danych przez przeglądarkę przy braku miejsca. Safari może też usunąć dane po siedmiu dniach korzystania z przeglądarki bez otwierania Memo.
 
-Memo prosi przeglądarkę, żeby nie robiła tego ostatniego. Niektóre pytają Ciebie; zgódź się. Inne decydują same i chętniej się zgadzają, gdy Memo jest [zainstalowane](./getting-started#install-it-like-an-app). Czy Twoja się zgodziła, zobaczysz w ustawieniach, w sekcji **Kopia zapasowa**.
+Memo prosi przeglądarkę o trwałe przechowywanie danych. Jeśli przeglądarka zapyta o zgodę, zezwól na to. Niektóre przeglądarki podejmują decyzję automatycznie. [Instalacja Memo](./getting-started#installing-memo-from-your-browser) może zwiększyć szanse na przyznanie tego uprawnienia. W ustawieniach w sekcji **Kopia zapasowa** sprawdzisz, czy przeglądarka przyznała uprawnienie.
 
-Notatki są też przypisane do adresu, pod którym otwierasz Memo. Jeśli Memo przeniesie się pod inny, zostaną pod starym: zrób tam kopię zapasową i zaimportuj ją pod nowym.
+Przeglądarka przechowuje notatki osobno dla każdej domeny. Jeśli adres Memo zmieni się na inną domenę, utwórz kopię zapasową pod starym adresem i zaimportuj ją pod nowym.
 
 ### Zainstalowane z przeglądarki {#installed-from-the-browser}
 
-- **Na komputerze i Androidzie** pod spodem jest ta sama przeglądarka, z tymi samymi notatkami. Dotyczy Cię wszystko powyżej, mimo że Memo ma własną ikonę.
-- **Przy odinstalowaniu** przeglądarka może zaproponować usunięcie także danych Memo. Chodzi o Twoje notatki.
-- **Na iPhonie i iPadzie** zainstalowane Memo trzyma notatki osobno od Safari. Zasada siedmiu dni z Safari go nie dotyczy, ale usunięcie Memo z telefonu usuwa też jego notatki.
+- **Na komputerze i Androidzie** aplikacja internetowa (PWA) zwykle korzysta z tych samych notatek co przeglądarka, z której ją zainstalowano. Wyczyszczenie danych strony usuwa notatki w obu miejscach.
+- **Przy odinstalowywaniu PWA** przeglądarka może zaproponować usunięcie danych Memo, w tym notatek.
+- **Na iPhonie i iPadzie** Memo uruchamiane z ekranu początkowego przechowuje notatki osobno od Safari. Nie obowiązuje tu zasada siedmiu dni. Usunięcie aplikacji usuwa też zapisane w niej notatki.
 
-### Aplikacja na Androida {#android-app}
+### Osobna aplikacja na Androida {#android-app}
 
-- Odinstalowanie aplikacji
-- Wyczyszczenie jej danych w ustawieniach telefonu. Samo wyczyszczenie pamięci podręcznej nie szkodzi.
+Notatki znikną po odinstalowaniu aplikacji lub wyczyszczeniu jej danych w ustawieniach telefonu. Wyczyszczenie samej pamięci podręcznej nie usuwa notatek.
 
-Czyszczenie danych przeglądarki nie ma wpływu na aplikację, a system nie usuwa jej notatek, żeby zwolnić miejsce. Celowo nie trafiają też do kopii zapasowej na koncie Google. Gdy konfigurujesz nowy telefon, kopiując dane ze starego, na Androidzie 12 lub nowszym mogą przejść razem z nimi, ale nie licz na to i najpierw zrób kopię zapasową.
+Osobna aplikacja na Androida nie współdzieli notatek z przeglądarką ani z PWA. Czyszczenie danych przeglądarki nie wpływa na notatki w tej aplikacji. System nie usuwa ich w celu zwolnienia miejsca ani nie zapisuje w kopii zapasowej na koncie Google.
 
-## Kto jeszcze może je zobaczyć {#who-else-can-see-them}
+Na Androidzie 12 lub nowszym system może przenieść notatki podczas kopiowania danych na nowy telefon. Przed rozpoczęciem przenoszenia utwórz własną kopię zapasową.
 
-Każdy, kto może użyć Twojej przeglądarki lub odblokowanego telefonu, może otworzyć Memo. Aplikacja nie ma własnego hasła, więc na wspólnym komputerze używajcie osobnych kont. W ustawieniach widać też Twoją kartę-klucz.
+## Kto jeszcze może je zobaczyć {#who-can-read-your-notes}
+
+Każdy, kto ma dostęp do Twojego profilu przeglądarki lub odblokowanego telefonu, może otworzyć Memo i wyświetlić kartę-klucz w ustawieniach. Memo nie ma osobnego hasła. Na wspólnym komputerze korzystaj z osobnego konta użytkownika.
 
 ## Dwie karty, jedna notatka {#two-tabs-one-note}
 
-To dotyczy wersji web. Karty nie porozumiewają się ze sobą. Jeśli edytujesz tę samą notatkę w dwóch kartach, wygrywa ta zapisana jako ostatnia. Trzymaj się jednej.
+Karty przeglądarki nie synchronizują zmian. Jeśli edytujesz tę samą notatkę w dwóch kartach, ostatni zapis zastąpi poprzedni. Aby nie stracić zmian, edytuj notatkę tylko w jednej karcie naraz.

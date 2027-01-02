@@ -28,7 +28,7 @@ test.describe('Recording', () => {
 	test('shows the microphone level and the time, and attaches the recording', async ({ page }) => {
 		await startNote(page);
 		await button(page, 'Record').click();
-		await expect(dialog(page)).toContainText('the microphone is active');
+		await expect(dialog(page)).toContainText('Microphone ready');
 		await expect.poll(() => level(page).then(Number)).toBeGreaterThan(0);
 
 		await button(page, 'Start recording').click();
@@ -49,7 +49,7 @@ test.describe('Recording', () => {
 	});
 
 	test('takes a photo and records video into a TODO list', async ({ page }) => {
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		await button(page, 'Record').click();
 		await dialog(page).getByRole('button', { name: 'Photo' }).click();
 		const preview = dialog(page).getByLabel('Camera preview');
@@ -132,7 +132,7 @@ test.describe('Recording', () => {
 		await expect(dialog(page).getByRole('alert')).toContainText(
 			'Access to the microphone is blocked'
 		);
-		await expect(dialog(page).getByRole('alert')).not.toContainText('settings of your phone');
+		await expect(dialog(page).getByRole('alert')).not.toContainText('your phone’s settings');
 		await page.evaluate(() => (window as unknown as { allow: () => void }).allow());
 		await button(page, 'Try again').click();
 		await expect(button(page, 'Start recording')).toBeEnabled();
@@ -148,7 +148,7 @@ test.describe('Recording', () => {
 		await button(page, 'Record').click();
 		await dialog(page).getByRole('button', { name: 'Photo' }).click();
 		await expect(dialog(page).getByRole('alert')).toContainText(
-			'Access to the camera is blocked. First open the settings of your phone'
+			'Access to the camera is blocked. In your phone’s settings'
 		);
 	});
 

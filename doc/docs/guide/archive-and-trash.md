@@ -5,28 +5,28 @@ order: 6
 
 # Archive and trash
 
-There are two ways to get a note out of sight. The archive is for things you want to keep; the trash is for things you probably do not.
+Archive a note to hide it from the **Notes** view without deleting it. Move it to the trash if you no longer need it.
 
 ## Archiving
 
-Open the note and choose **Archive** in the <span class="icon i-ellipsis-vertical"></span> menu at the top. Or [select several](./organizing#several-notes-at-once) and press <span class="icon i-archive"></span> **Archive** at the top.
+Open a note and select <span class="icon i-ellipsis-vertical"></span> **More actions** > **Archive**. To archive several notes, [select them](./organizing#selecting-multiple-notes), then select <span class="icon i-archive"></span> **Archive** on the toolbar.
 
-Nothing about an archived note changes, it just moves to the **Archived** view. Changed your mind? Press **Undo** in the message that appears. Later, open the note and press **Restore from archive** at the top.
+Memo moves the note to **Archived** without changing its contents. Select **Undo** within 10 seconds to move it back. Later, open the note in **Archived** and select **Restore from archive**.
 
 ## Deleting
 
-**Delete** is in the same places. The note moves to the trash with everything attached to it.
+Select **Delete** from the same menu or toolbar. By default, Memo moves the note and its attachments to the trash.
 
-Deleted the wrong one? Press **Undo** in the message that appears within ten seconds. Later, switch to the **Deleted** view, open the note and press **Restore**.
+If you deleted the wrong note, select **Undo** within 10 seconds. While the note is still in the trash, you can also open it in **Deleted** and select **Restore**.
 
 ## Emptying the trash
 
-The trash does not empty itself unless you ask it to. In [the settings](./settings#deleting) you can:
+By default, notes stay in the trash until you delete them permanently. In [Settings](./settings#deleting) under **Deleting**, you can:
 
-- have notes removed for good after as many days as you choose
-- empty the trash right away
-- stop using the trash, so that notes are deleted immediately
+- Set **Empty the trash automatically** to delete each note after a specified number of days.
+- Select **Empty the trash** to delete everything in the trash now.
+- Select **Delete immediately** to skip the trash when you delete a note.
 
-::: danger Ten seconds, then there is no way back
-Once a note leaves the trash and the **Undo** message is gone, so are the note and the photos and recordings Memo kept for it. Trash emptied automatically in the background offers no undo. Files on your device that were only linked are not touched.
+::: danger Automatic deletion can’t be undone
+When you permanently delete notes yourself, you have 10 seconds to select **Undo**. When Memo empties the trash automatically, there’s no **Undo** option. Permanent deletion removes the notes and any attachments Memo stored only for them. Original files linked from your device stay intact.
 :::

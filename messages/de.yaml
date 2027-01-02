@@ -67,18 +67,18 @@ home:
   no_label: Ohne Label
   start_title: Beginne mit einem Gedanken
   start_text: Schreibe eine Notiz, erstelle eine Liste oder füge eine Datei hinzu. Alles bleibt auf diesem Gerät.
-  start_hint: Nutze die Schaltfläche + unten rechts.
+  start_hint: Nutze die Schaltfläche + unten rechts
   import_backup: Oder importiere eine Sicherung
-  empty_important: Nichts Wichtiges wartet.
-  empty_reminders: Keine offenen Termine.
-  empty_archived: Das Archiv ist leer.
-  empty_deleted: Der Papierkorb ist leer.
-  nothing_found: Keine Notiz passt zur Suche.
-  nothing_labeled: Keine Notizen mit den gewählten Labels.
-  trash_kept: Notizen bleiben hier, bis du sie endgültig löschst.
+  empty_important: Keine wichtigen Notizen oder Aufgaben
+  empty_reminders: Keine offenen Termine
+  empty_archived: Das Archiv ist leer
+  empty_deleted: Der Papierkorb ist leer
+  nothing_found: Keine Notizen gefunden
+  nothing_labeled: Keine Notizen mit den gewählten Labels
+  trash_kept: Notizen bleiben hier, bis du sie endgültig löschst
   trash_days:
-    one: Notizen werden {count} Tag nach dem Verschieben endgültig gelöscht.
-    other: Notizen werden {count} Tage nach dem Verschieben endgültig gelöscht.
+    one: Notizen werden {count} Tag nach dem Verschieben endgültig gelöscht
+    other: Notizen werden {count} Tage nach dem Verschieben endgültig gelöscht
 
 selection:
   toolbar: Auswahl
@@ -113,8 +113,8 @@ selection:
     one: '{count} Notiz endgültig löschen?'
     other: '{count} Notizen endgültig löschen?'
   ask_delete_hint:
-    one: Sie kommt nicht in den Papierkorb.
-    other: Sie kommen nicht in den Papierkorb.
+    one: Sie kommt nicht in den Papierkorb
+    other: Sie kommen nicht in den Papierkorb
 
 card:
   done: erledigt
@@ -144,9 +144,9 @@ media:
   restore_access: Dateizugriff wiederherstellen
   restore_access_to: Zugriff auf die Datei „{name}“ wiederherstellen
   download: Datei herunterladen
-  missing: Der Anhang ist nicht auf diesem Gerät.
-  unreadable: Die Datei „{name}“ kann nicht gelesen werden - vielleicht wurde sie verschoben oder gelöscht.
-  damaged: Der Anhang ist beschädigt.
+  missing: Der Anhang ist nicht auf diesem Gerät
+  unreadable: Die Datei „{name}“ kann nicht gelesen werden. Vielleicht wurde sie verschoben oder gelöscht.
+  damaged: Der Anhang ist beschädigt
   images: Bilder
   audio: Audioaufnahmen
   video: Videoaufnahmen
@@ -159,14 +159,14 @@ editor:
   note_type: Art der Notiz
   undo_type: Wechsel rückgängig machen
   ask_undo_type: Zum Stand vor dem Wechsel zurückkehren?
-  ask_undo_type_hint: Was du seitdem geschrieben hast, geht verloren.
+  ask_undo_type_hint: Was du seitdem geschrieben hast, geht verloren
   title: Titel
   content: Inhalt
   saving: Wird gespeichert…
   not_saved: Nicht gespeichert
   loading: Editor wird geladen…
-  in_trash: Diese Notiz liegt im Papierkorb.
-  in_archive: Diese Notiz ist archiviert.
+  in_trash: Diese Notiz liegt im Papierkorb
+  in_archive: Diese Notiz ist archiviert
   advanced: Erweitert
   color: Farbe
   no_color: keine
@@ -177,7 +177,7 @@ editor:
   not_found: Notiz nicht gefunden. Vielleicht wurde sie gelöscht.
   back_to_list: Zurück zur Liste
   stop_recording_first: Beende oder verwirf zuerst die Aufnahme
-  duplicated: Die Notiz wurde dupliziert. Du bearbeitest jetzt die Kopie
+  duplicated: Die Notiz wurde dupliziert. Du bearbeitest jetzt die Kopie.
   archived: Die Notiz wurde ins Archiv verschoben
   unarchived: Die Notiz wurde aus dem Archiv geholt
   restored: Die Notiz wurde aus dem Papierkorb geholt
@@ -185,7 +185,7 @@ editor:
   deleted: Die Notiz wurde endgültig gelöscht
   ask_trash: Diese Notiz in den Papierkorb verschieben?
   ask_delete: Diese Notiz endgültig löschen?
-  ask_delete_hint: Sie kommt nicht in den Papierkorb.
+  ask_delete_hint: Sie kommt nicht in den Papierkorb
   ask_discard: Speichern fehlgeschlagen
   ask_discard_hint: Verlassen und Änderungen verwerfen?
   discard: Änderungen verwerfen
@@ -239,13 +239,13 @@ todo:
 dictation:
   label: Diktat
   starting: Mikrofon wird gestartet…
-  listening: Ich höre zu…
-  hearing: Ich höre dich…
-  speak_local: Sprich jetzt - auf diesem Gerät
-  speak_online: Sprich jetzt - Onlinedienst
+  listening: Warten auf Spracheingabe…
+  hearing: Sprache erkannt…
+  speak_local: Sprich jetzt. Die Sprache wird auf diesem Gerät verarbeitet.
+  speak_online: Sprich jetzt. Die Sprache wird online verarbeitet.
   ended: Diktat beendet
   ask_title: Spracherkennung verwenden?
-  ask_text: Das Diktat nutzt die Spracherkennung deines Browsers, der die Aufnahme an einen Onlinedienst senden kann.
+  ask_text: Das Diktat nutzt die Spracherkennung deines Browsers, der die Aufnahme an einen Onlinedienst senden kann
   ask_confirm: Weiter
   offer: Der Online-Sprachdienst ist nicht erreichbar. Stattdessen kann Sprache auf diesem Gerät erkannt werden, nach einmaligem Herunterladen des Sprachmodells.
   download: Herunterladen
@@ -254,17 +254,17 @@ dictation:
   failed_code: Diktat fehlgeschlagen ({code})
   download_failed: Das Sprachmodell konnte nicht heruntergeladen werden
   model_not_ready: Das Sprachmodell wird gerade heruntergeladen. Versuche das Diktat später noch einmal.
-  unsupported: Dieser Browser kann keine Sprache erkennen. Nutze auf dem Smartphone stattdessen das Mikrofon der Tastatur. Ein anderer Browser wie Chrome kann es vielleicht, hat aber eigene, getrennte Notizen.
+  unsupported: Dieser Browser unterstützt keine Spracherkennung. Nutze auf dem Smartphone stattdessen das Mikrofon der Tastatur. Ein anderer Browser wie Chrome unterstützt diese Funktion möglicherweise. Wenn du den Browser wechselst, musst du deine Notizen manuell übertragen.
   network: Der Sprachdienst deines Browsers ist nicht erreichbar. Einige Versionen von Microsoft Edge haben dieses Problem; prüfe die Verbindung oder versuche es mit Chrome oder Firefox.
-  not_allowed: Der Zugriff auf das Mikrofon wurde verweigert.
-  service_not_allowed: Der Browser erlaubt keine Spracherkennung.
-  service_blocked: 'Der Sprachdienst deines Smartphones darf das Mikrofon nicht verwenden. Öffne die Einstellungen deines Smartphones, suche unter den Apps die Google-App „Spracherkennung & -Synthese“ (unter Android 11 und älter: „Google“), erlaube ihr das Mikrofon und versuche es erneut.'
-  no_microphone: Kein funktionierendes Mikrofon gefunden.
-  language_not_supported: Die Spracherkennung unterstützt die gewählte Sprache nicht ({language}).
+  not_allowed: Der Zugriff auf das Mikrofon wurde verweigert
+  service_not_allowed: Der Browser erlaubt keine Spracherkennung
+  service_blocked: 'Der Sprachdienst hat keinen Mikrofonzugriff. Erlaube ihn in den Smartphone-Einstellungen für „Spracherkennung & -Synthese“ von Google. Wähle bis Android 11 stattdessen „Google“. Versuche es erneut.'
+  no_microphone: Kein funktionierendes Mikrofon gefunden
+  language_not_supported: Die Spracherkennung unterstützt die gewählte Sprache nicht ({language})
 
 recorder:
   title: Aufnehmen
-  what: Was aufnehmen
+  what: Was möchtest du aufnehmen?
   audio: Audio
   video: Video
   photo: Foto
@@ -272,7 +272,7 @@ recorder:
   switch_camera: Kamera wechseln
   recording: Aufnahme läuft
   ready: Bereit
-  ready_microphone: Bereit - das Mikrofon hört zu
+  ready_microphone: Mikrofon bereit
   waiting: Warten auf Zugriff…
   level: Mikrofonpegel
   discard: Verwerfen
@@ -284,21 +284,21 @@ recorder:
   photo_file: Foto
   failed: Aufnahme fehlgeschlagen
   nothing_recorded: Es wurde nichts aufgenommen
-  no_picture: Die Kamera liefert noch kein Bild
-  microphone_blocked: 'Der Zugriff auf das Mikrofon ist blockiert. Um ihn zu erlauben, tippe auf das Symbol am Anfang der Adressleiste, ändere die Berechtigung für das Mikrofon und drücke „Erneut versuchen“. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
-  microphone_blocked_phone: 'Der Zugriff auf das Mikrofon ist blockiert. Öffne zuerst die Einstellungen deines Smartphones, suche deinen Browser unter den Apps und erlaube ihm das Mikrofon. Reicht das nicht, tippe auf das Symbol am Anfang der Adressleiste, erlaube es auch dort und versuche es erneut. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
-  microphone_missing: Kein Mikrofon gefunden.
-  microphone_busy: Das Mikrofon wird von einer anderen Anwendung verwendet.
+  no_picture: Noch kein Kamerabild
+  microphone_blocked: 'Der Zugriff auf das Mikrofon ist blockiert. Öffne Memo im Browser. Tippe auf das Symbol am Anfang der Adressleiste, erlaube den Zugriff und wähle „Erneut versuchen“.'
+  microphone_blocked_phone: 'Der Zugriff auf das Mikrofon ist blockiert. Erlaube dem Browser den Zugriff in den Smartphone-Einstellungen. Falls nötig, öffne Memo im Browser und prüfe die Websiteberechtigungen über das Symbol am Anfang der Adressleiste.'
+  microphone_missing: Kein Mikrofon gefunden
+  microphone_busy: Das Mikrofon wird von einer anderen Anwendung verwendet
   microphone_failed: 'Das Mikrofon kann nicht verwendet werden: {reason}'
-  camera_blocked: 'Der Zugriff auf die Kamera ist blockiert. Um ihn zu erlauben, tippe auf das Symbol am Anfang der Adressleiste, ändere die Berechtigung für die Kamera und drücke „Erneut versuchen“. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
-  camera_blocked_phone: 'Der Zugriff auf die Kamera ist blockiert. Öffne zuerst die Einstellungen deines Smartphones, suche deinen Browser unter den Apps und erlaube ihm die Kamera. Reicht das nicht, tippe auf das Symbol am Anfang der Adressleiste, erlaube sie auch dort und versuche es erneut. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
-  camera_missing: Keine Kamera gefunden.
-  camera_busy: Die Kamera wird von einer anderen Anwendung verwendet.
+  camera_blocked: 'Der Zugriff auf die Kamera ist blockiert. Öffne Memo im Browser. Tippe auf das Symbol am Anfang der Adressleiste, erlaube den Zugriff und wähle „Erneut versuchen“.'
+  camera_blocked_phone: 'Der Zugriff auf die Kamera ist blockiert. Erlaube dem Browser den Zugriff in den Smartphone-Einstellungen. Falls nötig, öffne Memo im Browser und prüfe die Websiteberechtigungen über das Symbol am Anfang der Adressleiste.'
+  camera_missing: Keine Kamera gefunden
+  camera_busy: Die Kamera wird von einer anderen Anwendung verwendet
   camera_failed: 'Die Kamera kann nicht verwendet werden: {reason}'
 
 reminders:
   on_title: Benachrichtigungen sind eingeschaltet
-  on_text: Memo sagt dir hier Bescheid, wenn etwas fällig ist.
+  on_text: Memo sagt dir hier Bescheid, wenn etwas fällig ist
   off: Benachrichtigungen sind ausgeschaltet. Soll Memo dich benachrichtigen, wenn dies fällig ist?
   turn_on: Einschalten
   never_ask: Nicht mehr fragen
@@ -333,7 +333,7 @@ share:
 import:
   button: Dateien importieren
   confirm: Importieren
-  ask_type: Was soll daraus werden?
+  ask_type: Wie möchtest du die Dateien importieren?
   all_as: 'Alle: {type}'
   ask_settings: Auch die Einstellungen wiederherstellen?
   ask_settings_hint: Die Sicherung enthält deine Einstellungen. Die Notizen werden in jedem Fall importiert.
@@ -355,7 +355,7 @@ import:
   damaged_archive: beschädigtes Archiv
   damaged_settings: beschädigte Einstellungen
   damaged_backup: beschädigt oder unvollständig
-  newer_backup: stammt aus einer neueren Version von Memo; aktualisiere diese
+  newer_backup: stammt aus einer neueren Version von Memo; aktualisiere Memo
   unknown_file: weder Text noch Bild, Audio oder Video
 
 # What the dialog that blocks the app says while it is busy.
@@ -379,7 +379,7 @@ key_card:
   title: Schlüsselkarte
   name: Schlüsselkarte {number}
   new_title: Deine neue Schlüsselkarte
-  explain: 'Diese Karte öffnet deine verschlüsselten Sicherungen. Ohne sie kann das niemand, auch du nicht. Am besten druckst du sie aus und bewahrst sie bei deinen wichtigen Unterlagen auf: Papier geht nicht zusammen mit dem Gerät kaputt, und niemand kann es über das Internet stehlen.'
+  explain: 'Du brauchst diese Karte, um deine verschlüsselten Sicherungen zu öffnen. Drucke sie aus und bewahre sie sicher und getrennt von deinem Gerät und deinen Sicherungen auf.'
   picture: Die Schlüsselkarte mit einem QR-Code
   on_card: Diese Karte öffnet verschlüsselte Sicherungen von Memo. Bewahre sie sicher auf, getrennt vom Gerät mit deinen Notizen und von den Sicherungen selbst. Wer die Karte und eine Sicherung hat, kann deine Notizen lesen. Eine verlorene Karte lässt sich nicht wiederherstellen.
   save: Bild
@@ -388,46 +388,46 @@ key_card:
   copied: Der Code wurde in die Zwischenablage kopiert
   keep: Ich habe sie sicher verwahrt
   replace: Neue Karte erstellen
-  use_text: 'Eine Karte genügt für alle deine Geräte: Sie öffnet dann auch die Sicherungen von diesem.'
+  use_text: 'Eine Karte genügt für alle deine Geräte: Sie öffnet dann auch die Sicherungen von diesem'
   needed: Diese Sicherung ist verschlüsselt
   needed_text: Die Schlüsselkarte {number} öffnet „{file}“. Zeige sie Memo auf einem dieser Wege.
   scan: Mit der Kamera scannen
   hold_still: Halte den QR-Code der Karte vor die Kamera
   use_code: Code verwenden
   wrong_code: Das ist kein Code einer Schlüsselkarte. Prüfe ihn auf Tippfehler.
-  wrong_card: Das ist die Schlüsselkarte {number}, gebraucht wird {needed}.
+  wrong_card: Das ist die Schlüsselkarte {number}, gebraucht wird {needed}
   print: Karte drucken
   save_text: Text
   choose_file: Datei mit der Karte auswählen
   file_hint: Ein Bild oder Foto der Karte oder eine Textdatei mit dem Code. Am Computer kannst du die Datei auch hier ablegen oder einfügen.
-  type_by_hand: Ich kann den Code nur eintippen
+  type_by_hand: Code manuell eingeben
   type_hint: Groß- und Kleinschreibung ist egal. Das nächste Feld wird von selbst ausgewählt.
   group: Gruppe {number} von {count}
   not_in_file: In „{file}“ ist keine Schlüsselkarte zu erkennen. Versuche es mit einem schärferen Bild mit dem ganzen QR-Code.
-  not_pasted: Im eingefügten Inhalt ist keine Schlüsselkarte.
+  not_pasted: Im eingefügten Inhalt ist keine Schlüsselkarte
   not_fitting: Die Schlüsselkarte {number} hat die richtige Nummer, öffnet diese Sicherung aber nicht. Vielleicht ist es eine andere Karte mit derselben Nummer, oder die Datei ist beschädigt.
-  in_use: Diese Karte, {number}, wird schon verwendet.
+  in_use: Diese Karte, {number}, wird schon verwendet
   replace_title: Du könntest den Zugriff auf alte Sicherungen verlieren
-  replace_warning: Die neue Karte öffnet die bisherigen Sicherungen NICHT
-  replace_text: Nur die Schlüsselkarte {number} öffnet sie. Wenn du dieses Gerät verlierst und die Karte nicht ausgedruckt hast, sind diese Sicherungen für immer verloren. Niemand kann sie wiederherstellen.
-  replace_kept: Solange dieses Gerät funktioniert, findest du die alte Karte hier unter den früheren.
-  replace_next: Ab jetzt wird die Schlüsselkarte {number} verwendet.
+  replace_warning: Die neue Karte öffnet die bisherigen Sicherungen nicht
+  replace_text: Für deine bisherigen Sicherungen brauchst du die Schlüsselkarte {number}. Bewahre einen Ausdruck auf. Wenn du das Gerät und die Karte verlierst, kannst du die Daten aus diesen Sicherungen nicht mehr wiederherstellen.
+  replace_kept: Solange dieses Gerät funktioniert, findest du die alte Karte hier unter den früheren
+  replace_next: Ab jetzt wird die Schlüsselkarte {number} verwendet
   replace_type: 'Gib zur Bestätigung die Nummer der jetzigen Karte ein: {number}'
   print_old: Alte Karte drucken
   change: Karte wechseln
 
 # The app for phones, where the texts for browsers would be wrong.
 phone:
-  privacy: 'Memo arbeitet lokal und privat. Notizen bleiben auf diesem Gerät - kein Konto, keine Cloud und kein Tracking. Das Diktat ist die Ausnahme: Der Sprachdienst deines Smartphones kann die Aufnahme an seinen Anbieter senden.'
-  dictation_consent: Das Diktat nutzt den Sprachdienst deines Smartphones, der die Aufnahme an seinen Anbieter senden kann.
+  privacy: 'Deine Notizen bleiben auf diesem Gerät. Memo benötigt kein Konto, nutzt keinen Cloudspeicher und verfolgt deine Aktivitäten nicht. Das Diktat ist die Ausnahme: Der Sprachdienst deines Smartphones kann die Aufnahme an seinen Anbieter senden.'
+  dictation_consent: Das Diktat nutzt den Sprachdienst deines Smartphones, der die Aufnahme an seinen Anbieter senden kann
   dictation_unsupported: Dieses Smartphone hat keinen Sprachdienst, den Apps nutzen können. Nutze stattdessen das Mikrofon der Tastatur oder installiere eine App, die Sprache erkennt.
   dictation_unreachable: Der Sprachdienst deines Smartphones ist nicht erreichbar. Prüfe die Verbindung und versuche es erneut.
-  microphone_blocked: Der Zugriff auf das Mikrofon ist blockiert. Um ihn zu erlauben, öffne die Einstellungen deines Smartphones, suche Memo unter den Apps, ändere die Berechtigung für das Mikrofon und drücke „Erneut versuchen“.
-  camera_blocked: Der Zugriff auf die Kamera ist blockiert. Um ihn zu erlauben, öffne die Einstellungen deines Smartphones, suche Memo unter den Apps, ändere die Berechtigung für die Kamera und drücke „Erneut versuchen“.
-  about_notifications: Eine Systembenachrichtigung, wenn eine Notiz oder Aufgabe fällig wird, auch wenn Memo geschlossen ist.
+  microphone_blocked: Der Zugriff auf das Mikrofon ist blockiert. Wähle Memo in den Smartphone-Einstellungen, erlaube den Zugriff und tippe auf „Erneut versuchen“.
+  camera_blocked: Der Zugriff auf die Kamera ist blockiert. Wähle Memo in den Smartphone-Einstellungen, erlaube den Zugriff und tippe auf „Erneut versuchen“.
+  about_notifications: Eine Systembenachrichtigung, wenn eine Notiz oder Aufgabe fällig wird, auch wenn Memo geschlossen ist
   notifications_blocked: Benachrichtigungen sind blockiert. Um sie zu erlauben, öffne die Einstellungen deines Smartphones, suche Memo unter den Apps, schalte die Benachrichtigungen ein und setze das Häkchen erneut.
   reminders_blocked: Benachrichtigungen sind blockiert, deshalb wird Memo dich nicht erinnern. Erlaube sie für Memo in den Einstellungen deines Smartphones und schalte sie dann in den Einstellungen unter Termine ein.
-  data_protected: Deine Notizen bleiben erhalten, bis du sie löschst, die Daten von Memo in den Einstellungen deines Smartphones entfernst oder die App deinstallierst.
+  data_protected: Deine Notizen bleiben erhalten, bis du sie löschst, die Daten von Memo in den Einstellungen deines Smartphones entfernst oder die App deinstallierst
   files_saved:
     one: '{count} Datei in „Downloads“ gespeichert'
     other: '{count} Dateien in „Downloads“ gespeichert'
@@ -442,8 +442,8 @@ welcome:
 settings:
   filter: Filtern
   filter_settings: Einstellungen filtern
-  privacy: 'Memo arbeitet lokal und privat. Notizen bleiben auf diesem Gerät - kein Konto, keine Cloud und kein Tracking. Das Diktat ist die Ausnahme: Dein Browser kann die Aufnahme an seinen Sprachdienst senden.'
-  nothing_found: Keine Einstellung passt zum Filter.
+  privacy: 'Deine Notizen bleiben auf diesem Gerät. Memo benötigt kein Konto, nutzt keinen Cloudspeicher und verfolgt deine Aktivitäten nicht. Das Diktat ist die Ausnahme: Dein Browser kann die Aufnahme an seinen Sprachdienst senden.'
+  nothing_found: Keine Einstellung passt zum Filter
   back_to_top: Nach oben
   on_this_page: Auf dieser Seite
   preview: Vorschau
@@ -462,14 +462,14 @@ settings:
   language_group: Sprache
   language:
     title: App-Sprache
-    text: Deine Notizen werden nicht übersetzt.
+    text: Deine Notizen werden nicht übersetzt
   dictation:
     title: Diktiersprache
-    text: Die Sprache, in der du diktierst.
+    text: Die Sprache, in der du diktierst
     app: Wie in der App
   theme:
     title: Farbschema
-    text: Hell, dunkel oder wie auf dem Gerät.
+    text: Hell, dunkel oder wie auf dem Gerät
     system: System
     light: Hell
     dark: Dunkel
@@ -491,54 +491,54 @@ settings:
     graphite: Graphit
   layout:
     title: Layout
-    text: Eine Spalte oder ein Raster aus unterschiedlich hohen Karten.
+    text: Eine Spalte oder ein Raster aus unterschiedlich hohen Karten
     list: Liste
     grid: Raster
   sort:
     title: Sortierung
-    text: Die Reihenfolge der Notizen auf dem Hauptbildschirm.
+    text: Die Reihenfolge der Notizen auf dem Hauptbildschirm
     preview: Vorschau der Sortierung
     created: Zuletzt erstellt
-    created_hint: Die neuesten Notizen oben.
+    created_hint: Die neuesten Notizen oben
     updated: Zuletzt geändert
-    updated_hint: Die zuletzt geänderten Notizen oben.
+    updated_hint: Die zuletzt geänderten Notizen oben
     important: Wichtige zuerst
-    important_hint: Notizen mit Stern oben, dann die übrigen; die neuesten zuerst.
+    important_hint: Notizen mit Stern oben, dann die übrigen; die neuesten zuerst
     deadline: Nächster Termin
-    deadline_hint: Der nächste Termin oben; Notizen ohne Termin am Ende.
+    deadline_hint: Der nächste Termin oben; Notizen ohne Termin am Ende
   home_view:
     title: Standardansicht
-    text: Die Ansicht, mit der sich der Hauptbildschirm öffnet.
-    notes_hint: Alle Notizen, die nicht archiviert oder gelöscht sind.
-    important_hint: Notizen mit Stern und offene Aufgaben mit Stern.
-    reminders_hint: Notizen mit einem noch offenen Termin.
-    archived_hint: Beiseitegelegte Notizen.
-    deleted_hint: Gelöschte Notizen.
+    text: Die Ansicht, mit der sich der Hauptbildschirm öffnet
+    notes_hint: Alle Notizen, die nicht archiviert oder gelöscht sind
+    important_hint: Notizen mit Stern und Notizen mit offenen Aufgaben, die mit einem Stern markiert sind
+    reminders_hint: Notizen mit einer Erinnerung für die Notiz selbst oder für eine offene Aufgabe
+    archived_hint: Archivierte Notizen
+    deleted_hint: Gelöschte Notizen
   text_group: Text und Labels
   font:
     title: Schrift
-    text: Gilt für die ganze App.
+    text: Gilt für die ganze App
     sans: Serifenlos
     serif: Mit Serifen
     mono: Feste Breite
   font_size:
     title: Schriftgröße
-    text: Text der Notizen auf Karten und im Editor, von {min} bis {max} Pixel.
+    text: Text der Notizen auf Karten und im Editor, von {min} bis {max} Pixel
   card_labels:
     title: Labels auf einer Karte
-    text: Weitere werden als +X gezählt; 0 blendet Labels aus.
+    text: Weitere werden als +X gezählt; 0 blendet Labels aus
   images_group: Medien auf Karten
   note_images:
     title: Medien in Notizen
-    text: Fotos, Videos und Aufnahmen auf den Karten von Notizen.
+    text: Fotos, Videos und Aufnahmen auf den Karten von Notizen
     option: Medien in Notizen anzeigen
   todo_images:
     title: Medien in Aufgabenlisten
-    text: Fotos, Videos und Aufnahmen auf den Karten von Aufgabenlisten.
+    text: Fotos, Videos und Aufnahmen auf den Karten von Aufgabenlisten
     option: Medien in Aufgabenlisten anzeigen
   date:
     title: Datum und Uhrzeit
-    text: Wie Daten von Notizen und Termine geschrieben werden.
+    text: Wie Daten von Notizen und Termine geschrieben werden
     system: Systemstandard
     long: Lang
     short: Kurz
@@ -552,18 +552,18 @@ settings:
     due_date: Termin
   note_color:
     title: Farbe der Notiz
-    text: Wie die Farbe einer Notiz auf ihrer Karte aussieht.
+    text: Wie die Farbe einer Notiz auf ihrer Karte aussieht
     marker: Nur Markierung
     fill: Karte in der Farbe
     tint: Karte leicht getönt
   labels:
     title: Labels
-    text: Füge Labels hinzu oder benenne und lösche sie in allen Notizen auf einmal.
+    text: Hier kannst du Labels in allen Notizen gleichzeitig hinzufügen, umbenennen oder löschen
     keywords: Label hinzufügen Umbenennen Löschen Zusammenführen
-    none: Es gibt noch keine Labels.
+    none: Es gibt noch keine Labels
     name_of: Name des Labels {name}
     delete: Label {name} löschen
-    exists: Das Label „{name}“ gibt es schon.
+    exists: Das Label „{name}“ gibt es schon
     ask_rename: Label umbenennen?
     ask_rename_text:
       one: „{from}“ in {count} Notiz in „{to}“ umbenennen?
@@ -613,7 +613,7 @@ settings:
   done_group: Erledigte Aufgaben
   done_order:
     title: Reihenfolge erledigter Aufgaben
-    text: Wohin eine Aufgabe kommt, wenn sie abgehakt ist.
+    text: Wohin eine Aufgabe kommt, wenn sie abgehakt ist
     inline: Durchstreichen und an ihrem Platz lassen
     original: Durchstreichen und ans Ende stellen, in der Reihenfolge der Liste
     completion: Durchstreichen und ans Ende stellen, in der Reihenfolge der Erledigung
@@ -625,18 +625,18 @@ settings:
     title: Benachrichtigungen
     text: Eine Systembenachrichtigung, wenn eine Notiz oder Aufgabe fällig wird, solange Memo geöffnet ist. Ein Smartphone kann eine App im Hintergrund schlafen legen; Verpasstes wird angezeigt, wenn du zu Memo zurückkehrst.
     keywords: Erinnerungen Termine Hinweise
-    option: Benachrichtige mich, wenn etwas fällig ist
-    offer: Beim Festlegen eines Termins darauf hinweisen, dass Benachrichtigungen ausgeschaltet sind
-    blocked: 'Benachrichtigungen sind blockiert. Um sie zu erlauben, tippe auf das Symbol am Anfang der Adressleiste, ändere die Berechtigung für Benachrichtigungen und setze das Häkchen erneut. Eine installierte App hat keine Adressleiste: Öffne Memo dafür im Browser.'
-    unsupported: Dieser Browser kann keine Benachrichtigungen anzeigen.
+    option: An Termine erinnern
+    offer: Beim Festlegen eines Termins auf deaktivierte Benachrichtigungen hinweisen
+    blocked: 'Benachrichtigungen sind blockiert. Öffne Memo im Browser. Tippe auf das Symbol am Anfang der Adressleiste, erlaube Benachrichtigungen und setze das Häkchen erneut.'
+    unsupported: Dieser Browser kann keine Benachrichtigungen anzeigen
   backup:
     title: Sicherung
     text: Deine Notizen gibt es nur auf diesem Gerät. Eine Sicherung ist eine ZIP-Datei mit deinen Notizen, dem Archiv und deinen Einstellungen; gelöschte Notizen fehlen darin.
     keywords: Alles sichern Dateien importieren wiederherstellen exportieren Backup
-    button: Alles sichern
+    button: Vollständige Sicherung erstellen
     last: 'Letzte Sicherung: {date}'
     never: 'Letzte Sicherung: nie'
-    persisted: Der Browser behält deine Notizen, bis du sie löschst oder die Daten dieser Website entfernst.
+    persisted: Der Browser behält deine Notizen, bis du sie löschst oder die Daten dieser Website entfernst
     not_persisted: Der Browser kann deine Notizen löschen, wenn auf dem Gerät der Speicherplatz knapp wird. Es hilft, Memo als App zu installieren.
   encrypted:
     title: Verschlüsselte Sicherung
@@ -647,19 +647,19 @@ settings:
     save: Verschlüsselt sichern
     share: Teilen
     show: Schlüsselkarte anzeigen
-    opens: Diese Sicherung öffnet die Schlüsselkarte {number}
+    opens: Die Schlüsselkarte {number} öffnet diese Sicherung
     use_other: Andere Karte verwenden
     previous: Frühere Karten
     previous_hint: Jede öffnet weiterhin die Sicherungen, die mit ihr gemacht wurden. Bewahre ihren Ausdruck so lange auf wie diese Sicherungen.
   trash:
     title: Papierkorb
-    text: Was mit gelöschten Notizen und Listen geschieht.
+    text: Was mit gelöschten Notizen und Listen geschieht
     keywords: Papierkorb verwenden Sofort löschen Papierkorb automatisch leeren Nie Nach Tagen Papierkorb jetzt leeren
     group: Löschen
     use: Papierkorb verwenden
-    use_hint: Gelöschte Notizen lassen sich daraus zurückholen.
+    use_hint: Gelöschte Notizen lassen sich daraus zurückholen
     immediately: Sofort löschen
-    immediately_hint: Gelöschte Notizen sind sofort weg.
+    immediately_hint: Notizen werden sofort endgültig gelöscht
     automatically: Papierkorb automatisch leeren
     never: Nie
     after: Nach
@@ -671,8 +671,8 @@ settings:
     empty: Papierkorb leeren ({count})
     ask_purge: Endgültig löschen?
     ask_purge_text:
-      one: '{count} Notiz, die seit {period} oder länger im Papierkorb liegt, wird jetzt endgültig gelöscht.'
-      other: '{count} Notizen, die seit {period} oder länger im Papierkorb liegen, werden jetzt endgültig gelöscht.'
+      one: '{count} Notiz, die seit {period} oder länger im Papierkorb liegt, wird jetzt endgültig gelöscht'
+      other: '{count} Notizen, die seit {period} oder länger im Papierkorb liegen, werden jetzt endgültig gelöscht'
     period:
       one: '{count} Tag'
       other: '{count} Tagen'

@@ -1,70 +1,72 @@
 ---
-title: Photos, recordings and dictation
+title: Photos, recordings, and dictation
 order: 4
 ---
 
-# Photos, recordings and dictation
+# Photos, recordings, and dictation
 
-These buttons are in every note and list:
+Every note and to-do list has these buttons:
 
 | Button | What it does |
 | --- | --- |
 | <span class="icon i-image-plus"></span> **Add photo** | Attaches a picture from your device |
-| <span class="icon i-music"></span> **Add audio** | Attaches a sound file |
+| <span class="icon i-music"></span> **Add audio** | Attaches an audio file |
 | <span class="icon i-video"></span> **Add video** | Attaches a video file |
-| <span class="icon i-circle-dot"></span> **Record** | Records sound or video, or takes a photo, right now |
+| <span class="icon i-circle-dot"></span> **Record** | Lets you record audio, record video, or take a photo |
 | <span class="icon i-mic"></span> **Dictate** | Types what you say |
 
-You can also paste a picture, or drag it in from another window.
+You can also paste an image or drag one from another window.
 
-In a note, a picture appears where the cursor is, and a recording is added at the end of the text as a player. In a list, everything sits above the tasks. To remove a recording, press **×** next to its name; **Undo** brings it back. On the main screen you can flip through the media of a note and play a recording without opening it.
+In a note, images appear at the cursor and recordings appear in a player at the end of the text. In a list, all media appear above the tasks. To remove a recording, select **×** next to its name. Select **Undo** to restore it.
+
+On the main screen, you can browse photos and play recordings directly on a note’s card.
 
 ## Recording
 
 <div class="shots">
 <figure>
-<Image src="/screenshots/guide/recording-light.png" dark="/screenshots/guide/recording-dark.png" alt="Recording sound, with the time and a level meter" />
-<figcaption>Recording: the bar moves with your voice</figcaption>
+<Image src="/screenshots/guide/recording-light.png" dark="/screenshots/guide/recording-dark.png" alt="Audio recorder with elapsed time and a microphone level meter" />
+<figcaption>The microphone level changes as you speak</figcaption>
 </figure>
 <figure>
 <Image src="/screenshots/guide/dictation-light.png" dark="/screenshots/guide/dictation-dark.png" alt="Dictation showing the words it hears" />
-<figcaption>Dictation: the panel shows what Memo hears</figcaption>
+<figcaption>The dictation panel shows what Memo hears</figcaption>
 </figure>
 </div>
 
 <Steps>
 
-1. **Press Record**
-   The first time, your browser or phone asks for access to the microphone or the camera. Allow it.
+1. **Select Record**
+   Select **Audio**, **Video**, or **Photo**. If prompted, allow access to the microphone or camera for the Memo site in your browser or for Memo itself in the native Android app.
 
-2. **Choose Audio, Video or Photo**
-   Say a word and watch the bar. If it moves, the microphone works. On a device with two cameras there is a button to switch between them.
+2. **Check the microphone or camera**
+   Speak and watch the microphone level. If the bar moves, the microphone is picking up sound. If your device has multiple cameras, select **Switch camera** to change cameras.
 
-3. **Start recording, then Stop and add**
-   The recording lands in your note. **Discard** throws it away. For a photo, press **Take photo**.
+3. **Record audio or video, or take a photo**
+   Select **Start recording**, then **Stop and add** to attach the recording. Select **Discard** to delete it instead. For a photo, select **Take photo**.
 
 </Steps>
 
-Pressing <kbd>Esc</kbd> or going back by accident does not interrupt a recording.
+Pressing <kbd>Esc</kbd> or selecting **Back** won’t interrupt a recording.
 
 ## Dictation
 
-Press <span class="icon i-mic"></span> **Dictate** and talk. A panel at the bottom shows that Memo is listening and what it hears; the text goes to where your cursor is, or into the current task. Press **Stop** when you are done. After a longer silence it may stop on its own, and Memo tells you when it does.
+Select <span class="icon i-mic"></span> **Dictate** and start speaking. The panel at the bottom shows **Listening…** and the words Memo hears. Memo inserts the text at the cursor or in the current task. Select **Stop** when you’re done. After a long pause, dictation may stop automatically. If it does, you’ll see **Dictation ended**.
 
-Speak the language Memo is set to. The panel shows which one it is, and you can pick another there, also in the middle of dictating. Memo remembers it as the **Dictation language** in the [settings](./settings#language).
+Check the language in the dictation panel. You can change it even while dictating. Memo saves your choice as **Dictation language** in [Settings](./settings#language).
 
 ::: info Where does my voice go?
-That depends on the browser, or on the phone if you use the Android app. If it can recognize speech on the device, nothing leaves it. Otherwise the sound goes to its speech service, and Memo asks for your permission before the first time.
+When speech recognition runs on your device, the audio stays there. Otherwise, your browser or the native Android app’s speech service may send audio to an online provider. Memo asks for permission before you first use online recognition.
 :::
 
-Not every browser can recognize speech. Where it cannot, **Dictate** tells you so; on a phone, use the microphone on the keyboard instead. If you get another error, see [Dictation does not work](/troubleshooting#dictation-does-not-work).
+If your browser or phone doesn’t support speech recognition, **Dictate** shows a message. On a phone, try the microphone on the keyboard instead. For other problems, see [Dictation does not work](/troubleshooting#dictation-does-not-work).
 
 ## Linked files and copies
 
-In Chrome and Edge, Memo usually **links** to the file you attach instead of copying it. That saves space, but it means the original has to stay where it is. Move or delete it and the note loses it.
+In Chrome and Edge, Memo usually **links** to files you select instead of copying them. This saves space, but if you move, rename, or delete the original file, Memo can’t open it.
 
-In other browsers, in the Android app, and for everything you record, paste, drag in or import, Memo keeps its own copy.
+In other browsers and the native Android app, Memo keeps a **copy**. Memo also copies anything you record, paste, drag in, or import.
 
 ::: tip Asked to restore access?
-After a restart the browser may want your permission to read a linked file again. Press **Restore file access** and confirm.
+After a restart, your browser may ask for permission to read a linked file again. Select **Restore file access** and confirm.
 :::

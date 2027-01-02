@@ -5,7 +5,7 @@ order: 9
 
 # Settings
 
-Press <span class="icon i-settings"></span> **Settings** in the top right corner of the main screen. Changes apply at once, and most settings show a preview of what they do. If you know what you are looking for, type it into **Filter**.
+Select <span class="icon i-settings"></span> **Settings** in the top right corner of the main screen. Changes take effect immediately. Most settings include a preview. To find a specific setting, type a keyword in **Filter**.
 
 <div class="shots wide">
 <figure>
@@ -17,40 +17,40 @@ Press <span class="icon i-settings"></span> **Settings** in the top right corner
 
 | Setting | What you can choose |
 | --- | --- |
-| **App language** | English, Czech, French, German, Polish or Ukrainian; see [below](#language) |
-| **Dictation language** | The one you speak when you dictate: same as the app, or any of some fifty |
-| **Color scheme** | Light, dark, or the same as your device |
-| **Accent color** | Eight ready colors or your own; Memo adjusts the shade so that text stays readable |
-| **Layout** | One column or a grid |
-| **Sort order** | Recently created, recently updated, important first, or nearest due date; what is equal goes from the newest |
-| **Default view** | What you see when Memo opens |
+| **App language** | English, Czech, French, German, Polish, or Ukrainian. See [Language](#language). |
+| **Dictation language** | **Same as the app** or one of about 50 languages |
+| **Color scheme** | **Light**, **Dark**, or **System** to match your device |
+| **Accent color** | Eight preset colors or a custom color. Memo adjusts the shade to keep text readable. |
+| **Layout** | **List** for one column or **Grid** for cards side by side |
+| **Sort order** | **Recently created**, **Recently updated**, **Important first**, or **Nearest due date**. Memo breaks ties by showing newer notes first. |
+| **Default view** | The view Memo opens at startup |
 
 ### Language
 
-Memo starts in the language of your browser, or in English when it does not speak that one. A change shows at once and applies to the whole app, with its dates and the order of labels. Your notes are left as you wrote them. This documentation is in English and Polish; switch at the top of the page.
+Memo uses your browser or phone language if it’s supported. Otherwise, it uses English. Changing **App language** updates the interface, date formats, and label order immediately. It doesn’t translate your notes. You can switch between English and Polish at the top of this documentation page.
 
-If you ended up in a language you cannot read, open the settings with the gear in the top right corner: the language is the first setting, and each is listed by its own name.
+If you can’t read the current language, select the gear in the top right corner. The first setting lists each language by its native name.
 
 ::: tip Found a mistake in a translation?
-Please [report it on GitHub](https://github.com/dominikcz/memo/issues){target="_blank" rel="noopener"}: the language, the text as you see it and how it should read. Most of the translations have not been checked by native speakers yet, so every report helps.
+Please [report it on GitHub](https://github.com/dominikcz/memo/issues){target="_blank" rel="noopener"}. Include the language, the current wording, and your suggested correction. Native speakers haven’t reviewed most translations yet.
 :::
 
 ## Note appearance
 
 | Setting | What you can choose |
 | --- | --- |
-| **Font** | Sans-serif, serif or monospace, for the whole app |
-| **Font size** | From 12 to 40 pixels, for the text of notes |
-| **Number of labels on a card** | How many to show before the rest becomes "+2" |
-| **Media in notes**, **Media in TODO lists** | Whether cards show photos, videos and recordings |
-| **Date and time** | Several ways of writing dates, from "3 days ago" to your own pattern |
-| **Note color** | A small marker, a tinted card or a card filled with the color |
+| **Font** | **Sans-serif**, **Serif**, or **Monospace** throughout the app |
+| **Font size** | 12 to 40 pixels for note text on cards and in the editor |
+| **Number of labels on a card** | How many labels to display before showing a count such as “+2” for the rest. Set this to 0 to hide labels. |
+| **Media in notes**, **Media in to-do lists** | Whether to show photos, videos, and audio recordings on each type of card |
+| **Date and time** | **System default**, **Long**, **Short**, **Relative** (such as “3 days ago”), **ISO**, or **Custom** |
+| **Note color** | **Marker only**, **Card tinted with the color**, or **Card filled with the color** |
 
 ::: details Writing your own date pattern
 
-Choose **Custom** and build the pattern from these pieces. The example is Tuesday, January 5, 2027, 9:30. Names of days and months are in the language of the app.
+Select **Custom** and enter a **Pattern** using the codes below. The examples use Tuesday, January 5, 2027, at 9:30. Day and month names follow the app language.
 
-| Piece | Result |
+| Code | Result |
 | --- | --- |
 | `d`, `dd` | 5, 05 |
 | `ddd`, `dddd` | Tue, Tuesday |
@@ -59,45 +59,43 @@ Choose **Custom** and build the pattern from these pieces. The example is Tuesda
 | `H`, `HH`, `mm` | 9, 09, 30 |
 | `'text'` | The text itself |
 
-So `dddd, d MMMM 'at' H:mm` gives "Tuesday, 5 January at 9:30".
+For example, `dddd, d MMMM 'at' H:mm` displays “Tuesday, 5 January at 9:30”.
 
 :::
 
 ## Labels and colors
 
-Add, rename, merge and delete labels, and edit the colors for notes. See [Tidying up labels and colors](./organizing#tidying-up-labels-and-colors).
+Add, rename, merge, or delete labels and edit the note color palette. See [Managing labels and colors](./organizing#managing-labels-and-colors).
 
-## Done tasks in TODO lists
+## Completed tasks in to-do lists
 
-- **Order of done tasks:** leave them in place, move them to the end in the order of the list, or move them to the end in the order you finished them.
-- **Group done tasks:** fold them into a closed list at the end, which you open when you want to look back.
+- **Order of done tasks**: Keep completed tasks in place or move them to the end in list order or completion order.
+- **Group done tasks**: Select **Group done tasks at the end** to put completed tasks in a collapsed group. Expand **Done** to review them. Completed subtasks stay with their parent task.
 
-These are about the editor; cards on the main screen only count done tasks.
-
-The preview is a working list. Check something off and see what happens.
+These settings affect only the editor. Cards on the main screen show a count of completed tasks. Try checking off a task in the preview to see how the settings work.
 
 ## Reminders
 
-**Remind me about due dates** shows a notification of your system when a note or a task becomes due. Your browser or phone asks for permission first. It is off until you tick it, and it applies to this device only.
+Under **Notifications**, select **Show due date reminders** to receive a notification when a note or task is due. Allow notifications for the Memo site in your browser or for the native Android app in your phone’s settings. Notifications are off by default and apply only to this device.
 
-The Android app does this also when it is closed. The web version can do it only while it is running, and a phone may put it to sleep in the background; what you missed is shown when you open Memo again. Tap a notification to open its note.
+The native Android app can notify you even when it’s closed. The web version must be running, even if you installed it from your browser. If your phone pauses it in the background, you’ll see missed reminders when you return. Select a notification to open the note.
 
-While notifications are off, **When I set a due date, tell me that notifications are off** decides whether Memo mentions it. **Don't ask again** in that message unticks this box; tick it to be told again.
+Select **Show a warning when you set a due date with notifications off** to have Memo offer to turn on notifications. Selecting **Don't ask again** in that message clears the checkbox. Select it again to restore the warning.
 
 ## Backup
 
-Save everything to one file, encrypted if you like, or import files. See [Import, export and sharing](./import-export).
+Save your active notes, archived notes, and settings as a ZIP file or an encrypted `.memo` file. Use **Import files** to restore a backup. See [Import, export, and sharing](./import-export).
 
 ## Deleting
 
-- **Use the trash** or **Delete immediately:** whether deleted notes can be restored.
-- **Empty the trash automatically:** never, or after a number of days.
-- **Empty the trash:** removes everything in it.
+- **Use the trash** lets you restore deleted notes. **Delete immediately** skips the trash.
+- **Empty the trash automatically** lets you choose **Never** or specify how many days each note stays in the trash.
+- **Empty the trash** permanently deletes all notes in the trash now.
 
-If a change would delete notes right away, Memo tells you how many and asks first. Like any deletion, it can be undone for ten seconds.
+If a settings change would delete notes immediately, Memo shows the number of affected notes and asks for confirmation. When you delete notes manually, you have 10 seconds to select **Undo**. You can’t undo automatic trash cleanup.
 
 ## Help
 
-**Open the documentation** brings you to these pages, in a new tab. Unlike your notes, they are not available offline.
+Select **Open the documentation** to open this guide in a new tab. You need an internet connection to read it.
 
-The number at the very end is the version of Memo. It helps when you report a problem. **Licenses**, next to it, shows the terms on which you can use, share and change Memo, and the libraries it is made with.
+The bottom of **Settings** shows Memo’s version number. Include it when reporting a problem. Select **Licenses** to see the terms for using, sharing, and modifying Memo and its libraries.

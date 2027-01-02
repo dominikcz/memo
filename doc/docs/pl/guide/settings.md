@@ -5,7 +5,7 @@ order: 9
 
 # Ustawienia
 
-Naciśnij <span class="icon i-settings"></span> **Ustawienia** w prawym górnym rogu ekranu głównego. Zmiany działają od razu, a większość ustawień pokazuje podgląd tego, co robi. Jeśli wiesz, czego szukasz, wpisz to w pole **Filtruj**.
+Wybierz <span class="icon i-settings"></span> **Ustawienia** w prawym górnym rogu ekranu głównego. Zmiany obowiązują od razu. Przy większości ustawień zobaczysz podgląd. Aby znaleźć konkretną opcję, wpisz jej nazwę w polu **Filtruj**.
 
 <div class="shots wide">
 <figure>
@@ -18,37 +18,37 @@ Naciśnij <span class="icon i-settings"></span> **Ustawienia** w prawym górnym 
 | Ustawienie | Co można wybrać |
 | --- | --- |
 | **Język aplikacji** | Angielski, czeski, francuski, niemiecki, polski lub ukraiński; zobacz [niżej](#language) |
-| **Język dyktowania** | Ten, w którym mówisz podczas dyktowania: taki sam jak aplikacji albo jeden z około pięćdziesięciu |
-| **Motyw** | Jasny, ciemny albo taki jak na urządzeniu |
+| **Język dyktowania** | **Taki sam jak język aplikacji** lub jeden z około pięćdziesięciu dostępnych języków |
+| **Motyw** | **Jasny**, **Ciemny** albo **Systemowy** |
 | **Kolor akcentu** | Osiem gotowych kolorów lub własny; Memo dopasowuje odcień, żeby tekst był czytelny |
-| **Układ** | Jedna kolumna albo siatka |
-| **Sortowanie** | Ostatnio utworzone, ostatnio zmienione, najpierw ważne albo najbliższy termin; równorzędne notatki są od najnowszych |
-| **Widok domyślny** | Co widać po otwarciu Memo |
+| **Układ** | **Lista** albo **Siatka** |
+| **Sortowanie** | **Ostatnio utworzone**, **Ostatnio zmienione**, **Najpierw ważne** albo **Najbliższy termin**. Przy jednakowych wartościach najnowsze notatki są na górze |
+| **Widok domyślny** | Widok po otwarciu Memo |
 
 ### Język {#language}
 
-Memo zaczyna w języku przeglądarki, a gdy go nie zna, po angielsku. Zmianę widać od razu i dotyczy ona całej aplikacji, razem z datami i kolejnością etykiet. Notatki zostają takie, jak je napisano. Ta dokumentacja jest po polsku i po angielsku; język zmienisz u góry strony.
+Domyślnie Memo używa języka przeglądarki lub telefonu. Jeśli go nie obsługuje, używa angielskiego. Zmiana języka od razu wpływa na całą aplikację, w tym na zapis dat i kolejność etykiet. Memo nie tłumaczy treści notatek. U góry tej strony możesz wybrać polską lub angielską wersję dokumentacji.
 
-Jeśli trafisz na język, którego nie rozumiesz, otwórz ustawienia kołem zębatym w prawym górnym rogu: język jest pierwszym ustawieniem, a każdy z nich ma na liście własną nazwę.
+Jeśli nie rozumiesz języka interfejsu, wybierz ikonę koła zębatego w prawym górnym rogu. Pierwsze ustawienie to język aplikacji. Nazwy języków na liście są zapisane w ich oryginalnym brzmieniu.
 
 ::: tip Błąd w tłumaczeniu?
-[Zgłoś go na GitHubie](https://github.com/dominikcz/memo/issues){target="_blank" rel="noopener"}: podaj język, tekst, który widzisz, i to, jak powinien brzmieć. Większości tłumaczeń nie sprawdziły jeszcze osoby, dla których to język ojczysty, więc każde zgłoszenie pomaga.
+[Zgłoś go na GitHubie](https://github.com/dominikcz/memo/issues){target="_blank" rel="noopener"}. Podaj język, obecny tekst i proponowaną poprawkę.
 :::
 
 ## Wygląd notatek {#note-appearance}
 
 | Ustawienie | Co można wybrać |
 | --- | --- |
-| **Czcionka** | Bezszeryfowa, szeryfowa lub stałej szerokości, w całej aplikacji |
-| **Rozmiar czcionki** | Od 12 do 40 pikseli, dla tekstu notatek |
-| **Liczba etykiet na karcie** | Ile pokazać, zanim reszta zmieni się w „+2” |
+| **Czcionka** | **Bezszeryfowa**, **Szeryfowa** lub **Stałej szerokości** w całej aplikacji |
+| **Rozmiar czcionki** | Od 12 do 40 pikseli dla tekstu notatek |
+| **Liczba etykiet na karcie** | Liczba widocznych etykiet. Memo podaje liczbę pozostałych, np. „+2”. Wartość 0 ukrywa wszystkie etykiety |
 | **Multimedia w notatkach**, **Multimedia na listach zadań** | Czy karty pokazują zdjęcia, filmy i nagrania |
 | **Data i godzina** | Kilka sposobów zapisu dat, od „3 dni temu” po własny wzorzec |
-| **Kolor notatki** | Mały znacznik, karta z odcieniem albo wypełniona kolorem |
+| **Kolor notatki** | **Tylko znacznik**, **Karta z odcieniem koloru** albo **Karta wypełniona kolorem** |
 
 ::: details Własny wzorzec daty
 
-Wybierz **Własny** i złóż wzorzec z tych elementów. Przykładem jest wtorek, 5 stycznia 2027, godzina 9:30. Nazwy dni i miesięcy są w języku aplikacji.
+Wybierz **Własny** i wpisz w polu **Wzorzec** wybrane elementy z tabeli. Przykłady dotyczą wtorku 5 stycznia 2027 roku o 9:30. Nazwy dni i miesięcy są w języku aplikacji.
 
 | Element | Wynik |
 | --- | --- |
@@ -65,39 +65,39 @@ Zatem `dddd, d MMMM 'o' H:mm` daje „wtorek, 5 stycznia o 9:30”. Bez dnia we 
 
 ## Etykiety i kolory {#labels-and-colors}
 
-Dodawanie, zmiana nazw, scalanie i usuwanie etykiet oraz edycja kolorów notatek. Zobacz [Porządki w etykietach i kolorach](./organizing#tidying-up-labels-and-colors).
+Tutaj możesz dodawać, scalać i usuwać etykiety, zmieniać ich nazwy oraz edytować kolory notatek. Zobacz [Porządki w etykietach i kolorach](./organizing#managing-labels-and-colors).
 
-## Wykonane zadania na listach {#done-tasks-in-todo-lists}
+## Wykonane zadania na listach {#completed-tasks-in-to-do-lists}
 
-- **Kolejność wykonanych zadań:** zostają na miejscu, idą na koniec w kolejności listy albo na koniec w kolejności wykonania.
-- **Grupowanie wykonanych zadań:** chowa je do zwiniętej listy na końcu, którą otwierasz, gdy chcesz spojrzeć wstecz.
+- **Kolejność wykonanych zadań**: zostaw zadania na miejscu lub przenieś je na koniec w kolejności z listy albo w kolejności wykonania.
+- **Grupowanie wykonanych zadań**: zaznacz **Grupuj wykonane zadania na końcu**, aby umieścić zadania w zwiniętej sekcji na końcu listy.
 
-Dotyczy to edytora; karty na ekranie głównym podają tylko liczbę wykonanych.
+Te ustawienia dotyczą edytora. Na kartach na ekranie głównym widać tylko liczbę wykonanych zadań.
 
-Podgląd to działająca lista. Odhacz coś i zobacz, co się stanie.
+W podglądzie zaznacz zadanie jako wykonane, aby sprawdzić efekt.
 
 ## Przypomnienia {#reminders}
 
-**Przypominaj mi o terminach** pokazuje powiadomienie systemowe, gdy nadejdzie termin notatki lub zadania. Przeglądarka lub telefon najpierw pyta o zgodę. Powiadomienia są wyłączone, dopóki nie zaznaczysz tego pola, i dotyczą tylko tego urządzenia.
+Zaznacz **Przypominaj o terminach**, aby otrzymywać powiadomienia systemowe o terminach notatek i zadań na tym urządzeniu. W przeglądarce i PWA zezwól stronie na powiadomienia. W osobnej aplikacji na Androida przyznaj to uprawnienie aplikacji Memo.
 
-Aplikacja na Androida robi to także wtedy, gdy jest zamknięta. Wersja web tylko wtedy, gdy działa, a telefon może uśpić ją w tle; to, co Cię ominęło, zobaczysz po ponownym otwarciu Memo. Dotknij powiadomienia, aby otworzyć notatkę.
+Osobna aplikacja na Androida wyświetla powiadomienia także po zamknięciu. W przeglądarce i PWA Memo musi być otwarte. Jeśli telefon uśpi Memo w tle, zaległe powiadomienia zobaczysz po powrocie do aplikacji. Wybierz powiadomienie, aby otworzyć notatkę.
 
-Dopóki powiadomienia są wyłączone, pole **Gdy ustawiam termin, informuj mnie, że powiadomienia są wyłączone** decyduje, czy Memo o tym wspomina. **Nie pytaj więcej** w tym komunikacie odznacza pole; zaznacz je, aby komunikat wrócił.
+Opcja **Przy ustawianiu terminu informuj o wyłączonych powiadomieniach** steruje wyświetlaniem komunikatu przy dodawaniu terminu. Jeśli wybierzesz w komunikacie **Nie pytaj więcej**, Memo wyłączy tę opcję. Aby przywrócić komunikat, zaznacz ją ponownie.
 
 ## Kopia zapasowa {#backup}
 
-Zapisz wszystko w jednym pliku, także zaszyfrowanym, albo zaimportuj pliki. Zobacz [Import, eksport i udostępnianie](./import-export).
+Wybierz **Zapisz pełną kopię zapasową**, aby zapisać notatki, archiwum i ustawienia bez zawartości kosza. Możesz też wybrać **Zapisz zaszyfrowaną kopię** lub **Importuj pliki**. Zobacz [Import, eksport i udostępnianie](./import-export).
 
 ## Usuwanie {#deleting}
 
-- **Używaj kosza** albo **Usuwaj od razu:** czy usunięte notatki można przywrócić.
-- **Opróżniaj kosz automatycznie:** nigdy albo po podanej liczbie dni.
-- **Opróżnij kosz:** usuwa wszystko, co w nim jest.
+- **Używaj kosza** pozwala przywracać usunięte notatki. Opcja **Usuwaj od razu** pomija kosz.
+- **Opróżniaj kosz automatycznie**: wybierz **Nigdy** lub podaj liczbę dni, po których Memo trwale usunie notatkę z kosza.
+- **Opróżnij kosz** usuwa całą zawartość kosza. Liczba w nawiasie oznacza liczbę notatek.
 
-Jeśli zmiana od razu usunęłaby notatki, Memo mówi, ile ich jest, i najpierw pyta. Jak każde usunięcie, można to cofnąć przez dziesięć sekund.
+Jeśli zmiana ustawienia spowoduje natychmiastowe usunięcie notatek, Memo wyświetli ich liczbę i poprosi o potwierdzenie. Po potwierdzeniu masz 10 sekund na wybranie **Cofnij**. Automatycznego opróżniania kosza w tle nie można cofnąć.
 
 ## Pomoc {#help}
 
-**Otwórz dokumentację** prowadzi do tych stron, w nowej karcie. W odróżnieniu od notatek nie są one dostępne bez internetu.
+Wybierz **Otwórz dokumentację**, aby wyświetlić te strony w nowej karcie. Dokumentacja wymaga połączenia z internetem.
 
-Numer na samym końcu to wersja Memo. Przydaje się przy zgłaszaniu problemu. **Licencje** obok pokazują, na jakich warunkach można używać Memo, udostępniać je i zmieniać, oraz z jakich bibliotek korzysta.
+Na końcu strony znajdziesz numer wersji Memo. Podaj go przy zgłaszaniu problemu. Wybierz **Licencje**, aby sprawdzić zasady korzystania z Memo, udostępniania aplikacji i jej modyfikowania. Znajdziesz tam też listę używanych bibliotek.

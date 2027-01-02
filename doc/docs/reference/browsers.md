@@ -5,19 +5,19 @@ order: 2
 
 # Browsers
 
-The web version of Memo should work in any modern browser, on a computer or a phone. It is tested mostly in Chrome, Edge and Firefox. Keep yours up to date.
+The web version of Memo should work in any modern desktop or mobile browser. Chrome, Edge, and Firefox get the most testing. Keep your browser up to date.
 
-On Android there is also an app that needs no browser: see [Which version to choose](/guide/getting-started#which-version-to-choose).
+The native Android app runs without a browser. See [Which version to choose](/guide/getting-started#which-version-to-choose).
 
-| | Chrome | Edge | Firefox | Safari |
+| Feature | Chrome | Edge | Firefox | Safari |
 | --- | --- | --- | --- | --- |
-| Notes, lists, search, import and export | Yes | Yes | Yes | Should work, less tested |
-| Attached files | Linked | Linked | Copied | Copied |
-| May delete notes on its own | When space runs out | When space runs out | When space runs out | When space runs out, or after seven days of use without opening Memo |
-| Dictation | Yes | [Often fails](/troubleshooting#dictation-does-not-work) | On a computer, from version 160; [not on Android](/troubleshooting#dictation-does-not-work) | Not tested |
+| Notes, lists, search, import, and export | Yes | Yes | Yes | Expected to work, but less thoroughly tested |
+| Files you attach | Usually linked | Usually linked | Copied | Copied |
+| When the browser may remove site data | When storage runs low | When storage runs low | When storage runs low | When storage runs low or after seven days of Safari use without interacting with Memo |
+| Dictation | Yes | [May fail in some versions](/troubleshooting#dictation-does-not-work) | Desktop version 160 or later, but [not on Android](/troubleshooting#dictation-does-not-work) | Not tested |
 
-How to protect your notes is described in [What can delete your notes](/guide/privacy#what-can-delete-your-notes).
+On computers and Android, the installed web app usually shares notes with the browser profile you installed it from. On iPhone and iPad, the installed web app stores notes separately from Safari, and Safari’s seven-day limit doesn’t apply to it. See [What can delete your notes](/guide/privacy#what-can-delete-your-notes).
 
-What **linked** and **copied** mean for you is explained in [Linked files and copies](/guide/media#linked-files-and-copies).
+To learn when you need to keep the original attachment on your device, see [Linked files and copies](/guide/media#linked-files-and-copies).
 
-The interface of Memo is in English, Czech, French, German, Polish and Ukrainian; see [Language](/guide/settings#language). You can write in any language, and dates can follow the format of your device.
+Memo’s interface is available in English, Czech, French, German, Polish, and Ukrainian. See [Language](/guide/settings#language). You can write in any language and use your device’s date format.

@@ -28,11 +28,11 @@ async function openTodo(page: Page, body: string) {
 	await open(page, 'List');
 }
 
-test.describe('TODO editor', () => {
+test.describe('To-do list editor', () => {
 	test('Enter adds items, Tab nests them, and the card does not show subtasks', async ({
 		page
 	}) => {
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		await title(page).fill('Shopping');
 		await field(page, 0).click();
 		await page.keyboard.type('Store');
@@ -66,7 +66,7 @@ test.describe('TODO editor', () => {
 	});
 
 	test('an empty item stays a checkbox after saving and reopening', async ({ page }) => {
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		await title(page).fill('Empty');
 		await field(page, 0).click();
 		await page.keyboard.type('A');
@@ -179,7 +179,7 @@ test.describe('TODO editor', () => {
 	test('task importance does not change note importance and has a single star', async ({
 		page
 	}) => {
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		await title(page).fill('Stars');
 		await field(page, 0).click();
 		await page.keyboard.type('Urgent');
@@ -294,12 +294,12 @@ test.describe('TODO editor', () => {
 		const body = '# Title\n\nSome **bold** text\n\n- one';
 		await seed(page, [{ title: 'Plan', body }]);
 		await open(page, 'Plan');
-		await page.getByText('TODO list', { exact: true }).click();
+		await page.getByText('To-do list', { exact: true }).click();
 		await expect(taskRows(page)).toHaveCount(3);
 		expect(await taskTexts(page)).toEqual(['Title', 'Some bold text', 'one']);
 		await page.getByText('Note', { exact: true }).click();
 		await expect(editor(page).locator('strong')).toHaveText('bold');
-		await page.getByText('TODO list', { exact: true }).click();
+		await page.getByText('To-do list', { exact: true }).click();
 		await save(page);
 
 		expect((await storedNotes(page))[0]).toMatchObject({
@@ -318,22 +318,24 @@ test.describe('TODO editor', () => {
 		const choose = (type: string) => page.getByText(type, { exact: true }).click();
 		await expect(undo).toHaveCount(0);
 
-		await choose('TODO list');
+		await choose('To-do list');
 		await undo.click();
 		await expect(editor(page).locator('strong')).toHaveText('bold');
 		await expect(undo).toHaveCount(0);
 
-		await choose('TODO list');
+		await choose('To-do list');
 		await choose('Note');
 		await expect(editor(page).locator('strong')).toHaveText('bold');
 		await expect(undo).toHaveCount(0);
 
-		await choose('TODO list');
+		await choose('To-do list');
 		await field(page, 0).fill('Some other text');
 		await choose('Note');
 		await expect(editor(page)).toHaveText('Some other text');
 		await undo.click();
-		await expect(question(page)).toContainText('What you have written since will be lost');
+		await expect(question(page)).toContainText(
+			'You’ll lose anything you’ve written since the change'
+		);
 		await answer(page, 'Cancel');
 		await expect(editor(page)).toHaveText('Some other text');
 		await undo.click();
@@ -346,7 +348,7 @@ test.describe('TODO editor', () => {
 
 	test('there is no change of the type to undo in a note without content', async ({ page }) => {
 		await startNote(page);
-		await page.getByText('TODO list', { exact: true }).click();
+		await page.getByText('To-do list', { exact: true }).click();
 		await expect(field(page, 0)).toBeVisible();
 		await expect(button(page, 'Undo change')).toHaveCount(0);
 		// What is written there counts, though.

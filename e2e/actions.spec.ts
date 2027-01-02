@@ -420,7 +420,7 @@ test.describe('Views and search', () => {
 		await expect(cards(page)).toHaveText(['Alfa', 'Beta']);
 
 		await search.fill('nothing');
-		await expect(page.getByText('No notes match the search')).toBeVisible();
+		await expect(page.getByText('No notes found')).toBeVisible();
 	});
 
 	test('“Reminders” lists notes with a due date still waiting', async ({ page }) => {

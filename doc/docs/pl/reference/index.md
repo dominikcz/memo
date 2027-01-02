@@ -5,9 +5,9 @@ order: 2
 
 # Informacje
 
-Krótkie strony, na których można coś sprawdzić.
+Tutaj znajdziesz zestawienie skrótów i gestów oraz informacje techniczne o Memo.
 
 - [Klawiatura i gesty](./shortcuts): skróty, przesunięcia i przytrzymania
-- [Przeglądarki](./browsers): co gdzie działa
-- [Format plików](./file-format): jak wygląda w środku wyeksportowana notatka
-- [Własny egzemplarz](./hosting): dla tych, którzy chcą sami udostępniać Memo
+- [Przeglądarki](./browsers): dostępność funkcji w różnych przeglądarkach
+- [Format plików](./file-format): struktura notatek i list zadań po eksporcie
+- [Własny egzemplarz](./hosting): publikowanie Memo na własnym serwerze

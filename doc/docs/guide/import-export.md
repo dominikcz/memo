@@ -1,117 +1,119 @@
 ---
-title: Import, export and sharing
+title: Import, export, and sharing
 order: 7
 ---
 
-# Import, export and sharing
+# Import, export, and sharing
 
-Your notes are plain Markdown underneath, a format that many other apps can read. You can take them out of Memo whenever you like.
+Back up all your notes and settings, export individual notes as Markdown, or share a note with someone else.
 
 ## Making a backup
 
-Memo keeps your notes in one browser, or in the app, and nowhere else, so this is worth doing now and then.
+Memo stores your notes locally and doesn’t sync them. Make regular backups and keep them somewhere other than the device you use for Memo.
 
 <Steps>
 
-1. **Open the settings**
-   Press <span class="icon i-settings"></span> and find **Backup**.
+1. **Open Settings**
+   Select <span class="icon i-settings"></span> **Settings** and go to **Backup**.
 
-2. **Make a full backup**
-   You get one ZIP file. Keep it somewhere other than this device.
+2. **Select Make a full backup**
+   Save the ZIP file and copy it to a safe location.
 
 </Steps>
 
-The backup has your notes with their labels, colors, dates and attachments, the archive included, and your settings. Deleted notes are left out. If an attached file could not be read, Memo tells you which one was left out. The settings page shows when you last made a backup.
+The ZIP file includes your settings and all active and archived notes, along with their labels, colors, dates, and attachments. It excludes notes in the trash. If Memo can’t read an attachment, it tells you which file it skipped. Check **Last backup** in **Settings** to see when you last backed up your notes.
 
 ## Encrypted backup
 
-Anyone who gets hold of an ordinary backup can read it. An encrypted one opens only with your **key card**, so you can keep it in any cloud, send it to yourself by e-mail or leave it with a friend.
+Anyone with a regular ZIP backup can read your notes. If you plan to store a backup in the cloud, email it to yourself, or leave it with a friend, use an encrypted backup instead.
 
-The key card has a QR code and is made for you by Memo. There is no password to invent or remember.
+To open an encrypted backup, you need the matching **key card**. Memo creates the card with a QR code so you don’t have to remember a password.
 
 <Steps>
 
 1. **Create a key card**
-   Open the settings, find **Encrypted backup** and press <span class="icon i-key-round"></span> **Create a key card**.
+   In **Settings**, go to **Encrypted backup** and select <span class="icon i-key-round"></span> **Create a key card**. If you already have a card from another device, select **Use an existing card** instead.
 
-2. **Print the card**
-   Press <span class="icon i-printer"></span> **Print the card** and keep it with your important documents. Paper does not break together with your device, and nobody can steal it over the internet. If you have no printer, save the card as a picture or as text, or copy its code into a password manager. Then press **I have put it away**.
+2. **Store the card safely**
+   Select <span class="icon i-printer"></span> **Print the card** and keep the printout with your important documents. If you don’t have a printer, use **Export** to save the card as a **Picture** or **Text**, or select **Copy** and paste the code into a password manager. Then select **I’ve stored it safely**.
 
-3. **Save an encrypted backup**
-   You get one file whose name ends with `.memo`. Keep it wherever you like. In the Android app and in Safari you can also press **Share** to send it right away.
+3. **Select Save an encrypted backup**
+   Memo saves a single `.memo` file. In the native Android app and Safari, you can also select **Share** to send it directly.
 
 </Steps>
 
-You make the card once. All later backups use it, and **Show the key card** brings it up again.
+Memo uses the same card for future encrypted backups until you change it. Select **Show the key card** to view or print it again.
 
-::: warning Keep the card apart
-Not only on this device: if you lose it, the card is lost with it. And not next to the backups: whoever has both can read your notes. Without the card nobody can open an encrypted backup, and nobody can make a new card for it.
+::: warning Keep the card separate from your device and backups
+Anyone with both the card and the backup can read your notes. If you lose your device and your only copy of the card, you can’t recover the card or open those backups.
 :::
 
 ### Opening an encrypted backup
 
-[Import](#importing) it like any other file. If this device does not know the card yet, Memo says which one is needed. You can:
+[Import](#importing) the `.memo` file. If this device doesn’t already have the matching card, Memo shows the card number you need. Use one of these options:
 
-- scan the card with the camera
-- choose a file: a picture or a photo of the card, or a text file with its code. On a computer, you can also drop it on the window or paste it
-- type the code, if nothing else works: press **I can only type the code**
+- **Scan with the camera**: Hold the card’s QR code in front of the camera.
+- **Choose a file with the card**: Select an image of the card or a text file containing its code. On a computer, you can also drag the file into the window or paste it.
+- **Enter the code manually**: Type the code printed on the card. Letter case doesn’t matter.
 
 ### Changing the card
 
-**Use a different card** takes one you already have, for example from your other device: one card can open the backups from all of them. **Make a new card** is for when someone else may have seen the old one.
+Select **Use a different card** to switch to a card you already have, such as one from another device. You can use one card across all your devices. If someone else may have seen the code, select **Make a new card**.
 
 ::: danger Old backups need the old card
-The new card does not open the backups made before. That is why Memo asks you to type the number of the current card first. Print the old card before you agree, and keep it for as long as you keep those backups.
+The new card won’t open existing backups. Before you enter the current card number to confirm the change, select **Print the old card**. Keep it for as long as you keep those backups.
 :::
 
-Memo keeps the cards you used before under **Previous cards**, where you can print them again, but only on this device. If you have not made any backup with a card yet, it is replaced without questions.
-
-If you lose the printed card but Memo still works, nothing is lost: choose **Show the key card** and print it again.
+Memo stores previously used cards under **Previous cards** on this device only. You can print them again there. If you haven’t used the current card for a backup yet, Memo replaces it without asking for confirmation.
 
 ## Exporting notes
 
-To take out one note, open it and choose **Export** in the <span class="icon i-ellipsis-vertical"></span> menu at the top. A note without attachments becomes a single `.md` file. With attachments you get a ZIP with the files next to it. To export several, [select them](./organizing#several-notes-at-once) and choose **Export** in the <span class="icon i-ellipsis-vertical"></span> **More actions** menu.
+Open a note and select <span class="icon i-ellipsis-vertical"></span> **More actions** > **Export**. For multiple notes, [select them](./organizing#selecting-multiple-notes) first, then use the same menu.
+
+Memo exports a single note without attachments as a Markdown (`.md`) file. If you export multiple notes or a note with attachments, Memo saves the Markdown files and attachments in a ZIP file.
 
 ## Importing
 
-Press <span class="icon i-file-up"></span> **Import files** under **Backup** in the settings and choose one or more files. While you have no notes, the main screen offers it too.
+In **Settings** under **Backup**, select <span class="icon i-file-up"></span> **Import files**, then select one or more files. If you don’t have any notes yet, you can also select **Or import a backup** on the main screen.
 
-| File | What becomes of it |
+| File | What Memo imports |
 | --- | --- |
-| A backup, or a ZIP or `.md` exported from Memo | The notes return as they were |
-| An encrypted backup (`.memo`) | The same, once you show the key card |
-| Other Markdown and text files | A note or a TODO list; Memo asks if it cannot tell |
-| Pictures, sound and video | A note with the file attached |
+| A ZIP backup or an export from Memo (`.zip` or `.md`) | Notes as they were when you exported them |
+| An encrypted backup (`.memo`) | Notes from the backup once Memo has the matching key card |
+| Other Markdown and text files | A note or a to-do list. Memo asks you to choose if it can’t tell. |
+| Images, audio, and video | A note with the file attached |
 
-With a backup, Memo asks whether to restore the settings too. Colors and labels you already use stay, and nothing gets deleted.
+If the backup includes settings, select **Restore settings** or **Notes only**. Either way, Memo keeps your existing notes, colors, and labels.
 
 <div class="shots">
 <figure>
 <Image src="/screenshots/guide/import-light.png" dark="/screenshots/guide/import-dark.png" alt="Memo asking whether each file should become a note or a list" />
-<figcaption>You decide, for each file or for all of them</figcaption>
+<figcaption>Choose a note type for each file or for all files at once</figcaption>
 </figure>
 </div>
 
-If you choose a Markdown file together with the pictures it uses, Memo puts them back in their places.
+Select a Markdown file and its images together to restore the images in their original positions.
 
-### Importing the same thing twice
+### Importing the same note twice
 
-Nothing gets overwritten:
+Memo doesn’t overwrite existing notes:
 
-- a note you already have is skipped
-- a note that is in the trash comes back out
-- if the note has changed since the export, the imported version is added next to it with "(copy)" in the title
+- If the note is unchanged, Memo skips it.
+- If the note is in the trash, Memo restores it.
+- If the note has changed since you exported it, Memo adds the imported version as a separate note with “(copy)” in the title.
 
 ## Moving to another device
 
-Make a backup on the old device, send the ZIP to the new one and import it there. If you send it by e-mail or through a cloud, better make it an [encrypted](#encrypted-backup) one. This is a copy, not a connection: later changes on one device do not reach the other.
+1. Make a backup on the old device. Use an [encrypted backup](#encrypted-backup) if you plan to transfer it by email or cloud storage.
+2. Transfer the ZIP or `.memo` file to the new device. For a `.memo` file, have the matching key card ready. Keep it separate from the backup.
+3. Import the file on the new device. If Memo asks for the card, scan it, select the card file, or enter its code.
 
-Do the same to change browsers, or to go from the browser to the Android app on the same phone.
+Use the same steps to switch browsers or move from a browser to the native Android app on the same phone. Importing creates a copy. Later changes won’t sync between devices or apps.
 
 ## Sharing
 
-**Share** is in the <span class="icon i-ellipsis-vertical"></span> menu of an open note, and in **More actions** for selected ones. On a phone it opens the usual sharing menu, so you can send the note by message or e-mail. Where there is no such menu, Memo copies the text to the clipboard. The text is Markdown, which many apps understand.
+Open a note or select several notes, then select <span class="icon i-ellipsis-vertical"></span> **More actions** > **Share**. Use your device’s sharing menu to send the notes by message or email. If the menu isn’t available, Memo copies the text to the clipboard as Markdown.
 
-Attachments are included when the system can take them. If it cannot, Memo offers them with **Download files**, so you can attach them to your message yourself.
+Memo includes attachments when your device supports sharing files. Otherwise, select **Download file** or **Download files** and attach them to your message yourself.
 
-**Copy formatted** puts the note on the clipboard as formatted text, to paste into an e-mail or a document: headings, lists, tables and boxes for tasks. Where formatting is not accepted, as in messengers or Notepad, you get tidy plain text without Markdown marks. Photos and recordings are only named; **Download files** gets them.
+Select **Copy formatted** to paste headings, lists, tables, and task checkboxes into an email or document. Apps that don’t support formatting, such as Notepad, get plain text without Markdown syntax. Memo copies only the names of photos and recordings. Download those files separately.

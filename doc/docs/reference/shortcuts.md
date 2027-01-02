@@ -5,13 +5,13 @@ order: 1
 
 # Keyboard and gestures
 
-On a Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd> and <kbd>Option</kbd> instead of <kbd>Alt</kbd>.
+On a Mac, press <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd> and <kbd>Option</kbd> instead of <kbd>Alt</kbd>.
 
-## Everywhere in the editor
+## In both notes and lists
 
 | Keys | Action |
 | --- | --- |
-| <kbd>Ctrl</kbd> + <kbd>S</kbd> | Save now, without waiting |
+| <kbd>Ctrl</kbd> + <kbd>S</kbd> | Save immediately |
 | <kbd>Ctrl</kbd> + <kbd>Z</kbd> | Undo |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> or <kbd>Ctrl</kbd> + <kbd>Y</kbd> | Redo |
 
@@ -22,16 +22,16 @@ On a Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd> and <kbd>Option</kbd> in
 | <kbd>Ctrl</kbd> + <kbd>B</kbd> | Bold |
 | <kbd>Ctrl</kbd> + <kbd>I</kbd> | Italic |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> | Strikethrough |
-| <kbd>Tab</kbd>, <kbd>Shift</kbd> + <kbd>Tab</kbd> | Move a list item in or out |
+| <kbd>Tab</kbd>, <kbd>Shift</kbd> + <kbd>Tab</kbd> | Increase or decrease a list item’s indent |
 
 You can also [format as you type](/guide/notes#formatting-as-you-type).
 
-## In a TODO list
+## In a to-do list
 
 | Keys | Action |
 | --- | --- |
-| <kbd>Enter</kbd> | New task below |
-| <kbd>Tab</kbd>, <kbd>Shift</kbd> + <kbd>Tab</kbd> | Make a subtask, or move it back out |
+| <kbd>Enter</kbd> | Add a task below the current one |
+| <kbd>Tab</kbd>, <kbd>Shift</kbd> + <kbd>Tab</kbd> | Make a task a subtask or move it back one level |
 | <kbd>Alt</kbd> + <kbd>↑</kbd>, <kbd>Alt</kbd> + <kbd>↓</kbd> | Move the task up or down |
 | <kbd>↑</kbd>, <kbd>↓</kbd> | Go to the previous or next task |
 | <kbd>Backspace</kbd> in an empty task | Remove the task |
@@ -40,15 +40,15 @@ You can also [format as you type](/guide/notes#formatting-as-you-type).
 
 | Keys | Action |
 | --- | --- |
-| <kbd>Tab</kbd>, then <kbd>Enter</kbd> | Go to a note and open it |
-| <kbd>Space</kbd> on a note | Start selecting |
-| <kbd>Esc</kbd> | Stop selecting, or close the menu |
+| <kbd>Tab</kbd>, then <kbd>Enter</kbd> | Move focus to a note and open it |
+| <kbd>Space</kbd> on a note | Start selection mode |
+| <kbd>Esc</kbd> | Exit selection mode or close the menu |
 
 ## Touch
 
 | Gesture | Action |
 | --- | --- |
-| Swipe a task right or left | Make a subtask, or move it back out |
-| Drag the <span class="icon i-grip-vertical"></span> handle | Move a task; sideways changes its level |
-| Hold a card for half a second | Start selecting |
-| Swipe the pictures on a card | See the next or previous one |
+| Swipe a task right or left | Make it a subtask or move it back one level |
+| Drag the <span class="icon i-grip-vertical"></span> handle | Move a task up or down, or drag sideways to change its level |
+| Hold a card for half a second | Start selection mode |
+| Swipe an image on a card | Show the next or previous image |

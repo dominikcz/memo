@@ -5,50 +5,48 @@ order: 8
 
 # Privacy and storage
 
-## Where your notes are
+## Where Memo stores your notes
 
-On your device: in the storage of your browser, or in that of the Android app. Memo has no server that could receive them, so there is no account to create and no password to leak. There are no statistics and no ads either.
+Memo stores your notes on your device, either in browser storage or in the native Android app. Memo doesn’t upload notes to a server, require an account, track your activity, or show ads.
 
-## When something does leave the device
+## When data leaves your device
 
-Only in these cases:
+These actions can send data outside Memo:
 
-- **You share or export a note.** That is the point of it. An [encrypted backup](./import-export#encrypted-backup) can be read only by someone who has your key card.
-- **You dictate** and your browser or phone uses an online speech service. Memo asks before the first time. See [Dictation](./media#dictation).
-- **A note contains a picture from the internet,** for example in text you imported. Showing it means downloading it, and that website can see the request.
+- **Sharing or transferring files.** You decide where to send notes and backups. Only someone with the matching key card can open an [encrypted backup](./import-export#encrypted-backup).
+- **Dictating text.** Your browser or phone may send audio to an online speech service. Memo asks for your permission before you first use the service. See [Dictation](./media#dictation).
+- **Viewing an online image.** An imported note may link to an image on a website. When Memo loads the image, the website receives the request.
 
 ## What can delete your notes
 
-There is no other copy, so nothing below can be undone unless you have made [a backup](./import-export#making-a-backup). The same goes for a device that is lost, broken or reset.
+Memo can’t recover notes if you lose, damage, or reset your device or if something clears its storage. Keep [a backup](./import-export#making-a-backup) on another device.
 
 ### In the browser
 
-- Clearing the data of the site, or all browsing data. Programs that clean up a computer or a phone can do it too.
-- Uninstalling the browser, or removing its profile
-- Writing in a private window: everything disappears when you close it
-- A browser that cleans up on its own when space runs out. Safari also does it after seven days of use in which you did not open Memo.
+- Clearing Memo’s site data deletes your notes. Browser cleanup tools can also clear site data.
+- Removing your browser profile or uninstalling the browser can delete its data.
+- In private browsing mode, notes disappear when the private session ends.
+- Browsers may remove site data when storage runs low. Safari may also remove Memo’s data after seven days of Safari use without interacting with Memo.
 
-Memo asks the browser not to do the last one. Some browsers ask you; say yes. The others decide by themselves, and are more willing once Memo is [installed](./getting-started#install-it-like-an-app). In the settings, under **Backup**, you can see whether yours agreed.
+Memo requests persistent storage to protect your notes when space runs low. If your browser asks, allow it. Other browsers decide automatically and may be more likely to grant the request if you [install Memo](./getting-started#installing-memo-from-your-browser). Check **Settings** > **Backup** to see whether your browser granted the request. Persistent storage won’t protect your notes if you clear site data yourself.
 
-Notes also belong to the address you opened Memo at. If Memo moves to another one, they stay behind: make a backup at the old address and import it at the new one.
+Your browser stores notes separately for each site. If Memo moves to a different domain, port, or protocol, make a backup at the old address and import it at the new one.
 
 ### Installed from the browser
 
-- **On a computer and on Android** it is the same browser underneath, with the same notes. Everything above applies, even though Memo has its own icon.
-- **When you uninstall it,** the browser may offer to delete the data of Memo as well. That means your notes.
-- **On an iPhone or iPad** the installed Memo keeps its notes apart from Safari. Safari's rule of seven days does not apply to it, but removing it from the phone deletes its notes.
+- **On computers and Android**, the installed web app usually shares storage with the browser profile you installed it from. Clearing site data removes the notes from both places. If the browser offers to clear site data when you uninstall the web app, keep the data to retain your notes.
+- **On iPhone and iPad**, the installed web app stores notes separately from Safari. Safari’s seven-day limit doesn’t apply to the installed app. Deleting the installed app deletes its notes, but not the notes in Safari.
 
 ### Android app
 
-- Uninstalling the app
-- Clearing its data in the settings of the phone. Clearing the cache alone is harmless.
+Uninstalling the native Android app or clearing its data in your phone’s settings deletes its notes. Clearing only the app’s cache or your browser’s data doesn’t affect them. Android won’t delete the app’s notes to free up space.
 
-Clearing the data of a browser does not affect the app, and the system does not delete its notes to free space. They are deliberately left out of the backup in your Google account. When you set up a new phone by copying from the old one, they can come along on Android 12 or newer, but make a backup first rather than count on it.
+Memo excludes notes from Google Account backups. On Android 12 or later, a direct transfer from your old phone to a new one may include notes. Make a backup first in case it doesn’t.
 
-## Who else can see them
+## Who can read your notes
 
-Anyone who can use your browser or your unlocked phone can open Memo. It has no password of its own, so on a shared computer use separate accounts. They can also see your key card in the settings.
+Memo doesn’t have a separate password. Anyone with access to your browser profile or unlocked phone can read your notes and view your key card in **Settings**. Use separate user accounts on shared computers.
 
 ## Two tabs, one note
 
-This is about the web version. Tabs do not talk to each other. If you edit the same note in two of them, the one saved last wins. Stick to one.
+Edit a note in only one browser tab at a time. Tabs don’t sync edits. If you edit the same note in two tabs, the last save overwrites the other tab’s changes.

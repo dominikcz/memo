@@ -5,28 +5,28 @@ order: 6
 
 # Archiwum i kosz
 
-Notatkę można usunąć z oczu na dwa sposoby. Archiwum jest na rzeczy, które chcesz zachować; kosz na te, których raczej nie.
+Jeśli chcesz zachować notatkę poza widokiem **Notatki**, przenieś ją do archiwum. Jeśli już jej nie potrzebujesz, przenieś ją do kosza.
 
 ## Archiwizowanie {#archiving}
 
-Otwórz notatkę i wybierz **Archiwizuj** w menu <span class="icon i-ellipsis-vertical"></span> u góry. Możesz też [zaznaczyć kilka](./organizing#several-notes-at-once) i nacisnąć u góry <span class="icon i-archive"></span> **Archiwizuj**.
+Otwórz notatkę i wybierz **Archiwizuj** w menu <span class="icon i-ellipsis-vertical"></span> **Więcej czynności** u góry. Możesz też [zaznaczyć kilka notatek](./organizing#selecting-multiple-notes) i wybrać na pasku <span class="icon i-archive"></span> **Archiwizuj**.
 
-Notatka w archiwum niczym się nie różni, jest tylko w widoku **Archiwum**. Zmiana zdania? Naciśnij **Cofnij** w komunikacie, który się pojawi. Później otwórz notatkę i naciśnij u góry **Przywróć z archiwum**.
+Zarchiwizowaną notatkę znajdziesz w widoku **Archiwum**. Przez 10 sekund możesz wybrać **Cofnij** w komunikacie. Później otwórz notatkę i wybierz **Przywróć z archiwum**.
 
 ## Usuwanie {#deleting}
 
-**Usuń** jest w tych samych miejscach. Notatka trafia do kosza razem ze wszystkim, co do niej dołączono.
+W tym samym menu lub na pasku wybierz **Usuń**. Domyślnie notatka trafia do kosza razem z załącznikami.
 
-To nie ta notatka? Naciśnij **Cofnij** w komunikacie, który jest widoczny przez dziesięć sekund. Później przełącz się na widok **Kosz**, otwórz notatkę i naciśnij **Przywróć**.
+Przez 10 sekund możesz wybrać **Cofnij** w komunikacie. Później przejdź do widoku **Kosz**, otwórz notatkę i wybierz **Przywróć**.
 
 ## Opróżnianie kosza {#emptying-the-trash}
 
-Kosz nie opróżnia się sam, chyba że o to poprosisz. W [ustawieniach](./settings#deleting) możesz:
+Domyślnie notatki pozostają w koszu, dopóki ich nie usuniesz. W [ustawieniach](./settings#deleting) możesz:
 
-- kazać usuwać notatki na dobre po wybranej liczbie dni
-- opróżnić kosz od razu
-- zrezygnować z kosza, żeby notatki były usuwane natychmiast
+- włączyć opcję **Opróżniaj kosz automatycznie** i podać liczbę dni
+- wybrać **Opróżnij kosz**, aby usunąć całą zawartość kosza
+- wybrać **Usuwaj od razu**, aby pomijać kosz
 
-::: danger Dziesięć sekund, a potem nie ma odwrotu
-Gdy notatka zniknie z kosza, a komunikat z przyciskiem **Cofnij** się schowa, przepada ona razem ze zdjęciami i nagraniami, które Memo dla niej trzymało. Automatycznego opróżniania kosza w tle nie można cofnąć. Pliki na urządzeniu, które były tylko połączone, pozostają nietknięte.
+::: danger Trwałe usuwanie
+Po ręcznym usunięciu notatek na stałe masz 10 sekund na wybranie **Cofnij**. Automatycznego opróżniania kosza w tle nie można cofnąć. Memo usuwa też zapisane w aplikacji załączniki, których nie używają inne notatki. Nie usuwa oryginalnych plików, do których zapisano tylko odwołania.
 :::

@@ -268,7 +268,7 @@ test.describe('Dictation', () => {
 			};
 			Object.assign(window, { SpeechRecognition: fake, webkitSpeechRecognition: fake });
 		});
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		const field = page.getByRole('textbox', { name: 'Task', exact: true });
 		await field.fill('Said:');
 		await button(page, 'Dictate').click();
@@ -294,7 +294,7 @@ test.describe('Dictation', () => {
 
 		// One the browser does not know is given up, and the one before comes back.
 		await language.selectOption('ca-ES');
-		await expect(errorMessages(page)).toContainText('does not support the chosen language (ca-ES)');
+		await expect(errorMessages(page)).toContainText('Speech recognition isn’t available for ca-ES');
 		await expect(panel).toHaveCount(0);
 		await button(page, 'Dictate').click();
 		await expect(language).toHaveValue('pl-PL');
@@ -313,8 +313,8 @@ test.describe('Dictation', () => {
 	});
 
 	for (const [state, advice] of [
-		['granted', 'The speech service of your phone is not allowed to use the microphone'],
-		['denied', 'find your browser among the apps']
+		['granted', 'Your phone’s speech service can’t use the microphone'],
+		['denied', 'allow your browser to use the microphone']
 	]) {
 		test(`on a phone says who may not use the microphone (${state} to the page)`, async ({
 			page
@@ -345,7 +345,7 @@ test.describe('Dictation', () => {
 
 	test('adds the phrase to the TODO item being edited', async ({ page }) => {
 		await fakeSpeech(page);
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		const field = page.getByRole('textbox', { name: 'Task', exact: true });
 		await field.fill('Shop:');
 		await field.focus();
@@ -374,7 +374,7 @@ test.describe('Dictation', () => {
 
 	test('replaces the text selected in a TODO item and goes on from there', async ({ page }) => {
 		await fakeSpeech(page);
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		const field = page.getByRole('textbox', { name: 'Task', exact: true });
 		await field.fill('call mom today');
 		// A double click on Windows takes the space after the word with it.
@@ -425,7 +425,7 @@ test.describe('Dictation', () => {
 		await answer(page, 'Continue');
 
 		const panel = page.getByRole('region', { name: 'Dictation' });
-		await expect(panel).toContainText('Hearing you…');
+		await expect(panel).toContainText('Speech detected…');
 		await expect(panel).toContainText('buy');
 		await expect(editor(page)).toHaveText('');
 		await page.evaluate(() => (window as unknown as { endDictation(): void }).endDictation());
@@ -479,7 +479,7 @@ test.describe('Dictation', () => {
 
 		await clickIn(editor(page));
 		await button(page, 'Dictate').click();
-		await expect(errorMessages(page)).toContainText('This browser cannot recognize speech.');
+		await expect(errorMessages(page)).toContainText('This browser can’t recognize speech.');
 		await expect(page.getByRole('region', { name: 'Dictation' })).toHaveCount(0);
 		// The microphone of an on-screen keyboard types where the cursor is.
 		await page.keyboard.type('typed at once');
@@ -714,7 +714,7 @@ test.describe('TODO media', () => {
 
 	test('photos and recordings sit above the list, outside of the items', async ({ page }) => {
 		await page.addInitScript(() => delete window.showOpenFilePicker);
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		await title(page).fill('Trip');
 		await page.getByRole('textbox', { name: 'Task', exact: true }).fill('pack');
 		const media = page.getByRole('list', { name: 'Media' });
@@ -775,7 +775,7 @@ test.describe('TODO media', () => {
 		page
 	}) => {
 		await page.addInitScript(() => delete window.showOpenFilePicker);
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		const media = page.getByRole('list', { name: 'Media' });
 		await choose(page, 'Add photo', 'dot.png', 'image/png');
 		await expect(media.getByRole('listitem')).toHaveCount(1);
@@ -805,7 +805,7 @@ test.describe('TODO media', () => {
 
 	test('a removed photo can be brought back with undo after it was saved', async ({ page }) => {
 		await page.addInitScript(() => delete window.showOpenFilePicker);
-		await startNote(page, 'TODO list');
+		await startNote(page, 'To-do list');
 		const media = page.getByRole('list', { name: 'Media' });
 		await choose(page, 'Add photo', 'dot.png', 'image/png');
 		await expect.poll(async () => (await storedNotes(page))[0]?.body).toContain('dot');

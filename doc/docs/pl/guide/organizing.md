@@ -5,55 +5,55 @@ order: 5
 
 # Porządkowanie notatek
 
-Przy dziesięciu notatkach nic z tego nie jest potrzebne. Przy stu dobrze, że to jest.
+Etykiety, kolory i gwiazdki pomagają porządkować notatki. Aby znaleźć konkretną notatkę, wybierz widok, użyj filtra lub wpisz szukany tekst.
 
-## Etykiety, kolor i ważność {#labels-color-and-importance}
+## Etykiety, kolor i ważność {#labels-colors-and-stars}
 
-Otwórz notatkę i naciśnij **Zaawansowane** pod tekstem. Czynności takie jak udostępnianie czy usuwanie są w menu <span class="icon i-ellipsis-vertical"></span> u góry.
+Otwórz notatkę i wybierz **Zaawansowane** pod tekstem. Opcje udostępniania i usuwania znajdziesz w menu <span class="icon i-ellipsis-vertical"></span> **Więcej czynności** u góry.
 
 <div class="shots">
 <figure>
 <Image src="/screenshots/pl/guide/advanced-light.png" dark="/screenshots/pl/guide/advanced-dark.png" alt="Sekcja Zaawansowane z etykietami, kolorami i terminem" />
-<figcaption>Wszystko o notatce, pod jej tekstem</figcaption>
+<figcaption>Ustawienia notatki pod jej treścią</figcaption>
 </figure>
 <figure>
 <Image src="/screenshots/pl/guide/views-light.png" dark="/screenshots/pl/guide/views-dark.png" alt="Menu widoków" />
-<figcaption>Pięć widoków, jedno menu</figcaption>
+<figcaption>Menu wyboru widoku</figcaption>
 </figure>
 </div>
 
-- **Etykiety** to dowolne słowa, ile chcesz na notatkę. Wybierz używaną już etykietę albo wpisz nową.
-- **Kolor** oznacza kartę, żeby rzucała się w oczy. Własny kolor dodasz w tym samym miejscu.
+- **Etykiety**: wybierz istniejącą etykietę albo wpisz nową. Do jednej notatki możesz dodać wiele etykiet.
+- **Kolor** wyróżnia kartę notatki. Możesz też dodać własny kolor.
 - **Ważna notatka** dodaje gwiazdkę i umieszcza notatkę w widoku **Ważne**.
-- **Przypomnienie** nadaje notatce datę. Zobacz [Terminy](./todo-lists#due-dates).
+- **Przypomnienie** pozwala ustawić termin dla całej notatki. Zobacz [Terminy](./todo-lists#due-dates).
 
-Aby oznaczyć wiele notatek naraz, najpierw [je zaznacz](#several-notes-at-once).
+Aby oznaczyć wiele notatek naraz, najpierw [je zaznacz](#selecting-multiple-notes).
 
 ## Widoki {#views}
 
-Menu obok wyszukiwarki przełącza między pięcioma widokami:
+W menu obok wyszukiwarki wybierz jeden z pięciu widoków:
 
 | Widok | Co w nim jest |
 | --- | --- |
 | <span class="icon i-notebook"></span> **Notatki** | Wszystko poza archiwum i koszem |
-| <span class="icon i-star"></span> **Ważne** | Notatki z gwiazdką oraz te z niewykonanym zadaniem z gwiazdką |
-| <span class="icon i-bell"></span> **Przypomnienia** | Notatki z terminem lub z niewykonanym zadaniem, które go ma, także po terminie |
-| <span class="icon i-archive"></span> **Archiwum** | Notatki odłożone na bok |
+| <span class="icon i-star"></span> **Ważne** | Ważne notatki oraz notatki z ważnymi zadaniami do wykonania |
+| <span class="icon i-bell"></span> **Przypomnienia** | Notatki z terminem dla całej notatki lub niewykonanego zadania, także po upływie terminu |
+| <span class="icon i-archive"></span> **Archiwum** | Zarchiwizowane notatki |
 | <span class="icon i-trash-2"></span> **Kosz** | Usunięte notatki |
 
-Memo otwiera się z widokiem **Notatki**. Jeśli najczęściej zaglądasz do **Ważnych**, ustaw je jako domyślne w [ustawieniach](./settings#main-screen).
+Domyślnie Memo otwiera widok **Notatki**. W [ustawieniach](./settings#main-screen) możesz wybrać inny widok domyślny, np. **Ważne**.
 
 ## Wyszukiwanie {#search}
 
-Pisz w polu u góry. Memo przeszukuje tytuły, tekst i etykiety i pokazuje notatki, które zawierają wszystkie wpisane słowa. Wielkie litery i polskie znaki nie mają znaczenia: `zolw` znajdzie `Żółw`.
+Wpisz szukane słowa w polu u góry. Memo przeszukuje tytuły, treść i etykiety. Pokazuje tylko notatki zawierające wszystkie podane słowa. Wielkość liter i polskie znaki nie mają znaczenia: po wpisaniu `zolw` znajdziesz `Żółw`.
 
 Wyszukiwanie obejmuje tylko widok, w którym jesteś. Aby znaleźć notatkę z archiwum, przełącz się najpierw na **Archiwum**.
 
 ## Filtrowanie po etykiecie {#filtering-by-label}
 
-Gdy notatki mają etykiety, pod wyszukiwarką pojawia się ich rząd. Naciśnij jedną, aby zobaczyć tylko jej notatki; naciśnij drugą, aby dodać także jej notatki. **Bez etykiety** pokazuje to, co jeszcze czeka na posortowanie, a **Wszystkie** czyści wybór.
+Wybierz etykietę pod wyszukiwarką, aby zobaczyć oznaczone nią notatki. Jeśli wybierzesz kilka etykiet, zobaczysz notatki z co najmniej jedną z nich. Opcja **Bez etykiety** pokazuje notatki bez etykiet, a **Wszystkie** usuwa filtr.
 
-## Kilka notatek naraz {#several-notes-at-once}
+## Kilka notatek naraz {#selecting-multiple-notes}
 
 <div class="shots">
 <figure>
@@ -62,13 +62,15 @@ Gdy notatki mają etykiety, pod wyszukiwarką pojawia się ich rząd. Naciśnij 
 </figure>
 </div>
 
-Przytrzymaj kartę przez pół sekundy albo naciśnij <kbd>spację</kbd>, gdy karta jest aktywna. Potem dotknij pozostałych, które chcesz zaznaczyć.
+Przytrzymaj kartę przez pół sekundy albo naciśnij <kbd>spację</kbd>, gdy karta jest aktywna. Następnie wybierz pozostałe karty.
 
-Pasek u góry pozwala je zarchiwizować lub usunąć. Menu <span class="icon i-ellipsis-vertical"></span> **Więcej czynności** dodaje etykiety, udostępnia, kopiuje jako sformatowany tekst, eksportuje i duplikuje. <span class="icon i-list-checks"></span> **Zaznacz wszystkie** obejmuje wszystko, co jest na ekranie, a <span class="icon i-x"></span>, <kbd>Esc</kbd> lub **Wstecz** kończy zaznaczanie.
+Na pasku u góry możesz zarchiwizować lub usunąć zaznaczone notatki. W menu <span class="icon i-ellipsis-vertical"></span> **Więcej czynności** znajdziesz opcje **Dodaj etykiety**, **Udostępnij**, **Kopiuj sformatowane**, **Eksportuj** i **Duplikuj**.
 
-## Porządki w etykietach i kolorach {#tidying-up-labels-and-colors}
+Wybierz <span class="icon i-list-checks"></span> **Zaznacz wszystkie**, aby zaznaczyć wszystkie widoczne notatki. Aby zakończyć zaznaczanie, wybierz <span class="icon i-x"></span> **Zakończ zaznaczanie** lub **Wstecz** albo naciśnij <kbd>Esc</kbd>.
 
-Wejdź do **Ustawień** i znajdź **Etykiety i kolory**.
+## Porządki w etykietach i kolorach {#managing-labels-and-colors}
+
+Wybierz **Ustawienia**, a następnie **Etykiety i kolory**.
 
 <div class="shots wide">
 <figure>
@@ -76,10 +78,10 @@ Wejdź do **Ustawień** i znajdź **Etykiety i kolory**.
 </figure>
 </div>
 
-- **Dodaj etykietę** formularzem pod listą **albo kolor** przyciskiem **+** za kropkami.
-- **Zmień nazwę etykiety**, edytując ją. Po potwierdzeniu zmieni się w każdej notatce, także w archiwum i w koszu. Jeśli podasz nazwę, która już istnieje, obie etykiety połączą się w jedną.
-- **Usuń etykietę**, a notatki zostaną, tylko bez niej.
-- **Zmień kolor:** naciśnij jego kropkę i wybierz gotowy odcień albo dobierz własny. Oznaczone nim notatki zmienią się razem z nim.
-- **Usuń kolor** przyciskiem pod odcieniami. Notatki, które go miały, będą bez koloru.
+- Aby dodać etykietę, użyj formularza pod listą. Aby dodać kolor, wybierz **+** obok palety.
+- Edytuj nazwę etykiety i wybierz **Zmień nazwę**. Zmiana obejmie wszystkie notatki, także w archiwum i koszu. Jeśli podasz istniejącą nazwę, wybierz **Scal**, aby połączyć etykiety.
+- Usunięcie etykiety nie usuwa oznaczonych nią notatek.
+- Aby zmienić kolor, wybierz go w palecie i wskaż gotowy odcień albo dobierz własny. Zmiana obejmie wszystkie notatki oznaczone tym kolorem.
+- Aby usunąć kolor, wybierz przycisk pod odcieniami. Notatki oznaczone tym kolorem stracą oznaczenie.
 
-Zmiana nazwy lub usunięcie to była pomyłka? Naciśnij **Cofnij** w komunikacie, który się pojawi. Jest widoczny przez dziesięć sekund, a dłużej, gdy trzymasz nad nim wskaźnik.
+Aby cofnąć zmianę nazwy lub usunięcie, wybierz **Cofnij** w komunikacie. Komunikat jest widoczny przez 10 sekund. Jeśli zatrzymasz nad nim wskaźnik, pozostanie widoczny dłużej.

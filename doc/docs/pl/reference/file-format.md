@@ -5,11 +5,11 @@ order: 3
 
 # Format plików
 
-Do używania Memo ta strona nie jest potrzebna. Jest dla ciekawych i dla tych, którzy chcą otwierać wyeksportowane notatki w innych programach albo przygotować pliki do importu.
+Ten opis pomoże Ci otworzyć wyeksportowane notatki w innych programach lub przygotować pliki do importu w Memo.
 
 ## Notatka {#a-note}
 
-Wyeksportowana notatka to plik Markdown. Tytuł jest pierwszym nagłówkiem, a to, czego Markdown nie potrafi zapisać, jest w bloku na początku, zwanym front matter:
+Memo eksportuje notatkę do pliku Markdown. Pierwszy nagłówek zawiera tytuł. Na początku pliku, przed tytułem, znajduje się blok metadanych (front matter):
 
 ```md
 ---
@@ -32,21 +32,21 @@ Domek jest zarezerwowany od **piątku**.
 
 | Wpis | Znaczenie |
 | --- | --- |
-| `labels` | Etykiety; `tags` z innych aplikacji też są odczytywane |
-| `color` | Odcień koloru; starsze pliki, z nazwą w tym miejscu i `colorValue`, też są odczytywane |
+| `labels` | Etykiety. Memo odczytuje też pole `tags` z innych aplikacji |
+| `color` | Kolor notatki. Memo odczytuje też starsze pliki z nazwą koloru w tym polu i wartością w `colorValue` |
 | `important` | Notatka ma gwiazdkę |
-| `remind` | Termin, w czasie lokalnym |
+| `remind` | Termin w czasie lokalnym |
 | `type` | `note` (notatka) lub `todo` (lista zadań) |
-| `id`, `updated` | Po nich Memo poznaje notatkę, którą już ma |
-| `created` | Kiedy notatka powstała |
+| `id`, `updated` | Identyfikator i czas ostatniej zmiany. Memo używa tych pól do rozpoznawania istniejących notatek |
+| `created` | Data i godzina utworzenia notatki |
 | `archived` | Notatka była w archiwum |
-| `media` | Rodzaje dołączonych plików, gdy nie mówią o nich nazwy |
+| `media` | Rodzaje załączników, jeśli nie wynikają z nazw plików |
 
-Przy imporcie żaden z nich nie jest wymagany. Wpisy, których Memo nie zna, zostają w notatce jako blok kodu, więc nic nie ginie.
+Przy imporcie wszystkie pola są opcjonalne. Memo zachowuje nierozpoznane wpisy w notatce jako blok kodu.
 
-## Lista zadań {#a-todo-list}
+## Lista zadań {#a-to-do-list}
 
-Najpierw są zdjęcia i nagrania, potem zadania:
+W pliku listy zadań zdjęcia i nagrania poprzedzają zadania:
 
 ```md
 - [ ] ★ Złożyć wniosek [remind:2027-01-15 09:30]
@@ -56,11 +56,11 @@ Najpierw są zdjęcia i nagrania, potem zadania:
 
 - `★` na początku oznacza ważne zadanie
 - `[remind:…]` to termin
-- `[done:…]` to chwila wykonania zadania
-- dwie spacje na początku wiersza robią podzadanie
+- `[done:…]` to data i godzina wykonania zadania
+- dwie spacje na początku wiersza oznaczają podzadanie
 
-Plik z nagłówkiem, pod którym są same zadania, jest importowany jako lista zadań bez pytania.
+Jeśli pod nagłówkiem są tylko zadania, Memo automatycznie importuje plik jako listę zadań.
 
 ## Plik ZIP {#the-zip-file}
 
-Jeden plik `.md` na każdą notatkę i folder `media` z załącznikami.
+Archiwum ZIP zawiera osobny plik `.md` dla każdej notatki oraz folder `media` z załącznikami.
