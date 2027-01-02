@@ -26,6 +26,8 @@ On a host, the contents of `build/` must be available under `/memo/`. The app is
 
 Other servers need the same rules by hand, for the app and again for the documentation in `doc/`. The service worker (offline support) works only in the build, over HTTPS or on `localhost`; it leaves the documentation to the server, so the documentation is not available offline. **Help** in the settings links to it; the link works only where both are deployed, not in `npm run dev` or `npm run preview`.
 
+After every push to `main`, [pages.yml](.github/workflows/pages.yml) runs `npm run build` and publishes the result at <https://dominikcz.github.io/memo/>. GitHub Pages cannot rewrite addresses; it shows `404.html` for those without a file. So the workflow sets `SPA_FALLBACK=404.html`, which names the page of the app so, and adds an `index.html` for the main page. The app then works at all of its addresses, though with the status 404. The documentation keeps its `200.html`, and [build-docs.js](build-docs.js) copies it to the address of each of its pages. All sites of `dominikcz.github.io` share one origin, so they could read the notes and key cards kept there.
+
 The end of the settings shows the version from `package.json`, in a build followed by the commit it was made from (`v0.9.3@1a2b3c4`).
 
 ## Android app

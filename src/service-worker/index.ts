@@ -7,8 +7,9 @@ import { DOCS_DIR } from '../../base-path.js';
 // Other apps may share the origin. The colon keeps names like `dominikcz/memo-other` out.
 const CACHE_PREFIX = 'dominikcz/memo:';
 const CACHE = `${CACHE_PREFIX}${version}`;
-/** The one page of the app, for every address. */
-const FALLBACK = new URL('200.html', self.location.href).pathname;
+/** The one page of the app, for every address. Its name is defined in `vite.config.ts`. */
+declare const __SPA_FALLBACK__: string;
+const FALLBACK = new URL(__SPA_FALLBACK__, self.location.href).pathname;
 /** The documentation is a site of its own, although it lies inside the app. */
 const DOCS = new URL(DOCS_DIR, self.location.href).pathname;
 

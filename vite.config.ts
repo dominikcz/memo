@@ -10,13 +10,19 @@ import { licenses } from './licenses.ts';
 import packageInfo from './package.json' with { type: 'json' };
 import { withServerRules } from './server-rules.ts';
 
+/**
+ * The name of the one page of the site, which answers every address. A server with rules takes
+ * any name; GitHub Pages has no rules and shows `404.html`, so its workflow sets that.
+ */
+const FALLBACK = process.env.SPA_FALLBACK || '200.html';
+
 /** `vite preview` serves SvelteKit's output, which lacks the adapter's fallback page. */
 const previewFallback: Plugin = {
 	name: 'preview-fallback',
 	configurePreviewServer(server) {
-		server.middlewares.use(`${BASE_PATH}/200.html`, (_request, response) => {
+		server.middlewares.use(`${BASE_PATH}/${FALLBACK}`, (_request, response) => {
 			response.setHeader('Content-Type', 'text/html');
-			createReadStream('build/200.html').pipe(response);
+			createReadStream(`build/${FALLBACK}`).pipe(response);
 		});
 	}
 };
@@ -45,9 +51,9 @@ const appVersion: Plugin = {
 /** The site, with the rules for its server. */
 const site = {
 	// The fallback serves routes with ids that cannot be generated at build time.
-	adapter: withServerRules(adapter({ pages: 'build', fallback: '200.html' }), 'build', {
+	adapter: withServerRules(adapter({ pages: 'build', fallback: FALLBACK }), 'build', {
 		base: BASE_PATH,
-		fallback: '200.html',
+		fallback: FALLBACK,
 		files: '_app'
 	}),
 	paths: { base: BASE_PATH } as const
@@ -60,6 +66,8 @@ const phoneApp = {
 };
 
 export default defineConfig(({ mode }) => ({
+	// For the service worker, which keeps this page for offline use.
+	define: { __SPA_FALLBACK__: JSON.stringify(FALLBACK) },
 	plugins: [
 		paraglideVitePlugin({ project: './project.inlang' }),
 		appVersion,
