@@ -38,11 +38,17 @@
 </script>
 
 {#snippet picture(src: string)}
-	<img {src} alt={name} loading={href ? 'lazy' : undefined} />
+	<!-- On a card neither can be dragged: Android would start it in place of a long press. -->
+	<img
+		{src}
+		alt={name}
+		loading={href ? 'lazy' : undefined}
+		draggable={href ? 'false' : undefined}
+	/>
 	{#if href}
 		<!-- A layer of its own, so that the carousel can keep it clear of its navigation. -->
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-		<a class="open" {href} tabindex="-1" aria-label={m['card.open']()}></a>
+		<a class="open" {href} tabindex="-1" draggable="false" aria-label={m['card.open']()}></a>
 	{/if}
 {/snippet}
 

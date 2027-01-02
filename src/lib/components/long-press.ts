@@ -26,9 +26,11 @@ export const longPress =
 		};
 		/** A hold need not end with a click; the next action of the user is left alone. */
 		const release = () => {
+			fired = false;
 			removeEventListener('click', swallow, true);
 			removeEventListener('pointerdown', release, true);
 			removeEventListener('keydown', release, true);
+			removeEventListener('popstate', release);
 		};
 		const fire = () => {
 			cancel();
@@ -36,16 +38,16 @@ export const longPress =
 			addEventListener('click', swallow, true);
 			addEventListener('pointerdown', release, true);
 			addEventListener('keydown', release, true);
+			addEventListener('popstate', release);
 			onpress();
 		};
+		/** While notes are being selected, a card is a checkbox and needs no holding. */
+		const onCheckbox = (event: Event) => !!(event.target as Element).closest('[role="checkbox"]');
 
 		const listeners = {
 			pointerdown(event: PointerEvent) {
 				fired = false;
-				// Players keep what happens on their own controls, so a hold there is theirs. While
-				// notes are being selected, a card is a checkbox and needs no holding.
-				const checkbox = (event.target as Element).closest('[role="checkbox"]');
-				if (!event.isPrimary || event.button !== 0 || checkbox) return;
+				if (!event.isPrimary || event.button !== 0 || onCheckbox(event)) return;
 				start = { x: event.clientX, y: event.clientY };
 				timer = setTimeout(fire, DELAY);
 			},
@@ -56,9 +58,13 @@ export const longPress =
 			pointerup: cancel,
 			pointercancel: cancel,
 			pointerleave: cancel,
-			/** Touch screens report a long press as a request for the context menu. */
-			contextmenu(event: Event) {
-				if (timer !== undefined) fire();
+			/**
+			 * Touch screens report a long press as a request for the context menu. From the controls
+			 * of a player nothing else comes: it keeps the rest to itself.
+			 */
+			contextmenu(event: PointerEvent) {
+				const held = event.pointerType === 'touch' && !onCheckbox(event);
+				if (!fired && (timer !== undefined || held)) fire();
 				if (fired) event.preventDefault();
 			}
 		};

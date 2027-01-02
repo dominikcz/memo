@@ -102,6 +102,49 @@ test.describe('Selecting several notes', () => {
 		await expect(next).toBeHidden();
 	});
 
+	test('a long press works on a picture, and by touch on the controls of a player', async ({
+		page
+	}) => {
+		await seed(page, [
+			{ title: 'Photo', body: '![dot](memo://attachments/photo)' },
+			{ title: 'Sound', body: '[voice.weba](memo://attachments/voice)' }
+		]);
+		const dot =
+			'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+		await seedAttachment(page, 'photo', 'dot.png', 'image/png', Buffer.from(dot, 'base64'));
+		const recording = await readFile('e2e/fixtures/firefox.webm');
+		await seedAttachment(page, 'voice', 'voice.weba', 'audio/webm', recording);
+		await page.reload();
+
+		// A hand is never quite still, and a link that can be dragged would be dragged.
+		const box = (await page.getByRole('img', { name: 'dot' }).boundingBox())!;
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await page.mouse.down();
+		await page.mouse.move(box.x + box.width / 2 + 7, box.y + box.height / 2, { steps: 7 });
+		await expect(check(page, 'Photo')).toHaveAttribute('aria-checked', 'true');
+		await page.mouse.up();
+		await page.goBack();
+		await expect(selectionBar(page)).toHaveCount(0);
+
+		// This is all that Android tells about a hold on the controls.
+		const holdPlayer = () =>
+			page.locator('audio').evaluate((player) =>
+				player.dispatchEvent(
+					new PointerEvent('contextmenu', {
+						bubbles: true,
+						cancelable: true,
+						pointerType: 'touch'
+					})
+				)
+			);
+		for (let time = 0; time < 2; time++) {
+			await holdPlayer();
+			await expect(check(page, 'Sound')).toHaveAttribute('aria-checked', 'true');
+			await page.goBack();
+			await expect(selectionBar(page)).toHaveCount(0);
+		}
+	});
+
 	test('the Space key starts selecting and Escape stops', async ({ page }) => {
 		await seed(page, notes);
 		await card(page, 'Beta').focus();
