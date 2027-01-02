@@ -218,11 +218,11 @@ test.describe('Encrypted backup', () => {
 					const data = new DataTransfer();
 					data.items.add(new File([content], 'card.txt', { type: 'text/plain' }));
 					const options = { bubbles: true, cancelable: true };
-					dialog.dispatchEvent(
-						type === 'paste'
-							? new ClipboardEvent('paste', { ...options, clipboardData: data })
-							: new DragEvent('drop', { ...options, dataTransfer: data })
-					);
+					// Firefox empties the data given to a paste event made by a script, not by the user.
+					const paste = new ClipboardEvent('paste', options);
+					Object.defineProperty(paste, 'clipboardData', { value: data });
+					const drop = new DragEvent('drop', { ...options, dataTransfer: data });
+					dialog.dispatchEvent(type === 'paste' ? paste : drop);
 				},
 				[type, content]
 			);
