@@ -90,14 +90,17 @@ Android won’t install an update signed with a different key. Before switching 
 
 The [release workflow](.github/workflows/release.yml) builds an unsigned APK for [GitHub Releases](https://github.com/dominikcz/memo/releases). The author signs the APK locally so the signing key stays off GitHub.
 
-1. Set the version with `npm version 1.2.3 --no-git-tag-version` and commit the change. Create the tag with `git tag v1.2.3`, then run `git push origin main v1.2.3`. The build fails if the tag doesn’t match the version in `package.json`.
-2. Open the workflow summary to find the unsigned APK and the draft release. Download the APK.
-3. Run `npm run sign:app -- path/to/memo-1.2.3-unsigned.apk`. The [signing script](sign-apk.js) prompts for the password and writes `memo-1.2.3.apk` alongside the unsigned file.
-4. Attach `memo-1.2.3.apk` to the draft, describe the changes, and publish the release.
+1. Set the version with `npm version 1.2.3 --no-git-tag-version`, commit the change, and push it to `main`.
+2. Run `npm run release`. The [release script](release.ts) lists the changes, pushes the tag `v1.2.3` after you confirm, and waits for the build. It then downloads the APK, signs it, and adds `memo-1.2.3.apk` to the draft release. The signing tool prompts for the password.
+3. Describe the changes in the draft and publish it.
 
-Running the workflow manually checks the build without creating a release.
+If the script stops, run it again to continue the same release. If the build itself needs a fix, release it as the next version.
 
-The author uses one signing key for all apps. The script reads the keystore from `~/.android/release.p12` or the path in `ANDROID_KEYSTORE`. Generate the key only once:
+The script requires the [GitHub CLI](https://cli.github.com), signed in with `gh auth login`. It uploads only an APK signed with the key whose SHA-256 fingerprint is in `release-key.sha256`. The fingerprint isn’t secret.
+
+Running the workflow manually checks the build without creating a release. To sign an APK without releasing it, run `npm run sign:app -- path/to/memo-1.2.3-unsigned.apk`. The [signing script](sign-apk.js) writes the signed file alongside the original.
+
+The author uses one signing key for all apps. The scripts read the keystore from `~/.android/release.p12` or the path in `ANDROID_KEYSTORE`. Generate the key only once:
 
 ```sh
 keytool -genkeypair -storetype PKCS12 -keystore release.p12 -alias release -keyalg RSA -keysize 4096 -validity 18250 -dname "CN=Dominik Czechowski"

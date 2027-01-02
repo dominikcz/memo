@@ -14,6 +14,7 @@
 		"build:app": "vite build --mode app && cap sync android",
 		"run:android": "npm run build:app && cap run android",
 		"sign:app": "node sign-apk.js",
+		"release": "node release.ts",
 		"preview": "vite preview",
 		"i18n": "paraglide-js compile --silent",
 		"prepare": "npm run i18n && svelte-kit sync || echo ''",

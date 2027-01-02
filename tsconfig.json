@@ -11,6 +11,7 @@
 		"project.inlang/paraglide.config.js",
 		"build-docs.js",
 		"sign-apk.js",
+		"release.ts",
 		"server-rules.ts",
 		"vite.config.ts",
 		"capacitor.config.ts",

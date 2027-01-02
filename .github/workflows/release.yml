@@ -83,4 +83,4 @@ jobs:
           APK_URL: ${{ needs.build_apk.outputs.apk_url }}
         run: |
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag --generate-notes --title "Memo $VERSION"
-          echo "[Unsigned app]($APK_URL) to sign with \`npm run sign:app\` and add to the draft in [releases]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases)." >> "$GITHUB_STEP_SUMMARY"
+          echo "\`npm run release\` signs the [unsigned app]($APK_URL) and adds it to the draft in [releases]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases)." >> "$GITHUB_STEP_SUMMARY"
