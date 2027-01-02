@@ -223,7 +223,7 @@ A card is printed by `transfer.print`, no larger than the upper half of an A4 pa
 
 A picture is never made with `canvas.toBlob`: a web view encodes it when idle, which took 4 s on a phone, against 0.05 s of `toDataURL` (`fileFromDataUrl` in `domain/files.ts`).
 
-Backing up and importing block the app with a dialog that shows the stage, one bar for the whole work and, once it can be told, the time left (`state/progress.svelte.ts`). Each stage has a weight, taken from how long it took on a phone; `transfer.writingCost` says how slow writing a file is on the platform. ZIP files are packed and unpacked in one go, which holds the page up, so the bar stands meanwhile.
+Backing up and importing block the app with a dialog that shows the stage, one bar for the whole work and, once it can be told, the time left (`state/progress.svelte.ts`). Each stage has a weight, taken from how long it took on a phone; `transfer.writingCost` says how slow writing a file is on the platform. Attachments count by their sizes, and on a phone also while one of them is being written, as a single video may be most of a backup. ZIP files are packed and unpacked in one go, which holds the page up, so the bar stands meanwhile.
 
 Files cross to the phone as Base64 in pieces of 6 MB (`capacitor/files.ts`): with pieces of 768 KB a phone wrote 6 MB a second, with these 14.
 

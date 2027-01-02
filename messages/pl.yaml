@@ -388,6 +388,7 @@ progress:
   saving: Zapisuję plik
   reading_files: Czytam pliki
   decrypting: Odszyfrowuję
+  saving_attachments: Zapisuję załączniki
   importing: Zapisuję notatki
   unpacking: Rozpakowuję
   seconds_left: Zostało ok. {seconds} s

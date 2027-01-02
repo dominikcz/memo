@@ -7,6 +7,7 @@ export type Stage =
 	| 'reading_files'
 	| 'decrypting'
 	| 'unpacking'
+	| 'saving_attachments'
 	| 'importing';
 
 /** The stages of a piece of work with how long each is expected to take, compared with others. */

@@ -388,6 +388,7 @@ progress:
   saving: Ukládání souboru
   reading_files: Načítání souborů
   decrypting: Dešifrování
+  saving_attachments: Ukládání příloh
   importing: Ukládání poznámek
   unpacking: Rozbalování
   seconds_left: Zbývá asi {seconds} s

@@ -123,8 +123,8 @@ export async function importFiles(files: readonly File[], ask: Asking) {
 			['reading_files', 0.3],
 			['decrypting', 0.2],
 			['unpacking', 0.3],
-			// Writing the attachments; storing the notes alone takes a moment too.
-			['importing', Math.max(0.5, platform().transfer.writingCost)]
+			['saving_attachments', Math.max(0.5, platform().transfer.writingCost)],
+			['importing', 0.1]
 		]);
 		const read: ImportFile[] = await Promise.all(
 			files.map(async (file) => ({
@@ -157,14 +157,14 @@ export async function importFiles(files: readonly File[], ask: Asking) {
 			? restoredSettings(plan.settings!, (await platform().notes.list()).notes, opened.key)
 			: null;
 		const colors = restoring?.change.colors ?? settings.colors;
-		progress.show('importing');
+		progress.show(plan.media.size ? 'saving_attachments' : 'importing');
 		const { added, skipped, restored, palette } = await applyImport(
 			plan,
 			types,
 			platform().notes,
 			platform().attachments,
 			colors,
-			(done) => progress.show('importing', done)
+			(done) => (done < 1 ? progress.show('saving_attachments', done) : progress.show('importing'))
 		);
 		if (restoring) updateSettings({ ...restoring.change, colors: palette });
 		else if (palette.length !== colors.length) updateSettings({ colors: palette });

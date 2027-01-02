@@ -388,6 +388,7 @@ progress:
   saving: Збереження файлу
   reading_files: Читання файлів
   decrypting: Розшифрування
+  saving_attachments: Збереження вкладень
   importing: Збереження нотаток
   unpacking: Розпакування
   seconds_left: Залишилося близько {seconds} с

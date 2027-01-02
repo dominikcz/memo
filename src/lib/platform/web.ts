@@ -130,6 +130,7 @@ const mediaResolver: MediaResolver = {
 		if (access !== 'granted') await handle.requestPermission?.({ mode: 'read' });
 		return new File([await handle.getFile()], name, { type });
 	},
+	size: async (id) => (await attachmentStore.get(id))?.size ?? 0,
 	release(id) {
 		const cached = urls.get(id);
 		if (cached) URL.revokeObjectURL(cached.url);

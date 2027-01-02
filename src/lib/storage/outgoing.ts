@@ -16,7 +16,7 @@ import { m } from '../paraglide/messages.js';
 import type { MediaResolver, Progressed, SharedContent } from '../platform/types.ts';
 import { encryptBackup } from './encryption.ts';
 
-type Media = Pick<MediaResolver, 'read'>;
+type Media = Pick<MediaResolver, 'read' | 'size'>;
 
 /** What a backup is busy with, and how far it is where that can be told. */
 export type BackupReport = (stage: 'reading' | 'packing', done?: number) => void;
@@ -27,12 +27,17 @@ export interface Packed {
 	missing: string[];
 }
 
-/** The contents of every attachment of the notes. */
+/** The contents of every attachment of the notes; the progress goes by their sizes. */
 async function loadAttachments(notes: readonly Note[], media: Media, onprogress?: Progressed) {
 	const attachments = new Map<string, Required<ExportedAttachment>>();
 	const missing: string[] = [];
 	const refs = notes.flatMap((note) => attachmentRefs(note.body));
-	const total = new Set(refs.map((ref) => ref.id)).size;
+	const sizes = new Map<string, number>();
+	if (onprogress) {
+		// One that is damaged is reported when it is read.
+		for (const { id } of refs) sizes.set(id, await media.size(id).catch(() => 0));
+	}
+	const total = [...sizes.values()].reduce((sum, size) => sum + size, 0);
 	let read = 0;
 	for (const ref of refs) {
 		if (attachments.has(ref.id)) continue;
@@ -47,7 +52,8 @@ async function loadAttachments(notes: readonly Note[], media: Media, onprogress?
 			console.error('Failed to read an attachment', error);
 			missing.push(ref.name || ref.id);
 		}
-		onprogress?.(Math.min(1, ++read / total));
+		read += sizes.get(ref.id) ?? 0;
+		if (total) onprogress?.(Math.min(1, read / total));
 	}
 	return { attachments, missing };
 }

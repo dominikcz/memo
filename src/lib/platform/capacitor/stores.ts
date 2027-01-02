@@ -126,7 +126,7 @@ async function contentOf(stored: StoredFile): Promise<Blob> {
 }
 
 export const nativeAttachments: AttachmentStore = {
-	async put(record) {
+	async put(record, onprogress) {
 		const content = record.source === 'copy' ? record.blob : await record.handle.getFile();
 		const { id, name, mimeType, size, createdAt } = record;
 		// The web view tells the type of a file by its extension.
@@ -134,7 +134,7 @@ export const nativeAttachments: AttachmentStore = {
 		const previous = await find(id);
 		unfinished.add(file);
 		try {
-			await writeFile(placeOf(file).directory, placeOf(file).path, content);
+			await writeFile(placeOf(file).directory, placeOf(file).path, content, onprogress);
 			await change([
 				{
 					statement:
@@ -194,6 +194,7 @@ export const nativeMedia: MediaResolver = {
 		if (!stored) throw new Error('not on this device');
 		return new File([await contentOf(stored)], stored.name, { type: stored.mimeType });
 	},
+	size: async (id) => (await find(id))?.size ?? 0,
 	release() {}
 };
 

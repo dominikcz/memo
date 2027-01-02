@@ -189,7 +189,8 @@ function colorFor(palette: PaletteColor[], color: ImportedMeta['color']): string
 
 /**
  * Stores what was read. `types` answers for the notes of unknown kind, in the order of the
- * plan. All of the notes are stored or none, and then no attachment is left behind.
+ * plan. All of the notes are stored or none, and then no attachment is left behind. The
+ * progress is that of writing the attachments, by their sizes, and 1 once the notes are next.
  */
 export async function applyImport(
 	plan: ImportPlan,
@@ -211,6 +212,18 @@ export async function applyImport(
 	let skipped = 0;
 	let undecided = 0;
 
+	const isHere = ({ meta }: PlannedNote) =>
+		!!meta.id && byId.get(meta.id)?.updatedAt === meta.updatedAt;
+	const mediaOf = (planned: readonly PlannedNote[]) =>
+		new Set(planned.flatMap((note) => [...note.media.values()]));
+	const wanted = mediaOf(plan.notes.filter((note) => !isHere(note)));
+	const unwanted = mediaOf(plan.notes.filter(isHere));
+	let total = 0;
+	for (const [path, { data }] of plan.media) {
+		if (wanted.has(path) || !unwanted.has(path)) total += data.length;
+	}
+	let written = 0;
+
 	const attach = async (path: string, mimeType?: string) => {
 		let url = urls.get(path);
 		if (url) return url;
@@ -226,9 +239,12 @@ export async function applyImport(
 			source: 'copy',
 			blob: (await repaired(blob)) ?? blob
 		};
-		await attachments.put(record);
+		const report = (done: number) =>
+			total && onprogress?.(Math.min(1, (written + done * record.size) / total));
+		await attachments.put(record, report);
 		stored.push(record);
-		onprogress?.(stored.length / plan.media.size);
+		report(1);
+		written += record.size;
 		url = attachmentUrl(record.id);
 		urls.set(path, url);
 		return url;
@@ -303,6 +319,7 @@ export async function applyImport(
 			});
 		}
 
+		onprogress?.(1);
 		// Restoring first: when saving fails, nothing refers to the attachments yet.
 		await notes.update(restored, (note) => ({ ...note, deletedAt: null }));
 		await notes.saveAll(records);

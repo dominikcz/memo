@@ -69,6 +69,34 @@ async function run(files: ImportFile[], store = memory(), types: ('note' | 'todo
 }
 
 describe('Import', () => {
+	it('tells how much of the attachments is written, without those of notes that are here', async () => {
+		const notes = ['here', 'new', 'large'].map((id) =>
+			note(id, { body: `[${id}.mp4](memo://attachments/${id})` })
+		);
+		const attachments = new Map(
+			notes.map(({ id }) => {
+				const data = new Uint8Array(id === 'large' ? 30 : 10);
+				return [id, { name: `${id}.mp4`, type: 'video/mp4', data }];
+			})
+		);
+		const store = memory(notes[0]);
+		store.attachments.put = (record, onprogress) => {
+			onprogress?.(0.5);
+			return Promise.resolve(void store.files.set(record.id, record));
+		};
+		const seen: number[] = [];
+		const plan = readImport([zipOf(notes, attachments)]);
+		await applyImport(plan, [], store.notes, store.attachments, DEFAULT_COLORS, (done) =>
+			seen.push(done)
+		);
+
+		const sizes = [...store.files.values()].map(({ size }) => size);
+		expect([...sizes].sort()).toEqual([10, 30]);
+		// Half and all of the first one, half and all of the second, then the notes.
+		const first = sizes[0] / 40;
+		expect(seen).toEqual([first / 2, first, (1 + first) / 2, 1, 1]);
+	});
+
 	it('restores exported notes with their metadata, attachments and custom colors', async () => {
 		const sea = { id: 'c1', value: '#006677' };
 		const originals = [

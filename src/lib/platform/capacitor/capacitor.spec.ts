@@ -256,7 +256,9 @@ describe('Attachments in the files of the phone', () => {
 	it('writes a large file in pieces, and replaces and deletes it', async () => {
 		// Enough for three pieces.
 		const large = new Uint8Array(14_000_000).map((_, index) => index % 251);
-		await nativeAttachments.put(attachment('a', large));
+		const progress: number[] = [];
+		await nativeAttachments.put(attachment('a', large), (done) => progress.push(done));
+		expect(progress).toEqual([expect.closeTo(0.45), expect.closeTo(0.9), 1]);
 		expect(contents()).toEqual([Buffer.from(large)]);
 		expect([...device.files.keys()][0]).toMatch(/^attachments\/[\w-]+\.webm$/);
 

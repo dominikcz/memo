@@ -366,6 +366,7 @@ progress:
   saving: Enregistrement du fichier
   reading_files: Lecture des fichiers
   decrypting: Déchiffrement
+  saving_attachments: Enregistrement des pièces jointes
   importing: Enregistrement des notes
   unpacking: Décompression
   seconds_left: Encore environ {seconds} s

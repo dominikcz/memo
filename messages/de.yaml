@@ -366,6 +366,7 @@ progress:
   saving: Datei wird gespeichert
   reading_files: Dateien werden gelesen
   decrypting: Wird entschlüsselt
+  saving_attachments: Anhänge werden gespeichert
   importing: Notizen werden gespeichert
   unpacking: Wird entpackt
   seconds_left: Noch etwa {seconds} s

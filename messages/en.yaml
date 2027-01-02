@@ -374,6 +374,7 @@ progress:
   saving: Saving the file
   reading_files: Reading the files
   decrypting: Decrypting
+  saving_attachments: Saving the attachments
   importing: Saving the notes
   unpacking: Unpacking
   seconds_left: About {seconds} s left

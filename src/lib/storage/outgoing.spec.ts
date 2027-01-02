@@ -15,6 +15,7 @@ const note = (title: string, body = ''): Note => ({
 });
 
 const media = {
+	size: (id: string) => Promise.resolve(id === 'b' ? 3 : 1),
 	read: (id: string) =>
 		id === 'gone'
 			? Promise.reject(new Error('gone'))
@@ -49,7 +50,7 @@ describe('Outgoing files', () => {
 			reports.push(report as [string, number | undefined])
 		);
 
-		expect(reports).toEqual([['reading', 0], ['reading', 0.5], ['reading', 1], ['packing']]);
+		expect(reports).toEqual([['reading', 0], ['reading', 0.25], ['reading', 1], ['packing']]);
 	});
 
 	it('packs what can be read and names the attachments that cannot', async () => {

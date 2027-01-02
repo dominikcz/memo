@@ -31,7 +31,7 @@ export type AttachmentRecord = AttachmentMeta &
 	({ source: 'copy'; blob: Blob } | { source: 'handle'; handle: FileSystemFileHandle });
 
 export interface AttachmentStore {
-	put(record: AttachmentRecord): Promise<void>;
+	put(record: AttachmentRecord, onprogress?: Progressed): Promise<void>;
 	get(id: string): Promise<AttachmentRecord | null>;
 	delete(id: string): Promise<void>;
 	ids(): Promise<string[]>;
@@ -61,6 +61,8 @@ export interface MediaResolver {
 	resolve(id: string): Promise<MediaState>;
 	/** The file itself; may ask for access to it and fails when it cannot be read. */
 	read(id: string): Promise<File>;
+	/** In bytes, without reading the file; 0 when it is not here. */
+	size(id: string): Promise<number>;
 	release(id: string): void;
 }
 
