@@ -1,5 +1,6 @@
 ---
 title: Rozwiązywanie problemów
+description: Co zrobić, gdy nie widać notatek, nie pojawia się nowa wersja albo nie działają przypomnienia, dyktowanie lub nagrania.
 order: 3
 ---
 

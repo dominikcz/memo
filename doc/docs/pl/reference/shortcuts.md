@@ -1,5 +1,6 @@
 ---
 title: Klawiatura i gesty
+description: Skróty klawiszowe i gesty dotykowe w Memo.
 order: 1
 ---
 

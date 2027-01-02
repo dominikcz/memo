@@ -1,5 +1,6 @@
 ---
 title: Privacy and storage
+description: Where Memo keeps your notes, what may leave your device, and how to avoid losing them.
 order: 8
 ---
 

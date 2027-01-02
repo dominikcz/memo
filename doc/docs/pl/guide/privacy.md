@@ -1,5 +1,6 @@
 ---
 title: Prywatność i przechowywanie
+description: Gdzie Memo trzyma Twoje notatki, co może opuścić urządzenie i jak nie stracić notatek.
 order: 8
 ---
 

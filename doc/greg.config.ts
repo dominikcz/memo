@@ -10,6 +10,9 @@ export default {
     useDynamicPageTitle: true,
     sidebar: 'auto',
     outline: [2, 3],
+    // As wide as on a Full HD screen. On a larger one, lines would get too long to read and
+    // screenshots would be enlarged.
+    contentMaxWidth: '1270px',
     // Texts of the interface come with Greg, in the language given by `lang`.
     locales: {
         '/': {
@@ -28,6 +31,8 @@ export default {
             lang: 'pl-PL',
             label: 'Polski',
             title: 'Memo',
+            // For pages without a text of their own; the English one is in index.html.
+            description: 'Dokumentacja aplikacji Memo',
             themeConfig: {
                 nav: [
                     { text: 'Przewodnik', link: '/pl/guide' },

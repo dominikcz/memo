@@ -36,7 +36,7 @@ The service worker runs only in a production build over HTTPS or on `localhost`.
 
 After each push to `main`, [pages.yml](.github/workflows/pages.yml) runs `npm run build` and publishes the result at <https://dominikcz.github.io/memo/>.
 
-GitHub Pages serves `404.html` for missing files instead of rewriting URLs. The workflow sets `SPA_FALLBACK=404.html` and adds `index.html` for the home page. Direct requests to other app routes load the app with HTTP status 404. The guide keeps `200.html`, and [build-docs.js](build-docs.js) copies it to each documentation route.
+GitHub Pages serves `404.html` for missing files instead of rewriting URLs. The workflow sets `SPA_FALLBACK=404.html` and adds `index.html` for the home page. Direct requests to other app routes load the app with HTTP status 404. Each page of the guide has its own file, written by `greg build:static`, with the title, description, and language of that page. The description comes from `description` in the page’s frontmatter or, without it, from the introduction.
 
 All sites under `dominikcz.github.io` share an origin. Scripts on any of them could read notes and key cards stored on that origin.
 

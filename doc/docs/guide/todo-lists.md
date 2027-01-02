@@ -1,5 +1,6 @@
 ---
 title: To-do lists
+description: Add tasks and subtasks, star the important ones, set reminders, and choose what happens to completed tasks.
 order: 3
 ---
 

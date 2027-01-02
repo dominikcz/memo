@@ -1,5 +1,6 @@
 ---
 title: Photos, recordings, and dictation
+description: Attach photos, audio, and video to a note, record them in Memo, or dictate text instead of typing.
 order: 4
 ---
 

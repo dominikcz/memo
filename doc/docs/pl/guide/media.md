@@ -1,5 +1,6 @@
 ---
 title: Zdjęcia, nagrania i dyktowanie
+description: Dodawaj do notatek zdjęcia, dźwięk i wideo, nagrywaj je w Memo albo dyktuj tekst zamiast pisać.
 order: 4
 ---
 

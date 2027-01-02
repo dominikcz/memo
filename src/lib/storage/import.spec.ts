@@ -184,7 +184,7 @@ describe('Import', () => {
 			['Trip', null],
 			['lines', null]
 		]);
-		expect(problems).toEqual(['setup.exe (not a text, picture, audio or video file)']);
+		expect(problems).toEqual(['setup.exe (not a text, image, audio, or video file)']);
 	});
 
 	it('keeps the lines of plain text in either kind of note', async () => {

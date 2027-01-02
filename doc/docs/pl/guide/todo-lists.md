@@ -1,5 +1,6 @@
 ---
 title: Listy zadań
+description: Dodawaj zadania i podzadania, oznaczaj ważne gwiazdką, ustawiaj przypomnienia i wybierz, co dzieje się z wykonanymi.
 order: 3
 ---
 

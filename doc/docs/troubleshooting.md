@@ -1,5 +1,6 @@
 ---
 title: Troubleshooting
+description: What to do when notes are missing, a new version doesn’t show up, or reminders, dictation, and recordings don’t work.
 order: 3
 ---
 

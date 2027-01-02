@@ -1,5 +1,6 @@
 ---
 title: Keyboard and gestures
+description: Keyboard shortcuts and touch gestures in Memo.
 order: 1
 ---
 

@@ -312,7 +312,7 @@ describe('Reminders', () => {
 				body: '- [ ] a [remind:2027-01-15 10:00]\n- [ ] b [remind:2027-01-15 11:00]'
 			})
 		).toEqual([
-			['TODO list', 'then\n• a\n• b'],
+			['To-do list', 'then\n• a\n• b'],
 			['a', 'then'],
 			['b', 'then']
 		]);
