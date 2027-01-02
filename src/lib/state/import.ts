@@ -15,6 +15,7 @@ import { expiredNotes } from '../storage/note-actions.ts';
 import { dialogs } from './dialogs.svelte.ts';
 import { noteList } from './note-list.svelte.ts';
 import { notices } from './notices.svelte.ts';
+import { progress } from './progress.svelte.ts';
 import { parseSettings, settings, updateSettings, type Settings } from './settings.svelte.ts';
 
 /** A file whose kind the user has to choose. */
@@ -97,10 +98,14 @@ async function openEncrypted(
 			const opens = (code: string) => opensBackup(file.data, code);
 			let key: string | null = null;
 			for (const code of codes) if (!key && (await opens(code))) key = code;
-			key ??= await askKey({ name: file.name, card, opens });
+			if (!key) {
+				progress.hide();
+				key = await askKey({ name: file.name, card, opens });
+			}
 			if (!key) return null;
 			codes.push(key);
-			const data = await decryptBackup(file.data, key);
+			progress.show('decrypting', 0);
+			const data = await decryptBackup(file.data, key, (done) => progress.show('decrypting', done));
 			opened.files.push({ name: `${file.name}.zip`, type: 'application/zip', data });
 			opened.key = key;
 		} catch (error) {
@@ -114,6 +119,7 @@ async function openEncrypted(
 
 export async function importFiles(files: readonly File[], ask: Asking) {
 	try {
+		progress.show('reading_files');
 		const read: ImportFile[] = await Promise.all(
 			files.map(async (file) => ({
 				name: file.name,
@@ -123,8 +129,12 @@ export async function importFiles(files: readonly File[], ask: Asking) {
 		);
 		const opened = await openEncrypted(read, ask.key);
 		if (!opened) return;
+		progress.show('reading_files');
+		// Unpacking holds the page up, so what was just reported has to be shown first.
+		await new Promise((resolve) => setTimeout(resolve, 30));
 		const plan = readImport(opened.files);
 		plan.problems.unshift(...opened.problems);
+		progress.hide();
 		const questions = plan.notes.filter((note) => note.type === null);
 		const types = questions.length ? await ask.types(questions) : [];
 		if (!types) return;
@@ -141,12 +151,14 @@ export async function importFiles(files: readonly File[], ask: Asking) {
 			? restoredSettings(plan.settings!, (await platform().notes.list()).notes, opened.key)
 			: null;
 		const colors = restoring?.change.colors ?? settings.colors;
+		progress.show('importing', 0);
 		const { added, skipped, restored, palette } = await applyImport(
 			plan,
 			types,
 			platform().notes,
 			platform().attachments,
-			colors
+			colors,
+			(done) => progress.show('importing', done)
 		);
 		if (restoring) updateSettings({ ...restoring.change, colors: palette });
 		else if (palette.length !== colors.length) updateSettings({ colors: palette });
@@ -163,6 +175,8 @@ export async function importFiles(files: readonly File[], ask: Asking) {
 			notices.error(m['import.problems']({ files: plan.problems.join(', ') }));
 	} catch (error) {
 		notices.error(m['errors.import'](), error);
+	} finally {
+		progress.hide();
 	}
 	await noteList.refresh();
 }

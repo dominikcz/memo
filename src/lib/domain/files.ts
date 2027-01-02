@@ -28,3 +28,13 @@ export const extensionOf = (name: string) => /\.([^./\\]+)$/.exec(name)?.[1].toL
 export const mimeFromName = (name: string) => MIME_TYPES[extensionOf(name)] ?? '';
 
 export const isMediaType = (type: string) => /^(?:image|audio|video)\//.test(type);
+
+/**
+ * The file a `data:` address holds, as `toDataURL` of a canvas gives it. `toBlob` would spare
+ * this step, but a web view puts it off until it is idle, which takes seconds on a phone.
+ */
+export function fileFromDataUrl(url: string, name: string): File {
+	const [head, data = ''] = url.split(',');
+	const bytes = Uint8Array.from(atob(data), (char) => char.charCodeAt(0));
+	return new File([bytes], name, { type: /^data:([^;]*)/.exec(head)?.[1] ?? '' });
+}

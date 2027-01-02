@@ -7,15 +7,16 @@ import { platform } from '../platform/registry.ts';
 import { lockBackup, packBackup, packExport, shareContent } from '../storage/outgoing.ts';
 import { markKeyCardUsed } from './key-cards.ts';
 import { notices } from './notices.svelte.ts';
+import { progress } from './progress.svelte.ts';
 import { backupSettings, dateStyle, settings, updateSettings } from './settings.svelte.ts';
 
 function reportMissing(missing: string[]) {
 	if (missing.length) notices.error(m['share.left_out']({ names: missing.join(', ') }));
 }
 
-async function save(files: File[]) {
+async function save(files: File[], onprogress?: (done: number) => void) {
 	const { transfer, texts } = platform();
-	await transfer.save(files);
+	await transfer.save(files, onprogress);
 	if (texts.filesSaved) notices.info(texts.filesSaved());
 }
 
@@ -89,12 +90,15 @@ export async function exportToFiles(notes: readonly Note[]) {
  */
 async function makeBackup(pass: (backup: File) => Promise<boolean>) {
 	try {
+		progress.show('reading_attachments', 0);
 		const { notes, errors } = await platform().notes.list();
 		const { file, missing } = await packBackup(
 			notes.filter((note) => note.deletedAt === null),
 			platform().media,
 			settings.colors,
-			backupSettings()
+			backupSettings(),
+			(stage, done) =>
+				progress.show(stage === 'reading' ? 'reading_attachments' : 'packing', done ?? null)
 		);
 		const passed = await pass(file);
 		if (errors.length) notices.error(m['share.damaged_left_out']({ count: errors.length }));
@@ -102,12 +106,19 @@ async function makeBackup(pass: (backup: File) => Promise<boolean>) {
 		if (passed) updateSettings({ lastBackup: Date.now() });
 	} catch (error) {
 		notices.error(m['errors.back_up'](), error);
+	} finally {
+		progress.hide();
 	}
+}
+
+async function saveBackup(file: File) {
+	progress.show('saving');
+	await save([file], (done) => progress.show('saving', done));
 }
 
 export const backUp = () =>
 	makeBackup(async (file) => {
-		await save([file]);
+		await saveBackup(file);
 		return true;
 	});
 
@@ -115,11 +126,18 @@ export const backUp = () =>
 async function shareBackup(file: File, code: string): Promise<boolean> {
 	try {
 		const content = { title: file.name, text: '', files: [file] };
-		const { result } = await platform().transfer.share(content);
+		progress.show('saving');
+		const { result } = await platform().transfer.share(content, (done) => {
+			// The share sheet has the screen from then on.
+			if (done < 1) progress.show('saving', done);
+			else progress.hide();
+		});
 		if (result === 'shared') markKeyCardUsed(code);
 		return result === 'shared';
 	} catch (error) {
 		if (!(error instanceof DOMException) || error.name !== 'NotAllowedError') throw error;
+	} finally {
+		progress.hide();
 	}
 	// Making a large backup took longer than a browser remembers the click, so it wants another.
 	const again = async () => {
@@ -138,9 +156,10 @@ async function shareBackup(file: File, code: string): Promise<boolean> {
 /** The same backup, which only the key card with this code opens. */
 export const backUpEncrypted = (code: string, way: 'save' | 'share') =>
 	makeBackup(async (backup) => {
-		const file = await lockBackup(backup, code);
+		progress.show('encrypting', 0);
+		const file = await lockBackup(backup, code, (done) => progress.show('encrypting', done));
 		if (way === 'share') return shareBackup(file, code);
-		await save([file]);
+		await saveBackup(file);
 		markKeyCardUsed(code);
 		return true;
 	});

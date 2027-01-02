@@ -354,8 +354,20 @@ import:
   newer_backup: créée par une version plus récente de Memo ; mettez celle-ci à jour
   unknown_file: ni texte, ni image, ni son, ni vidéo
 
+# What the dialog that blocks the app says while it is busy.
+progress:
+  reading_attachments: Lecture des pièces jointes
+  packing: Compression
+  encrypting: Chiffrement
+  saving: Enregistrement du fichier
+  reading_files: Lecture des fichiers
+  decrypting: Déchiffrement
+  importing: Enregistrement des notes
+
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
+  preparing: Préparation de la carte…
+  reading: Lecture de la carte…
   title: Carte-clé
   name: Carte-clé {number}
   new_title: Votre nouvelle carte-clé
@@ -624,7 +636,7 @@ settings:
     save: Enregistrer une sauvegarde chiffrée
     share: Partager
     show: Afficher la carte-clé
-    opens: La carte-clé {number} ouvre ces sauvegardes
+    opens: La carte-clé {number} ouvrira cette sauvegarde
     use_other: Utiliser une autre carte
     previous: Cartes précédentes
     previous_hint: Chacune ouvre toujours les sauvegardes faites avec elle. Gardez-les imprimées aussi longtemps que ces sauvegardes.

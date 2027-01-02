@@ -375,8 +375,20 @@ import:
   newer_backup: pochází z novější verze Memo; aktualizujte tuto
   unknown_file: není to text, obrázek, zvuk ani video
 
+# What the dialog that blocks the app says while it is busy.
+progress:
+  reading_attachments: Načítání příloh
+  packing: Balení
+  encrypting: Šifrování
+  saving: Ukládání souboru
+  reading_files: Načítání souborů
+  decrypting: Dešifrování
+  importing: Ukládání poznámek
+
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
+  preparing: Připravuji kartu…
+  reading: Čtu kartu…
   title: Karta s klíčem
   name: Karta s klíčem {number}
   new_title: Vaše nová karta s klíčem
@@ -652,7 +664,7 @@ settings:
     save: Uložit šifrovanou zálohu
     share: Sdílet
     show: Zobrazit kartu s klíčem
-    opens: Tyto zálohy otevírá karta s klíčem {number}
+    opens: Tuto zálohu otevře karta s klíčem {number}
     use_other: Použít jinou kartu
     previous: Předchozí karty
     previous_hint: Každá stále otevírá zálohy, které s ní vznikly. Mějte je vytištěné tak dlouho, dokud máte tyto zálohy.

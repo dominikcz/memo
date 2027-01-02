@@ -1,4 +1,5 @@
 /** Recording sound and video and taking photos with the devices of the browser. */
+import { fileFromDataUrl } from '../domain/files.ts';
 import { formatDoneAt } from '../domain/reminder.ts';
 import { m } from '../paraglide/messages.js';
 import { onAndroid } from './browser.ts';
@@ -129,18 +130,12 @@ function takePhoto(video: HTMLVideoElement): Promise<File> {
 	canvas.width = video.videoWidth;
 	canvas.height = video.videoHeight;
 	canvas.getContext('2d')!.drawImage(video, 0, 0);
-	return new Promise((resolve, reject) =>
-		canvas.toBlob(
-			(blob) =>
-				blob
-					? resolve(
-							new File([blob], fileName(m['recorder.photo_file'](), 'jpg'), { type: 'image/jpeg' })
-						)
-					: reject(new Error(m['recorder.no_picture']())),
-			'image/jpeg',
-			0.9
-		)
-	);
+	const name = fileName(m['recorder.photo_file'](), 'jpg');
+	const photo = fileFromDataUrl(canvas.toDataURL('image/jpeg', 0.9), name);
+	// A canvas with no picture on it gives an empty address.
+	return photo.size
+		? Promise.resolve(photo)
+		: Promise.reject(new Error(m['recorder.no_picture']()));
 }
 
 export const webCapture: Capture = {

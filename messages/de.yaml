@@ -354,8 +354,20 @@ import:
   newer_backup: stammt aus einer neueren Version von Memo; aktualisiere diese
   unknown_file: weder Text noch Bild, Audio oder Video
 
+# What the dialog that blocks the app says while it is busy.
+progress:
+  reading_attachments: Anhänge werden gelesen
+  packing: Wird gepackt
+  encrypting: Wird verschlüsselt
+  saving: Datei wird gespeichert
+  reading_files: Dateien werden gelesen
+  decrypting: Wird entschlüsselt
+  importing: Notizen werden gespeichert
+
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
+  preparing: Karte wird vorbereitet…
+  reading: Karte wird gelesen…
   title: Schlüsselkarte
   name: Schlüsselkarte {number}
   new_title: Deine neue Schlüsselkarte
@@ -624,7 +636,7 @@ settings:
     save: Verschlüsselt sichern
     share: Teilen
     show: Schlüsselkarte anzeigen
-    opens: Die Schlüsselkarte {number} öffnet diese Sicherungen
+    opens: Diese Sicherung öffnet die Schlüsselkarte {number}
     use_other: Andere Karte verwenden
     previous: Frühere Karten
     previous_hint: Jede öffnet weiterhin die Sicherungen, die mit ihr gemacht wurden. Bewahre ihren Ausdruck so lange auf wie diese Sicherungen.

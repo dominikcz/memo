@@ -194,7 +194,7 @@ A backup is such a `.zip` with every note but the deleted ones, plus `memo-setti
 
 An encrypted backup (`.memo`) is the same `.zip`, locked with a key card (`storage/encryption.ts`). Everything is done by Web Crypto. Files of version 1 have to open in every later version; a sample in `encryption.spec.ts` watches over it.
 
-**The key card** is a picture drawn by the app (`components/key-card.ts`) with a random key of 256 bits. Its code (`domain/key-code.ts`) is the number `key × 2^24 + key mod (2^24 − 3)`, written with 56 characters of the [Crockford alphabet](https://www.crockford.com/base32.html), so a mistake in copying is noticed. The QR code says `IO.GITHUB.DOMINIKCZ.MEMO:KEY:1:` and the code; capital letters keep it small. It is read from what the picture shows, so a card survives being scaled, compressed or photographed. [qr](https://github.com/paulmillr/qr) makes and reads the QR codes.
+**The key card** is drawn by the app as SVG (`components/key-card.ts`), so it appears at once and prints sharp; a PNG is made of it only when saved as a picture. It holds a random key of 256 bits. Its code (`domain/key-code.ts`) is the number `key × 2^24 + key mod (2^24 − 3)`, written with 56 characters of the [Crockford alphabet](https://www.crockford.com/base32.html), so a mistake in copying is noticed. The QR code says `IO.GITHUB.DOMINIKCZ.MEMO:KEY:1:` and the code; capital letters keep it small. It is read from what the picture shows, so a card survives being scaled, compressed or photographed. [qr](https://github.com/paulmillr/qr) makes and reads the QR codes.
 
 **The file**, with numbers in big-endian order:
 
@@ -217,7 +217,11 @@ Whoever keeps the file can see its size and when it was made, and nothing of the
 
 The codes of the cards are kept with the settings of the device (`keyCards`), next to notes that are not encrypted there either. They are never put into a backup. The first card locks new backups. The others did so before, and still open theirs; a card that never locked any (`used`) is dropped when replaced, and replaced without a warning. One that comes from elsewhere counts as used. A device that has no card takes over the one that opened a backup when the settings are restored from it.
 
-A card is printed by `transfer.print`. In a browser, `app.css` leaves out the page while a `.print-sheet` is there. The web view of Android ignores `window.print`, and its share sheet has no printing for other apps, so the app uses a plugin.
+A card is printed by `transfer.print`, no larger than the upper half of an A4 page. In a browser, `app.css` leaves out the page while a `.print-sheet` is there. The web view of Android ignores `window.print`, and its share sheet has no printing for other apps, so the app uses a plugin; it answers before the print dialog is there, so the app waits until it is paused.
+
+A picture is never made with `canvas.toBlob`: a web view encodes it when idle, which took 4 s on a phone, against 0.05 s of `toDataURL` (`fileFromDataUrl` in `domain/files.ts`).
+
+Backing up and importing block the app with a dialog that shows the stage and, where it can be told, how far it is (`state/progress.svelte.ts`). ZIP files are packed and unpacked in one go, which holds the page up, so that stage only shows that something happens.
 
 **Share** is offered where any file can be shared: in the Android app and in Safari. Chromium shares only files of the kinds it knows (`sharesAnyFile` in `platform/transfer.ts`).
 

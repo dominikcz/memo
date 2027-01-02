@@ -1,15 +1,28 @@
 /** Passing content out of the app: the share sheet, the clipboard and the Downloads folder. */
 import { FileSharer } from '@capgo/capacitor-file-sharer';
 import { Printer } from '@capgo/capacitor-printer';
+import { App } from '@capacitor/app';
 import { Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { webTransfer } from '../transfer.ts';
-import type { SharedContent, ShareOutcome, Transfer } from '../types.ts';
-import { base64, writeOutgoing } from './files.ts';
+import type { Progressed, SharedContent, ShareOutcome, Transfer } from '../types.ts';
+import { writeOutgoing } from './files.ts';
 
-async function share({ title, text, files }: SharedContent): Promise<ShareOutcome> {
+/** Writes the files where other apps can read them; each is an equal part of the progress. */
+async function prepare(files: readonly File[], onprogress?: Progressed) {
 	const uris: string[] = [];
-	for (const file of files) uris.push(await writeOutgoing(file));
+	for (const [index, file] of files.entries()) {
+		uris.push(await writeOutgoing(file, (done) => onprogress?.((index + done) / files.length)));
+	}
+	return uris;
+}
+
+async function share(
+	{ title, text, files }: SharedContent,
+	onprogress?: Progressed
+): Promise<ShareOutcome> {
+	const uris = await prepare(files, onprogress);
+	onprogress?.(1);
 	try {
 		await Share.share({ title, text, files: uris.length ? uris : undefined });
 	} catch (error) {
@@ -36,6 +49,25 @@ function copyByCommand({ html, text }: { html: string; text: string }) {
 	return copied;
 }
 
+/** The same room as in a browser, see `app.css`. */
+const PAGE =
+	'<!doctype html><meta charset="utf-8"><style>@page{size:A4;margin:0}body{margin:0}svg{display:block;width:10cm;height:auto;max-height:13.5cm;margin:1cm auto}</style>';
+
+/** Runs `open` and waits until another screen covers the app, or ten seconds at most. */
+async function untilCovered(open: () => Promise<void>) {
+	let done = () => {};
+	const covered = new Promise<void>((resolve) => (done = resolve));
+	const listener = await App.addListener('pause', () => done());
+	const timer = setTimeout(done, 10_000);
+	try {
+		await open();
+		await covered;
+	} finally {
+		clearTimeout(timer);
+		await listener.remove();
+	}
+}
+
 export const nativeTransfer: Transfer = {
 	share,
 	sharesAnyFile: () => true,
@@ -47,13 +79,11 @@ export const nativeTransfer: Transfer = {
 		}
 	},
 	// A web view ignores `window.print`, and the share sheet offers printing only to some apps.
-	async print(picture) {
-		const data = await base64(picture);
-		await Printer.printBase64({ name: picture.name, data, mimeType: picture.type });
-	},
-	async save(files) {
-		for (const file of files) {
-			const path = await writeOutgoing(file);
+	// The plugin answers before the print dialog is there, hence the waiting.
+	print: ({ name, svg }) => untilCovered(() => Printer.printHtml({ name, html: PAGE + svg })),
+	async save(files, onprogress) {
+		for (const [index, file] of files.entries()) {
+			const path = await writeOutgoing(file, (done) => onprogress?.((index + done) / files.length));
 			const saveFile = () =>
 				FileSharer.save({
 					filename: file.name,

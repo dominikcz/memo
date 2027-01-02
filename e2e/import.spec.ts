@@ -53,7 +53,7 @@ test.describe('Import', () => {
 	test('cancelling the question imports nothing', async ({ page }) => {
 		await page.goto('./');
 		await importFiles(page, [textFile('a.txt', 'Text')]);
-		await page.getByRole('dialog').waitFor();
+		await page.getByRole('dialog', { name: 'What should these become?' }).waitFor();
 		await page.keyboard.press('Escape');
 
 		await expect(page.getByRole('dialog')).toHaveCount(0);

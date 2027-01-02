@@ -4,6 +4,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import Notices from '#lib/components/Notices.svelte';
+	import ProgressDialog from '#lib/components/ProgressDialog.svelte';
 	import Welcome from '#lib/components/Welcome.svelte';
 	import { platform } from '#lib/platform/registry.ts';
 	import { dialogs } from '#lib/state/dialogs.svelte.ts';
@@ -71,4 +72,5 @@
 	<Welcome />
 {/if}
 <ConfirmDialog />
+<ProgressDialog />
 <Notices />

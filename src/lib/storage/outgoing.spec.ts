@@ -41,6 +41,17 @@ describe('Outgoing files', () => {
 		expect(await entries(file)).toEqual(['a.md', 'memo-settings.json']);
 	});
 
+	it('tells what it is busy with, and how far it is', async () => {
+		const reports: [string, number | undefined][] = [];
+		const body = '[a](memo://attachments/a)\n\n[b](memo://attachments/b)';
+
+		await packBackup([note('n', body)], media, [], '{}', (...report) =>
+			reports.push(report as [string, number | undefined])
+		);
+
+		expect(reports).toEqual([['reading', 0], ['reading', 0.5], ['reading', 1], ['packing']]);
+	});
+
 	it('packs what can be read and names the attachments that cannot', async () => {
 		vi.spyOn(console, 'error').mockImplementation(() => {});
 		const body = '[voice](memo://attachments/voice)\n\n[lost](memo://attachments/gone)';

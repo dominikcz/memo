@@ -362,8 +362,20 @@ import:
   newer_backup: made by a newer version of Memo; update this one
   unknown_file: not a text, picture, audio or video file
 
+# What the dialog that blocks the app says while it is busy.
+progress:
+  reading_attachments: Reading the attachments
+  packing: Packing
+  encrypting: Encrypting
+  saving: Saving the file
+  reading_files: Reading the files
+  decrypting: Decrypting
+  importing: Saving the notes
+
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
+  preparing: Preparing the card…
+  reading: Reading the card…
   title: Key card
   name: Key card {number}
   new_title: Your new key card
@@ -633,7 +645,7 @@ settings:
     save: Save an encrypted backup
     share: Share
     show: Show the key card
-    opens: Key card {number} opens these backups
+    opens: Key card {number} will open this backup
     use_other: Use a different card
     previous: Previous cards
     previous_hint: Each one still opens the backups made with it. Keep them printed for as long as you keep those backups

@@ -375,8 +375,20 @@ import:
   newer_backup: pochodzi z nowszej wersji Memo; zaktualizuj tę
   unknown_file: to nie jest tekst, obraz, audio ani wideo
 
+# What the dialog that blocks the app says while it is busy.
+progress:
+  reading_attachments: Czytam załączniki
+  packing: Pakuję
+  encrypting: Szyfruję
+  saving: Zapisuję plik
+  reading_files: Czytam pliki
+  decrypting: Odszyfrowuję
+  importing: Zapisuję notatki
+
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
+  preparing: Przygotowuję kartę…
+  reading: Czytam kartę…
   title: Karta-klucz
   name: Karta-klucz {number}
   new_title: Twoja nowa karta-klucz
@@ -652,7 +664,7 @@ settings:
     save: Zapisz zaszyfrowaną kopię
     share: Udostępnij
     show: Pokaż kartę-klucz
-    opens: Te kopie otwiera karta-klucz {number}
+    opens: Tę kopię otworzy karta-klucz {number}
     use_other: Użyj innej karty
     previous: Poprzednie karty
     previous_hint: Każda nadal otwiera kopie, które nią zamknięto. Miej ich wydruki tak długo, jak trzymasz te kopie

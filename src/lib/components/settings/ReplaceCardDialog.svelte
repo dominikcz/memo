@@ -9,6 +9,7 @@
 	import { tidyCode } from '../../domain/key-code.ts';
 	import { m } from '../../paraglide/messages.js';
 	import { printKeyCard } from '../key-card.ts';
+	import Spinner from '../Spinner.svelte';
 
 	interface Props {
 		code: string;
@@ -25,21 +26,24 @@
 	const id = $props.id();
 	let typed = $state('');
 	let problem = $state('');
+	let printing = $state(false);
 	const agreed = $derived(tidyCode(typed) === tidyCode(number));
 
 	async function print() {
 		problem = '';
+		printing = true;
 		try {
 			await printKeyCard(code);
 		} catch (error) {
 			console.error('Failed to print the key card', error);
 			problem = m['errors.print']();
 		}
+		printing = false;
 	}
 
 	function submit(event: SubmitEvent) {
 		event.preventDefault();
-		if (agreed) onagree();
+		if (agreed && !printing) onagree();
 	}
 
 	const openModal: Attachment<HTMLDialogElement> = (dialog) => {
@@ -69,8 +73,8 @@
 				<p>{m['key_card.replace_next']({ number: next })}</p>
 			{/if}
 		</div>
-		<button type="button" class="button print" onclick={print}>
-			<Printer size={18} />
+		<button type="button" class="button print" disabled={printing} onclick={print}>
+			{#if printing}<Spinner size={18} />{:else}<Printer size={18} />{/if}
 			{m['key_card.print_old']()}
 		</button>
 		{#if problem}
@@ -86,10 +90,10 @@
 			bind:value={typed}
 		/>
 		<div class="actions">
-			<button type="button" class="button decline" onclick={onclose}>
+			<button type="button" class="button decline" disabled={printing} onclick={onclose}>
 				{m['common.cancel']()}
 			</button>
-			<button type="submit" class="button agree" disabled={!agreed}>
+			<button type="submit" class="button agree" disabled={!agreed || printing}>
 				{next ? m['key_card.change']() : m['key_card.replace']()}
 			</button>
 		</div>

@@ -1,15 +1,14 @@
-/** The key card: drawing and printing it, and finding its code in a file or a camera. */
+/** The key card: drawing, printing and saving it, and finding its code in a file or a camera. */
 import encodeQR from 'qr';
-import { accentTones } from '../domain/color.ts';
+import { fileFromDataUrl } from '../domain/files.ts';
 import { codeGroups, printedCode, qrText, readCode } from '../domain/key-code.ts';
 import { m } from '../paraglide/messages.js';
 import { platform } from '../platform/registry.ts';
-import { settings } from '../state/settings.svelte.ts';
 import { cardNumber } from '../storage/encryption.ts';
 
 const WIDTH = 1000;
 const MARGIN = 80;
-const BAND = 200;
+const HEADER = 200;
 const LOGO = 112;
 const QR_SIZE = 560;
 const LINE = 44;
@@ -29,82 +28,102 @@ function wrap(context: CanvasRenderingContext2D, text: string, width: number): s
 	return lines;
 }
 
-function drawQR(context: CanvasRenderingContext2D, text: string, x: number, y: number) {
+const escape = (text: string) => text.replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
+
+const textAt = (x: number, y: number, font: string, text: string, more = '') =>
+	`<text x="${x}" y="${y}" style="font:${font}" ${more}>${escape(text)}</text>`;
+
+function qrPath(text: string, x: number, y: number) {
 	// The margin of the code itself is what a reader needs around it.
 	const rows = encodeQR(text, 'raw', { ecc: 'quartile', border: 2 });
-	// Whole pixels, or thin lines would show between the squares.
+	// Whole units, or thin lines would show between the squares.
 	const size = Math.floor(QR_SIZE / rows.length);
 	const offset = Math.floor((QR_SIZE - size * rows.length) / 2);
-	rows.forEach((row, r) =>
-		row.forEach((dark, c) => {
-			if (dark) context.fillRect(x + offset + c * size, y + offset + r * size, size, size);
-		})
+	const squares = rows.flatMap((row, r) =>
+		row.map((dark, c) =>
+			dark ? `M${x + offset + c * size} ${y + offset + r * size}h${size}v${size}h-${size}z` : ''
+		)
 	);
+	return `<path d="${squares.join('')}"/>`;
 }
 
-/** The logo of `Logo.svelte`, in the colors of the band it lies on. */
-function drawLogo(context: CanvasRenderingContext2D, x: number, y: number, accent: string) {
+/** The logo of `Logo.svelte`, in black. */
+function logo(context: CanvasRenderingContext2D, x: number, y: number) {
 	const round = LOGO * 0.31;
-	context.fillStyle = '#ffffff';
-	context.beginPath();
-	context.roundRect(x, y, LOGO, LOGO, [round, round, round, LOGO * 0.09]);
-	context.fill();
-	context.fillStyle = accent;
-	context.textAlign = 'center';
-	context.textBaseline = 'alphabetic';
-	context.font = `700 ${LOGO * 0.74}px ${SANS}`;
+	const corner = LOGO * 0.09;
+	const side = LOGO - 2 * round;
+	const shape = `M${x + round} ${y}h${side}a${round} ${round} 0 0 1 ${round} ${round}v${side}a${round} ${round} 0 0 1 ${-round} ${round}h${corner + round - LOGO}a${corner} ${corner} 0 0 1 ${-corner} ${-corner}v${corner + round - LOGO}a${round} ${round} 0 0 1 ${round} ${-round}z`;
+	const font = `700 ${LOGO * 0.74}px ${SANS}`;
+	context.font = font;
 	const { actualBoundingBoxAscent: height } = context.measureText('m');
-	context.fillText('m', x + LOGO / 2, y + (LOGO + height) / 2);
-	context.textAlign = 'left';
-	context.textBaseline = 'middle';
+	const letter = textAt(x + LOGO / 2, y + (LOGO + height) / 2, font, 'm', 'text-anchor="middle"');
+	return `<path d="${shape}"/><g fill="#fff">${letter}</g>`;
 }
 
-/** Always black on white, whatever the theme: it is made for a printer. */
-export async function drawKeyCard(code: string): Promise<File> {
+export interface KeyCard {
+	number: string;
+	/** The card as a drawing, which stays sharp at any size and takes no time to make. */
+	svg: string;
+	width: number;
+	height: number;
+}
+
+/** Black on white, whatever the theme: it is made for a printer and should spare its ink. */
+export async function keyCard(code: string): Promise<KeyCard> {
 	const number = await cardNumber(code);
-	const canvas = document.createElement('canvas');
-	const context = canvas.getContext('2d')!;
+	// Only to measure texts; the drawing wraps no lines by itself.
+	const context = document.createElement('canvas').getContext('2d')!;
 	const textFont = `30px ${SANS}`;
 	context.font = textFont;
 	const notes = wrap(context, m['key_card.on_card'](), WIDTH - 2 * MARGIN);
-	const codeTop = BAND + 50 + QR_SIZE + 70;
+	const codeTop = HEADER + 40 + QR_SIZE + 70;
 	const notesTop = codeTop + 3 * CODE_LINE + 30;
-	canvas.width = WIDTH;
-	canvas.height = notesTop + notes.length * LINE + 40;
-
-	context.fillStyle = '#ffffff';
-	context.fillRect(0, 0, WIDTH, canvas.height);
-	const accent = accentTones(settings.accent).light;
-	context.fillStyle = accent;
-	context.fillRect(0, 0, WIDTH, BAND);
-	drawLogo(context, MARGIN, (BAND - LOGO) / 2, accent);
-	const textLeft = MARGIN + LOGO + 32;
-	context.fillStyle = '#ffffff';
-	context.font = `700 60px ${SANS}`;
-	context.fillText('Memo', textLeft, 74);
-	context.font = `38px ${SANS}`;
-	context.fillText(m['key_card.name']({ number }), textLeft, 136);
-
-	context.fillStyle = '#000000';
-	drawQR(context, qrText(code), (WIDTH - QR_SIZE) / 2, BAND + 50);
-	context.textAlign = 'center';
-	context.font = `600 44px ${MONO}`;
+	const height = notesTop + notes.length * LINE + 20;
 	const groups = codeGroups(code);
-	for (let row = 0; row * CARD_COLUMNS < groups.length; row++) {
-		const line = groups.slice(row * CARD_COLUMNS, (row + 1) * CARD_COLUMNS).join('-');
-		context.fillText(line, WIDTH / 2, codeTop + row * CODE_LINE);
+	const lines: string[] = [];
+	for (let at = 0; at < groups.length; at += CARD_COLUMNS) {
+		lines.push(groups.slice(at, at + CARD_COLUMNS).join('-'));
 	}
-	context.textAlign = 'left';
-	context.font = textFont;
-	notes.forEach((line, n) => context.fillText(line, MARGIN, notesTop + n * LINE));
-
-	const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
-	if (!blob) throw new Error('The browser made no picture');
-	return new File([blob], `memo-key-card-${number}.png`, { type: 'image/png' });
+	const textLeft = MARGIN + LOGO + 32;
+	const parts = [
+		`<rect width="${WIDTH}" height="${height}" fill="#fff"/>`,
+		// Where to cut it out.
+		`<rect x="3" y="3" width="${WIDTH - 6}" height="${height - 6}" fill="none" stroke="#777" stroke-width="3" stroke-dasharray="18 12"/>`,
+		logo(context, MARGIN, (HEADER - LOGO) / 2),
+		textAt(textLeft, 94, `700 60px ${SANS}`, 'Memo'),
+		textAt(textLeft, 152, `38px ${SANS}`, m['key_card.name']({ number })),
+		`<path d="M${MARGIN} ${HEADER}h${WIDTH - 2 * MARGIN}" stroke="#000" stroke-width="3"/>`,
+		qrPath(qrText(code), (WIDTH - QR_SIZE) / 2, HEADER + 40),
+		...lines.map((line, n) =>
+			textAt(WIDTH / 2, codeTop + n * CODE_LINE, `600 44px ${MONO}`, line, 'text-anchor="middle"')
+		),
+		...notes.map((line, n) => textAt(MARGIN, notesTop + n * LINE, textFont, line))
+	];
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${height}" viewBox="0 0 ${WIDTH} ${height}">${parts.join('')}</svg>`;
+	return { number, svg, width: WIDTH, height };
 }
 
-export const printKeyCard = async (code: string) =>
-	platform().transfer.print(await drawKeyCard(code));
+export const svgUrl = (svg: string) =>
+	`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+
+/** The card as a PNG file, for those who keep it among their pictures. */
+export async function keyCardPicture(code: string): Promise<File> {
+	const { number, svg, width, height } = await keyCard(code);
+	const drawing = new Image();
+	drawing.src = svgUrl(svg);
+	await drawing.decode();
+	const canvas = Object.assign(document.createElement('canvas'), { width, height });
+	canvas.getContext('2d')!.drawImage(drawing, 0, 0, width, height);
+	const name = `memo-key-card-${number}.png`;
+	const picture = fileFromDataUrl(canvas.toDataURL('image/png'), name);
+	if (!picture.size) throw new Error('The browser made no picture');
+	return picture;
+}
+
+export async function printKeyCard(code: string) {
+	const { number, svg } = await keyCard(code);
+	await platform().transfer.print({ name: `memo-key-card-${number}`, svg });
+}
 
 /** The code for those who keep it in a file or print it in their own way. */
 export async function writeKeyCard(code: string): Promise<File> {
@@ -138,6 +157,8 @@ export async function findCode(source: Blob | HTMLVideoElement): Promise<string 
 	let picture: ImageBitmap | HTMLVideoElement;
 	let width: number;
 	let height: number;
+	let left = 0;
+	let top = 0;
 	if (source instanceof Blob) {
 		try {
 			picture = await createImageBitmap(source);
@@ -147,8 +168,10 @@ export async function findCode(source: Blob | HTMLVideoElement): Promise<string 
 		({ width, height } = picture);
 	} else {
 		picture = source;
-		width = source.videoWidth;
-		height = source.videoHeight;
+		// The preview is square, so only the middle of what the camera sees is searched.
+		width = height = Math.min(source.videoWidth, source.videoHeight);
+		left = (source.videoWidth - width) / 2;
+		top = (source.videoHeight - height) / 2;
 	}
 	const longer = Math.max(width, height);
 	if (!longer) return null;
@@ -159,7 +182,8 @@ export async function findCode(source: Blob | HTMLVideoElement): Promise<string 
 		const scale = Math.min(1, side / longer);
 		context.canvas.width = Math.round(width * scale);
 		context.canvas.height = Math.round(height * scale);
-		context.drawImage(picture, 0, 0, context.canvas.width, context.canvas.height);
+		const { canvas } = context;
+		context.drawImage(picture, left, top, width, height, 0, 0, canvas.width, canvas.height);
 		const pixels = context.getImageData(0, 0, context.canvas.width, context.canvas.height);
 		try {
 			const code = readCode(decodeQR(pixels));

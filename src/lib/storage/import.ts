@@ -20,7 +20,12 @@ import {
 } from '../markdown/import.ts';
 import { serializeTodo } from '../markdown/todo.ts';
 import { m } from '../paraglide/messages.js';
-import type { AttachmentRecord, AttachmentStore, NoteStore } from '../platform/types.ts';
+import type {
+	AttachmentRecord,
+	AttachmentStore,
+	NoteStore,
+	Progressed
+} from '../platform/types.ts';
 import { repaired } from './recordings.ts';
 
 export interface ImportFile {
@@ -191,7 +196,8 @@ export async function applyImport(
 	types: readonly NoteType[],
 	notes: NoteStore,
 	attachments: AttachmentStore,
-	colors: readonly PaletteColor[]
+	colors: readonly PaletteColor[],
+	onprogress?: Progressed
 ): Promise<ImportOutcome> {
 	const existing = (await notes.list()).notes;
 	const byId = new Map(existing.map((note) => [note.id, note]));
@@ -222,6 +228,7 @@ export async function applyImport(
 		};
 		await attachments.put(record);
 		stored.push(record);
+		onprogress?.(stored.length / plan.media.size);
 		url = attachmentUrl(record.id);
 		urls.set(path, url);
 		return url;

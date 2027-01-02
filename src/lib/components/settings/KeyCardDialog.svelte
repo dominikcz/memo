@@ -8,7 +8,8 @@
 	import { printedCode } from '../../domain/key-code.ts';
 	import { m } from '../../paraglide/messages.js';
 	import { platform } from '../../platform/registry.ts';
-	import { drawKeyCard, printKeyCard, writeKeyCard } from '../key-card.ts';
+	import { keyCard, keyCardPicture, printKeyCard, svgUrl, writeKeyCard } from '../key-card.ts';
+	import Spinner from '../Spinner.svelte';
 
 	interface Props {
 		code: string;
@@ -20,15 +21,24 @@
 	let { code, onkeep, onclose }: Props = $props();
 
 	const id = $props.id();
-	const picture = $derived(drawKeyCard(code));
+	const card = $derived(keyCard(code));
+	/** The card is on screen, or it is known that it cannot be. */
+	let ready = $state(false);
+	let working = $state<'print' | 'picture' | 'text' | 'copy' | null>(null);
 	let done = $state('');
 	/** Printed, saved or copied at least once, as far as anyone can tell. */
 	let taken = $state(false);
 	let problem = $state('');
+	const busy = $derived(!ready || working !== null);
 
 	/** Reported here, because messages of the app are behind the dialog. */
-	async function report(work: () => Promise<string>, failed: string) {
+	async function report(
+		what: NonNullable<typeof working>,
+		work: () => Promise<string>,
+		failed: string
+	) {
 		done = problem = '';
+		working = what;
 		try {
 			done = await work();
 			taken = true;
@@ -36,36 +46,41 @@
 			console.error(failed, error);
 			problem = failed;
 		}
+		working = null;
 	}
 
 	const print = () =>
-		report(async () => {
-			await printKeyCard(code);
-			return '';
-		}, m['errors.print']());
+		report(
+			'print',
+			async () => {
+				await printKeyCard(code);
+				return '';
+			},
+			m['errors.print']()
+		);
 
-	const save = (making: Promise<File>) =>
-		report(async () => {
-			const file = await making;
-			const { transfer, texts } = platform();
-			await transfer.save([file]);
-			return texts.filesSaved?.() ?? m['key_card.saved']({ file: file.name });
-		}, m['errors.save_files']());
+	const save = (what: 'picture' | 'text', make: (code: string) => Promise<File>) =>
+		report(
+			what,
+			async () => {
+				const file = await make(code);
+				const { transfer, texts } = platform();
+				await transfer.save([file]);
+				return texts.filesSaved?.() ?? m['key_card.saved']({ file: file.name });
+			},
+			m['errors.save_files']()
+		);
 
 	const copyCode = () =>
-		report(async () => {
-			const text = printedCode(code);
-			await platform().transfer.copy({ html: text, text });
-			return m['key_card.copied']();
-		}, m['errors.copy']());
-
-	const show =
-		(file: File): Attachment<HTMLImageElement> =>
-		(image) => {
-			const url = URL.createObjectURL(file);
-			image.src = url;
-			return () => URL.revokeObjectURL(url);
-		};
+		report(
+			'copy',
+			async () => {
+				const text = printedCode(code);
+				await platform().transfer.copy({ html: text, text });
+				return m['key_card.copied']();
+			},
+			m['errors.copy']()
+		);
 
 	const openModal: Attachment<HTMLDialogElement> = (dialog) => {
 		dialog.showModal();
@@ -81,29 +96,39 @@
 >
 	<h2 id="{id}-title">{onkeep ? m['key_card.new_title']() : m['key_card.title']()}</h2>
 	<p id="{id}-text">{m['key_card.explain']()}</p>
-	{#await picture then file}
-		<img alt={m['key_card.picture']()} {@attach show(file)} />
-	{:catch}
-		<p class="code">{printedCode(code)}</p>
-	{/await}
+	<div class="preview">
+		{#await card}
+			<p class="preparing" role="status"><Spinner size={32} /> {m['key_card.preparing']()}</p>
+		{:then { svg }}
+			<img src={svgUrl(svg)} alt={m['key_card.picture']()} onload={() => (ready = true)} />
+		{:catch}
+			<p class="code" {@attach () => void (ready = true)}>{printedCode(code)}</p>
+		{/await}
+	</div>
 	<div class="row">
 		<button
 			type="button"
 			class={['button', 'print', { primary: !onkeep || !taken }]}
+			disabled={busy}
 			onclick={print}
 		>
-			<Printer size={18} />
+			{#if working === 'print'}<Spinner size={18} />{:else}<Printer size={18} />{/if}
 			{m['key_card.print']()}
 		</button>
-		<button type="button" class="chip" onclick={() => save(picture)}>
-			<Image size={14} />
+		<button
+			type="button"
+			class="chip"
+			disabled={busy}
+			onclick={() => save('picture', keyCardPicture)}
+		>
+			{#if working === 'picture'}<Spinner size={14} />{:else}<Image size={14} />{/if}
 			{m['key_card.save']()}
 		</button>
-		<button type="button" class="chip" onclick={() => save(writeKeyCard(code))}>
-			<FileText size={14} />
+		<button type="button" class="chip" disabled={busy} onclick={() => save('text', writeKeyCard)}>
+			{#if working === 'text'}<Spinner size={14} />{:else}<FileText size={14} />{/if}
 			{m['key_card.save_text']()}
 		</button>
-		<button type="button" class="chip" onclick={copyCode}>
+		<button type="button" class="chip" disabled={busy} onclick={copyCode}>
 			<Copy size={14} />
 			{m['key_card.copy']()}
 		</button>
@@ -114,12 +139,16 @@
 	{/if}
 	<div class="actions">
 		{#if onkeep}
-			<button type="button" class="button" onclick={onclose}>{m['common.cancel']()}</button>
-			<button type="button" class={['button', { primary: taken }]} onclick={onkeep}>
+			<button type="button" class="button" disabled={working !== null} onclick={onclose}>
+				{m['common.cancel']()}
+			</button>
+			<button type="button" class={['button', { primary: taken }]} disabled={busy} onclick={onkeep}>
 				{m['key_card.keep']()}
 			</button>
 		{:else}
-			<button type="button" class="button" onclick={onclose}>{m['common.close']()}</button>
+			<button type="button" class="button" disabled={working !== null} onclick={onclose}>
+				{m['common.close']()}
+			</button>
 		{/if}
 	</div>
 </dialog>
@@ -147,14 +176,29 @@
 		margin: 0 0 14px;
 	}
 
+	/* Its room is kept while the card is being drawn, so that nothing jumps. */
+	.preview {
+		display: grid;
+		place-items: center;
+		/* What is left by the texts and buttons, so that the last of them stays in sight. */
+		height: clamp(180px, 100dvh - 36rem, 560px);
+		margin-bottom: 14px;
+	}
+
 	img {
 		display: block;
 		max-width: 100%;
-		/* What is left by the texts and buttons, so that the last of them stays in sight. */
-		max-height: clamp(180px, 100dvh - 36rem, 560px);
-		margin: 0 auto 14px;
+		max-height: 100%;
+		min-height: 0;
 		border: 1px solid var(--border);
 		border-radius: 8px;
+	}
+
+	.preparing {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0;
 	}
 
 	.code {

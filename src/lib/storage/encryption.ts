@@ -6,6 +6,7 @@
  * way of opening a backup can thus be added to `keys` without touching the rest.
  */
 import { cardName, decodeKey } from '../domain/key-code.ts';
+import type { Progressed } from '../platform/types.ts';
 
 type Bytes = Uint8Array<ArrayBuffer>;
 
@@ -82,7 +83,11 @@ function pieceParams(index: number, last: boolean, head: Bytes) {
 
 export const isEncrypted = (data: Uint8Array) => MAGIC.every((byte, index) => data[index] === byte);
 
-export async function encryptBackup(data: Bytes, code: string): Promise<Bytes[]> {
+export async function encryptBackup(
+	data: Bytes,
+	code: string,
+	onprogress?: Progressed
+): Promise<Bytes[]> {
 	const fileKey = crypto.getRandomValues(new Uint8Array(32));
 	const iv = crypto.getRandomValues(new Uint8Array(12));
 	const locked = await crypto.subtle.encrypt({ name: AES, iv }, await lockOf(code), fileKey);
@@ -106,6 +111,7 @@ export async function encryptBackup(data: Bytes, code: string): Promise<Bytes[]>
 		const piece = data.subarray(index * CHUNK, (index + 1) * CHUNK);
 		const params = pieceParams(index, index === count - 1, head);
 		parts.push(new Uint8Array(await crypto.subtle.encrypt(params, key, piece)));
+		onprogress?.((index + 1) / count);
 	}
 	return parts;
 }
@@ -156,7 +162,11 @@ export const opensBackup = async (data: Bytes, code: string) =>
 	!!(await unlock(readHead(data).lock, code));
 
 /** The card has to be one that `opensBackup`. */
-export async function decryptBackup(data: Bytes, code: string): Promise<Bytes> {
+export async function decryptBackup(
+	data: Bytes,
+	code: string,
+	onprogress?: Progressed
+): Promise<Bytes> {
 	const { lock, length } = readHead(data);
 	const key = await unlock(lock, code);
 	if (!key) throw new Error('The key card does not open this backup');
@@ -169,6 +179,7 @@ export async function decryptBackup(data: Bytes, code: string): Promise<Bytes> {
 			const piece = sealed.subarray(index * (CHUNK + TAG), (index + 1) * (CHUNK + TAG));
 			const params = pieceParams(index, index === count - 1, head);
 			opened.set(new Uint8Array(await crypto.subtle.decrypt(params, key, piece)), index * CHUNK);
+			onprogress?.((index + 1) / count);
 		}
 		return opened;
 	} catch (error) {

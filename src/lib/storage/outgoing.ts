@@ -13,10 +13,13 @@ import {
 	type ExportedFile
 } from '../markdown/export.ts';
 import { m } from '../paraglide/messages.js';
-import type { MediaResolver, SharedContent } from '../platform/types.ts';
+import type { MediaResolver, Progressed, SharedContent } from '../platform/types.ts';
 import { encryptBackup } from './encryption.ts';
 
 type Media = Pick<MediaResolver, 'read'>;
+
+/** What a backup is busy with, and how far it is where that can be told. */
+export type BackupReport = (stage: 'reading' | 'packing', done?: number) => void;
 
 export interface Packed {
 	file: File;
@@ -25,10 +28,13 @@ export interface Packed {
 }
 
 /** The contents of every attachment of the notes. */
-async function loadAttachments(notes: readonly Note[], media: Media) {
+async function loadAttachments(notes: readonly Note[], media: Media, onprogress?: Progressed) {
 	const attachments = new Map<string, Required<ExportedAttachment>>();
 	const missing: string[] = [];
-	for (const ref of notes.flatMap((note) => attachmentRefs(note.body))) {
+	const refs = notes.flatMap((note) => attachmentRefs(note.body));
+	const total = new Set(refs.map((ref) => ref.id)).size;
+	let read = 0;
+	for (const ref of refs) {
 		if (attachments.has(ref.id)) continue;
 		try {
 			const file = await media.read(ref.id);
@@ -41,6 +47,7 @@ async function loadAttachments(notes: readonly Note[], media: Media) {
 			console.error('Failed to read an attachment', error);
 			missing.push(ref.name || ref.id);
 		}
+		onprogress?.(Math.min(1, ++read / total));
 	}
 	return { attachments, missing };
 }
@@ -80,19 +87,33 @@ export async function packBackup(
 	notes: readonly Note[],
 	media: Media,
 	palette: readonly PaletteColor[],
-	settingsJson: string
+	settingsJson: string,
+	report?: BackupReport
 ): Promise<Packed> {
-	const { attachments, missing } = await loadAttachments(notes, media);
+	report?.('reading', 0);
+	const { attachments, missing } = await loadAttachments(notes, media, (done) =>
+		report?.('reading', done)
+	);
 	const files = [
 		...exportFiles(notes, attachments, palette),
 		{ name: SETTINGS_FILE, data: strToU8(settingsJson) }
 	];
+	if (report) {
+		report('packing');
+		// Packing holds the page up, so what was just reported has to be shown first.
+		await new Promise((resolve) => setTimeout(resolve, 30));
+	}
 	return { file: zip(files, `memo-backup-${isoDay(new Date())}.zip`), missing };
 }
 
 /** The backup locked with a key card; only Memo opens it, hence the extension. */
-export async function lockBackup(backup: File, code: string): Promise<File> {
-	const parts = await encryptBackup(new Uint8Array(await backup.arrayBuffer()), code);
+export async function lockBackup(
+	backup: File,
+	code: string,
+	onprogress?: Progressed
+): Promise<File> {
+	const data = new Uint8Array(await backup.arrayBuffer());
+	const parts = await encryptBackup(data, code, onprogress);
 	const name = backup.name.replace(/\.zip$/, '.memo');
 	return new File(parts, name, { type: 'application/octet-stream' });
 }

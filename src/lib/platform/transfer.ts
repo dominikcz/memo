@@ -46,19 +46,15 @@ const sharesAnyFile = () =>
 	!('userAgentData' in navigator) &&
 	!!navigator.canShare?.({ files: [new File(['-'], 'backup.memo')] });
 
-/** Prints the picture alone: `app.css` leaves out the rest of the page while it is there. */
-async function print(picture: File) {
+/** Prints the drawing alone: `app.css` leaves out the rest of the page while it is there. */
+async function print({ svg }: { svg: string }) {
 	document.querySelector('.print-sheet')?.remove();
-	const url = URL.createObjectURL(picture);
-	const sheet = Object.assign(new Image(), { src: url, className: 'print-sheet' });
+	const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+	const sheet = Object.assign(new Image(), { src, className: 'print-sheet' });
 	await sheet.decode();
 	document.body.append(sheet);
-	const remove = () => {
-		sheet.remove();
-		URL.revokeObjectURL(url);
-	};
 	// Some browsers say that they are done while they are still preparing the page.
-	addEventListener('afterprint', () => setTimeout(remove, 60_000), { once: true });
+	addEventListener('afterprint', () => setTimeout(() => sheet.remove(), 60_000), { once: true });
 	window.print();
 }
 

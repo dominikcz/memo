@@ -46,6 +46,11 @@
 	box-sizing: border-box;
 }
 
+/* A dialog that blocks the app keeps the page under it where it was, also while it is scrolled. */
+html:has(dialog:modal) {
+	overflow: hidden;
+}
+
 body {
 	margin: 0;
 	background: var(--bg);
@@ -108,7 +113,7 @@ option {
 	color: var(--muted);
 }
 
-/* A picture to be printed in place of the page, see `platform/transfer.ts`. */
+/* A drawing to be printed in place of the page, see `platform/transfer.ts`. */
 .print-sheet {
 	display: none;
 }
@@ -122,10 +127,13 @@ option {
 		display: none !important;
 	}
 
+	/* At most the upper half of an A4 page. */
 	body > .print-sheet {
 		display: block;
-		width: 12cm;
+		width: 10cm;
+		max-height: 13.5cm;
 		margin: 1cm auto;
+		object-fit: contain;
 	}
 }
 

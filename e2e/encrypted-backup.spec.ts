@@ -54,7 +54,7 @@ const storedKey = async (page: Page) => (await storedCards(page)).at(0)?.code ??
 /** The number of the card in use, as the settings show it. */
 const numberInUse = async (page: Page) =>
 	/[0-9A-Z]{4}-[0-9A-Z]{4}/.exec(
-		(await page.getByText(/^Key card .* opens these backups$/).textContent()) ?? ''
+		(await page.getByText(/^Key card .* will open this backup$/).textContent()) ?? ''
 	)![0];
 
 const warning = (page: Page) =>
@@ -246,6 +246,25 @@ test.describe('Encrypted backup', () => {
 		await expect(sheet).toBeVisible();
 		await expect(page.getByRole('heading', { name: 'Settings' })).toBeHidden();
 		await expect(page.getByRole('dialog')).toBeHidden();
+	});
+
+	test('the page does not scroll under a dialog', async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 640 });
+		await page.goto('./settings');
+		const create = button(page, 'Create a key card');
+		await create.scrollIntoViewIfNeeded();
+		const before = await page.evaluate(() => scrollY);
+		await create.click();
+		await page.getByRole('dialog').waitFor();
+		// Beside the dialog, on the dimmed page.
+		await page.mouse.move(4, 320);
+		await page.mouse.wheel(0, 600);
+		await page.waitForTimeout(300);
+		expect(await page.evaluate(() => scrollY)).toBe(before);
+
+		await button(page, 'Cancel').click();
+		await page.mouse.wheel(0, -200);
+		await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(before);
 	});
 
 	test('a card without backups is replaced with no questions', async ({ page }) => {

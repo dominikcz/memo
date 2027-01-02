@@ -77,17 +77,21 @@ export interface ShareOutcome {
 	unsent: File[];
 }
 
+/** Told how much of a piece of work is done, from 0 to 1. */
+export type Progressed = (done: number) => void;
+
 /** Passing content out of the app; what goes into it is decided in `storage/outgoing.ts`. */
 export interface Transfer {
-	share(content: SharedContent): Promise<ShareOutcome>;
+	/** `onprogress` tells about getting files ready, which ends before the share sheet opens. */
+	share(content: SharedContent, onprogress?: Progressed): Promise<ShareOutcome>;
 	/** Whether `share` takes files of every kind, not only pictures, text and the like. */
 	sharesAnyFile(): boolean;
 	/** Puts formatted text on the clipboard, with plain text for places that take no other. */
 	copy(content: { html: string; text: string }): Promise<void>;
 	/** Saves files to the device. */
-	save(files: readonly File[]): Promise<void>;
-	/** Opens the print dialog of the system; nobody tells what became of it. */
-	print(picture: File): Promise<void>;
+	save(files: readonly File[], onprogress?: Progressed): Promise<void>;
+	/** Opens the print dialog of the system with a drawing; nobody tells what became of it. */
+	print(drawing: { name: string; svg: string }): Promise<void>;
 }
 
 /** `starting` until the microphone is open, `hearing` while someone speaks. */

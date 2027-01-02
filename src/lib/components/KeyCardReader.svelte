@@ -2,12 +2,14 @@
 <script lang="ts">
 	import Camera from '@lucide/svelte/icons/camera';
 	import FileUp from '@lucide/svelte/icons/file-up';
+	import Scan from '@lucide/svelte/icons/scan';
 	import type { Attachment } from 'svelte/attachments';
 	import { readCode } from '../domain/key-code.ts';
 	import { m } from '../paraglide/messages.js';
 	import { platform } from '../platform/registry.ts';
 	import CodeFields from './CodeFields.svelte';
 	import { findCode, findCodeInFile } from './key-card.ts';
+	import Spinner from './Spinner.svelte';
 
 	interface Props {
 		title: string;
@@ -27,6 +29,10 @@
 	let typed = $state('');
 	let problem = $state('');
 	let stream = $state.raw<MediaStream | null>(null);
+	/** A file is being searched for the code. */
+	let reading = $state(false);
+	/** The card has been read and is the right one. */
+	let found = $state(false);
 	/** Answered or gone; what a camera or a file brings after that comes too late. */
 	let finished = false;
 
@@ -37,24 +43,33 @@
 		else onclose();
 	}
 
-	/** Tells whether the card was the right one. */
-	async function accept(code: string): Promise<boolean> {
+	/** Tells whether the card was the right one; `pause` leaves time to see that it was. */
+	async function accept(code: string, pause = 0): Promise<boolean> {
 		const wrong = (await check?.(code)) ?? null;
-		if (wrong === null) finish(code);
-		else problem = wrong;
-		return wrong === null;
+		if (wrong !== null) {
+			problem = wrong;
+			return false;
+		}
+		found = true;
+		if (pause) await new Promise((resolve) => setTimeout(resolve, pause));
+		finish(code);
+		return true;
 	}
 
 	async function readFile(file: File) {
 		problem = '';
 		stopCamera();
+		reading = true;
 		try {
+			// Searching a large photo holds the page up, so the spinner has to be there first.
+			await new Promise((resolve) => setTimeout(resolve, 30));
 			const code = await findCodeInFile(file);
 			if (code) await accept(code);
 			else problem = m['key_card.not_in_file']({ file: file.name });
 		} catch (error) {
 			problem = error instanceof Error ? error.message : String(error);
 		}
+		reading = false;
 	}
 
 	async function chooseFile() {
@@ -103,7 +118,7 @@
 		const look = async () => {
 			while (watching) {
 				const code = await findCode(video);
-				if (watching && code && (await accept(code))) return;
+				if (watching && code && (await accept(code, 500))) return;
 				await new Promise((resolve) => setTimeout(resolve, 200));
 			}
 		};
@@ -137,25 +152,31 @@
 	<p id="{id}-text">{text}</p>
 
 	{#if stream}
-		<video autoplay muted playsinline aria-label={m['recorder.camera_preview']()} {@attach watch}
-		></video>
-		<p class="muted" role="status">{m['key_card.hold_still']()}</p>
+		<div class={['scanner', { found }]}>
+			<video autoplay muted playsinline aria-label={m['recorder.camera_preview']()} {@attach watch}
+			></video>
+			<Scan class="sight" size="100%" strokeWidth={4} aria-hidden="true" />
+		</div>
+		<p class="muted hint centered" role="status">{m['key_card.hold_still']()}</p>
 	{/if}
 
 	<div class="ways">
 		{#if capture.supported() && !stream}
-			<button type="button" class="button primary" onclick={startCamera}>
+			<button type="button" class="button primary" disabled={reading} onclick={startCamera}>
 				<Camera size={16} />
 				{m['key_card.scan']()}
 			</button>
 		{/if}
-		<button type="button" class="button" onclick={chooseFile}>
+		<button type="button" class="button" disabled={reading} onclick={chooseFile}>
 			<FileUp size={16} />
 			{m['key_card.choose_file']()}
 		</button>
 	</div>
 	<p class="muted hint">{m['key_card.file_hint']()}</p>
 
+	{#if reading}
+		<p class="reading" role="status"><Spinner size={20} /> {m['key_card.reading']()}</p>
+	{/if}
 	{#if problem}
 		<p class="problem" role="alert">{problem}</p>
 	{/if}
@@ -206,14 +227,49 @@
 		margin: 0 0 14px;
 	}
 
+	/* Square like the code it looks for, with a sight to aim with. */
+	.scanner {
+		position: relative;
+		width: min(100%, 45vh);
+		aspect-ratio: 1;
+		margin: 0 auto 8px;
+		overflow: hidden;
+		border-radius: 12px;
+		background: #000;
+	}
+
 	video {
 		display: block;
 		width: 100%;
-		max-height: 45vh;
-		margin-bottom: 8px;
-		border-radius: 8px;
-		background: #000;
-		object-fit: contain;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* The icon stretched over the picture, with lines that stay as thin as given. */
+	.scanner :global(.sight) {
+		position: absolute;
+		inset: 0;
+		color: #ffffff;
+		/* Seen also against something bright. */
+		filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.6));
+	}
+
+	.scanner :global(.sight path) {
+		vector-effect: non-scaling-stroke;
+	}
+
+	.scanner.found :global(.sight) {
+		color: #30d158;
+	}
+
+	.centered {
+		text-align: center;
+	}
+
+	.reading {
+		display: flex;
+		align-items: center;
+		gap: 10px;
 	}
 
 	.ways {

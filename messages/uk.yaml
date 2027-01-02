@@ -375,8 +375,20 @@ import:
   newer_backup: створена новішою версією Memo; оновіть цю
   unknown_file: це не текст, зображення, аудіо чи відео
 
+# What the dialog that blocks the app says while it is busy.
+progress:
+  reading_attachments: Читання вкладень
+  packing: Пакування
+  encrypting: Шифрування
+  saving: Збереження файлу
+  reading_files: Читання файлів
+  decrypting: Розшифрування
+  importing: Збереження нотаток
+
 # The picture with a QR code that opens encrypted backups, and the dialogs about it.
 key_card:
+  preparing: Готуємо картку…
+  reading: Читаємо картку…
   title: Картка-ключ
   name: Картка-ключ {number}
   new_title: Ваша нова картка-ключ
@@ -652,7 +664,7 @@ settings:
     save: Зберегти зашифровану копію
     share: Поділитися
     show: Показати картку-ключ
-    opens: Ці копії відкриває картка-ключ {number}
+    opens: Цю копію відкриє картка-ключ {number}
     use_other: Використати іншу картку
     previous: Попередні картки
     previous_hint: Кожна й далі відкриває копії, створені з нею. Зберігайте їхні роздруківки так само довго, як ці копії.
