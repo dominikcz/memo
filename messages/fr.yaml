@@ -378,6 +378,7 @@ key_card:
   picture: La carte-clé avec un code QR
   on_card: Cette carte ouvre les sauvegardes chiffrées de Memo. Gardez-la en lieu sûr, loin de l’appareil où sont vos notes et des sauvegardes elles-mêmes. Quiconque a la carte et une sauvegarde peut lire vos notes. Une carte perdue ne peut pas être récupérée.
   save: Image
+  export: Exporter
   saved: Enregistrée sous {file}
   copy: Copier
   copied: Le code a été copié dans le presse-papiers
@@ -424,6 +425,7 @@ phone:
   reminders_blocked: Les notifications sont bloquées, Memo ne vous préviendra donc pas. Autorisez-les pour Memo dans les paramètres du téléphone, puis activez-les dans les Paramètres, sous Échéances.
   data_protected: Vos notes sont gardées jusqu’à ce que vous les supprimiez, effaciez les données de Memo dans les paramètres du téléphone ou désinstalliez l’application.
   files_saved: Le fichier est dans le dossier « Téléchargements » du téléphone.
+  file_saved: '{file} enregistré dans « Téléchargements »'
 
 welcome:
   page_title: Bienvenue

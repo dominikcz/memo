@@ -230,6 +230,8 @@ export interface PlatformTexts {
 	dataProtected: () => string;
 	/** Where the saved files are; `null` where the system tells it. */
 	filesSaved: (() => string) | null;
+	/** That one file was saved, with its name, for a message of the app itself. */
+	fileSaved: (file: string) => string;
 }
 
 export type ColorScheme = 'system' | 'light' | 'dark';

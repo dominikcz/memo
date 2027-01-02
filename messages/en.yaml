@@ -386,6 +386,7 @@ key_card:
   picture: The key card, with a QR code
   on_card: This card opens encrypted backups of Memo. Keep it safe, away from the device with your notes and from the backups themselves. Anyone who has both the card and a backup can read your notes. A lost card cannot be recovered.
   save: Picture
+  export: Export
   saved: Saved as {file}
   copy: Copy
   copied: The code has been copied to the clipboard
@@ -432,6 +433,7 @@ phone:
   reminders_blocked: Notifications are blocked, so Memo will not remind you. Allow them for Memo in the settings of your phone, then turn them on in Settings, under Reminders
   data_protected: Your notes are kept until you delete them, clear the data of Memo in the settings of your phone or uninstall the app
   files_saved: The file is in the Downloads folder of your phone
+  file_saved: Saved {file} in “Downloads”
 
 welcome:
   page_title: Welcome

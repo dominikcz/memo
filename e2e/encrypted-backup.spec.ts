@@ -206,6 +206,8 @@ test.describe('Encrypted backup', () => {
 		await button(page, 'Show the key card').click();
 		const text = await download(page, 'Text');
 		expect(text.name).toMatch(/^memo-key-card-.*\.txt$/);
+		// The message goes away by itself.
+		await expect(page.getByRole('dialog').getByRole('status')).toHaveText('', { timeout: 10_000 });
 		await button(page, 'Close').click();
 		await clearDevice(page);
 

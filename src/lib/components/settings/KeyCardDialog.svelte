@@ -2,11 +2,12 @@
 <script lang="ts">
 	import Check from '@lucide/svelte/icons/check';
 	import Copy from '@lucide/svelte/icons/copy';
-	import FileText from '@lucide/svelte/icons/file-text';
-	import Image from '@lucide/svelte/icons/image';
+	import FileDown from '@lucide/svelte/icons/file-down';
+	import ImageDown from '@lucide/svelte/icons/image-down';
 	import Printer from '@lucide/svelte/icons/printer';
 	import { onDestroy } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
+	import { fade } from 'svelte/transition';
 	import { printedCode } from '../../domain/key-code.ts';
 	import { m } from '../../paraglide/messages.js';
 	import { platform } from '../../platform/registry.ts';
@@ -37,21 +38,24 @@
 	let taken = $state(false);
 	let problem = $state('');
 	const busy = $derived(!ready || working !== null);
-	let timer: ReturnType<typeof setTimeout> | undefined;
+	let timers: ReturnType<typeof setTimeout>[] = [];
 
-	onDestroy(() => clearTimeout(timer));
+	const stopTimers = () => timers.forEach(clearTimeout);
+
+	onDestroy(stopTimers);
 
 	/** Reported here, because messages of the app are behind the dialog. */
 	async function report(what: Work, work: () => Promise<string>, failed: string) {
 		problem = '';
 		succeeded = null;
-		clearTimeout(timer);
+		stopTimers();
 		working = what;
 		try {
 			done = await work();
 			taken = true;
 			succeeded = what;
-			timer = setTimeout(() => (succeeded = null), 2000);
+			// The mark on the button goes first, the words a moment later.
+			timers = [setTimeout(() => (succeeded = null), 2000), setTimeout(() => (done = ''), 5000)];
 		} catch (error) {
 			console.error(failed, error);
 			done = '';
@@ -77,7 +81,7 @@
 				const file = await make(code);
 				const { transfer, texts } = platform();
 				await transfer.save([file]);
-				return texts.filesSaved?.() ?? m['key_card.saved']({ file: file.name });
+				return texts.fileSaved(file.name);
 			},
 			m['errors.save_files']()
 		);
@@ -136,14 +140,15 @@
 		{@render mark('print', Printer, 18)}
 		{m['key_card.print']()}
 	</button>
-	<div class="tiles">
+	<p class="heading" id="{id}-export">{m['key_card.export']()}</p>
+	<div class="tiles" role="group" aria-labelledby="{id}-export">
 		<button
 			type="button"
 			class={['button', 'tile', { succeeded: succeeded === 'picture' }]}
 			disabled={busy}
 			onclick={() => save('picture', keyCardPicture)}
 		>
-			{@render mark('picture', Image, 24)}
+			{@render mark('picture', ImageDown, 24)}
 			{m['key_card.save']()}
 		</button>
 		<button
@@ -152,7 +157,7 @@
 			disabled={busy}
 			onclick={() => save('text', writeKeyCard)}
 		>
-			{@render mark('text', FileText, 24)}
+			{@render mark('text', FileDown, 24)}
 			{m['key_card.save_text']()}
 		</button>
 		<button
@@ -168,7 +173,9 @@
 	<!-- Its room is there from the start, so that a message moves nothing. -->
 	<div class="status">
 		<p role="status">
-			{#key done}<span class="appear">{done}</span>{/key}
+			{#if done}
+				{#key done}<span transition:fade={{ duration: 300 }}>{done}</span>{/key}
+			{/if}
 		</p>
 		{#if problem}
 			<p class="problem appear" role="alert">{problem}</p>
@@ -218,7 +225,7 @@
 	/* Its room is kept while the card is being drawn, so that nothing jumps. */
 	.preview {
 		/* What is left by the texts and buttons, so that the last of them stays in sight. */
-		--code-size: clamp(140px, 100dvh - 37rem, 240px);
+		--code-size: clamp(140px, 100dvh - 39rem, 240px);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -270,6 +277,23 @@
 		font-weight: 600;
 	}
 
+	/* A line of words between two rules. */
+	.heading {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 14px 0 0;
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+
+	.heading::before,
+	.heading::after {
+		content: '';
+		flex: 1;
+		border-top: 1px solid var(--border);
+	}
+
 	.tiles {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -305,8 +329,14 @@
 	}
 
 	.status p {
+		display: grid;
 		margin: 0;
 		color: var(--muted);
+	}
+
+	/* The message that goes and the one that comes share the place. */
+	.status span {
+		grid-area: 1 / 1;
 	}
 
 	.status .problem {

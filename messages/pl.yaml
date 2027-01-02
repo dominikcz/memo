@@ -399,6 +399,7 @@ key_card:
   picture: Karta-klucz z kodem QR
   on_card: Ta karta otwiera zaszyfrowane kopie z Memo. Trzymaj ją w bezpiecznym miejscu, z dala od urządzenia z notatkami i od samych kopii. Kto ma i kartę, i kopię, przeczyta Twoje notatki. Zgubionej karty nie da się odtworzyć.
   save: Obrazek
+  export: Eksportuj
   saved: Zapisano jako {file}
   copy: Kopiuj
   copied: Kod skopiowano do schowka
@@ -445,6 +446,7 @@ phone:
   reminders_blocked: Powiadomienia są zablokowane, więc Memo nie przypomni o terminie. Zezwól na nie dla Memo w ustawieniach telefonu, a potem włącz je w Ustawieniach, w sekcji Przypomnienia
   data_protected: Notatki zostaną w telefonie, dopóki ich nie usuniesz, nie wyczyścisz danych Memo w ustawieniach telefonu albo nie odinstalujesz aplikacji
   files_saved: Plik jest w folderze „Pobrane” w telefonie
+  file_saved: Zapisano {file} w „Pobrane”
 
 welcome:
   page_title: Witaj

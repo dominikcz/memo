@@ -378,6 +378,7 @@ key_card:
   picture: Die Schlüsselkarte mit einem QR-Code
   on_card: Diese Karte öffnet verschlüsselte Sicherungen von Memo. Bewahre sie sicher auf, getrennt vom Gerät mit deinen Notizen und von den Sicherungen selbst. Wer die Karte und eine Sicherung hat, kann deine Notizen lesen. Eine verlorene Karte lässt sich nicht wiederherstellen.
   save: Bild
+  export: Exportieren
   saved: Gespeichert als {file}
   copy: Kopieren
   copied: Der Code wurde in die Zwischenablage kopiert
@@ -424,6 +425,7 @@ phone:
   reminders_blocked: Benachrichtigungen sind blockiert, deshalb wird Memo dich nicht erinnern. Erlaube sie für Memo in den Einstellungen deines Smartphones und schalte sie dann in den Einstellungen unter Termine ein.
   data_protected: Deine Notizen bleiben erhalten, bis du sie löschst, die Daten von Memo in den Einstellungen deines Smartphones entfernst oder die App deinstallierst.
   files_saved: Die Datei liegt im Ordner „Downloads“ deines Smartphones.
+  file_saved: '{file} in „Downloads“ gespeichert'
 
 welcome:
   page_title: Willkommen
