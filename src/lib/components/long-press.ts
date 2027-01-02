@@ -42,8 +42,10 @@ export const longPress =
 		const listeners = {
 			pointerdown(event: PointerEvent) {
 				fired = false;
-				const control = (event.target as Element).closest('button, audio, video');
-				if (!event.isPrimary || event.button !== 0 || control) return;
+				// Players keep what happens on their own controls, so a hold there is theirs. While
+				// notes are being selected, a card is a checkbox and needs no holding.
+				const checkbox = (event.target as Element).closest('[role="checkbox"]');
+				if (!event.isPrimary || event.button !== 0 || checkbox) return;
 				start = { x: event.clientX, y: event.clientY };
 				timer = setTimeout(fire, DELAY);
 			},

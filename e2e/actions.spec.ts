@@ -11,6 +11,7 @@ import {
 	open,
 	question,
 	seed,
+	seedAttachment,
 	showView,
 	startNote,
 	storedNotes,
@@ -60,6 +61,45 @@ test.describe('Selecting several notes', () => {
 		await button(page, 'Cancel selection').click();
 		await expect(selectionBar(page)).toHaveCount(0);
 		await expect(card(page, 'Alfa')).toBeVisible();
+	});
+
+	test('a long press works on the media of a card too', async ({ page, browserName }) => {
+		const body = '[a.webm](memo://attachments/a)\n\n[b.webm](memo://attachments/b)';
+		await seed(page, [{ title: 'Film', body }, { title: 'Beta' }]);
+		// After the note, or the app would delete them as left over.
+		const recording = await readFile('e2e/fixtures/firefox.webm');
+		for (const id of ['a', 'b']) {
+			await seedAttachment(page, id, `${id}.webm`, 'video/webm', recording);
+		}
+		await page.reload();
+
+		const holdAt = async (x: number, y: number) => {
+			await page.mouse.move(x, y);
+			await page.mouse.down();
+			await expect(selectionBar(page)).toBeVisible();
+			await page.mouse.up();
+			await expect(selectionBar(page)).toContainText('1 selected');
+			await button(page, 'Cancel selection').click();
+			await expect(selectionBar(page)).toHaveCount(0);
+		};
+
+		const next = button(page, 'Next media');
+		const arrow = (await next.boundingBox())!;
+		await holdAt(arrow.x + arrow.width / 2, arrow.y + arrow.height / 2);
+		await expect(next).toBeVisible();
+
+		// Firefox keeps everything that happens on a player to the player.
+		if (browserName === 'chromium') {
+			const video = page.locator('video').first();
+			const picture = (await video.boundingBox())!;
+			await holdAt(picture.x + picture.width / 3, picture.y + picture.height / 4);
+			expect(await video.evaluate((player: HTMLVideoElement) => player.paused)).toBe(true);
+		}
+		await expect(page).toHaveURL('./');
+
+		// The end of a hold is swallowed, but not the next click.
+		await next.click();
+		await expect(next).toBeHidden();
 	});
 
 	test('the Space key starts selecting and Escape stops', async ({ page }) => {
